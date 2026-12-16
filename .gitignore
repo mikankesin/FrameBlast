@@ -140,7 +140,7 @@ desktop.ini
 .DS_Store
 
 # ---- 購入したアセット（再配布できないので Git に入れない）----
-# .unitypackage をインポートすると、自動で Assets/ThirdParty/ の中に移る（Editor/ThirdPartyImporter.cs）。
+# .unitypackage をインポートすると、自動で Assets/ThirdParty/ の中に移る（Assets/Scripts/Editor/ThirdPartyImporter.cs）。
 # なので新しく買ったアセットを入れても、ここに書き足す必要はない。
 # clone した後は Package Manager の「My Assets」から入れ直せば、参照（GUID）はそのまま戻る。
 /[Aa]ssets/ThirdParty/
