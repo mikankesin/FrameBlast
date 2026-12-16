@@ -112,3 +112,36 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# ---- FrameBlast プロジェクト用の追加 ----
+
+# Unity がクラッシュ時に作るシーンの退避フォルダ
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+
+# ビルド時に出るデバッグ情報（配布しない）
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# エディタ・IDE の個人設定
+.idea/
+.vscode/
+*.code-workspace
+
+# Claude Code の個人設定（共有する設定は .claude/settings.json に書く）
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS が作るファイル
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 購入したアセット（再配布できないので Git に入れない）----
+# .unitypackage をインポートすると、自動で Assets/ThirdParty/ の中に移る（Editor/ThirdPartyImporter.cs）。
+# なので新しく買ったアセットを入れても、ここに書き足す必要はない。
+# clone した後は Package Manager の「My Assets」から入れ直せば、参照（GUID）はそのまま戻る。
+/[Aa]ssets/ThirdParty/
+/[Aa]ssets/ThirdParty.meta
