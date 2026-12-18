@@ -1,0 +1,138 @@
+using UnityEngine;
+
+namespace FrameBlast.Photography
+{
+    /// <summary>
+    /// 画面に何がどう写っているかを調べる計算。
+    /// ・写りの良さ：画面に占める大きさ × 中央への近さ（ピントは使わない）
+    /// ・部位：画面の中央にいちばん近い部位
+    /// ・角度：被写体の向きから見て、どちら側・どの高さから撮ったか
+    /// 状態を持たないので、どこからでも呼べる。
+    /// </summary>
+    public static class PhotoAnalyzer
+    {
+        static readonly Vector3[] corners = new Vector3[8];
+        static readonly Vector2 screenCenter = new Vector2(0.5f, 0.5f);
+
+        /// <summary>
+        /// 被写体が画面にどう写っているかを測る。
+        /// 画面の外・小さすぎる・ほかの物にさえぎられている場合は false。
+        /// </summary>
+        public static bool TryMeasure(Camera camera, PhotoSubject subject, FramingSettings settings, out SubjectFraming framing)
+        {
+            framing = default;
+            if (subject.Data == null || !subject.TryGetWorldBounds(out Bounds bounds)) return false;
+            if (!TryGetScreenRect(camera, bounds, out Rect rect)) return false;
+
+            float fraction = rect.width * rect.height;
+            if (fraction < settings.minScreenFraction) return false;
+            if (IsOccluded(camera.transform.position, subject, bounds, settings.occlusionMask)) return false;
+
+            float centerDistance = Vector2.Distance(rect.center, screenCenter);
+            float sizeScore = Mathf.Clamp01(fraction / settings.fullSizeScreenFraction);
+            float centerScore = 1f - Mathf.Clamp01(centerDistance / 0.5f);
+            float quality = sizeScore * Mathf.Lerp(1f, centerScore, settings.centerWeight);
+
+            framing = new SubjectFraming(subject, rect, fraction, centerDistance, quality);
+            return true;
+        }
+
+        /// <summary>写っている部位のうち、画面の中央にいちばん近いもの。部位が写っていなければ None</summary>
+        public static BodyPart FindCenteredPart(Camera camera, PhotoSubject subject)
+        {
+            BodyPart best = BodyPart.None;
+            float bestDistance = float.MaxValue;
+            foreach (PhotoSubjectPart part in subject.Parts)
+            {
+                if (part == null || !part.isActiveAndEnabled) continue;
+                Vector3 viewport = camera.WorldToViewportPoint(part.transform.position);
+                if (viewport.z <= 0f || viewport.x < 0f || viewport.x > 1f || viewport.y < 0f || viewport.y > 1f) continue;
+
+                float distance = Vector2.Distance(viewport, screenCenter);
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    best = part.Part;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>被写体の向きから見て、どちら側から撮ったか</summary>
+        public static ShotDirection GetDirection(Transform subject, Vector3 cameraPosition)
+        {
+            Vector3 local = subject.InverseTransformDirection(cameraPosition - subject.position);
+            float angle = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+            if (Mathf.Abs(angle) <= 45f) return ShotDirection.Front;
+            if (Mathf.Abs(angle) >= 135f) return ShotDirection.Back;
+            return angle > 0f ? ShotDirection.Right : ShotDirection.Left;
+        }
+
+        /// <summary>被写体の中心から見て、どの高さから撮ったか</summary>
+        public static ShotElevation GetElevation(Vector3 subjectCenter, Vector3 cameraPosition, FramingSettings settings)
+        {
+            Vector3 toCamera = cameraPosition - subjectCenter;
+            if (toCamera.sqrMagnitude < 0.0001f) return ShotElevation.Level;
+
+            float angle = Mathf.Asin(Mathf.Clamp(toCamera.normalized.y, -1f, 1f)) * Mathf.Rad2Deg;
+            if (angle > settings.highAngle) return ShotElevation.High;
+            if (angle < -settings.lowAngle) return ShotElevation.Low;
+            return ShotElevation.Level;
+        }
+
+        /// <summary>範囲の 8 つの角を画面に写し、画面に入っている部分の四角形を求める</summary>
+        static bool TryGetScreenRect(Camera camera, Bounds bounds, out Rect rect)
+        {
+            rect = default;
+            Vector3 min = bounds.min;
+            Vector3 max = bounds.max;
+            corners[0] = new Vector3(min.x, min.y, min.z);
+            corners[1] = new Vector3(max.x, min.y, min.z);
+            corners[2] = new Vector3(min.x, max.y, min.z);
+            corners[3] = new Vector3(max.x, max.y, min.z);
+            corners[4] = new Vector3(min.x, min.y, max.z);
+            corners[5] = new Vector3(max.x, min.y, max.z);
+            corners[6] = new Vector3(min.x, max.y, max.z);
+            corners[7] = new Vector3(max.x, max.y, max.z);
+
+            float xMin = float.MaxValue, yMin = float.MaxValue, xMax = float.MinValue, yMax = float.MinValue;
+            int inFront = 0;
+            foreach (Vector3 corner in corners)
+            {
+                Vector3 viewport = camera.WorldToViewportPoint(corner);
+                if (viewport.z <= 0f) continue;
+                inFront++;
+                xMin = Mathf.Min(xMin, viewport.x);
+                yMin = Mathf.Min(yMin, viewport.y);
+                xMax = Mathf.Max(xMax, viewport.x);
+                yMax = Mathf.Max(yMax, viewport.y);
+            }
+            if (inFront == 0) return false;
+
+            xMin = Mathf.Clamp01(xMin);
+            yMin = Mathf.Clamp01(yMin);
+            xMax = Mathf.Clamp01(xMax);
+            yMax = Mathf.Clamp01(yMax);
+            if (xMax <= xMin || yMax <= yMin) return false;
+
+            rect = Rect.MinMaxRect(xMin, yMin, xMax, yMax);
+            return true;
+        }
+
+        /// <summary>
+        /// カメラから被写体までの間を、ほかの物がさえぎっているか。
+        /// 中心と上の端の 2 か所を調べ、どちらかが見えていれば見えているとみなす。
+        /// </summary>
+        static bool IsOccluded(Vector3 from, PhotoSubject subject, Bounds bounds, LayerMask mask)
+        {
+            Vector3 top = new Vector3(bounds.center.x, bounds.max.y - bounds.extents.y * 0.1f, bounds.center.z);
+            return IsBlocked(from, bounds.center, subject, mask) && IsBlocked(from, top, subject, mask);
+        }
+
+        static bool IsBlocked(Vector3 from, Vector3 to, PhotoSubject subject, LayerMask mask)
+        {
+            if (!Physics.Linecast(from, to, out RaycastHit hit, mask, QueryTriggerInteraction.Ignore)) return false;
+            return !subject.Owns(hit.collider);
+        }
+    }
+}

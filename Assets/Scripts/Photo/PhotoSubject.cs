@@ -1,0 +1,67 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace FrameBlast.Photography
+{
+    /// <summary>
+    /// 写真に撮れるものの目印。モンスター・攻撃・環境のどれにも付ける。
+    /// ・何かは SubjectData で決める
+    /// ・写っている大きさは、この下の Renderer をまとめた範囲で測る
+    /// ・モンスターの部位は、子に置いた PhotoSubjectPart で決める
+    /// 有効な間だけ撮れる（攻撃なら、攻撃が出ている間だけ有効にする）。
+    /// </summary>
+    public class PhotoSubject : MonoBehaviour
+    {
+        static readonly List<PhotoSubject> active = new List<PhotoSubject>();
+
+        /// <summary>今シーンにある、撮れる被写体の一覧</summary>
+        public static IReadOnlyList<PhotoSubject> Active => active;
+
+        [Tooltip("この被写体が何か（種類・属性）")]
+        [SerializeField] SubjectData data;
+
+        Renderer[] renderers;
+        PhotoSubjectPart[] parts;
+
+        public SubjectData Data => data;
+
+        /// <summary>モンスターの部位の目印（子オブジェクトに置いたもの）</summary>
+        public IReadOnlyList<PhotoSubjectPart> Parts => parts;
+
+        void Awake()
+        {
+            renderers = GetComponentsInChildren<Renderer>(true);
+            parts = GetComponentsInChildren<PhotoSubjectPart>(true);
+        }
+
+        void OnEnable()
+        {
+            if (!active.Contains(this)) active.Add(this);
+        }
+
+        void OnDisable()
+        {
+            active.Remove(this);
+        }
+
+        /// <summary>見えている Renderer をまとめた、ワールド空間の範囲。表示されていなければ false</summary>
+        public bool TryGetWorldBounds(out Bounds bounds)
+        {
+            bounds = default;
+            bool found = false;
+            foreach (Renderer r in renderers)
+            {
+                if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+                if (found) bounds.Encapsulate(r.bounds);
+                else { bounds = r.bounds; found = true; }
+            }
+            return found;
+        }
+
+        /// <summary>この Collider がこの被写体の一部か（さえぎっているかの判定に使う）</summary>
+        public bool Owns(Collider other)
+        {
+            return other != null && other.GetComponentInParent<PhotoSubject>() == this;
+        }
+    }
+}
