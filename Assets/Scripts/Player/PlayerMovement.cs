@@ -11,6 +11,7 @@ namespace FrameBlast.Player
     /// ・Sprint でダッシュする（キーボードは押している間、ゲームパッドは押したら止まるまで）
     /// ・Jump でジャンプする（ボタンを早く離すと低く跳ぶ）
     /// ・Dodge で入力した方向へすばやく回避する（地上のみ）
+    /// ・構え中（SetAimMode）は、カメラの向きに体を合わせ、ゆっくり歩く（ダッシュしない）
     /// 当たり判定と段差・坂の処理は CharacterController に任せる。
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -31,6 +32,8 @@ namespace FrameBlast.Player
         [SerializeField, Min(0f)] float moveSpeed = 4.5f;
         [Tooltip("ダッシュ中の最高速度（m/秒）")]
         [SerializeField, Min(0f)] float dashSpeed = 7.5f;
+        [Tooltip("構えている間の最高速度（m/秒）")]
+        [SerializeField, Min(0f)] float aimMoveSpeed = 2.5f;
         [Tooltip("速度が変わる速さ（m/秒²）。大きいほどキビキビ、小さいほどぬるっと動く")]
         [SerializeField, Min(0.01f)] float acceleration = 60f;
         [Tooltip("体が向きを変える速さ（度/秒）")]
@@ -78,6 +81,7 @@ namespace FrameBlast.Player
         Vector3 dodgeDirection;
         float dodgeElapsed;
         float lastDodgeEndTime = float.NegativeInfinity;
+        bool isAimMode;
 
         /// <summary>今の水平方向の速度（アニメーションの切り替えに使う）</summary>
         public Vector3 HorizontalVelocity => horizontalVelocity;
@@ -90,6 +94,9 @@ namespace FrameBlast.Player
 
         /// <summary>ダッシュ中か</summary>
         public bool IsDashing => isDashing;
+
+        /// <summary>構え中の動き方になっているか</summary>
+        public bool IsAimMode => isAimMode;
 
         /// <summary>回避中か（あとで無敵時間などに使う）</summary>
         public bool IsDodging => isDodging;
@@ -110,6 +117,20 @@ namespace FrameBlast.Player
         void Awake()
         {
             controller = GetComponent<CharacterController>();
+        }
+
+        /// <summary>
+        /// 構え中の動き方に切り替える（PlayerAim から呼ぶ）。
+        /// 構え中は体をカメラの向きに合わせ、aimMoveSpeed で歩き、ダッシュしない。
+        /// </summary>
+        public void SetAimMode(bool aiming)
+        {
+            isAimMode = aiming;
+            if (aiming)
+            {
+                isDashing = false;
+                dashLatched = false;
+            }
         }
 
         void OnEnable()
@@ -149,9 +170,12 @@ namespace FrameBlast.Player
             }
             else
             {
-                Vector3 targetVelocity = direction * (isDashing ? dashSpeed : moveSpeed);
+                Vector3 targetVelocity = direction * CurrentMaxSpeed();
                 horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, acceleration * Time.deltaTime);
-                TurnTowards(targetVelocity);
+
+                // 構え中はカメラと同じ向き、ふだんは進む方向へ体を向ける
+                if (isAimMode) transform.rotation = GetViewYaw();
+                else TurnTowards(targetVelocity);
             }
 
             UpdateJump(!isDodging);
@@ -172,12 +196,22 @@ namespace FrameBlast.Player
         Vector3 GetMoveDirection()
         {
             Vector2 input = moveAction != null ? moveAction.action.ReadValue<Vector2>() : Vector2.zero;
-            Vector3 direction = new Vector3(input.x, 0f, input.y);
-
-            Transform view = cameraTransform != null ? cameraTransform : (Camera.main != null ? Camera.main.transform : null);
-            if (view != null) direction = Quaternion.Euler(0f, view.eulerAngles.y, 0f) * direction;
-
+            Vector3 direction = GetViewYaw() * new Vector3(input.x, 0f, input.y);
             return Vector3.ClampMagnitude(direction, 1f);
+        }
+
+        /// <summary>カメラの左右の向き（Y 軸の回転だけ）。カメラがなければ今の体の向き</summary>
+        Quaternion GetViewYaw()
+        {
+            Transform view = cameraTransform != null ? cameraTransform : (Camera.main != null ? Camera.main.transform : null);
+            return view != null ? Quaternion.Euler(0f, view.eulerAngles.y, 0f) : transform.rotation;
+        }
+
+        /// <summary>今の状態での最高速度（構え中 → ダッシュ中 → ふだん の順に決める）</summary>
+        float CurrentMaxSpeed()
+        {
+            if (isAimMode) return aimMoveSpeed;
+            return isDashing ? dashSpeed : moveSpeed;
         }
 
         /// <summary>
@@ -189,7 +223,7 @@ namespace FrameBlast.Player
         void UpdateDash(Vector3 direction)
         {
             bool moving = direction.sqrMagnitude > 0.01f;
-            if (sprintAction == null || !moving)
+            if (sprintAction == null || !moving || isAimMode)
             {
                 isDashing = false;
                 dashLatched = false;
