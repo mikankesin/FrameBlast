@@ -4,19 +4,29 @@ namespace FrameBlast.Player
 {
     /// <summary>
     /// プレイヤーの動きを Animator に伝える。
-    /// ・PlayerMovement の水平方向の速さを、Animator の Speed（メートル/秒）に入れる
-    /// アニメーションの選び方（待機・歩き・走り）は Animator Controller 側の Blend Tree に任せる。
+    /// ・Speed：水平方向の速さ（m/秒）。待機・歩き・走りの切り替えに使う
+    /// ・Airborne：空中にいるか。地上と空中の切り替えに使う
+    /// ・AirTime：空中ポーズの再生位置（0〜1）。上昇中→頂点→落下中を、上下の速さで選ぶ
+    /// どのアニメーションをどう切り替えるかは、Animator Controller 側に任せる。
     /// </summary>
     [RequireComponent(typeof(PlayerMovement))]
     public class PlayerAnimator : MonoBehaviour
     {
         static readonly int SpeedId = Animator.StringToHash("Speed");
+        static readonly int AirborneId = Animator.StringToHash("Airborne");
+        static readonly int AirTimeId = Animator.StringToHash("AirTime");
 
         [Tooltip("動かす Animator。空なら子オブジェクトから探す")]
         [SerializeField] Animator animator;
 
         [Tooltip("Speed が目標の値に追いつくまでの時間（秒）。大きいほどアニメーションの切り替えがゆっくりになる")]
         [SerializeField, Min(0f)] float speedDampTime = 0.05f;
+
+        [Header("空中ポーズ（ジャンプのアニメーションのどこを使うか。0〜1）")]
+        [Tooltip("跳んだ瞬間（いちばん速く上昇しているとき）に見せる位置")]
+        [SerializeField, Range(0f, 1f)] float airRiseTime = 0.22f;
+        [Tooltip("ジャンプの速さと同じ速さで落ちているときに見せる位置")]
+        [SerializeField, Range(0f, 1f)] float airFallTime = 0.55f;
 
         PlayerMovement movement;
 
@@ -32,6 +42,13 @@ namespace FrameBlast.Player
 
             float speed = movement.HorizontalVelocity.magnitude;
             animator.SetFloat(SpeedId, speed, speedDampTime, Time.deltaTime);
+
+            animator.SetBool(AirborneId, movement.IsAirborne);
+
+            // 上向きにジャンプの速さ → airRiseTime、0（頂点）→ 真ん中、下向きにジャンプの速さ → airFallTime
+            float jumpSpeed = Mathf.Max(movement.JumpSpeed, 0.01f);
+            float phase = Mathf.InverseLerp(jumpSpeed, -jumpSpeed, movement.VerticalVelocity);
+            animator.SetFloat(AirTimeId, Mathf.Lerp(airRiseTime, airFallTime, phase));
         }
     }
 }

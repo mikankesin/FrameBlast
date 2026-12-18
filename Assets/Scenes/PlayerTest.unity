@@ -2573,10 +2573,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Player.PlayerMovement
   moveAction: {fileID: -1680190386980627800, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   sprintAction: {fileID: 7983440169816151513, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
+  jumpAction: {fileID: 335763634227698153, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   moveSpeed: 4.5
   dashSpeed: 7.5
   acceleration: 60
   turnSpeed: 1080
+  jumpHeight: 1.2
+  releasedJumpGravityMultiplier: 2.5
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
   gravity: 20
   maxFallSpeed: 40
   groundStickSpeed: 2
@@ -2595,6 +2600,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Player.PlayerAnimator
   animator: {fileID: 0}
   speedDampTime: 0.05
+  airRiseTime: 0.22
+  airFallTime: 0.55
 --- !u!1 &1600522317
 GameObject:
   m_ObjectHideFlags: 0

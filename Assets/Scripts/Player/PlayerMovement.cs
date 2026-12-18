@@ -9,6 +9,7 @@ namespace FrameBlast.Player
     /// ・進む方向へ体をなめらかに回す
     /// ・重力で落ち、地面に立つ
     /// ・Sprint でダッシュする（キーボードは押している間、ゲームパッドは押したら止まるまで）
+    /// ・Jump でジャンプする（ボタンを早く離すと低く跳ぶ）
     /// 当たり判定と段差・坂の処理は CharacterController に任せる。
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -19,6 +20,8 @@ namespace FrameBlast.Player
         [SerializeField] InputActionReference moveAction;
         [Tooltip("InputSystem_Actions の Player/Sprint")]
         [SerializeField] InputActionReference sprintAction;
+        [Tooltip("InputSystem_Actions の Player/Jump")]
+        [SerializeField] InputActionReference jumpAction;
 
         [Header("移動")]
         [Tooltip("ふだんの最高速度（m/秒）")]
@@ -29,6 +32,16 @@ namespace FrameBlast.Player
         [SerializeField, Min(0.01f)] float acceleration = 60f;
         [Tooltip("体が向きを変える速さ（度/秒）")]
         [SerializeField, Min(0f)] float turnSpeed = 1080f;
+
+        [Header("ジャンプ")]
+        [Tooltip("ボタンを押し続けたときに跳べる高さ（m）")]
+        [SerializeField, Min(0f)] float jumpHeight = 1.2f;
+        [Tooltip("上昇中にボタンを離したとき、重力を何倍にするか。大きいほど、早く離したときに低く跳ぶ")]
+        [SerializeField, Min(1f)] float releasedJumpGravityMultiplier = 2.5f;
+        [Tooltip("足場から落ちた直後でも、ジャンプを受け付ける時間（秒）。崖ギリギリで押しても跳べるようにする")]
+        [SerializeField, Min(0f)] float coyoteTime = 0.12f;
+        [Tooltip("着地の少し前に押したジャンプを覚えておく時間（秒）。着地した瞬間に跳ぶ")]
+        [SerializeField, Min(0f)] float jumpBufferTime = 0.12f;
 
         [Header("重力")]
         [Tooltip("重力の強さ（m/秒²）。現実は 9.8 だが、ゲームでは強めのほうが気持ちいい")]
@@ -47,15 +60,31 @@ namespace FrameBlast.Player
         float verticalVelocity;
         bool isDashing;
         bool dashLatched;
+        bool isJumping;
+        float lastGroundedTime = float.NegativeInfinity;
+        float lastJumpPressedTime = float.NegativeInfinity;
 
         /// <summary>今の水平方向の速度（アニメーションの切り替えに使う）</summary>
         public Vector3 HorizontalVelocity => horizontalVelocity;
 
+        /// <summary>今の上下方向の速度（上が正）</summary>
+        public float VerticalVelocity => verticalVelocity;
+
+        /// <summary>ジャンプした瞬間の上向きの速さ（m/秒）。jumpHeight と gravity から決まる</summary>
+        public float JumpSpeed => Mathf.Sqrt(2f * gravity * jumpHeight);
+
         /// <summary>ダッシュ中か</summary>
         public bool IsDashing => isDashing;
 
-        /// <summary>地面に立っているか</summary>
+        /// <summary>地面に立っているか（CharacterController の判定そのまま）</summary>
         public bool IsGrounded => controller.isGrounded;
+
+        /// <summary>
+        /// 空中にいるか（アニメーション用）。
+        /// ジャンプしたときはすぐ、足場から落ちたときは coyoteTime を過ぎてから空中とみなす。
+        /// 階段を下りるときの、ほんの一瞬の浮きでは空中にならない。
+        /// </summary>
+        public bool IsAirborne => !controller.isGrounded && (isJumping || Time.time - lastGroundedTime > coyoteTime);
 
         void Awake()
         {
@@ -67,16 +96,25 @@ namespace FrameBlast.Player
             // プロジェクト全体の入力は最初から有効だが、念のため有効にしておく
             if (moveAction != null) moveAction.action.Enable();
             if (sprintAction != null) sprintAction.action.Enable();
+            if (jumpAction != null) jumpAction.action.Enable();
         }
 
         void OnDisable()
         {
             isDashing = false;
             dashLatched = false;
+            isJumping = false;
+            lastJumpPressedTime = float.NegativeInfinity;
         }
 
         void Update()
         {
+            if (controller.isGrounded)
+            {
+                lastGroundedTime = Time.time;
+                if (verticalVelocity <= 0f) isJumping = false;
+            }
+
             Vector3 direction = GetMoveDirection();
             UpdateDash(direction);
 
@@ -84,10 +122,14 @@ namespace FrameBlast.Player
 
             horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, acceleration * Time.deltaTime);
             TurnTowards(targetVelocity);
+            UpdateJump();
             UpdateGravity();
 
             Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
-            controller.Move(velocity * Time.deltaTime);
+            CollisionFlags hits = controller.Move(velocity * Time.deltaTime);
+
+            // 天井に頭をぶつけたら、上昇をやめて落ち始める
+            if ((hits & CollisionFlags.Above) != 0 && verticalVelocity > 0f) verticalVelocity = 0f;
         }
 
         /// <summary>
@@ -129,6 +171,27 @@ namespace FrameBlast.Player
             isDashing = dashLatched || sprint.IsPressed();
         }
 
+        /// <summary>
+        /// ジャンプするかを決める。
+        /// ・押したことを jumpBufferTime の間だけ覚えておく（着地の少し前に押しても跳べる）
+        /// ・地面にいるか、足場から落ちて coyoteTime 以内なら跳べる
+        /// ・一度跳んだら、着地するまでもう跳べない
+        /// </summary>
+        void UpdateJump()
+        {
+            if (jumpAction == null) return;
+
+            if (jumpAction.action.WasPressedThisFrame()) lastJumpPressedTime = Time.time;
+
+            bool requested = Time.time - lastJumpPressedTime <= jumpBufferTime;
+            bool canJump = !isJumping && Time.time - lastGroundedTime <= coyoteTime;
+            if (!requested || !canJump) return;
+
+            verticalVelocity = JumpSpeed;
+            isJumping = true;
+            lastJumpPressedTime = float.NegativeInfinity;
+        }
+
         /// <summary>進みたい方向へ、決まった速さで体を回す</summary>
         void TurnTowards(Vector3 direction)
         {
@@ -137,7 +200,10 @@ namespace FrameBlast.Player
             transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
         }
 
-        /// <summary>地面にいる間は軽く押し付け、空中では重力で加速する</summary>
+        /// <summary>
+        /// 地面にいる間は軽く押し付け、空中では重力で加速する。
+        /// ジャンプの上昇中にボタンを離していたら、重力を強くして早めに落とす。
+        /// </summary>
         void UpdateGravity()
         {
             if (controller.isGrounded && verticalVelocity <= 0f)
@@ -145,7 +211,12 @@ namespace FrameBlast.Player
                 verticalVelocity = -groundStickSpeed;
                 return;
             }
-            verticalVelocity = Mathf.Max(verticalVelocity - gravity * Time.deltaTime, -maxFallSpeed);
+
+            float currentGravity = gravity;
+            bool jumpHeld = jumpAction != null && jumpAction.action.IsPressed();
+            if (isJumping && verticalVelocity > 0f && !jumpHeld) currentGravity *= releasedJumpGravityMultiplier;
+
+            verticalVelocity = Mathf.Max(verticalVelocity - currentGravity * Time.deltaTime, -maxFallSpeed);
         }
     }
 }
