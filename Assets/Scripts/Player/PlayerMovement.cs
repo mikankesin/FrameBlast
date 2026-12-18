@@ -10,6 +10,7 @@ namespace FrameBlast.Player
     /// ・重力で落ち、地面に立つ
     /// ・Sprint でダッシュする（キーボードは押している間、ゲームパッドは押したら止まるまで）
     /// ・Jump でジャンプする（ボタンを早く離すと低く跳ぶ）
+    /// ・Dodge で入力した方向へすばやく回避する（地上のみ）
     /// 当たり判定と段差・坂の処理は CharacterController に任せる。
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -22,6 +23,8 @@ namespace FrameBlast.Player
         [SerializeField] InputActionReference sprintAction;
         [Tooltip("InputSystem_Actions の Player/Jump")]
         [SerializeField] InputActionReference jumpAction;
+        [Tooltip("InputSystem_Actions の Player/Dodge")]
+        [SerializeField] InputActionReference dodgeAction;
 
         [Header("移動")]
         [Tooltip("ふだんの最高速度（m/秒）")]
@@ -43,6 +46,14 @@ namespace FrameBlast.Player
         [Tooltip("着地の少し前に押したジャンプを覚えておく時間（秒）。着地した瞬間に跳ぶ")]
         [SerializeField, Min(0f)] float jumpBufferTime = 0.12f;
 
+        [Header("回避")]
+        [Tooltip("1 回の回避で進む距離（m）")]
+        [SerializeField, Min(0f)] float dodgeDistance = 3.5f;
+        [Tooltip("回避にかかる時間（秒）。最初が一番速く、だんだん遅くなって止まる")]
+        [SerializeField, Min(0.05f)] float dodgeDuration = 0.6f;
+        [Tooltip("回避が終わってから、次の回避ができるまでの時間（秒）")]
+        [SerializeField, Min(0f)] float dodgeCooldown = 0.3f;
+
         [Header("重力")]
         [Tooltip("重力の強さ（m/秒²）。現実は 9.8 だが、ゲームでは強めのほうが気持ちいい")]
         [SerializeField, Min(0f)] float gravity = 20f;
@@ -63,6 +74,10 @@ namespace FrameBlast.Player
         bool isJumping;
         float lastGroundedTime = float.NegativeInfinity;
         float lastJumpPressedTime = float.NegativeInfinity;
+        bool isDodging;
+        Vector3 dodgeDirection;
+        float dodgeElapsed;
+        float lastDodgeEndTime = float.NegativeInfinity;
 
         /// <summary>今の水平方向の速度（アニメーションの切り替えに使う）</summary>
         public Vector3 HorizontalVelocity => horizontalVelocity;
@@ -75,6 +90,12 @@ namespace FrameBlast.Player
 
         /// <summary>ダッシュ中か</summary>
         public bool IsDashing => isDashing;
+
+        /// <summary>回避中か（あとで無敵時間などに使う）</summary>
+        public bool IsDodging => isDodging;
+
+        /// <summary>回避の進み具合（0＝始まり、1＝終わり）。回避中でないときは 0</summary>
+        public float DodgeProgress => isDodging ? Mathf.Clamp01(dodgeElapsed / dodgeDuration) : 0f;
 
         /// <summary>地面に立っているか（CharacterController の判定そのまま）</summary>
         public bool IsGrounded => controller.isGrounded;
@@ -97,6 +118,7 @@ namespace FrameBlast.Player
             if (moveAction != null) moveAction.action.Enable();
             if (sprintAction != null) sprintAction.action.Enable();
             if (jumpAction != null) jumpAction.action.Enable();
+            if (dodgeAction != null) dodgeAction.action.Enable();
         }
 
         void OnDisable()
@@ -105,6 +127,7 @@ namespace FrameBlast.Player
             dashLatched = false;
             isJumping = false;
             lastJumpPressedTime = float.NegativeInfinity;
+            isDodging = false;
         }
 
         void Update()
@@ -118,11 +141,20 @@ namespace FrameBlast.Player
             Vector3 direction = GetMoveDirection();
             UpdateDash(direction);
 
-            Vector3 targetVelocity = direction * (isDashing ? dashSpeed : moveSpeed);
+            if (!isDodging) TryStartDodge(direction);
 
-            horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, acceleration * Time.deltaTime);
-            TurnTowards(targetVelocity);
-            UpdateJump();
+            if (isDodging)
+            {
+                UpdateDodge();
+            }
+            else
+            {
+                Vector3 targetVelocity = direction * (isDashing ? dashSpeed : moveSpeed);
+                horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, acceleration * Time.deltaTime);
+                TurnTowards(targetVelocity);
+            }
+
+            UpdateJump(!isDodging);
             UpdateGravity();
 
             Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
@@ -176,20 +208,57 @@ namespace FrameBlast.Player
         /// ・押したことを jumpBufferTime の間だけ覚えておく（着地の少し前に押しても跳べる）
         /// ・地面にいるか、足場から落ちて coyoteTime 以内なら跳べる
         /// ・一度跳んだら、着地するまでもう跳べない
+        /// ・allowed が false の間（回避中など）は跳ばないが、押したことは覚えておく
         /// </summary>
-        void UpdateJump()
+        void UpdateJump(bool allowed)
         {
             if (jumpAction == null) return;
 
             if (jumpAction.action.WasPressedThisFrame()) lastJumpPressedTime = Time.time;
 
             bool requested = Time.time - lastJumpPressedTime <= jumpBufferTime;
-            bool canJump = !isJumping && Time.time - lastGroundedTime <= coyoteTime;
+            bool canJump = allowed && !isJumping && Time.time - lastGroundedTime <= coyoteTime;
             if (!requested || !canJump) return;
 
             verticalVelocity = JumpSpeed;
             isJumping = true;
             lastJumpPressedTime = float.NegativeInfinity;
+        }
+
+        /// <summary>
+        /// Dodge が押されたら回避を始める。
+        /// ・地上にいて、前の回避から dodgeCooldown 以上たっているときだけ
+        /// ・移動の入力があればその方向、なければ今向いている方向へ
+        /// ・体はすぐに回避の方向へ向ける
+        /// </summary>
+        void TryStartDodge(Vector3 direction)
+        {
+            if (dodgeAction == null || !dodgeAction.action.WasPressedThisFrame()) return;
+            if (IsAirborne || Time.time - lastDodgeEndTime < dodgeCooldown) return;
+
+            dodgeDirection = direction.sqrMagnitude > 0.01f ? direction.normalized : transform.forward;
+            dodgeElapsed = 0f;
+            isDodging = true;
+            transform.rotation = Quaternion.LookRotation(dodgeDirection, Vector3.up);
+        }
+
+        /// <summary>
+        /// 回避中の速さを決める。
+        /// 最初は平均の 2 倍の速さで飛び出し、まっすぐ減速して dodgeDuration で止まる
+        /// （この減り方だと、進む距離がちょうど dodgeDistance になる）。
+        /// </summary>
+        void UpdateDodge()
+        {
+            dodgeElapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(dodgeElapsed / dodgeDuration);
+            float speed = 2f * dodgeDistance / dodgeDuration * (1f - t);
+            horizontalVelocity = dodgeDirection * speed;
+
+            if (t >= 1f)
+            {
+                isDodging = false;
+                lastDodgeEndTime = Time.time;
+            }
         }
 
         /// <summary>進みたい方向へ、決まった速さで体を回す</summary>
