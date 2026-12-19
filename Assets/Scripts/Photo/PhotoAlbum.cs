@@ -6,7 +6,8 @@ namespace FrameBlast.Photography
 {
     /// <summary>
     /// 撮った写真を持っておく場所（手札）。
-    /// 写真を撃つ仕組みや UI は、ここから写真を取り出したり、増減の通知を受け取ったりする。
+    /// ・写真を 1 枚選んでおき、撃つときはその写真を使う。撮ったばかりの写真が選ばれる
+    /// ・写真を撃つ仕組みや UI は、ここから写真を取り出したり、増減の通知を受け取ったりする
     /// </summary>
     public class PhotoAlbum : MonoBehaviour
     {
@@ -14,14 +15,20 @@ namespace FrameBlast.Photography
         [SerializeField, Min(1)] int capacity = 10;
 
         readonly List<Photo> photos = new List<Photo>();
+        int selectedIndex = -1;
 
         /// <summary>写真が増えたとき</summary>
         public event Action<Photo> PhotoAdded;
         /// <summary>写真がなくなったとき（使った・押し出された）</summary>
         public event Action<Photo> PhotoRemoved;
+        /// <summary>選んでいる写真が変わったとき（何も持っていなければ null）</summary>
+        public event Action<Photo> SelectionChanged;
 
         public IReadOnlyList<Photo> Photos => photos;
         public int Capacity => capacity;
+        public int SelectedIndex => selectedIndex;
+        /// <summary>選んでいる写真。何も持っていなければ null</summary>
+        public Photo Selected => selectedIndex >= 0 && selectedIndex < photos.Count ? photos[selectedIndex] : null;
 
         public void Add(Photo photo)
         {
@@ -29,6 +36,7 @@ namespace FrameBlast.Photography
             while (photos.Count >= capacity) RemoveAt(0);
             photos.Add(photo);
             PhotoAdded?.Invoke(photo);
+            Select(photos.Count - 1);
         }
 
         /// <summary>写真を使う（手札から取り除く）。持っていなければ false</summary>
@@ -40,11 +48,32 @@ namespace FrameBlast.Photography
             return true;
         }
 
+        /// <summary>選ぶ写真を、となりに動かす（端まで行ったら反対の端へ）</summary>
+        public void SelectOffset(int offset)
+        {
+            if (photos.Count == 0) return;
+            int next = ((selectedIndex + offset) % photos.Count + photos.Count) % photos.Count;
+            Select(next);
+        }
+
+        public void Select(int index)
+        {
+            int clamped = photos.Count == 0 ? -1 : Mathf.Clamp(index, 0, photos.Count - 1);
+            if (clamped == selectedIndex) return;
+            selectedIndex = clamped;
+            SelectionChanged?.Invoke(Selected);
+        }
+
         void RemoveAt(int index)
         {
             Photo photo = photos[index];
             photos.RemoveAt(index);
             PhotoRemoved?.Invoke(photo);
+
+            // 選んでいた写真より前が消えたら、同じ写真を指したままにする。選んでいた写真が消えたら、となりを選ぶ
+            int next = index < selectedIndex ? selectedIndex - 1 : selectedIndex;
+            selectedIndex = -2;
+            Select(next);
         }
     }
 }

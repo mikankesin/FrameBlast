@@ -1,3 +1,4 @@
+using FrameBlast.Combat;
 using UnityEngine;
 
 namespace FrameBlast.Photography
@@ -18,9 +19,17 @@ namespace FrameBlast.Photography
         [Tooltip("被写体の属性")]
         [SerializeField] Element element = Element.None;
 
+        [Header("撃ったとき")]
+        [Tooltip("写真を撃ったときの基本の威力。写りの良さで 0.5〜1.5 倍になる")]
+        [SerializeField, Min(0f)] float power = 10f;
+        [Tooltip("攻撃の写真のとき、コピーして撃つ弾。空なら写真の弾で撃つ")]
+        [SerializeField] Projectile copiedAttack;
+
         public string Id => id;
         public string DisplayName => displayName;
         public SubjectKind Kind => kind;
         public Element Element => element;
+        public float Power => power;
+        public Projectile CopiedAttack => copiedAttack;
     }
 }

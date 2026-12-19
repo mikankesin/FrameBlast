@@ -1,4 +1,4 @@
-namespace FrameBlast.Photography
+namespace FrameBlast.Combat
 {
     /// <summary>被写体が持つ属性。写真を撃つと、当たった相手や場所にこの属性を与える</summary>
     public enum Element

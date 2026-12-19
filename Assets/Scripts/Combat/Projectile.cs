@@ -1,0 +1,114 @@
+using UnityEngine;
+
+namespace FrameBlast.Combat
+{
+    /// <summary>
+    /// まっすぐ（狙う相手がいれば曲がりながら）飛んで、当たった相手に攻撃を渡す弾。
+    /// 当たり判定は毎フレームの SphereCast で行うので、速くてもすり抜けない。
+    /// </summary>
+    public class Projectile : MonoBehaviour
+    {
+        [Tooltip("速さ（m/秒）")]
+        [SerializeField, Min(0.1f)] float speed = 30f;
+        [Tooltip("消えるまでの時間（秒）")]
+        [SerializeField, Min(0.1f)] float lifetime = 3f;
+        [Tooltip("当たり判定の半径（m）")]
+        [SerializeField, Min(0.01f)] float radius = 0.2f;
+        [Tooltip("狙う相手に向かって曲がる速さ（度/秒）")]
+        [SerializeField, Min(0f)] float turnSpeed = 540f;
+        [Tooltip("当たるレイヤー")]
+        [SerializeField] LayerMask hitMask = ~0;
+        [Tooltip("属性の色に染める見た目")]
+        [SerializeField] Renderer[] tintRenderers = new Renderer[0];
+
+        static readonly RaycastHit[] hits = new RaycastHit[16];
+        static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        static readonly int EmissiveColorId = Shader.PropertyToID("_EmissiveColor");
+
+        Hit hit;
+        Vector3 direction;
+        CombatTarget homingTarget;
+        Transform owner;
+        float age;
+        bool launched;
+
+        /// <summary>撃ち出す。homingTarget があれば、その中心に向かって曲がる</summary>
+        public void Launch(Hit payload, Vector3 launchDirection, CombatTarget target, Transform shooter)
+        {
+            hit = payload;
+            direction = launchDirection.sqrMagnitude > 0f ? launchDirection.normalized : transform.forward;
+            homingTarget = target;
+            owner = shooter;
+            launched = true;
+            transform.rotation = Quaternion.LookRotation(direction);
+            Tint(ElementColors.For(payload.Element));
+        }
+
+        void Update()
+        {
+            if (!launched) return;
+
+            age += Time.deltaTime;
+            if (age >= lifetime)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            if (homingTarget != null && homingTarget.isActiveAndEnabled)
+            {
+                Vector3 toTarget = homingTarget.AimPoint - transform.position;
+                direction = Vector3.RotateTowards(direction, toTarget.normalized, turnSpeed * Mathf.Deg2Rad * Time.deltaTime, 0f);
+            }
+
+            float step = speed * Time.deltaTime;
+            if (TryFindHit(step, out RaycastHit found))
+            {
+                transform.position = found.point;
+                OnImpact(found.collider);
+                return;
+            }
+
+            transform.position += direction * step;
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        bool TryFindHit(float distance, out RaycastHit nearest)
+        {
+            nearest = default;
+            int count = Physics.SphereCastNonAlloc(transform.position, radius, direction, hits, distance, hitMask, QueryTriggerInteraction.Ignore);
+            float best = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                if (owner != null && hits[i].transform.IsChildOf(owner)) continue;
+                if (hits[i].distance < best)
+                {
+                    best = hits[i].distance;
+                    nearest = hits[i];
+                }
+            }
+            return best < float.MaxValue;
+        }
+
+        void OnImpact(Collider other)
+        {
+            CombatTarget target = other.GetComponentInParent<CombatTarget>();
+            if (target != null)
+                target.ReceiveHit(new Hit(hit.Damage, hit.Element, hit.Potency, direction, hit.Source));
+            Destroy(gameObject);
+        }
+
+        void Tint(Color color)
+        {
+            MaterialPropertyBlock block = new MaterialPropertyBlock();
+            foreach (Renderer r in tintRenderers)
+            {
+                if (r == null) continue;
+                r.GetPropertyBlock(block);
+                block.SetColor(BaseColorId, color);
+                block.SetColor(EmissiveColorId, color * 4f);
+                r.SetPropertyBlock(block);
+            }
+        }
+    }
+}

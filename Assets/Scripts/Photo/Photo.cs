@@ -1,3 +1,5 @@
+using FrameBlast.Combat;
+
 namespace FrameBlast.Photography
 {
     /// <summary>

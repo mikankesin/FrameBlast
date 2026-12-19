@@ -1,0 +1,75 @@
+using FrameBlast.Combat;
+
+namespace FrameBlast.Photography
+{
+    /// <summary>写真の中身を、画面に出す日本語にする</summary>
+    public static class PhotoLabels
+    {
+        public static string KindName(SubjectKind kind)
+        {
+            switch (kind)
+            {
+                case SubjectKind.Monster: return "モンスター";
+                case SubjectKind.Attack: return "攻撃";
+                default: return "環境";
+            }
+        }
+
+        public static string ElementName(Element element)
+        {
+            switch (element)
+            {
+                case Element.Water: return "水";
+                case Element.Fire: return "火";
+                case Element.Thunder: return "雷";
+                case Element.Ice: return "氷";
+                default: return "なし";
+            }
+        }
+
+        public static string PartName(BodyPart part)
+        {
+            switch (part)
+            {
+                case BodyPart.Head: return "頭";
+                case BodyPart.Body: return "胴";
+                case BodyPart.Arms: return "腕";
+                case BodyPart.Legs: return "脚";
+                case BodyPart.Tail: return "尾";
+                case BodyPart.Wings: return "翼";
+                default: return "";
+            }
+        }
+
+        public static string DirectionName(ShotDirection direction, ShotElevation elevation)
+        {
+            if (elevation == ShotElevation.High) return "上から";
+            if (elevation == ShotElevation.Low) return "下から";
+            switch (direction)
+            {
+                case ShotDirection.Back: return "後ろから";
+                case ShotDirection.Left: return "左から";
+                case ShotDirection.Right: return "右から";
+                default: return "正面から";
+            }
+        }
+
+        /// <summary>手札のカードに出す説明。例：「写り 38%・頭・右から」</summary>
+        public static string Detail(Photo photo)
+        {
+            string text = $"写り {photo.Quality * 100f:0}%";
+            if (photo.Kind == SubjectKind.Monster)
+            {
+                string part = PartName(photo.Part);
+                if (part.Length > 0) text += "・" + part;
+                text += "・" + DirectionName(photo.Direction, photo.Elevation);
+            }
+            else
+            {
+                text += "・" + KindName(photo.Kind);
+            }
+            if (photo.Element != Element.None) text += "・" + ElementName(photo.Element);
+            return text;
+        }
+    }
+}
