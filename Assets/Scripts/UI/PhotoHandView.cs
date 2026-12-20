@@ -1,22 +1,32 @@
 using System.Collections.Generic;
+using FrameBlast.Combat;
 using FrameBlast.Photography;
+using TMPro;
 using UnityEngine;
 
 namespace FrameBlast.UI
 {
-    /// <summary>手札（PhotoAlbum）の表示。写真が増えた・減った・選び直したときに作り直す</summary>
+    /// <summary>
+    /// 手札（PhotoAlbum）の表示。写真が増えた・減った・選び直した・印を付けたときに作り直す。
+    /// 印の写真でコンボができるときは、その名前と倍率を出す。
+    /// </summary>
     public class PhotoHandView : MonoBehaviour
     {
         [Tooltip("表示する手札")]
         [SerializeField] PhotoAlbum album;
+        [Tooltip("写真を撃つ仕組み（コンボの予告に使う）")]
+        [SerializeField] PhotoLauncher launcher;
         [Tooltip("写真 1 枚のカード")]
         [SerializeField] PhotoCardView cardPrefab;
         [Tooltip("カードを並べる場所（Horizontal Layout Group を付ける）")]
         [SerializeField] RectTransform container;
         [Tooltip("写真が 1 枚もないときに出すもの")]
         [SerializeField] GameObject emptyHint;
+        [Tooltip("印の写真でできるコンボを出す文字。コンボがなければ隠す")]
+        [SerializeField] TMP_Text comboLabel;
 
         readonly List<PhotoCardView> cards = new List<PhotoCardView>();
+        readonly List<ComboKind> combos = new List<ComboKind>();
 
         void OnEnable()
         {
@@ -24,6 +34,7 @@ namespace FrameBlast.UI
             album.PhotoAdded += OnChanged;
             album.PhotoRemoved += OnChanged;
             album.SelectionChanged += OnChanged;
+            album.MarksChanged += Refresh;
             Refresh();
         }
 
@@ -33,6 +44,7 @@ namespace FrameBlast.UI
             album.PhotoAdded -= OnChanged;
             album.PhotoRemoved -= OnChanged;
             album.SelectionChanged -= OnChanged;
+            album.MarksChanged -= Refresh;
         }
 
         void OnChanged(Photo _) => Refresh();
@@ -46,10 +58,24 @@ namespace FrameBlast.UI
             {
                 bool used = i < photos.Count;
                 cards[i].gameObject.SetActive(used);
-                if (used) cards[i].Bind(photos[i], i == album.SelectedIndex);
+                if (used) cards[i].Bind(photos[i], i == album.SelectedIndex, album.MarkOrder(photos[i]));
             }
 
             if (emptyHint != null) emptyHint.SetActive(photos.Count == 0);
+            RefreshCombo();
+        }
+
+        void RefreshCombo()
+        {
+            if (comboLabel == null) return;
+
+            float multiplier = launcher != null ? launcher.PreviewCombos(album.Marked, combos) : 1f;
+            bool show = launcher != null && combos.Count > 0;
+            comboLabel.gameObject.SetActive(show);
+            if (!show) return;
+
+            List<string> names = combos.ConvertAll(PhotoLabels.ComboName);
+            comboLabel.text = $"{string.Join("＋", names)}　×{multiplier:0.##}";
         }
     }
 }

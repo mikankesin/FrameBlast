@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using FrameBlast.Combat;
 using FrameBlast.Player;
 using UnityEngine;
@@ -12,6 +13,7 @@ namespace FrameBlast.Photography
     /// ・攻撃の写真：写っていた攻撃をコピーして、狙った方向へ撃つ
     /// ・環境の写真：写っていたものの属性を、狙った方向へ撃つ
     /// 狙いは画面の中央。中央の近くに相手がいれば、その相手を狙う（狙いの補助）。
+    /// 手札で印を付けた写真があれば、印の写真をまとめて撃つ。モンスターの写真の構図がそろうとコンボになる（PhotoComboRules）。
     /// 撃った写真は手札からなくなる。
     /// </summary>
     [RequireComponent(typeof(PlayerAim))]
@@ -24,6 +26,8 @@ namespace FrameBlast.Photography
         [SerializeField] InputActionReference previousAction;
         [Tooltip("InputSystem_Actions の Player/Next（次の写真を選ぶ）")]
         [SerializeField] InputActionReference nextAction;
+        [Tooltip("InputSystem_Actions の Player/Mark（選んでいる写真に、まとめて撃つ印を付ける・外す）")]
+        [SerializeField] InputActionReference markAction;
 
         [Header("参照")]
         [Tooltip("手札")]
@@ -52,15 +56,25 @@ namespace FrameBlast.Photography
         [SerializeField, Min(0f)] float strikeHeight = 3f;
         [Tooltip("環境の写真の威力の倍率。属性を与えるのが主なので、ダメージは小さめにする")]
         [SerializeField, Min(0f)] float environmentDamageScale = 0.2f;
+        [Tooltip("まとめて撃つとき、弾が重ならないように出る位置をずらす距離（m）")]
+        [SerializeField, Min(0f)] float volleySpread = 0.7f;
+
+        [Header("コンボ")]
+        [SerializeField] PhotoComboRules comboRules = new PhotoComboRules();
 
         [Header("開発用")]
         [SerializeField] bool logShots = true;
 
         PlayerAim aim;
         float lastFireTime = float.NegativeInfinity;
+        readonly List<Photo> volley = new List<Photo>();
+        readonly List<ComboKind> combos = new List<ComboKind>();
 
-        /// <summary>写真を撃ったとき</summary>
+        /// <summary>写真を撃ったとき（まとめて撃ったら 1 枚ずつ）</summary>
         public event Action<Photo> PhotoFired;
+
+        /// <summary>photos をまとめて撃ったらできるコンボを result に入れ、ダメージ倍率を返す（UI の予告用）</summary>
+        public float PreviewCombos(IReadOnlyList<Photo> photos, List<ComboKind> result) => comboRules.Evaluate(photos, result);
 
         void Awake()
         {
@@ -72,6 +86,7 @@ namespace FrameBlast.Photography
             if (fireAction != null) fireAction.action.Enable();
             if (previousAction != null) previousAction.action.Enable();
             if (nextAction != null) nextAction.action.Enable();
+            if (markAction != null) markAction.action.Enable();
         }
 
         void Update()
@@ -80,61 +95,93 @@ namespace FrameBlast.Photography
 
             if (previousAction != null && previousAction.action.WasPressedThisFrame()) album.SelectOffset(-1);
             if (nextAction != null && nextAction.action.WasPressedThisFrame()) album.SelectOffset(1);
+            if (markAction != null && markAction.action.WasPressedThisFrame()) album.ToggleMarkSelected();
 
             if (fireAction == null || !fireAction.action.WasPressedThisFrame()) return;
             if (aim.IsAiming || Cursor.lockState != CursorLockMode.Locked) return;
             if (Time.time - lastFireTime < fireCooldown) return;
 
-            Photo photo = album.Selected;
-            if (photo == null)
+            // 印の写真があればまとめて、なければ選んでいる 1 枚を撃つ
+            volley.Clear();
+            if (album.Marked.Count > 0) volley.AddRange(album.Marked);
+            else if (album.Selected != null) volley.Add(album.Selected);
+
+            if (volley.Count == 0)
             {
                 if (logShots) Debug.Log("[Fire] 撃てる写真がありません");
                 return;
             }
 
-            if (Fire(photo))
+            if (!Fire(volley)) return;
+
+            lastFireTime = Time.time;
+            foreach (Photo photo in volley)
             {
-                lastFireTime = Time.time;
                 album.Remove(photo);
                 PhotoFired?.Invoke(photo);
             }
         }
 
-        /// <summary>写真を撃つ。撃てなかったら false（写真は手札に残る）</summary>
-        bool Fire(Photo photo)
+        /// <summary>写真をまとめて撃つ。撃てなかったら false（写真は手札に残る）</summary>
+        bool Fire(IReadOnlyList<Photo> photos)
         {
             Camera cam = viewCamera != null ? viewCamera : Camera.main;
             if (cam == null || photoProjectile == null) return false;
 
             FindAim(cam, out Vector3 aimPoint, out CombatTarget target);
-            float damage = photo.Subject.Power * (0.5f + photo.Quality);
-            Vector3 origin = muzzle != null ? muzzle.position : transform.position + Vector3.up * 1.3f;
 
-            switch (photo.Kind)
+            bool hasMonster = false;
+            foreach (Photo photo in photos) hasMonster |= photo.Kind == SubjectKind.Monster;
+            if (hasMonster && target == null)
             {
-                case SubjectKind.Monster:
-                    if (target == null)
-                    {
-                        if (logShots) Debug.Log("[Fire] モンスターの写真は、相手を狙って撃ちます（画面の中央に相手を入れてください）");
-                        return false;
-                    }
-                    Vector3 strikeOrigin = GetStrikeOrigin(target, photo);
-                    Launch(photoProjectile, strikeOrigin, target.AimPoint - strikeOrigin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
-                    break;
-
-                case SubjectKind.Attack:
-                    Projectile copied = photo.Subject.CopiedAttack != null ? photo.Subject.CopiedAttack : photoProjectile;
-                    Launch(copied, origin, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
-                    break;
-
-                default:
-                    Launch(photoProjectile, origin, aimPoint - origin, target, new Hit(damage * environmentDamageScale, photo.Element, photo.Quality, Vector3.zero, gameObject));
-                    break;
+                if (logShots) Debug.Log("[Fire] モンスターの写真は、相手を狙って撃ちます（画面の中央に相手を入れてください）");
+                return false;
             }
 
-            if (logShots)
-                Debug.Log($"[Fire] {photo.Subject.DisplayName}（{photo.Kind}）を撃った → {(target != null ? target.name : "狙った場所")}");
+            float comboMultiplier = comboRules.Evaluate(photos, combos);
+            Vector3 origin = muzzle != null ? muzzle.position : transform.position + Vector3.up * 1.3f;
+
+            for (int i = 0; i < photos.Count; i++)
+            {
+                Photo photo = photos[i];
+                float damage = photo.Subject.Power * (0.5f + photo.Quality);
+                Vector3 spread = SpreadOffset(i);
+
+                switch (photo.Kind)
+                {
+                    case SubjectKind.Monster:
+                        Vector3 strikeOrigin = GetStrikeOrigin(target, photo) + spread;
+                        Launch(photoProjectile, strikeOrigin, target.AimPoint - strikeOrigin, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                        break;
+
+                    case SubjectKind.Attack:
+                        Projectile copied = photo.Subject.CopiedAttack != null ? photo.Subject.CopiedAttack : photoProjectile;
+                        Launch(copied, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                        break;
+
+                    default:
+                        Launch(photoProjectile, origin + spread, aimPoint - origin, target, new Hit(damage * environmentDamageScale, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                        break;
+                }
+
+                if (logShots)
+                    Debug.Log($"[Fire] {photo.Subject.DisplayName}（{photo.Kind}）を撃った → {(target != null ? target.name : "狙った場所")}");
+            }
+
+            if (combos.Count > 0)
+            {
+                target.ReceiveCombo(combos);
+                if (logShots) Debug.Log($"[Fire] コンボ：{string.Join("・", combos.ConvertAll(PhotoLabels.ComboName))}（モンスターの写真のダメージ ×{comboMultiplier:0.##}）");
+            }
             return true;
+        }
+
+        /// <summary>まとめて撃つとき、i 枚目の弾の出る位置をずらす量。1 枚目はずらさない</summary>
+        Vector3 SpreadOffset(int index)
+        {
+            if (index == 0) return Vector3.zero;
+            float angle = index * 137.5f;
+            return Quaternion.Euler(0f, angle, 0f) * Vector3.right * volleySpread + Vector3.up * (index % 2 == 0 ? 0.3f : -0.3f) * volleySpread;
         }
 
         void Launch(Projectile prefab, Vector3 origin, Vector3 direction, CombatTarget target, Hit hit)

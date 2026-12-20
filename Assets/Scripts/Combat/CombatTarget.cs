@@ -29,6 +29,8 @@ namespace FrameBlast.Combat
 
         /// <summary>攻撃が当たったとき（反応で変わったあとのダメージ）</summary>
         public event Action<Hit> HitReceived;
+        /// <summary>コンボを受けたとき（転倒などの動きは、敵の側でこれを受けて行う）</summary>
+        public event Action<IReadOnlyList<ComboKind>> ComboReceived;
 
         public Health Health => health;
         public ElementStatus Status => status;
@@ -89,6 +91,14 @@ namespace FrameBlast.Combat
                 string state = status != null ? status.Condition.ToString() : "-";
                 Debug.Log($"[Hit] {name} に {damage:0.#} ダメージ（属性 {hit.Element}）→ 体力 {health.Current:0}/{health.Max:0}・状態 {state}");
             }
+        }
+
+        /// <summary>コンボを受ける。ダメージは、それぞれの攻撃に倍率をかけて ReceiveHit で受ける</summary>
+        public void ReceiveCombo(IReadOnlyList<ComboKind> combos)
+        {
+            if (health.IsDead || combos.Count == 0) return;
+            ComboReceived?.Invoke(combos);
+            if (logHits) Debug.Log($"[Combo] {name} に {string.Join("・", combos)}");
         }
     }
 }

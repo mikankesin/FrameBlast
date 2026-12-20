@@ -7,14 +7,18 @@ namespace FrameBlast.Photography
     /// <summary>
     /// 撮った写真を持っておく場所（手札）。
     /// ・写真を 1 枚選んでおき、撃つときはその写真を使う。撮ったばかりの写真が選ばれる
+    /// ・何枚かに印を付けておくと、印の写真をまとめて撃てる（構図のコンボ用）。印は付けた順に並ぶ
     /// ・写真を撃つ仕組みや UI は、ここから写真を取り出したり、増減の通知を受け取ったりする
     /// </summary>
     public class PhotoAlbum : MonoBehaviour
     {
         [Tooltip("持てる写真の数。いっぱいのときに撮ると、いちばん古い写真が押し出される")]
         [SerializeField, Min(1)] int capacity = 10;
+        [Tooltip("まとめて撃つために印を付けられる写真の数")]
+        [SerializeField, Min(1)] int markLimit = 5;
 
         readonly List<Photo> photos = new List<Photo>();
+        readonly List<Photo> marked = new List<Photo>();
         int selectedIndex = -1;
 
         /// <summary>写真が増えたとき</summary>
@@ -23,9 +27,14 @@ namespace FrameBlast.Photography
         public event Action<Photo> PhotoRemoved;
         /// <summary>選んでいる写真が変わったとき（何も持っていなければ null）</summary>
         public event Action<Photo> SelectionChanged;
+        /// <summary>印の付いた写真が変わったとき</summary>
+        public event Action MarksChanged;
 
         public IReadOnlyList<Photo> Photos => photos;
+        /// <summary>印の付いた写真（付けた順）</summary>
+        public IReadOnlyList<Photo> Marked => marked;
         public int Capacity => capacity;
+        public int MarkLimit => markLimit;
         public int SelectedIndex => selectedIndex;
         /// <summary>選んでいる写真。何も持っていなければ null</summary>
         public Photo Selected => selectedIndex >= 0 && selectedIndex < photos.Count ? photos[selectedIndex] : null;
@@ -64,10 +73,34 @@ namespace FrameBlast.Photography
             SelectionChanged?.Invoke(Selected);
         }
 
+        /// <summary>印を付けた順番（0 から）。付いていなければ -1</summary>
+        public int MarkOrder(Photo photo) => marked.IndexOf(photo);
+
+        /// <summary>選んでいる写真の印を付けたり外したりする。上限に達していたら付けない</summary>
+        public void ToggleMarkSelected()
+        {
+            Photo photo = Selected;
+            if (photo == null) return;
+            if (!marked.Remove(photo))
+            {
+                if (marked.Count >= markLimit) return;
+                marked.Add(photo);
+            }
+            MarksChanged?.Invoke();
+        }
+
+        public void ClearMarks()
+        {
+            if (marked.Count == 0) return;
+            marked.Clear();
+            MarksChanged?.Invoke();
+        }
+
         void RemoveAt(int index)
         {
             Photo photo = photos[index];
             photos.RemoveAt(index);
+            if (marked.Remove(photo)) MarksChanged?.Invoke();
             PhotoRemoved?.Invoke(photo);
 
             // 選んでいた写真より前が消えたら、同じ写真を指したままにする。選んでいた写真が消えたら、となりを選ぶ

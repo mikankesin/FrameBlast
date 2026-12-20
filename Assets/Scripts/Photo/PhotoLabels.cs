@@ -54,6 +54,16 @@ namespace FrameBlast.Photography
             }
         }
 
+        public static string ComboName(ComboKind combo)
+        {
+            switch (combo)
+            {
+                case ComboKind.Press: return "プレス";
+                case ComboKind.Topple: return "転倒";
+                default: return "集中砲火";
+            }
+        }
+
         /// <summary>手札のカードに出す説明。例：「写り 38%・頭・右から」</summary>
         public static string Detail(Photo photo)
         {
