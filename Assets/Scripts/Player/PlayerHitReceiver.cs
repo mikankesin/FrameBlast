@@ -8,7 +8,7 @@ namespace FrameBlast.Player
     /// <summary>
     /// プレイヤーが敵の攻撃を受けるところ。
     /// 体力はまだないので、当たったことを HitTaken で知らせるだけ（画面の表示などに使う）。
-    /// 回避中と、当たった直後の少しの間は当たらない。
+    /// 回避中・突進中と、当たった直後の少しの間は当たらない。
     /// </summary>
     [RequireComponent(typeof(PlayerMovement))]
     public class PlayerHitReceiver : MonoBehaviour, IHittable
@@ -52,7 +52,7 @@ namespace FrameBlast.Player
 
         public void ReceiveHit(Hit hit)
         {
-            if (movement.IsDodging)
+            if (movement.IsDodging || movement.IsCharging)
             {
                 if (logHits) Debug.Log("[Player] 攻撃を回避した");
                 return;

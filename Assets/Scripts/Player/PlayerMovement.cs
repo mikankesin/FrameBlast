@@ -85,6 +85,8 @@ namespace FrameBlast.Player
         float currentDodgeDistance;
         float lastDodgeEndTime = float.NegativeInfinity;
         bool isAimMode;
+        Vector3 chargeVelocity;
+        float chargeRemaining;
 
         /// <summary>今の水平方向の速度（アニメーションの切り替えに使う）</summary>
         public Vector3 HorizontalVelocity => horizontalVelocity;
@@ -103,6 +105,9 @@ namespace FrameBlast.Player
 
         /// <summary>回避中か（あとで無敵時間などに使う）</summary>
         public bool IsDodging => isDodging;
+
+        /// <summary>スキルなどで突進しているか。この間は操作できない</summary>
+        public bool IsCharging => chargeRemaining > 0f;
 
         /// <summary>回避の進み具合（0＝始まり、1＝終わり）。回避中でないときは 0</summary>
         public float DodgeProgress => isDodging ? Mathf.Clamp01(dodgeElapsed / dodgeDuration) : 0f;
@@ -137,6 +142,23 @@ namespace FrameBlast.Player
             }
         }
 
+        /// <summary>direction へ、決まった距離と時間で突進する</summary>
+        public void StartCharge(Vector3 direction, float distance, float duration)
+        {
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f || duration <= 0f) return;
+            Face(direction);
+            chargeVelocity = direction.normalized * (distance / duration);
+            chargeRemaining = duration;
+        }
+
+        /// <summary>すぐに direction の方を向く（上下は無視する）</summary>
+        public void Face(Vector3 direction)
+        {
+            direction.y = 0f;
+            if (direction.sqrMagnitude > 0.0001f) transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+        }
+
         void OnEnable()
         {
             // プロジェクト全体の入力は最初から有効だが、念のため有効にしておく
@@ -153,6 +175,7 @@ namespace FrameBlast.Player
             isJumping = false;
             lastJumpPressedTime = float.NegativeInfinity;
             isDodging = false;
+            chargeRemaining = 0f;
         }
 
         void Update()
@@ -166,9 +189,13 @@ namespace FrameBlast.Player
             Vector3 direction = GetMoveDirection();
             UpdateDash(direction);
 
-            if (!isDodging) TryStartDodge(direction);
+            if (!isDodging && !IsCharging) TryStartDodge(direction);
 
-            if (isDodging)
+            if (IsCharging)
+            {
+                UpdateCharge();
+            }
+            else if (isDodging)
             {
                 UpdateDodge();
             }
@@ -182,7 +209,7 @@ namespace FrameBlast.Player
                 else TurnTowards(targetVelocity);
             }
 
-            UpdateJump(!isDodging);
+            UpdateJump(!isDodging && !IsCharging);
             UpdateGravity();
 
             Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
@@ -301,6 +328,14 @@ namespace FrameBlast.Player
                 isDodging = false;
                 lastDodgeEndTime = Time.time;
             }
+        }
+
+        /// <summary>突進中の速さを決める。最後のフレームは残りの時間の分だけ進み、いつも同じ距離で終わる</summary>
+        void UpdateCharge()
+        {
+            float step = Mathf.Min(Time.deltaTime, chargeRemaining);
+            horizontalVelocity = Time.deltaTime > 0f ? chargeVelocity * (step / Time.deltaTime) : Vector3.zero;
+            chargeRemaining -= step;
         }
 
         /// <summary>進みたい方向へ、決まった速さで体を回す</summary>

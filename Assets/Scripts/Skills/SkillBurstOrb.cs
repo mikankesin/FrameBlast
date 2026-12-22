@@ -1,0 +1,105 @@
+using System.Collections.Generic;
+using FrameBlast.Combat;
+using UnityEngine;
+
+namespace FrameBlast.Skills
+{
+    /// <summary>弧を描いて飛ぶ玉。何かに当たると爆発して、周りの敵全部に当たる</summary>
+    public class SkillBurstOrb : SkillEffect
+    {
+        [Header("飛ぶ")]
+        [Tooltip("横に飛ぶ速さ（m/秒）")]
+        [SerializeField, Min(1f)] float speed = 16f;
+        [Tooltip("届く距離（m）")]
+        [SerializeField, Min(1f)] float maxRange = 25f;
+        [Tooltip("飛んでいる間の重力（m/秒²）")]
+        [SerializeField, Min(0f)] float gravity = 14f;
+        [SerializeField, Min(0.05f)] float orbRadius = 0.35f;
+        [Tooltip("何にも当たらないときに爆発するまでの時間（秒）")]
+        [SerializeField, Min(0.1f)] float lifetime = 3f;
+
+        [Header("爆発")]
+        [SerializeField, Min(0.1f)] float blastRadius = 4f;
+        [Tooltip("爆発の見た目が消えるまでの時間（秒）")]
+        [SerializeField, Min(0.1f)] float blastDuration = 0.55f;
+
+        [Header("参照")]
+        [Tooltip("飛んでいる間の見た目")]
+        [SerializeField] GameObject orbVisual;
+        [Tooltip("爆発の見た目（半径 1 m の球）")]
+        [SerializeField] Transform blastVisual;
+        [SerializeField] ParticleSystem blastParticles;
+
+        static readonly RaycastHit[] hits = new RaycastHit[16];
+
+        Vector3 velocity;
+        float age;
+        bool hasBurst;
+
+        protected override void OnPlay()
+        {
+            blastVisual.gameObject.SetActive(false);
+
+            Vector3 to = Vector3.ClampMagnitude(Cast.AimPoint - transform.position, maxRange);
+            float flight = Mathf.Max(0.25f, to.magnitude / speed);
+            velocity = to / flight + Vector3.up * (gravity * flight * 0.5f);
+        }
+
+        void Update()
+        {
+            age += Time.deltaTime;
+            if (hasBurst)
+            {
+                UpdateBlast();
+                return;
+            }
+
+            velocity += Vector3.down * (gravity * Time.deltaTime);
+            Vector3 step = velocity * Time.deltaTime;
+            if (TryFindHit(step, out Vector3 point))
+            {
+                transform.position = point;
+                Burst();
+                return;
+            }
+            transform.position += step;
+            if (age >= lifetime) Burst();
+        }
+
+        bool TryFindHit(Vector3 step, out Vector3 point)
+        {
+            point = transform.position;
+            float nearest = float.MaxValue;
+            int count = Physics.SphereCastNonAlloc(transform.position, orbRadius, step.normalized, hits, step.magnitude, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                if (hits[i].transform.IsChildOf(Cast.Caster) || hits[i].distance >= nearest) continue;
+                nearest = hits[i].distance;
+                // 始めから重なっているときは、当たった位置が取れないので、今の位置で爆発する
+                if (nearest > 0f) point = transform.position + step.normalized * nearest;
+            }
+            return nearest < float.MaxValue;
+        }
+
+        void Burst()
+        {
+            hasBurst = true;
+            age = 0f;
+            orbVisual.SetActive(false);
+            blastVisual.gameObject.SetActive(true);
+            blastVisual.localScale = Vector3.zero;
+            if (blastParticles != null) blastParticles.Play();
+            HitInSphere(transform.position, blastRadius, new HashSet<CombatTarget>());
+        }
+
+        void UpdateBlast()
+        {
+            float t = age / blastDuration;
+            // 勢いよく広がって、ゆっくり止まる
+            float grow = 1f - Mathf.Pow(1f - Mathf.Clamp01(t * 1.4f), 3f);
+            blastVisual.localScale = Vector3.one * (blastRadius * grow);
+            SetIntensity(Mathf.Clamp01(1f - t));
+            if (t >= 1f) Destroy(gameObject, 0.6f);
+        }
+    }
+}

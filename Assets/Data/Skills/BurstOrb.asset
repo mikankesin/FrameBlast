@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c605251f32cd24145bb46380b12344a7, type: 3}
+  m_Name: BurstOrb
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillData
+  id: burst_orb
+  displayName: "\u7206\u88C2\u7389"
+  description: "\u843D\u3061\u305F\u6240\u3067\u7206\u767A\u3057\u3066\u3001\u307E\u308F\u308A\u306E\u6575\u3092\u307E\u3068\u3081\u3066\u653B\u6483\u3059\u308B"
+  sources:
+  - {fileID: 11400000, guid: a99a1029d1dd3484197b6c31fd733a6f, type: 2}
+  - {fileID: 11400000, guid: c70067d5c5d8e7f4b99f3d59063a85be, type: 2}
+  powerScale: 1.2
+  baseUses: 2
+  effect: {fileID: 7723037407624952194, guid: 39ad3b5e66c921c49bc52f7caf0c6ef1, type: 3}

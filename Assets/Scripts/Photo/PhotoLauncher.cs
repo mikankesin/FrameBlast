@@ -81,6 +81,19 @@ namespace FrameBlast.Photography
         /// <summary>photos をまとめて撃ったらできるコンボを result に入れ、ダメージ倍率を返す（UI の予告用）</summary>
         public float PreviewCombos(IReadOnlyList<Photo> photos, List<ComboKind> result) => comboRules.Evaluate(photos, result);
 
+        /// <summary>弾が出る位置</summary>
+        public Transform Muzzle => muzzle != null ? muzzle : transform;
+        public Vector3 MuzzlePosition => muzzle != null ? muzzle.position : transform.position + Vector3.up * 1.3f;
+
+        /// <summary>今狙っている場所（ワールド座標）。中央の近くに相手がいれば、その中心</summary>
+        public Vector3 GetAimPoint()
+        {
+            Camera cam = viewCamera != null ? viewCamera : Camera.main;
+            if (cam == null) return MuzzlePosition + transform.forward * aimRange;
+            FindAim(cam, out Vector3 aimPoint, out CombatTarget target);
+            return target != null ? target.AimPoint : aimPoint;
+        }
+
         void Awake()
         {
             aim = GetComponent<PlayerAim>();
@@ -153,7 +166,7 @@ namespace FrameBlast.Photography
             }
 
             float comboMultiplier = comboRules.Evaluate(photos, combos);
-            Vector3 origin = muzzle != null ? muzzle.position : transform.position + Vector3.up * 1.3f;
+            Vector3 origin = MuzzlePosition;
 
             for (int i = 0; i < photos.Count; i++)
             {

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c605251f32cd24145bb46380b12344a7, type: 3}
+  m_Name: ShellCharge
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillData
+  id: shell_charge
+  displayName: "\u7532\u7F85\u30A2\u30BF\u30C3\u30AF"
+  description: "\u56DE\u308A\u306A\u304C\u3089\u7A81\u9032\u3059\u308B\u3002\u305D\u306E\u9593\u306F\u653B\u6483\u3092\u53D7\u3051\u306A\u3044"
+  sources:
+  - {fileID: 11400000, guid: 696e302b4064b874f991633a95dd9439, type: 2}
+  powerScale: 1.2
+  baseUses: 2
+  effect: {fileID: 2525308976060084144, guid: 6025762fa80a0a445be7dec75ceeef95, type: 3}
