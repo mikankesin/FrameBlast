@@ -22,6 +22,11 @@ namespace FrameBlast.Enemies
         [Tooltip("続けて撃つときの間隔（秒）")]
         [SerializeField, Min(0f)] float shotInterval = 0.3f;
 
+        [Tooltip("1 度に横に並べて撃つ数。2 以上なら扇の形に広がる")]
+        [SerializeField, Min(1)] int fanCount = 1;
+        [Tooltip("となりの弾との角度（度）")]
+        [SerializeField, Min(0f)] float fanStep = 12f;
+
         int firedCount;
 
         protected override void OnBegin()
@@ -35,6 +40,12 @@ namespace FrameBlast.Enemies
             firedCount++;
 
             Vector3 direction = target.AimPoint - muzzle.position;
+            for (int i = 0; i < fanCount; i++)
+                Fire(Quaternion.AngleAxis((i - (fanCount - 1) * 0.5f) * fanStep, Vector3.up) * direction);
+        }
+
+        void Fire(Vector3 direction)
+        {
             Projectile shot = Instantiate(projectile, muzzle.position, Quaternion.LookRotation(direction));
             shot.Launch(new Hit(damage, element, 1f, direction.normalized, gameObject), direction, null, transform);
         }

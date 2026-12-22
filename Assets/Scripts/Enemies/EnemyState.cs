@@ -11,6 +11,8 @@ namespace FrameBlast.Enemies
         Chase,
         /// <summary>攻撃している</summary>
         Attack,
+        /// <summary>攻撃したあと、いったん離れている</summary>
+        Retreat,
         /// <summary>攻撃を受けてひるんでいる</summary>
         Flinch,
         /// <summary>守っている（甲羅にこもるなど）</summary>
@@ -21,6 +23,8 @@ namespace FrameBlast.Enemies
         Immobilized,
         /// <summary>見失って、縄張りに戻っている</summary>
         Return,
+        /// <summary>物のふりをして待ちぶせしている</summary>
+        Disguise,
         /// <summary>倒れた</summary>
         Dead,
     }

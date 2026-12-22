@@ -15,8 +15,6 @@ namespace FrameBlast.Enemies
         [Tooltip("当たり判定の半径（m）")]
         [SerializeField, Min(0.01f)] float hitRadius = 0.75f;
 
-        static readonly Collider[] overlaps = new Collider[16];
-
         bool hasHit;
 
         protected override void OnBegin()
@@ -26,16 +24,10 @@ namespace FrameBlast.Enemies
 
         protected override void OnTick(PlayerHitReceiver target)
         {
-            if (hasHit || target == null || Elapsed < hitWindow.x || Elapsed > hitWindow.y) return;
-
-            int count = Physics.OverlapSphereNonAlloc(transform.TransformPoint(hitOffset), hitRadius, overlaps, ~0, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++)
-            {
-                if (!overlaps[i].transform.IsChildOf(target.transform)) continue;
-                hasHit = true;
-                target.ReceiveHit(new Hit(damage, Element.None, 1f, transform.forward, gameObject));
-                return;
-            }
+            if (hasHit || Elapsed < hitWindow.x || Elapsed > hitWindow.y) return;
+            if (!Touches(target, transform.TransformPoint(hitOffset), hitRadius)) return;
+            hasHit = true;
+            target.ReceiveHit(new Hit(damage, Element.None, 1f, transform.forward, gameObject));
         }
 
         void OnDrawGizmosSelected()

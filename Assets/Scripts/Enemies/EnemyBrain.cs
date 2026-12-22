@@ -12,7 +12,9 @@ namespace FrameBlast.Enemies
     /// 敵の頭。今の状態（EnemyState）を決めて、動き・アニメーション・攻撃の部品に指示する。
     /// うろうろ → 気づく → 追う → 攻撃。見失うと縄張りに戻る。
     /// 攻撃を受けるとひるみ、コンボの「転倒」で倒れ、凍結・感電の間は動けない。
-    /// EnemyGuard が付いていれば、ひるんだあとに守ることがある。体力が 0 になると倒れて消える。
+    /// EnemyGuard が付いていれば、ひるんだあとに守ることがある。
+    /// EnemyData の設定しだいで、仲間に知らせて群れで襲ったり、攻撃のあとにいったん離れたりする。
+    /// EnemyAmbush が付いていれば、うろうろせずに物のふりをして待ちぶせする。体力が 0 になると倒れて消える。
     /// </summary>
     [RequireComponent(typeof(CombatTarget), typeof(EnemyMotor), typeof(EnemySenses))]
     [RequireComponent(typeof(EnemyAnimator))]
@@ -21,6 +23,9 @@ namespace FrameBlast.Enemies
         const float ShrinkTime = 0.4f;
         const float ArriveDistance = 0.6f;
         const float WanderTimeout = 8f;
+
+        /// <summary>今シーンにいる敵（仲間に知らせるのに使う）</summary>
+        static readonly List<EnemyBrain> active = new List<EnemyBrain>();
 
         [SerializeField] EnemyData data;
 
@@ -33,6 +38,7 @@ namespace FrameBlast.Enemies
         PhotoSubject subject;
         EnemyAttack[] attacks;
         EnemyGuard guard;
+        EnemyAmbush ambush;
 
         EnemyState state;
         float stateTime;
@@ -40,6 +46,7 @@ namespace FrameBlast.Enemies
         EnemyAttack currentAttack;
         Vector3 home;
         Vector3 wanderPoint;
+        Vector3 retreatDirection;
         bool isWalking;
         float nextFlinchTime;
         float nextAttackTime;
@@ -64,12 +71,14 @@ namespace FrameBlast.Enemies
             subject = GetComponent<PhotoSubject>();
             attacks = GetComponents<EnemyAttack>();
             guard = GetComponent<EnemyGuard>();
+            ambush = GetComponent<EnemyAmbush>();
             home = transform.position;
             fullScale = transform.localScale;
         }
 
         void OnEnable()
         {
+            active.Add(this);
             combat.HitReceived += OnHit;
             combat.ComboReceived += OnCombo;
             health.Died += OnDied;
@@ -77,6 +86,7 @@ namespace FrameBlast.Enemies
 
         void OnDisable()
         {
+            active.Remove(this);
             combat.HitReceived -= OnHit;
             combat.ComboReceived -= OnCombo;
             health.Died -= OnDied;
@@ -84,8 +94,9 @@ namespace FrameBlast.Enemies
 
         void Start()
         {
-            // 同時に置いた敵が、そろって動き出さないようにする
-            if (state == EnemyState.Wander) StartWaiting();
+            // 待ちぶせする敵は、置かれた場所を守る（群れの中心に集まらないように）
+            if (ambush != null) home = transform.position;
+            if (state == EnemyState.Wander) Rest();
         }
 
         /// <summary>縄張りの中心を決める（EnemySpawner から呼ぶ）</summary>
@@ -110,9 +121,11 @@ namespace FrameBlast.Enemies
             switch (state)
             {
                 case EnemyState.Wander: UpdateWander(player); break;
+                case EnemyState.Disguise: UpdateDisguise(player); break;
                 case EnemyState.Notice: UpdateNotice(player); break;
                 case EnemyState.Chase: UpdateChase(player); break;
                 case EnemyState.Attack: UpdateAttack(player); break;
+                case EnemyState.Retreat: UpdateRetreat(player); break;
                 case EnemyState.Guard: UpdateGuard(player); break;
                 case EnemyState.Flinch:
                     motor.Stop();
@@ -137,6 +150,29 @@ namespace FrameBlast.Enemies
         }
 
         // ---- うろうろ・気づく ----
+
+        /// <summary>縄張りで相手を待つ。待ちぶせする敵は物のふりをし、ほかの敵はうろうろする</summary>
+        void Rest()
+        {
+            if (ambush != null)
+            {
+                SetState(EnemyState.Disguise, 0f);
+                body.Play(ambush.DisguiseState);
+                return;
+            }
+            SetState(EnemyState.Wander, 0f);
+            // 同時に置いた敵が、そろって動き出さないように、待つ時間をばらつかせる
+            StartWaiting();
+        }
+
+        void UpdateDisguise(PlayerHitReceiver player)
+        {
+            motor.Stop();
+            if (player == null || FlatDistance(player.transform.position) > ambush.TriggerRange) return;
+            if (!senses.HasLineOfSight(player.transform, player.AimPoint)) return;
+            SetState(EnemyState.Notice, ambush.RevealTime);
+            body.Play(ambush.RevealState);
+        }
 
         void StartWaiting()
         {
@@ -167,9 +203,26 @@ namespace FrameBlast.Enemies
         bool TryNotice(PlayerHitReceiver player)
         {
             if (player == null || !senses.CanNotice(player.transform, player.AimPoint, data)) return false;
+            StartNotice();
+            AlertGroup();
+            return true;
+        }
+
+        void StartNotice()
+        {
             SetState(EnemyState.Notice, data.noticeTime);
             body.Play(EnemyAnimator.Notice);
-            return true;
+        }
+
+        /// <summary>近くにいる同じ種類の仲間にも気づかせる</summary>
+        void AlertGroup()
+        {
+            if (data.alertRadius <= 0f) return;
+            foreach (EnemyBrain other in active)
+            {
+                if (other == this || other.data != data || other.state != EnemyState.Wander) continue;
+                if (FlatDistance(other.transform.position) <= data.alertRadius) other.StartNotice();
+            }
         }
 
         void UpdateNotice(PlayerHitReceiver player)
@@ -178,7 +231,8 @@ namespace FrameBlast.Enemies
             if (player != null) motor.Face(player.transform.position, data.turnSpeed);
             if (stateTime < stateDuration) return;
             // 群れが同時に攻撃してこないように、最初の攻撃をずらす
-            nextAttackTime = Time.time + Random.Range(0f, 1.2f);
+            // 待ちぶせは不意打ちなので、すぐに攻撃する
+            nextAttackTime = ambush != null ? Time.time : Time.time + Random.Range(0f, 1.2f);
             StartChase();
         }
 
@@ -250,18 +304,37 @@ namespace FrameBlast.Enemies
             if (player != null && stateTime < currentAttack.TrackTime) motor.Face(player.transform.position, data.turnSpeed);
             if (!currentAttack.Tick(player)) return;
             currentAttack = null;
-            StartChase();
+            if (data.retreatTime > 0f) StartRetreat(player);
+            else StartChase();
+        }
+
+        /// <summary>離れる向きを決める。まっすぐ後ろではなく、左右どちらかにそれる</summary>
+        void StartRetreat(PlayerHitReceiver player)
+        {
+            Vector3 away = player != null ? transform.position - player.transform.position : -transform.forward;
+            away.y = 0f;
+            if (away.sqrMagnitude < 0.01f) away = -transform.forward;
+            float side = Random.Range(25f, 65f) * (Random.value < 0.5f ? -1f : 1f);
+            retreatDirection = Quaternion.Euler(0f, side, 0f) * away.normalized;
+            SetState(EnemyState.Retreat, data.retreatTime * Random.Range(0.8f, 1.3f));
+            body.Play(EnemyAnimator.Locomotion);
+        }
+
+        void UpdateRetreat(PlayerHitReceiver player)
+        {
+            motor.MoveTowards(transform.position + retreatDirection * 5f, data.chaseSpeed, data.turnSpeed, player != null ? player.transform : null);
+            if (stateTime >= stateDuration) StartChase();
         }
 
         void UpdateReturn(PlayerHitReceiver player)
         {
             // 縄張りの近くまで戻るまでは、気づき直さない（境目で行ったり来たりしないように）
-            if (FlatDistance(home) < data.wanderRadius && TryNotice(player)) return;
+            // 待ちぶせする敵は、元の場所で物のふりをするまで気づかない
+            if (ambush == null && FlatDistance(home) < data.wanderRadius && TryNotice(player)) return;
 
             motor.MoveTowards(home, data.walkSpeed * 1.5f, data.turnSpeed);
             if (FlatDistance(home) >= ArriveDistance && stateTime < 60f) return;
-            SetState(EnemyState.Wander, 0f);
-            StartWaiting();
+            Rest();
         }
 
         // ---- 守る ----
@@ -287,6 +360,8 @@ namespace FrameBlast.Enemies
 
         void OnHit(Hit hit)
         {
+            // 倒されたときも、仲間は気づく
+            AlertGroup();
             if (health.IsDead) return;
             if (state == EnemyState.Down || state == EnemyState.Immobilized) return;
             if (state == EnemyState.Guard)
@@ -303,7 +378,7 @@ namespace FrameBlast.Enemies
                 SetState(EnemyState.Flinch, data.flinchTime);
                 body.Play(EnemyAnimator.Flinch);
             }
-            else if (state == EnemyState.Wander || state == EnemyState.Notice || state == EnemyState.Return)
+            else if (state == EnemyState.Wander || state == EnemyState.Disguise || state == EnemyState.Notice || state == EnemyState.Return)
             {
                 StartChase();
             }

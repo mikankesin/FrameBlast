@@ -18,12 +18,16 @@ namespace FrameBlast.Combat
         [SerializeField, Min(0f)] float turnSpeed = 540f;
         [Tooltip("当たるレイヤー")]
         [SerializeField] LayerMask hitMask = ~0;
+        [Tooltip("当たった場所に残す雲（胞子の玉など）。空なら何も残さない")]
+        [SerializeField] LingeringCloud impactCloud;
         [Tooltip("属性の色に染める見た目")]
         [SerializeField] Renderer[] tintRenderers = new Renderer[0];
 
         static readonly RaycastHit[] hits = new RaycastHit[16];
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         static readonly int EmissiveColorId = Shader.PropertyToID("_EmissiveColor");
+        /// <summary>光る軌跡（FrameBlast/Energy）の色</summary>
+        static readonly int EnergyColorId = Shader.PropertyToID("_Color");
 
         Hit hit;
         Vector3 direction;
@@ -99,6 +103,8 @@ namespace FrameBlast.Combat
             bool friendly = firedByTarget && target is CombatTarget;
             if (target != null && !friendly)
                 target.ReceiveHit(new Hit(hit.Damage, hit.Element, hit.Potency, direction, hit.Source));
+            if (impactCloud != null)
+                Instantiate(impactCloud, transform.position, Quaternion.identity).Release(hit, firedByTarget);
             Destroy(gameObject);
         }
 
@@ -111,6 +117,7 @@ namespace FrameBlast.Combat
                 r.GetPropertyBlock(block);
                 block.SetColor(BaseColorId, color);
                 block.SetColor(EmissiveColorId, color * 4f);
+                block.SetColor(EnergyColorId, color);
                 r.SetPropertyBlock(block);
             }
         }

@@ -23,6 +23,8 @@ namespace FrameBlast.Enemies
         [Header("威力")]
         [SerializeField, Min(0f)] protected float damage = 10f;
 
+        static readonly Collider[] overlaps = new Collider[32];
+
         float readyTime;
 
         public string AnimationState => animationState;
@@ -60,6 +62,16 @@ namespace FrameBlast.Enemies
         void StartCooldown()
         {
             readyTime = Time.time + Random.Range(cooldown.x, cooldown.y);
+        }
+
+        /// <summary>丸い範囲に、相手の体が入っているか</summary>
+        protected static bool Touches(PlayerHitReceiver target, Vector3 center, float radius)
+        {
+            if (target == null) return false;
+            int count = Physics.OverlapSphereNonAlloc(center, radius, overlaps, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                if (overlaps[i].transform.IsChildOf(target.transform)) return true;
+            return false;
         }
 
         protected abstract void OnBegin();

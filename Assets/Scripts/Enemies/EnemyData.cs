@@ -20,6 +20,9 @@ namespace FrameBlast.Enemies
         [Tooltip("縄張りの中心からこの距離より離れたら、追うのをやめて戻る（m）")]
         [Min(0f)] public float leashRange = 30f;
 
+        [Tooltip("気づいたとき・攻撃されたときに、同じ種類の仲間に知らせる距離（m）。0 なら知らせない")]
+        [Min(0f)] public float alertRadius = 0f;
+
         [Header("うろうろ")]
         [Tooltip("縄張りの中心から、歩き回る範囲（m）")]
         [Min(0f)] public float wanderRadius = 6f;
@@ -35,6 +38,9 @@ namespace FrameBlast.Enemies
         [Min(0f)] public float turnSpeed = 300f;
         [Tooltip("追うときに、これより近づかない距離（m）")]
         [Min(0f)] public float keepDistance = 2f;
+
+        [Tooltip("攻撃したあと、いったん離れる時間（秒）。0 なら離れない")]
+        [Min(0f)] public float retreatTime = 0f;
 
         [Header("攻撃を受けたとき")]
         [Tooltip("ひるむ時間（秒）")]

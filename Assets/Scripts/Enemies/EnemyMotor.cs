@@ -60,6 +60,13 @@ namespace FrameBlast.Enemies
             desiredVelocity = Vector3.zero;
         }
 
+        /// <summary>direction の向きに、すぐに speed の速さで進む（突進）。呼んでいる間だけ続く</summary>
+        public void Dash(Vector3 direction, float speed)
+        {
+            desiredVelocity = Flat(direction).normalized * speed;
+            velocity = desiredVelocity;
+        }
+
         /// <summary>その場で point の方を向く</summary>
         public void Face(Vector3 point, float turnSpeed)
         {

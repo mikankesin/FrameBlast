@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632fbe0745f6f514e88ec2671d778c31, type: 3}
+  m_Name: Bee
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyData
+  sightRange: 14
+  sightAngle: 150
+  senseRange: 4
+  noticeTime: 0.4
+  loseRange: 22
+  leashRange: 30
+  alertRadius: 14
+  wanderRadius: 5
+  wanderWait: {x: 0.5, y: 1.6}
+  walkSpeed: 1.8
+  chaseSpeed: 5
+  turnSpeed: 420
+  keepDistance: 1.8
+  retreatTime: 1.2
+  flinchTime: 0.4
+  flinchCooldown: 0.6
+  knockback: 7
+  downTime: 3
+  recoverTime: 0.7
+  corpseTime: 0.7

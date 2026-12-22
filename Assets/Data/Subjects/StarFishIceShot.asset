@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f3671dd3cf8b42ba4d8d58a44b715, type: 3}
+  m_Name: StarFishIceShot
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
+  id: starfish_ice_shot
+  displayName: "\u30D2\u30C8\u30C7\u306E\u6C37\u306E\u3064\u3076\u3066"
+  kind: 1
+  element: 4
+  power: 14
+  copiedAttack: {fileID: 4235679097002173546, guid: c071d654515759d45b9ed48572f7da5e, type: 3}
+  equipAttack: 0
+  equipSpeed: 0

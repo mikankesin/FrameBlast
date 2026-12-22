@@ -12,6 +12,7 @@ namespace FrameBlast.Skills
     {
         static readonly int ColorId = Shader.PropertyToID("_Color");
         static readonly Collider[] overlaps = new Collider[64];
+        static readonly RaycastHit[] groundHits = new RaycastHit[16];
 
         [Header("見た目")]
         [Tooltip("属性の色に染めるもの")]
@@ -67,6 +68,16 @@ namespace FrameBlast.Skills
         protected bool IsObstacle(Collider other)
         {
             return !other.transform.IsChildOf(Cast.Caster) && other.GetComponentInParent<IHittable>() == null;
+        }
+
+        /// <summary>point の真下（少し上から探す）の地面の高さ。なければ false</summary>
+        protected bool TryFindGround(Vector3 point, out float height)
+        {
+            height = float.NegativeInfinity;
+            int count = Physics.RaycastNonAlloc(point + Vector3.up * 2f, Vector3.down, groundHits, 6f, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                if (IsObstacle(groundHits[i].collider)) height = Mathf.Max(height, groundHits[i].point.y);
+            return !float.IsNegativeInfinity(height);
         }
 
         protected static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);

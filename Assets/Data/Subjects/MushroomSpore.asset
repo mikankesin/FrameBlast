@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f3671dd3cf8b42ba4d8d58a44b715, type: 3}
+  m_Name: MushroomSpore
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
+  id: mushroom_spore
+  displayName: "\u30AD\u30CE\u30B3\u306E\u706B\u306E\u80DE\u5B50"
+  kind: 1
+  element: 2
+  power: 12
+  copiedAttack: {fileID: 8398615970051246525, guid: c69ea4862dd934449843dabb89fd5668, type: 3}
+  equipAttack: 0
+  equipSpeed: 0

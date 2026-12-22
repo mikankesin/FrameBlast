@@ -24,7 +24,6 @@ namespace FrameBlast.Skills
         [SerializeField] Transform visual;
 
         static readonly Collider[] overlaps = new Collider[64];
-        static readonly RaycastHit[] groundHits = new RaycastHit[16];
 
         readonly HashSet<CombatTarget> struck = new HashSet<CombatTarget>();
         Vector3 direction;
@@ -66,13 +65,9 @@ namespace FrameBlast.Skills
 
         void FollowGround()
         {
-            int count = Physics.RaycastNonAlloc(transform.position + Vector3.up * 2f, Vector3.down, groundHits, 6f, ~0, QueryTriggerInteraction.Ignore);
-            float best = float.NegativeInfinity;
-            for (int i = 0; i < count; i++)
-                if (IsObstacle(groundHits[i].collider)) best = Mathf.Max(best, groundHits[i].point.y);
-            if (float.IsNegativeInfinity(best)) return;
+            if (!TryFindGround(transform.position, out float ground)) return;
             Vector3 position = transform.position;
-            position.y = Mathf.MoveTowards(position.y, best, speed * Time.deltaTime);
+            position.y = Mathf.MoveTowards(position.y, ground, speed * Time.deltaTime);
             transform.position = position;
         }
 

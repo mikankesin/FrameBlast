@@ -17,4 +17,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b34a57ae544b09b4f9eaadb5f13623e3, type: 2}
   - {fileID: 11400000, guid: 65a36e54a5a9a7149847dcb660b994a9, type: 2}
   - {fileID: 11400000, guid: b95946bba211ae7459445c3a73063336, type: 2}
+  - {fileID: 11400000, guid: ba3a88110b1a2e141ad9f7cbe2deb136, type: 2}
+  - {fileID: 11400000, guid: f913dd9319274dd499645ecd6cbbbda8, type: 2}
+  - {fileID: 11400000, guid: 47fa08d88f5f99e448fdf8e66711e2b8, type: 2}
+  - {fileID: 11400000, guid: a9c174ee1a6e60640b3feb5f94b0b9a2, type: 2}
+  - {fileID: 11400000, guid: b8bf8d61a8a04c343af9dabee79435d3, type: 2}
   maxBonusUses: 2

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c605251f32cd24145bb46380b12344a7, type: 3}
+  m_Name: MimicTrap
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillData
+  id: mimic_trap
+  displayName: "\u30DF\u30DF\u30C3\u30AF\u306E\u308F\u306A"
+  description: "\u5B9D\u7BB1\u3092\u7F6E\u304F\u3002\u6575\u304C\u8FD1\u3065\u304F\u3068\u3001\u307E\u308F\u308A\u306E\u6575\u3054\u3068\u304B\u307F\u3064\u304F"
+  sources:
+  - {fileID: 11400000, guid: 9fe321e560fee76408fa4ca47539c039, type: 2}
+  powerScale: 1.6
+  baseUses: 2
+  effect: {fileID: 902075947886896065, guid: 0d57350819208b9418b9d982f5d6a9eb, type: 3}
