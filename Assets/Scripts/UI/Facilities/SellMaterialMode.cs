@@ -4,17 +4,17 @@ using FrameBlast.Items;
 
 namespace FrameBlast.UI
 {
-    /// <summary>お店の「売る」。持っている素材をコインにする</summary>
-    public class SellMode : TradeMode
+    /// <summary>お店の「素材を売る」。持っている素材をコインにする</summary>
+    public class SellMaterialMode : TradeMode
     {
         readonly PlayerItems items;
 
-        public override string Title => "売る";
+        public override string Title => "素材を売る";
         public override string Note => "集めた素材をコインにできる";
         public override string EmptyText => "売れる素材がありません";
         public override UiSound DoneSound => UiSound.Trade;
 
-        public SellMode(PlayerItems items)
+        public SellMaterialMode(PlayerItems items)
         {
             this.items = items;
         }

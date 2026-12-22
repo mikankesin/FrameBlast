@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FrameBlast.Skills
 {
-    /// <summary>スキルの技の形 1 種類。どの写真から作れるかと、強さ・使える回数・出す技を決める</summary>
+    /// <summary>スキルの技の形 1 種類。どの写真から作れるかと、強さ・待ち時間・出す技を決める</summary>
     [CreateAssetMenu(fileName = "Skill", menuName = "FrameBlast/スキルデータ")]
     public class SkillData : ScriptableObject
     {
@@ -20,8 +20,8 @@ namespace FrameBlast.Skills
         [Header("強さ")]
         [Tooltip("2 枚の写真の威力の合計にかける倍率")]
         [SerializeField, Min(0f)] float powerScale = 1.2f;
-        [Tooltip("使える回数（写りが悪いとき）")]
-        [SerializeField, Min(1)] int baseUses = 2;
+        [Tooltip("使ってから、次に使えるようになるまでの時間（秒）")]
+        [SerializeField, Min(0f)] float cooldown = 15f;
 
         [Tooltip("使ったときに出すもの")]
         [SerializeField] SkillEffect effect;
@@ -30,7 +30,7 @@ namespace FrameBlast.Skills
         public string DisplayName => displayName;
         public string Description => description;
         public float PowerScale => powerScale;
-        public int BaseUses => baseUses;
+        public float Cooldown => cooldown;
         public SkillEffect Effect => effect;
 
         public bool ComesFrom(SubjectData subject) => sources.Contains(subject);

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 合成画面の中身。手札から写真を 2 枚選ぶと、できるスキルの予告を出し、「合成する」で枠に入れる。
+    /// 合成画面の中身。手札から写真を 2 枚選ぶと、できるスキルの予告を出し、「合成する」で今のスキルと入れ替える。
     /// </summary>
     public class SkillPanel : MonoBehaviour
     {
@@ -27,8 +27,8 @@ namespace FrameBlast.UI
         [SerializeField] Button combineButton;
         [SerializeField] TMP_Text combineLabel;
 
-        [Header("入れる枠")]
-        [SerializeField] SkillSlotView[] slots;
+        [Header("今のスキル")]
+        [SerializeField] SkillSlotView slot;
 
         [Header("手札")]
         [SerializeField] EquipHandPhotoView handPhotoPrefab;
@@ -42,7 +42,6 @@ namespace FrameBlast.UI
 
         readonly List<EquipHandPhotoView> handViews = new List<EquipHandPhotoView>();
         readonly Photo[] picked = new Photo[2];
-        int selectedSlot;
 
         void Awake()
         {
@@ -55,22 +54,12 @@ namespace FrameBlast.UI
                     Finish("", UiSound.Cancel);
                 };
             }
-            for (int i = 0; i < slots.Length; i++)
-            {
-                int slot = i;
-                slots[i].Clicked += () =>
-                {
-                    selectedSlot = slot;
-                    Finish("", UiSound.Confirm);
-                };
-            }
             combineButton.onClick.AddListener(Combine);
         }
 
         void OnEnable()
         {
             picked[0] = picked[1] = null;
-            selectedSlot = Mathf.Max(0, FirstEmptySlot());
             messageLabel.text = "";
             Refresh();
             FocusDefault();
@@ -103,19 +92,15 @@ namespace FrameBlast.UI
 
         void Combine()
         {
-            SynthesisResult result = skills.Synthesize(selectedSlot, picked[0], picked[1]);
+            SynthesisResult result = skills.Synthesize(picked[0], picked[1]);
             if (result != SynthesisResult.Ok)
             {
                 Finish(SkillLabels.Message(result), UiSound.Error);
                 return;
             }
 
-            string made = SkillLabels.Name(skills.SkillAt(selectedSlot));
             picked[0] = picked[1] = null;
-            // 続けて作れるように、空いている枠へ進む
-            int next = FirstEmptySlot();
-            if (next >= 0) selectedSlot = next;
-            Finish($"<color=#F2D999>「{made}」ができました</color>", UiSound.Fuse);
+            Finish(MessageText.Success($"「{SkillLabels.Name(skills.Current)}」ができました"), UiSound.Fuse);
         }
 
         void Finish(string message, UiSound sound)
@@ -139,16 +124,10 @@ namespace FrameBlast.UI
             EventSystem.current.SetSelectedGameObject(hasPhotos ? handViews[0].gameObject : materials[0].SelectObject);
         }
 
-        int FirstEmptySlot()
-        {
-            for (int i = 0; i < slots.Length; i++) if (skills.SkillAt(i) == null) return i;
-            return -1;
-        }
-
         void Refresh()
         {
             for (int i = 0; i < materials.Length; i++) materials[i].Bind(picked[i]);
-            for (int i = 0; i < slots.Length; i++) slots[i].Bind(skills.SkillAt(i), skills.ButtonName(i), i == selectedSlot);
+            slot.Bind(skills.Current, skills.ButtonName);
             RefreshResult();
             RefreshHand();
         }
@@ -158,11 +137,11 @@ namespace FrameBlast.UI
             PhotoSkill skill = skills.Recipes.Combine(picked[0], picked[1]);
             SkillData shape = skills.Recipes.ShapeOf(picked[0]);
             combineButton.interactable = skill != null;
-            combineLabel.text = skills.SkillAt(selectedSlot) != null ? "合成して入れ替える" : "合成する";
+            combineLabel.text = skills.Current != null ? "合成して入れ替える" : "合成する";
 
             resultName.text = skill != null ? SkillLabels.Name(skill) : shape != null ? shape.DisplayName : "？";
             resultDescription.text = shape != null ? shape.Description : "手札から、写真を 2 枚選んでください";
-            resultDetail.text = skill != null ? $"{SkillLabels.Power(skill)}　使える回数 {skill.MaxUses} 回" : shape != null ? "2 枚目の写真で、属性が決まります" : "";
+            resultDetail.text = skill != null ? SkillLabels.Detail(skill) : shape != null ? "2 枚目の写真で、属性が決まります" : "";
         }
 
         void RefreshHand()

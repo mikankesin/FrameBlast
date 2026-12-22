@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
-    /// <summary>持ち物画面のマス 1 つ。押すと、右に説明を出す</summary>
+    /// <summary>持ち物・お店・作業台の画面のマス 1 つ。押すと、右に説明を出す</summary>
     public class InventoryCellView : MonoBehaviour
     {
         [SerializeField] Button button;
@@ -29,7 +29,8 @@ namespace FrameBlast.UI
         public void Bind(InventoryEntry entry, bool selected)
         {
             Entry = entry;
-            icon.Show(entry.Item);
+            if (entry.Photo != null) icon.Show(entry.Photo);
+            else icon.Show(entry.Item);
             caption.text = entry.Caption;
             selectedOutline.SetActive(selected);
             equippedMark.SetActive(entry.Equipped);

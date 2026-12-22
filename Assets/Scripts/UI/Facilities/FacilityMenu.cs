@@ -45,7 +45,8 @@ namespace FrameBlast.UI
                     return new TradeMode[]
                     {
                         new OfferMode("買う", "コインで買い物ができる", "買う", "買いました", UiSound.Trade, shop.Goods, items),
-                        new SellMode(items),
+                        new SellPhotoMode(items.GetComponent<PhotoSeller>()),
+                        new SellMaterialMode(items),
                     };
                 case Workbench workbench:
                     return new TradeMode[]

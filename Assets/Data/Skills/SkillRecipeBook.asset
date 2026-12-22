@@ -22,4 +22,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 47fa08d88f5f99e448fdf8e66711e2b8, type: 2}
   - {fileID: 11400000, guid: a9c174ee1a6e60640b3feb5f94b0b9a2, type: 2}
   - {fileID: 11400000, guid: b8bf8d61a8a04c343af9dabee79435d3, type: 2}
-  maxBonusUses: 2

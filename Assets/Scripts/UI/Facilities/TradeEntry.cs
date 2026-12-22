@@ -1,13 +1,19 @@
 using System;
 using System.Collections.Generic;
 using FrameBlast.Items;
+using FrameBlast.Photography;
 
 namespace FrameBlast.UI
 {
     /// <summary>お店と作業台の画面に並ぶもの 1 つ。買う・売る・作る・強化するのどれも、この形にして画面に渡す</summary>
     public class TradeEntry
     {
+        /// <summary>アイテム。写真のときは null</summary>
         public ItemData Item;
+        /// <summary>写真。アイテムのときは null</summary>
+        public Photo Photo;
+        /// <summary>同じものかを見分けるためのもの</summary>
+        public object Key => Photo != null ? (object)Photo : Item;
         /// <summary>絵の下に出す文字（値段や Lv）</summary>
         public string Caption = "";
         /// <summary>今付けているか</summary>

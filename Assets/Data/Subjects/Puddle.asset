@@ -16,3 +16,8 @@ MonoBehaviour:
   displayName: "\u6C34\u305F\u307E\u308A"
   kind: 2
   element: 1
+  power: 10
+  copiedAttack: {fileID: 0}
+  equipAttack: 0
+  equipSpeed: 0
+  sellPrice: 1

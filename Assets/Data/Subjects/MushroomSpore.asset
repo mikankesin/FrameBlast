@@ -20,3 +20,4 @@ MonoBehaviour:
   copiedAttack: {fileID: 8398615970051246525, guid: c69ea4862dd934449843dabb89fd5668, type: 3}
   equipAttack: 0
   equipSpeed: 0
+  sellPrice: 16

@@ -19,5 +19,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b531b4fb952ce5949a04618ef7f43ff9, type: 2}
   - {fileID: 11400000, guid: 9f7b4d6927157634cb22fb15e91267d6, type: 2}
   powerScale: 1
-  baseUses: 2
+  cooldown: 12
   effect: {fileID: 306045285729820713, guid: 0383c4de65e9dc74d9c23d01470dde46, type: 3}

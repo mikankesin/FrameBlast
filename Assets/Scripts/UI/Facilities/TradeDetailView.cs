@@ -1,5 +1,6 @@
 using System;
 using FrameBlast.Items;
+using FrameBlast.Photography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,6 +18,10 @@ namespace FrameBlast.UI
         [SerializeField] TMP_Text statusLabel;
         [SerializeField] TMP_Text descriptionLabel;
         [SerializeField] TMP_Text effectsLabel;
+        [Tooltip("写真のときだけ出す、大きな絵の枠")]
+        [SerializeField] GameObject print;
+        [Tooltip("大きな絵")]
+        [SerializeField] RawImage printPicture;
 
         [Header("必要なもの")]
         [SerializeField] TMP_Text headingLabel;
@@ -63,13 +68,11 @@ namespace FrameBlast.UI
         {
             entry = shown;
             items = playerItems;
-            ItemData item = shown.Item;
             content.SetActive(true);
-            icon.Show(item);
-            nameLabel.text = item.DisplayName;
-            rarityLabel.text = new string('★', item.Rarity.Stars());
+            print.SetActive(shown.Photo != null);
+            if (shown.Photo != null) ShowPhoto(shown.Photo);
+            else ShowItem(shown.Item);
             statusLabel.text = shown.Status;
-            descriptionLabel.text = item.Description;
             effectsLabel.text = shown.Effects;
             headingLabel.text = shown.Heading;
             countControls.SetActive(shown.CanChooseCount);
@@ -77,6 +80,23 @@ namespace FrameBlast.UI
             actionButton.interactable = shown.MaxCount > 0;
             blockedLabel.text = shown.BlockedReason;
             SetCount(resetCount ? 1 : count);
+        }
+
+        void ShowItem(ItemData item)
+        {
+            icon.Show(item);
+            nameLabel.text = item.DisplayName;
+            rarityLabel.text = new string('★', item.Rarity.Stars());
+            descriptionLabel.text = item.Description;
+        }
+
+        void ShowPhoto(Photo photo)
+        {
+            icon.Show(photo);
+            PhotoPictureFitter.Show(printPicture, photo.Image);
+            nameLabel.text = photo.Subject.DisplayName;
+            rarityLabel.text = $"{PhotoLabels.KindName(photo.Kind)}の写真";
+            descriptionLabel.text = PhotoLabels.Detail(photo);
         }
 
         void SetCount(int value)

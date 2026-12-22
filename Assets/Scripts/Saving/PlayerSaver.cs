@@ -14,10 +14,12 @@ namespace FrameBlast.Saving
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerItems), typeof(PhotoAlbum), typeof(PlayerSkills))]
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim), typeof(Health))]
+    [RequireComponent(typeof(PhotoSeller))]
     public class PlayerSaver : MonoBehaviour
     {
         PlayerItems items;
         PhotoAlbum album;
+        PhotoSeller seller;
         PlayerSkills skills;
         PlayerMovement movement;
         PlayerAim aim;
@@ -34,6 +36,7 @@ namespace FrameBlast.Saving
         {
             items = GetComponent<PlayerItems>();
             album = GetComponent<PhotoAlbum>();
+            seller = GetComponent<PhotoSeller>();
             skills = GetComponent<PlayerSkills>();
             movement = GetComponent<PlayerMovement>();
             aim = GetComponent<PlayerAim>();
@@ -77,12 +80,10 @@ namespace FrameBlast.Saving
         {
             List<Photo> photos = new List<Photo>(album.Photos);
             for (int i = 0; i < items.Equipment.PhotoSlotCount; i++) photos.Add(items.Equipment.PhotoAt(i));
-            for (int i = 0; i < skills.SlotCount; i++)
+            if (skills.Current != null)
             {
-                PhotoSkill skill = skills.SkillAt(i);
-                if (skill == null) continue;
-                photos.Add(skill.First);
-                photos.Add(skill.Second);
+                photos.Add(skills.Current.First);
+                photos.Add(skills.Current.Second);
             }
             photos.RemoveAll(p => p == null);
             return photos;
@@ -110,7 +111,12 @@ namespace FrameBlast.Saving
 
             foreach (Photo photo in album.Photos) data.hand.Add(new PhotoSave(photo));
             data.selectedPhoto = album.SelectedIndex;
-            for (int i = 0; i < skills.SlotCount; i++) data.skills.Add(new SkillSave(skills.SkillAt(i)));
+            if (skills.Current != null) data.skills.Add(new SkillSave(skills.Current, skills.CooldownLeft));
+            foreach (SubjectData subject in seller.SoldSubjects)
+            {
+                float count = seller.SoldCount(subject);
+                if (count > 0f) data.soldPhotos.Add(new SoldPhotoSave { subject = subject.Id, count = count });
+            }
 
             // 倒れている間に終えたら、次は村から始める（場所を残さなければ、シーンに置いてある場所になる）
             data.hasPosition = hasSafePosition && !health.IsDead;
@@ -126,7 +132,18 @@ namespace FrameBlast.Saving
             // 手札に持てる数は装備で変わるので、装備を先に戻す
             RestoreEquipment(data, catalog, images);
             album.Restore(ToPhotos(data.hand, catalog, images), data.selectedPhoto);
-            for (int i = 0; i < skills.SlotCount && i < data.skills.Count; i++) skills.Restore(i, data.skills[i].ToSkill(catalog, images));
+            foreach (SkillSave save in data.skills)
+            {
+                PhotoSkill skill = save.ToSkill(catalog, images);
+                if (skill == null) continue;
+                skills.Restore(skill, save.cooldownLeft);
+                break;
+            }
+            foreach (SoldPhotoSave sold in data.soldPhotos)
+            {
+                SubjectData subject = catalog.FindSubject(sold.subject);
+                if (subject != null) seller.SetSoldCount(subject, sold.count);
+            }
             if (samePlace && data.hasPosition) RestorePosition(data);
         }
 

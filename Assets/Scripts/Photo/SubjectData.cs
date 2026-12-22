@@ -31,6 +31,10 @@ namespace FrameBlast.Photography
         [Tooltip("写真を装備したときに上がる速さ（0.1 = +10%）。写りの良さとフレームの還元率をかける")]
         [SerializeField, Min(0f)] float equipSpeed;
 
+        [Header("売ったとき")]
+        [Tooltip("写真を売ったときの値段（コイン）。写りの良さで 0.5〜1.5 倍になる。0 なら売れない")]
+        [SerializeField, Min(0)] int sellPrice;
+
         public string Id => id;
         public string DisplayName => displayName;
         public SubjectKind Kind => kind;
@@ -39,5 +43,6 @@ namespace FrameBlast.Photography
         public Projectile CopiedAttack => copiedAttack;
         public float EquipAttack => equipAttack;
         public float EquipSpeed => equipSpeed;
+        public int SellPrice => sellPrice;
     }
 }

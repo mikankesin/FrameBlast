@@ -20,3 +20,4 @@ MonoBehaviour:
   copiedAttack: {fileID: 0}
   equipAttack: 0.1
   equipSpeed: 0.12
+  sellPrice: 5

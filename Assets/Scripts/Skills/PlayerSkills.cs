@@ -8,39 +8,39 @@ using UnityEngine.InputSystem;
 namespace FrameBlast.Skills
 {
     /// <summary>
-    /// 写真を合成したスキルを持ち、使う。
-    /// 合成すると、材料の写真 2 枚は手札からなくなる。スキルは回数を使い切るとなくなる。
+    /// 写真を合成したスキルを持ち、使う。持てるのは 1 つで、何度でも使えるが、使ったあとは待ち時間がある。
+    /// 合成すると、材料の写真 2 枚は手札からなくなり、前のスキルと入れ替わる。
     /// </summary>
     [RequireComponent(typeof(PhotoAlbum), typeof(PhotoLauncher), typeof(PlayerMovement))]
     public class PlayerSkills : MonoBehaviour
     {
         [Header("入力")]
-        [Tooltip("InputSystem_Actions の Player/Skill1・Skill2（枠の順）")]
-        [SerializeField] InputActionReference[] skillActions = new InputActionReference[0];
+        [Tooltip("InputSystem_Actions の Player/Skill1")]
+        [SerializeField] InputActionReference skillAction;
 
         [Header("合成")]
         [SerializeField] SkillRecipeBook recipes;
-
-        [Header("使う")]
-        [Tooltip("次のスキルを使えるまでの時間（秒）")]
-        [SerializeField, Min(0f)] float useInterval = 0.5f;
 
         PhotoAlbum album;
         PhotoLauncher launcher;
         PlayerMovement movement;
         PlayerAim aim;
         PlayerStats stats;
-        PhotoSkill[] slots;
-        SkillEffect current;
-        float lastUseTime = float.NegativeInfinity;
+        SkillEffect effect;
+        float readyTime = float.NegativeInfinity;
 
-        /// <summary>スキルが変わったとき・使ったとき</summary>
+        /// <summary>スキルが入れ替わったとき・使ったとき</summary>
         public event Action Changed;
         /// <summary>スキルを使ったとき</summary>
         public event Action Used;
 
         public SkillRecipeBook Recipes => recipes;
-        public int SlotCount => skillActions.Length;
+        /// <summary>今持っているスキル。なければ null</summary>
+        public PhotoSkill Current { get; private set; }
+        /// <summary>次に使えるまでの残り時間（秒）。使えるなら 0</summary>
+        public float CooldownLeft => Current != null ? Mathf.Max(0f, readyTime - Time.time) : 0f;
+        /// <summary>使うボタンの名前（画面の表示用）</summary>
+        public string ButtonName => skillAction.action.GetBindingDisplayString(0);
 
         void Awake()
         {
@@ -49,28 +49,20 @@ namespace FrameBlast.Skills
             movement = GetComponent<PlayerMovement>();
             aim = GetComponent<PlayerAim>();
             stats = GetComponent<PlayerStats>();
-            slots = new PhotoSkill[skillActions.Length];
         }
 
         void OnEnable()
         {
-            foreach (InputActionReference action in skillActions) action.action.Enable();
+            skillAction.action.Enable();
         }
 
         void OnDestroy()
         {
-            if (slots == null) return;
-            foreach (PhotoSkill skill in slots) skill?.ReleaseImages();
+            Current?.ReleaseImages();
         }
 
-        /// <summary>slot のスキル。なければ null</summary>
-        public PhotoSkill SkillAt(int slot) => slots[slot];
-
-        /// <summary>slot を使うボタンの名前（画面の表示用）</summary>
-        public string ButtonName(int slot) => skillActions[slot].action.GetBindingDisplayString(0);
-
-        /// <summary>手札の 2 枚を合成して slot に入れる。前のスキルはなくなる</summary>
-        public SynthesisResult Synthesize(int slot, Photo first, Photo second)
+        /// <summary>手札の 2 枚を合成して、今のスキルと入れ替える</summary>
+        public SynthesisResult Synthesize(Photo first, Photo second)
         {
             if (first == null || second == null || first == second) return SynthesisResult.NeedTwoPhotos;
             PhotoSkill skill = recipes.Combine(first, second);
@@ -79,48 +71,42 @@ namespace FrameBlast.Skills
             // 絵はスキルの表示に使うので、消さずに受け取る
             album.Take(first);
             album.Take(second);
-            Replace(slot, skill);
+            // 作り直して続けて使うのを防ぐため、待ち時間は引き継ぐ
+            Replace(skill, Mathf.Min(CooldownLeft, skill.Data.Cooldown));
             return SynthesisResult.Ok;
         }
 
-        /// <summary>セーブしてあったスキルを slot に戻す</summary>
-        public void Restore(int slot, PhotoSkill skill) => Replace(slot, skill);
+        /// <summary>セーブしてあったスキルに戻す</summary>
+        public void Restore(PhotoSkill skill, float cooldownLeft) => Replace(skill, cooldownLeft);
 
         void Update()
         {
-            for (int i = 0; i < slots.Length; i++)
-            {
-                if (!skillActions[i].action.WasPressedThisFrame()) continue;
-                if (Cursor.lockState == CursorLockMode.Locked) TryUse(i);
-                return;
-            }
+            if (skillAction.action.WasPressedThisFrame() && Cursor.lockState == CursorLockMode.Locked) TryUse();
         }
 
-        /// <summary>slot のスキルを使う。使えなければ false（回数は減らない）</summary>
-        public bool TryUse(int slot)
+        /// <summary>スキルを使う。待っている間など、使えなければ false</summary>
+        public bool TryUse()
         {
-            PhotoSkill skill = slots[slot];
-            if (skill == null || Time.time - lastUseTime < useInterval) return false;
-            if (current != null && current.IsBusy) return false;
+            if (Current == null || CooldownLeft > 0f) return false;
+            if (effect != null && effect.IsBusy) return false;
             if (aim != null && aim.IsAiming || movement.IsDodging) return false;
-            if (!skill.Spend()) return false;
 
-            lastUseTime = Time.time;
-            float damage = skill.Power * (stats != null ? stats.Current.AttackMultiplier(skill.Element) : 1f);
+            readyTime = Time.time + Current.Data.Cooldown;
+            float damage = Current.Power * (stats != null ? stats.Current.AttackMultiplier(Current.Element) : 1f);
             movement.Face(launcher.GetAimPoint() - transform.position);
-            current = Instantiate(skill.Data.Effect, launcher.MuzzlePosition, transform.rotation);
-            current.Play(new SkillCast(damage, skill.Element, skill.Quality, transform, launcher.Muzzle, launcher.GetAimPoint));
+            effect = Instantiate(Current.Data.Effect, launcher.MuzzlePosition, transform.rotation);
+            effect.Play(new SkillCast(damage, Current.Element, Current.Quality, transform, launcher.Muzzle, launcher.GetAimPoint));
 
             Used?.Invoke();
-            if (skill.RemainingUses > 0) Changed?.Invoke();
-            else Replace(slot, null);
+            Changed?.Invoke();
             return true;
         }
 
-        void Replace(int slot, PhotoSkill next)
+        void Replace(PhotoSkill next, float cooldownLeft)
         {
-            PhotoSkill previous = slots[slot];
-            slots[slot] = next;
+            PhotoSkill previous = Current;
+            Current = next;
+            readyTime = Time.time + cooldownLeft;
             Changed?.Invoke();
             // 表示の更新が終わってから、絵を消す
             previous?.ReleaseImages();

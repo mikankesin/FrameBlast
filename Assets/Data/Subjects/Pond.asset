@@ -18,3 +18,6 @@ MonoBehaviour:
   element: 1
   power: 8
   copiedAttack: {fileID: 0}
+  equipAttack: 0
+  equipSpeed: 0
+  sellPrice: 1

@@ -35,7 +35,10 @@ namespace FrameBlast.Saving
         [Header("写真とスキル")]
         public List<PhotoSave> hand = new List<PhotoSave>();
         public int selectedPhoto;
+        /// <summary>持っているスキル。今は 1 つまで（2 つ持てたころのセーブでは 2 つ）</summary>
         public List<SkillSave> skills = new List<SkillSave>();
+        /// <summary>最近売った写真（続けて売ったときの値下がり）</summary>
+        public List<SoldPhotoSave> soldPhotos = new List<SoldPhotoSave>();
 
         [Header("場所")]
         public bool hasPosition;

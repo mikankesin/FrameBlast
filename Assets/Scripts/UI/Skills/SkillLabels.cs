@@ -22,7 +22,8 @@ namespace FrameBlast.UI
             }
         }
 
-        public static string Power(PhotoSkill skill) => $"威力 {Mathf.RoundToInt(skill.Power)}";
+        /// <summary>例：「威力 36　待ち時間 14 秒」</summary>
+        public static string Detail(PhotoSkill skill) => $"威力 {Mathf.RoundToInt(skill.Power)}　待ち時間 {skill.Data.Cooldown:0} 秒";
 
         public static string Message(SynthesisResult result)
         {

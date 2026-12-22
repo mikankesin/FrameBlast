@@ -41,7 +41,8 @@ namespace FrameBlast.UI
         IReadOnlyList<TradeMode> modes;
         PlayerItems items;
         int modeIndex;
-        ItemData selected;
+        /// <summary>選んでいるもの（TradeEntry.Key）</summary>
+        object selected;
 
         void Awake()
         {
@@ -99,7 +100,7 @@ namespace FrameBlast.UI
 
         void SelectCell(InventoryCellView cell)
         {
-            selected = cell.Entry.Item;
+            selected = cell.Entry.Photo != null ? (object)cell.Entry.Photo : cell.Entry.Item;
             messageLabel.text = "";
             Refresh(true);
         }
@@ -127,16 +128,17 @@ namespace FrameBlast.UI
             EventSystem.current.SetSelectedGameObject(index >= 0 ? cells[index].SelectObject : tabs[modeIndex].SelectObject);
         }
 
-        int SelectedIndex() => entries.FindIndex(e => e.Item == selected);
+        int SelectedIndex() => entries.FindIndex(e => ReferenceEquals(e.Key, selected));
 
         void Refresh(bool resetCount)
         {
+            int previousIndex = Mathf.Max(0, SelectedIndex());
             entries.Clear();
             modes[modeIndex].Collect(entries);
-            // 選んでいたものがなくなったら、先頭を選ぶ
+            // 選んでいたものがなくなったら、そのあとに詰めてきたものを選ぶ
             if (SelectedIndex() < 0)
             {
-                selected = entries.Count > 0 ? entries[0].Item : null;
+                selected = entries.Count > 0 ? entries[Mathf.Min(previousIndex, entries.Count - 1)].Key : null;
                 resetCount = true;
             }
 
@@ -152,7 +154,10 @@ namespace FrameBlast.UI
                 cells[i].gameObject.SetActive(used);
                 if (!used) continue;
                 TradeEntry entry = entries[i];
-                cells[i].Bind(new InventoryEntry(entry.Item, entry.Caption, entry.Equipped), entry.Item == selected);
+                InventoryEntry shown = entry.Photo != null
+                    ? new InventoryEntry(entry.Photo, entry.Caption)
+                    : new InventoryEntry(entry.Item, entry.Caption, entry.Equipped);
+                cells[i].Bind(shown, ReferenceEquals(entry.Key, selected));
             }
 
             emptyLabel.gameObject.SetActive(entries.Count == 0);
