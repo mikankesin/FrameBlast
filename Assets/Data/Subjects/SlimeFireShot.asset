@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f3671dd3cf8b42ba4d8d58a44b715, type: 3}
+  m_Name: SlimeFireShot
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
+  id: slime_fire_shot
+  displayName: "\u30B9\u30E9\u30A4\u30E0\u306E\u706B\u306E\u7389"
+  kind: 1
+  element: 2
+  power: 14
+  copiedAttack: {fileID: 284814850479095000, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}

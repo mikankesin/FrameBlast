@@ -1,0 +1,362 @@
+using System;
+using System.Collections.Generic;
+using FrameBlast.Combat;
+using FrameBlast.Photography;
+using FrameBlast.Player;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace FrameBlast.Enemies
+{
+    /// <summary>
+    /// 敵の頭。今の状態（EnemyState）を決めて、動き・アニメーション・攻撃の部品に指示する。
+    /// うろうろ → 気づく → 追う → 攻撃。見失うと縄張りに戻る。
+    /// 攻撃を受けるとひるみ、コンボの「転倒」で倒れ、凍結・感電の間は動けない。体力が 0 になると倒れて消える。
+    /// </summary>
+    [RequireComponent(typeof(CombatTarget), typeof(EnemyMotor), typeof(EnemySenses))]
+    [RequireComponent(typeof(EnemyAnimator))]
+    public class EnemyBrain : MonoBehaviour
+    {
+        const float ShrinkTime = 0.4f;
+        const float ArriveDistance = 0.6f;
+        const float WanderTimeout = 8f;
+
+        [SerializeField] EnemyData data;
+
+        CombatTarget combat;
+        Health health;
+        ElementStatus status;
+        EnemyMotor motor;
+        EnemySenses senses;
+        EnemyAnimator body;
+        PhotoSubject subject;
+        EnemyAttack[] attacks;
+
+        EnemyState state;
+        float stateTime;
+        float stateDuration;
+        EnemyAttack currentAttack;
+        Vector3 home;
+        Vector3 wanderPoint;
+        bool isWalking;
+        float nextFlinchTime;
+        float nextAttackTime;
+        Vector3 fullScale;
+
+        /// <summary>状態が変わったとき（演出・音に使う）</summary>
+        public event Action<EnemyState> StateChanged;
+        /// <summary>倒れて消えるとき</summary>
+        public event Action<EnemyBrain> Removed;
+
+        public EnemyState State => state;
+        public EnemyData Data => data;
+
+        void Awake()
+        {
+            combat = GetComponent<CombatTarget>();
+            health = GetComponent<Health>();
+            status = GetComponent<ElementStatus>();
+            motor = GetComponent<EnemyMotor>();
+            senses = GetComponent<EnemySenses>();
+            body = GetComponent<EnemyAnimator>();
+            subject = GetComponent<PhotoSubject>();
+            attacks = GetComponents<EnemyAttack>();
+            home = transform.position;
+            fullScale = transform.localScale;
+        }
+
+        void OnEnable()
+        {
+            combat.HitReceived += OnHit;
+            combat.ComboReceived += OnCombo;
+            health.Died += OnDied;
+        }
+
+        void OnDisable()
+        {
+            combat.HitReceived -= OnHit;
+            combat.ComboReceived -= OnCombo;
+            health.Died -= OnDied;
+        }
+
+        void Start()
+        {
+            // 同時に置いた敵が、そろって動き出さないようにする
+            if (state == EnemyState.Wander) StartWaiting();
+        }
+
+        /// <summary>縄張りの中心を決める（EnemySpawner から呼ぶ）</summary>
+        public void SetHome(Vector3 center)
+        {
+            home = center;
+        }
+
+        void Update()
+        {
+            stateTime += Time.deltaTime;
+            if (state == EnemyState.Dead)
+            {
+                UpdateDead();
+                return;
+            }
+
+            bool immobilized = status != null && status.IsImmobilized;
+            if (immobilized && state != EnemyState.Immobilized) EnterImmobilized();
+
+            PlayerHitReceiver player = PlayerHitReceiver.Current;
+            switch (state)
+            {
+                case EnemyState.Wander: UpdateWander(player); break;
+                case EnemyState.Notice: UpdateNotice(player); break;
+                case EnemyState.Chase: UpdateChase(player); break;
+                case EnemyState.Attack: UpdateAttack(player); break;
+                case EnemyState.Flinch:
+                case EnemyState.Down:
+                    motor.Stop();
+                    if (stateTime >= stateDuration) Recover();
+                    break;
+                case EnemyState.Immobilized:
+                    motor.Stop();
+                    if (!immobilized)
+                    {
+                        body.SetFrozen(false);
+                        Recover();
+                    }
+                    break;
+                case EnemyState.Return: UpdateReturn(player); break;
+            }
+        }
+
+        // ---- うろうろ・気づく ----
+
+        void StartWaiting()
+        {
+            isWalking = false;
+            stateTime = 0f;
+            stateDuration = Random.Range(data.wanderWait.x, data.wanderWait.y);
+        }
+
+        void UpdateWander(PlayerHitReceiver player)
+        {
+            if (TryNotice(player)) return;
+
+            if (!isWalking)
+            {
+                motor.Stop();
+                if (stateTime < stateDuration) return;
+                Vector2 offset = Random.insideUnitCircle * data.wanderRadius;
+                wanderPoint = home + new Vector3(offset.x, 0f, offset.y);
+                isWalking = true;
+                stateTime = 0f;
+                return;
+            }
+
+            motor.MoveTowards(wanderPoint, data.walkSpeed, data.turnSpeed);
+            if (FlatDistance(wanderPoint) < ArriveDistance || stateTime > WanderTimeout) StartWaiting();
+        }
+
+        bool TryNotice(PlayerHitReceiver player)
+        {
+            if (player == null || !senses.CanNotice(player.transform, player.AimPoint, data)) return false;
+            SetState(EnemyState.Notice, data.noticeTime);
+            body.Play(EnemyAnimator.Notice);
+            return true;
+        }
+
+        void UpdateNotice(PlayerHitReceiver player)
+        {
+            motor.Stop();
+            if (player != null) motor.Face(player.transform.position, data.turnSpeed);
+            if (stateTime < stateDuration) return;
+            // 群れが同時に攻撃してこないように、最初の攻撃をずらす
+            nextAttackTime = Time.time + Random.Range(0f, 1.2f);
+            StartChase();
+        }
+
+        // ---- 追う・攻撃 ----
+
+        void StartChase()
+        {
+            SetState(EnemyState.Chase, 0f);
+            body.Play(EnemyAnimator.Locomotion);
+        }
+
+        /// <summary>動けない状態から立ち直る。すぐには攻撃しない（反撃や離れるすきを残す）</summary>
+        void Recover()
+        {
+            nextAttackTime = Time.time + data.recoverTime * Random.Range(1f, 1.6f);
+            StartChase();
+        }
+
+        void UpdateChase(PlayerHitReceiver player)
+        {
+            if (player == null || FlatDistance(player.transform.position) > data.loseRange || FlatDistance(home) > data.leashRange)
+            {
+                SetState(EnemyState.Return, 0f);
+                return;
+            }
+
+            Vector3 target = player.transform.position;
+            float distance = FlatDistance(target);
+            EnemyAttack attack = ChooseAttack(distance);
+            if (attack != null && senses.HasLineOfSight(player.transform, player.AimPoint))
+            {
+                currentAttack = attack;
+                SetState(EnemyState.Attack, attack.Duration);
+                body.Play(attack.AnimationState);
+                attack.Begin();
+                return;
+            }
+
+            if (distance > data.keepDistance)
+            {
+                motor.MoveTowards(target, data.chaseSpeed, data.turnSpeed, player.transform);
+            }
+            else
+            {
+                motor.Stop();
+                motor.Face(target, data.turnSpeed);
+            }
+        }
+
+        /// <summary>今の距離で使える攻撃から 1 つ選ぶ。なければ null</summary>
+        EnemyAttack ChooseAttack(float distance)
+        {
+            if (Time.time < nextAttackTime) return null;
+
+            EnemyAttack chosen = null;
+            int usable = 0;
+            foreach (EnemyAttack attack in attacks)
+            {
+                if (!attack.enabled || !attack.CanUse(distance)) continue;
+                usable++;
+                if (Random.Range(0, usable) == 0) chosen = attack;
+            }
+            return chosen;
+        }
+
+        void UpdateAttack(PlayerHitReceiver player)
+        {
+            motor.Stop();
+            if (player != null && stateTime < currentAttack.TrackTime) motor.Face(player.transform.position, data.turnSpeed);
+            if (!currentAttack.Tick(player)) return;
+            currentAttack = null;
+            StartChase();
+        }
+
+        void UpdateReturn(PlayerHitReceiver player)
+        {
+            // 縄張りの近くまで戻るまでは、気づき直さない（境目で行ったり来たりしないように）
+            if (FlatDistance(home) < data.wanderRadius && TryNotice(player)) return;
+
+            motor.MoveTowards(home, data.walkSpeed * 1.5f, data.turnSpeed);
+            if (FlatDistance(home) >= ArriveDistance && stateTime < 60f) return;
+            SetState(EnemyState.Wander, 0f);
+            StartWaiting();
+        }
+
+        // ---- 攻撃を受けたとき ----
+
+        void OnHit(Hit hit)
+        {
+            if (health.IsDead) return;
+            if (state == EnemyState.Down || state == EnemyState.Immobilized) return;
+
+            if (Time.time >= nextFlinchTime)
+            {
+                CancelAttack();
+                nextFlinchTime = Time.time + data.flinchTime + data.flinchCooldown;
+                motor.Push(hit.Direction, data.knockback);
+                SetState(EnemyState.Flinch, data.flinchTime);
+                body.Play(EnemyAnimator.Flinch);
+            }
+            else if (state == EnemyState.Wander || state == EnemyState.Notice || state == EnemyState.Return)
+            {
+                StartChase();
+            }
+        }
+
+        void OnCombo(IReadOnlyList<ComboKind> combos)
+        {
+            if (health.IsDead || state == EnemyState.Immobilized) return;
+            foreach (ComboKind combo in combos)
+            {
+                if (combo != ComboKind.Topple) continue;
+                CancelAttack();
+                SetState(EnemyState.Down, data.downTime);
+                body.Play(EnemyAnimator.Down);
+                return;
+            }
+        }
+
+        void EnterImmobilized()
+        {
+            CancelAttack();
+            SetState(EnemyState.Immobilized, 0f);
+            // 凍結はその場で固まり、感電はふらつく
+            if (status.Condition == ElementCondition.Frozen) body.SetFrozen(true);
+            else body.Play(EnemyAnimator.Down);
+        }
+
+        void CancelAttack()
+        {
+            if (currentAttack == null) return;
+            currentAttack.Cancel();
+            currentAttack = null;
+        }
+
+        // ---- 倒れる ----
+
+        void OnDied()
+        {
+            CancelAttack();
+            motor.Stop();
+            SetState(EnemyState.Dead, data.corpseTime);
+            body.SetFrozen(false);
+            body.Play(EnemyAnimator.Die);
+
+            // 倒れたら、狙えない・撮れない・ぶつからないようにする
+            combat.enabled = false;
+            if (subject != null) subject.enabled = false;
+            GetComponent<CharacterController>().enabled = false;
+        }
+
+        void UpdateDead()
+        {
+            float t = (stateTime - stateDuration) / ShrinkTime;
+            if (t <= 0f) return;
+            if (t >= 1f)
+            {
+                Removed?.Invoke(this);
+                Destroy(gameObject);
+                return;
+            }
+            transform.localScale = fullScale * (1f - t);
+        }
+
+        void SetState(EnemyState next, float duration)
+        {
+            bool changed = state != next;
+            state = next;
+            stateTime = 0f;
+            stateDuration = duration;
+            if (changed) StateChanged?.Invoke(next);
+        }
+
+        float FlatDistance(Vector3 point)
+        {
+            Vector3 to = point - transform.position;
+            return new Vector2(to.x, to.z).magnitude;
+        }
+
+        void OnDrawGizmosSelected()
+        {
+            if (data == null) return;
+            Vector3 center = Application.isPlaying ? home : transform.position;
+            Gizmos.color = new Color(0.3f, 0.9f, 0.4f, 0.6f);
+            Gizmos.DrawWireSphere(center, data.wanderRadius);
+            Gizmos.color = new Color(1f, 0.8f, 0.2f, 0.6f);
+            Gizmos.DrawWireSphere(transform.position, data.sightRange);
+        }
+    }
+}

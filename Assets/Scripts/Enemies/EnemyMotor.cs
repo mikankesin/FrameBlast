@@ -1,0 +1,123 @@
+using UnityEngine;
+
+namespace FrameBlast.Enemies
+{
+    /// <summary>
+    /// 敵を動かす。行きたい向きと速さを受け取って、向きを変えながら進む。
+    /// 前にじゃまな物があれば、横にずれて進める向きを探す。重力と、押される動きもここで行う。
+    /// </summary>
+    [RequireComponent(typeof(CharacterController))]
+    public class EnemyMotor : MonoBehaviour
+    {
+        [Tooltip("速さが変わる速さ（m/秒²）")]
+        [SerializeField, Min(0.1f)] float acceleration = 14f;
+        [Tooltip("押された勢いが弱まる速さ（m/秒²）")]
+        [SerializeField, Min(0.1f)] float knockbackDamping = 12f;
+        [Tooltip("重力の強さ（m/秒²）")]
+        [SerializeField, Min(0f)] float gravity = 20f;
+        [Tooltip("じゃまな物を調べる距離（m）")]
+        [SerializeField, Min(0f)] float avoidDistance = 1.5f;
+        [Tooltip("じゃまな物として扱うレイヤー")]
+        [SerializeField] LayerMask obstacleMask = ~0;
+
+        /// <summary>まっすぐ進めないときに、順番に試す向き（度）</summary>
+        static readonly float[] avoidAngles = { 0f, 35f, -35f, 70f, -70f, 105f, -105f };
+        static readonly RaycastHit[] hits = new RaycastHit[8];
+
+        CharacterController controller;
+        Vector3 velocity;
+        Vector3 push;
+        float verticalVelocity;
+        Vector3 desiredVelocity;
+
+        /// <summary>自分で進んでいる速さ（m/秒、押された動きは含まない）</summary>
+        public float Speed => velocity.magnitude;
+
+        void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+        }
+
+        /// <summary>destination へ向かう。ignore（追っている相手）はじゃまな物とみなさない</summary>
+        public void MoveTowards(Vector3 destination, float speed, float turnSpeed, Transform ignore = null)
+        {
+            Vector3 direction = Flat(destination - transform.position);
+            if (direction.sqrMagnitude < 0.0001f)
+            {
+                Stop();
+                return;
+            }
+
+            direction = FindOpenDirection(direction.normalized, ignore);
+            Turn(direction, turnSpeed);
+            // 大きく向きを変えている間は、ゆっくり進む
+            float facing = Mathf.Clamp01(Vector3.Dot(transform.forward, direction));
+            desiredVelocity = direction * (speed * Mathf.Lerp(0.2f, 1f, facing));
+        }
+
+        public void Stop()
+        {
+            desiredVelocity = Vector3.zero;
+        }
+
+        /// <summary>その場で point の方を向く</summary>
+        public void Face(Vector3 point, float turnSpeed)
+        {
+            Vector3 direction = Flat(point - transform.position);
+            if (direction.sqrMagnitude > 0.0001f) Turn(direction, turnSpeed);
+        }
+
+        /// <summary>direction の向きに押す</summary>
+        public void Push(Vector3 direction, float speed)
+        {
+            direction = Flat(direction);
+            if (direction.sqrMagnitude > 0.0001f) push = direction.normalized * speed;
+        }
+
+        void LateUpdate()
+        {
+            if (!controller.enabled) return;
+
+            float dt = Time.deltaTime;
+            velocity = Vector3.MoveTowards(velocity, desiredVelocity, acceleration * dt);
+            push = Vector3.MoveTowards(push, Vector3.zero, knockbackDamping * dt);
+            verticalVelocity = controller.isGrounded && verticalVelocity <= 0f ? -2f : verticalVelocity - gravity * dt;
+            controller.Move((velocity + push + Vector3.up * verticalVelocity) * dt);
+        }
+
+        void Turn(Vector3 direction, float turnSpeed)
+        {
+            Quaternion target = Quaternion.LookRotation(direction, Vector3.up);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
+        }
+
+        /// <summary>じゃまな物がない向きを探す。どこも空いていなければ、元の向きのまま</summary>
+        Vector3 FindOpenDirection(Vector3 direction, Transform ignore)
+        {
+            foreach (float angle in avoidAngles)
+            {
+                Vector3 candidate = Quaternion.Euler(0f, angle, 0f) * direction;
+                if (!IsBlocked(candidate, ignore)) return candidate;
+            }
+            return direction;
+        }
+
+        bool IsBlocked(Vector3 direction, Transform ignore)
+        {
+            float radius = controller.radius * transform.lossyScale.x * 0.8f;
+            Vector3 origin = transform.TransformPoint(controller.center) + Vector3.up * 0.1f;
+            int count = Physics.SphereCastNonAlloc(origin, radius, direction, hits, avoidDistance, obstacleMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Transform other = hits[i].transform;
+                if (other.IsChildOf(transform) || (ignore != null && other.IsChildOf(ignore))) continue;
+                // 登れる坂は、じゃまな物ではない
+                if (hits[i].distance > 0f && Vector3.Angle(hits[i].normal, Vector3.up) <= controller.slopeLimit) continue;
+                return true;
+            }
+            return false;
+        }
+
+        static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
+    }
+}

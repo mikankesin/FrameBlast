@@ -9,7 +9,7 @@ namespace FrameBlast.Combat
     /// コライダーはこのオブジェクトか、その子に付ける。
     /// </summary>
     [RequireComponent(typeof(Health))]
-    public class CombatTarget : MonoBehaviour
+    public class CombatTarget : MonoBehaviour, IHittable
     {
         static readonly List<CombatTarget> active = new List<CombatTarget>();
 

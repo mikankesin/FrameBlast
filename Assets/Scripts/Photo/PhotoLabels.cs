@@ -64,6 +64,18 @@ namespace FrameBlast.Photography
             }
         }
 
+        public static string ConditionName(ElementCondition condition)
+        {
+            switch (condition)
+            {
+                case ElementCondition.Soaked: return "水びたし";
+                case ElementCondition.Burning: return "燃焼";
+                case ElementCondition.Frozen: return "凍結";
+                case ElementCondition.Shocked: return "感電";
+                default: return "";
+            }
+        }
+
         /// <summary>手札のカードに出す説明。例：「写り 38%・頭・右から」</summary>
         public static string Detail(Photo photo)
         {

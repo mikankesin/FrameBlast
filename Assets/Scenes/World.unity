@@ -11599,6 +11599,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030972096, guid: abc00000000006968661462624618962, type: 3}
   m_PrefabInstance: {fileID: 237311324}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &239000659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 239000660}
+  - component: {fileID: 239000661}
+  m_Layer: 0
+  m_Name: SlimeGroup_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &239000660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239000659}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 238, y: 11.774401, z: 226}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 824358033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &239000661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239000659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aadbf11dff85a1246bddac9807dc34f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpawner
+  enemyPrefab: {fileID: 3355892451502810056, guid: 55965a05908048f49a56474a86aac476, type: 3}
+  count: 2
+  radius: 5
+  respawnDelay: 30
+  minPlayerDistance: 15
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1001 &240514674
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40750,6 +40802,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030971897, guid: abc00000000010963042487972695896, type: 3}
   m_PrefabInstance: {fileID: 816281053}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &824358032
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 824358033}
+  m_Layer: 0
+  m_Name: Enemies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &824358033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824358032}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 239000660}
+  - {fileID: 1456342751}
+  - {fileID: 2015104188}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &826940034
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46343,15 +46429,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4060980917118036922, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.2328188
+      value: 3.863709
       objectReference: {fileID: 0}
     - target: {fileID: 4060980917118036922, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9988041
+      value: 2.435276
       objectReference: {fileID: 0}
     - target: {fileID: 4060980917118036922, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.00009179115
+      value: 0.00000047683716
       objectReference: {fileID: 0}
     - target: {fileID: 4060980917118036922, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
       propertyPath: m_LocalRotation.w
@@ -185356,6 +185442,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030973535, guid: abc00000000010483527000914307316, type: 3}
   m_PrefabInstance: {fileID: 1456295891}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1456342750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1456342751}
+  - component: {fileID: 1456342752}
+  m_Layer: 0
+  m_Name: SlimeGroup_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1456342751
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456342750}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 275, y: 11.774401, z: 236}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 824358033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1456342752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456342750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aadbf11dff85a1246bddac9807dc34f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpawner
+  enemyPrefab: {fileID: 3355892451502810056, guid: 55965a05908048f49a56474a86aac476, type: 3}
+  count: 3
+  radius: 5
+  respawnDelay: 30
+  minPlayerDistance: 15
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1001 &1456724256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -208238,6 +208376,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030979284, guid: abc00000000015566476325916018874, type: 3}
   m_PrefabInstance: {fileID: 2014608306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2015104187
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2015104188}
+  - component: {fileID: 2015104189}
+  m_Layer: 0
+  m_Name: SlimeGroup_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2015104188
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015104187}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 285, y: 11.503387, z: 196}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 824358033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2015104189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015104187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aadbf11dff85a1246bddac9807dc34f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpawner
+  enemyPrefab: {fileID: 3355892451502810056, guid: 55965a05908048f49a56474a86aac476, type: 3}
+  count: 3
+  radius: 5
+  respawnDelay: 30
+  minPlayerDistance: 15
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1001 &2016068884
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -214350,3 +214540,4 @@ SceneRoots:
   - {fileID: 1374447951}
   - {fileID: 949982537}
   - {fileID: 1330904576}
+  - {fileID: 824358033}

@@ -1,0 +1,40 @@
+using UnityEngine;
+
+namespace FrameBlast.Enemies
+{
+    /// <summary>
+    /// 敵のアニメーションの切り替え。
+    /// どの敵の Animator Controller にも、同じ名前の状態（Locomotion・Notice・Flinch・Down・Die と、攻撃ごとの状態）を用意する。
+    /// </summary>
+    public class EnemyAnimator : MonoBehaviour
+    {
+        public const string Locomotion = "Locomotion";
+        public const string Notice = "Notice";
+        public const string Flinch = "Flinch";
+        public const string Down = "Down";
+        public const string Die = "Die";
+
+        static readonly int SpeedId = Animator.StringToHash("Speed");
+
+        [SerializeField] Animator animator;
+        [SerializeField] EnemyMotor motor;
+        [Tooltip("状態を切り替えるときに、前の動きと混ぜる時間（秒）")]
+        [SerializeField, Min(0f)] float blendTime = 0.1f;
+
+        void Update()
+        {
+            animator.SetFloat(SpeedId, motor.Speed, 0.1f, Time.deltaTime);
+        }
+
+        public void Play(string state)
+        {
+            animator.CrossFadeInFixedTime(state, blendTime, 0, 0f);
+        }
+
+        /// <summary>動きを止める（凍結）</summary>
+        public void SetFrozen(bool frozen)
+        {
+            animator.speed = frozen ? 0f : 1f;
+        }
+    }
+}

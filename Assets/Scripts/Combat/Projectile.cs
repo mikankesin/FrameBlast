@@ -29,6 +29,7 @@ namespace FrameBlast.Combat
         Vector3 direction;
         CombatTarget homingTarget;
         Transform owner;
+        bool firedByTarget;
         float age;
         bool launched;
 
@@ -39,6 +40,7 @@ namespace FrameBlast.Combat
             direction = launchDirection.sqrMagnitude > 0f ? launchDirection.normalized : transform.forward;
             homingTarget = target;
             owner = shooter;
+            firedByTarget = shooter != null && shooter.GetComponentInParent<CombatTarget>() != null;
             launched = true;
             transform.rotation = Quaternion.LookRotation(direction);
             Tint(ElementColors.For(payload.Element));
@@ -92,8 +94,10 @@ namespace FrameBlast.Combat
 
         void OnImpact(Collider other)
         {
-            CombatTarget target = other.GetComponentInParent<CombatTarget>();
-            if (target != null)
+            IHittable target = other.GetComponentInParent<IHittable>();
+            // 敵の弾は、ほかの敵にはダメージを与えない
+            bool friendly = firedByTarget && target is CombatTarget;
+            if (target != null && !friendly)
                 target.ReceiveHit(new Hit(hit.Damage, hit.Element, hit.Potency, direction, hit.Source));
             Destroy(gameObject);
         }
