@@ -17,18 +17,22 @@ namespace FrameBlast.Enemies
         [Tooltip("弾を出す時間（始まってからの秒）")]
         [SerializeField, Min(0f)] float fireTime = 0.4f;
         [SerializeField] Element element = Element.None;
+        [Tooltip("1 回の攻撃で撃つ数")]
+        [SerializeField, Min(1)] int shotCount = 1;
+        [Tooltip("続けて撃つときの間隔（秒）")]
+        [SerializeField, Min(0f)] float shotInterval = 0.3f;
 
-        bool hasFired;
+        int firedCount;
 
         protected override void OnBegin()
         {
-            hasFired = false;
+            firedCount = 0;
         }
 
         protected override void OnTick(PlayerHitReceiver target)
         {
-            if (hasFired || target == null || Elapsed < fireTime) return;
-            hasFired = true;
+            if (target == null || firedCount >= shotCount || Elapsed < fireTime + shotInterval * firedCount) return;
+            firedCount++;
 
             Vector3 direction = target.AimPoint - muzzle.position;
             Projectile shot = Instantiate(projectile, muzzle.position, Quaternion.LookRotation(direction));

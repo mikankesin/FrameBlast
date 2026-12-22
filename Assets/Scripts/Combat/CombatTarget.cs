@@ -25,6 +25,7 @@ namespace FrameBlast.Combat
 
         Health health;
         ElementStatus status;
+        IHitFilter filter;
         Renderer[] renderers;
 
         /// <summary>攻撃が当たったとき（反応で変わったあとのダメージ）</summary>
@@ -39,6 +40,7 @@ namespace FrameBlast.Combat
         {
             health = GetComponent<Health>();
             status = GetComponent<ElementStatus>();
+            filter = GetComponent<IHitFilter>();
             renderers = GetComponentsInChildren<Renderer>();
         }
 
@@ -81,6 +83,7 @@ namespace FrameBlast.Combat
         {
             if (health.IsDead) return;
 
+            if (filter != null) hit = filter.Filter(hit);
             float damage = status != null ? status.Apply(hit) : hit.Damage;
             Hit applied = hit.WithDamage(damage);
             health.TakeDamage(damage);

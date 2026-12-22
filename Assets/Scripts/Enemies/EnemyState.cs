@@ -13,6 +13,8 @@ namespace FrameBlast.Enemies
         Attack,
         /// <summary>攻撃を受けてひるんでいる</summary>
         Flinch,
+        /// <summary>守っている（甲羅にこもるなど）</summary>
+        Guard,
         /// <summary>転倒している</summary>
         Down,
         /// <summary>凍結・感電で動けない</summary>

@@ -11,7 +11,8 @@ namespace FrameBlast.Enemies
     /// <summary>
     /// 敵の頭。今の状態（EnemyState）を決めて、動き・アニメーション・攻撃の部品に指示する。
     /// うろうろ → 気づく → 追う → 攻撃。見失うと縄張りに戻る。
-    /// 攻撃を受けるとひるみ、コンボの「転倒」で倒れ、凍結・感電の間は動けない。体力が 0 になると倒れて消える。
+    /// 攻撃を受けるとひるみ、コンボの「転倒」で倒れ、凍結・感電の間は動けない。
+    /// EnemyGuard が付いていれば、ひるんだあとに守ることがある。体力が 0 になると倒れて消える。
     /// </summary>
     [RequireComponent(typeof(CombatTarget), typeof(EnemyMotor), typeof(EnemySenses))]
     [RequireComponent(typeof(EnemyAnimator))]
@@ -31,6 +32,7 @@ namespace FrameBlast.Enemies
         EnemyAnimator body;
         PhotoSubject subject;
         EnemyAttack[] attacks;
+        EnemyGuard guard;
 
         EnemyState state;
         float stateTime;
@@ -61,6 +63,7 @@ namespace FrameBlast.Enemies
             body = GetComponent<EnemyAnimator>();
             subject = GetComponent<PhotoSubject>();
             attacks = GetComponents<EnemyAttack>();
+            guard = GetComponent<EnemyGuard>();
             home = transform.position;
             fullScale = transform.localScale;
         }
@@ -110,7 +113,13 @@ namespace FrameBlast.Enemies
                 case EnemyState.Notice: UpdateNotice(player); break;
                 case EnemyState.Chase: UpdateChase(player); break;
                 case EnemyState.Attack: UpdateAttack(player); break;
+                case EnemyState.Guard: UpdateGuard(player); break;
                 case EnemyState.Flinch:
+                    motor.Stop();
+                    if (stateTime < stateDuration) break;
+                    if (guard != null && guard.CanRaise) StartGuard();
+                    else Recover();
+                    break;
                 case EnemyState.Down:
                     motor.Stop();
                     if (stateTime >= stateDuration) Recover();
@@ -255,12 +264,36 @@ namespace FrameBlast.Enemies
             StartWaiting();
         }
 
+        // ---- 守る ----
+
+        void StartGuard()
+        {
+            SetState(EnemyState.Guard, guard.Duration);
+            guard.Raise();
+            body.Play(guard.AnimationState);
+        }
+
+        void UpdateGuard(PlayerHitReceiver player)
+        {
+            motor.Stop();
+            if (player != null) motor.Face(player.transform.position, data.turnSpeed * 0.3f);
+            if (stateTime < stateDuration) return;
+            // 守り終わったら、すぐに攻撃してくる
+            nextAttackTime = Time.time;
+            StartChase();
+        }
+
         // ---- 攻撃を受けたとき ----
 
         void OnHit(Hit hit)
         {
             if (health.IsDead) return;
             if (state == EnemyState.Down || state == EnemyState.Immobilized) return;
+            if (state == EnemyState.Guard)
+            {
+                body.Play(guard.HitAnimationState);
+                return;
+            }
 
             if (Time.time >= nextFlinchTime)
             {
@@ -337,6 +370,7 @@ namespace FrameBlast.Enemies
         void SetState(EnemyState next, float duration)
         {
             bool changed = state != next;
+            if (guard != null && next != EnemyState.Guard) guard.Lower();
             state = next;
             stateTime = 0f;
             stateDuration = duration;
