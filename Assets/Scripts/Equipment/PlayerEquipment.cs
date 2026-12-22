@@ -92,6 +92,33 @@ namespace FrameBlast.Equipment
             Changed?.Invoke();
         }
 
+        /// <summary>
+        /// セーブしてあった装備に戻す。最初から持っているものは、セーブの中身で置きかわる。
+        /// equippedPhotos と equippedFrames は枠の順（空の枠は null）、equippedParts は owned の中の部品。
+        /// </summary>
+        public void Restore(List<FrameData> owned, List<OwnedPart> ownedPartList, List<Photo> equippedPhotos, List<FrameData> equippedFrames, List<OwnedPart> equippedParts)
+        {
+            ownedFrames.Clear();
+            ownedFrames.AddRange(owned);
+            ownedParts.Clear();
+            ownedParts.AddRange(ownedPartList);
+
+            for (int i = 0; i < photos.Length; i++)
+            {
+                photos[i]?.ReleaseImage();
+                photos[i] = i < equippedPhotos.Count ? equippedPhotos[i] : null;
+                frames[i] = null;
+            }
+            for (int i = 0; i < frames.Length && i < equippedFrames.Count; i++)
+            {
+                FrameData frame = equippedFrames[i];
+                if (frame != null && FreeCount(frame) > 0) frames[i] = frame;
+            }
+            Array.Clear(parts, 0, parts.Length);
+            foreach (OwnedPart part in equippedParts) parts[(int)part.Data.Slot] = part;
+            Recalculate();
+        }
+
         /// <summary>今の装備の写し</summary>
         public Loadout CreateLoadout()
         {

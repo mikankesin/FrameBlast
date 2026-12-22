@@ -1,0 +1,244 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using FrameBlast.Photography;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace FrameBlast.Saving
+{
+    /// <summary>
+    /// 自動セーブ。始まったときに前回の続きを読み、遊んでいる間は次のときに残す。
+    /// ・持ち物・装備・写真・スキルが変わって、少したったとき
+    /// ・メニューを閉じたとき（SaveNow）
+    /// ・ある程度歩いたとき、タイトルに戻るとき、ゲームを終えるとき（Finish）
+    /// </summary>
+    // ほかの Start より先に続きを読む
+    [DefaultExecutionOrder(-100)]
+    public class GameSaver : MonoBehaviour
+    {
+        /// <summary>シーンにあるセーブ係。セーブしないシーンでは null</summary>
+        public static GameSaver Current { get; private set; }
+
+        [SerializeField] GameDataCatalog catalog;
+        [SerializeField] PlayerSaver player;
+
+        [Header("自動セーブ")]
+        [Tooltip("持ち物などが変わってから、セーブするまでの時間（秒）。その間の変化は 1 回にまとめる")]
+        [SerializeField, Min(0f)] float changeDelay = 4f;
+        [Tooltip("歩いた場所を残す間隔（秒）")]
+        [SerializeField, Min(1f)] float positionInterval = 30f;
+        [Tooltip("前に残した場所から、これより動いていなければ残さない（m）")]
+        [SerializeField, Min(0f)] float minMoveDistance = 3f;
+        [Tooltip("セーブに失敗してから、もう一度試すまでの時間（秒）")]
+        [SerializeField, Min(1f)] float retryDelay = 20f;
+
+        SaveFile file;
+        PhotoImageStore images;
+        PickupSaver pickups;
+        Task writing;
+        HashSet<string> lastImages = new HashSet<string>();
+        Vector3 savedPosition;
+        float nextPositionTime;
+        float saveTime = float.PositiveInfinity;
+        bool showNext;
+        bool isSaving;
+        bool canSave;
+
+        /// <summary>前回の続きから始まったか</summary>
+        public bool Continued { get; private set; }
+
+        /// <summary>セーブを読めず、このままでは残せない状態か</summary>
+        public bool IsBlocked { get; private set; }
+
+        /// <summary>セーブできたとき。画面に知らせるもの（メニューを閉じたとき・失敗のあと）なら true を渡す</summary>
+        public event Action<bool> Saved;
+        /// <summary>セーブできなかったとき</summary>
+        public event Action Failed;
+
+        void Awake()
+        {
+            Current = this;
+        }
+
+        void OnDestroy()
+        {
+            if (player != null) player.Changed -= OnPlayerChanged;
+            if (Current == this) Current = null;
+        }
+
+        void Start()
+        {
+            try
+            {
+                file = new SaveFile(SaveFolder.Root);
+                images = new PhotoImageStore(SaveFolder.Photos);
+                pickups = new PickupSaver();
+                Load();
+                canSave = true;
+            }
+            catch (Exception exception)
+            {
+                // 読めないまま上書きすると、前のセーブが消えてしまう。残さずに、そのままにしておく
+                IsBlocked = true;
+                Debug.LogException(exception, this);
+            }
+            savedPosition = player.transform.position;
+            nextPositionTime = Time.unscaledTime + positionInterval;
+            player.Changed += OnPlayerChanged;
+        }
+
+        void Load()
+        {
+            SaveData data = file.Read();
+            if (data == null) return;
+            player.Restore(data, catalog, images, data.scene == SceneManager.GetActiveScene().name);
+            if (data.scene == SceneManager.GetActiveScene().name) pickups.Restore(data);
+            lastImages = ImagesIn(data);
+            Continued = true;
+        }
+
+        void OnPlayerChanged()
+        {
+            saveTime = Mathf.Min(saveTime, Time.unscaledTime + changeDelay);
+        }
+
+        /// <summary>まだ残していない変化があれば、すぐにセーブして、画面にも知らせる</summary>
+        public void SaveNow()
+        {
+            if (float.IsPositiveInfinity(saveTime)) return;
+            saveTime = Time.unscaledTime;
+            showNext = true;
+        }
+
+        void Update()
+        {
+            if (!canSave || isSaving) return;
+            if (Time.unscaledTime >= nextPositionTime)
+            {
+                nextPositionTime = Time.unscaledTime + positionInterval;
+                if (Vector3.Distance(player.SafePosition, savedPosition) > minMoveDistance) saveTime = Time.unscaledTime;
+            }
+            if (Time.unscaledTime >= saveTime) StartCoroutine(Save());
+        }
+
+        IEnumerator Save()
+        {
+            isSaving = true;
+            saveTime = float.PositiveInfinity;
+            bool show = showNext;
+            showNext = false;
+            SaveData data = Capture();
+            List<Photo> photos = player.CollectPhotos();
+
+            // 撮ったばかりの写真は、このフレームを描き終わるまで絵が入っていない
+            yield return null;
+            foreach (Photo photo in photos)
+            {
+                // まとめて読み出すと画面が一瞬止まるので、1 フレームに 1 枚ずつにする
+                if (images.Store(photo)) yield return null;
+            }
+
+            Exception error = null;
+            while (!Finished(images.IsFinished, ref error)) yield return null;
+            if (error == null)
+            {
+                string json = JsonUtility.ToJson(data, true);
+                HashSet<string> keep = ImagesIn(data);
+                HashSet<string> keepWithPrevious = new HashSet<string>(keep);
+                keepWithPrevious.UnionWith(lastImages);
+                writing = Task.Run(() => Write(json, keepWithPrevious));
+                while (!writing.IsCompleted) yield return null;
+                error = writing.Exception?.InnerException;
+                if (error == null) lastImages = keep;
+            }
+
+            isSaving = false;
+            if (error == null)
+            {
+                savedPosition = data.position;
+                Saved?.Invoke(show);
+                yield break;
+            }
+            Debug.LogException(error, this);
+            saveTime = Time.unscaledTime + retryDelay;
+            // 失敗を知らせたので、うまくいったときも知らせる
+            showNext = true;
+            Failed?.Invoke();
+        }
+
+        static bool Finished(Func<bool> check, ref Exception error)
+        {
+            try
+            {
+                return check();
+            }
+            catch (Exception exception)
+            {
+                error = exception;
+                return true;
+            }
+        }
+
+        void Write(string json, HashSet<string> keep)
+        {
+            file.Write(json);
+            // 1 つ前のセーブに戻ることもあるので、その絵も残しておく
+            images.DeleteExcept(keep);
+        }
+
+        SaveData Capture()
+        {
+            SaveData data = new SaveData { savedAt = DateTime.Now.ToString("s"), scene = SceneManager.GetActiveScene().name };
+            player.Capture(data);
+            pickups.Capture(data);
+            return data;
+        }
+
+        static HashSet<string> ImagesIn(SaveData data)
+        {
+            HashSet<string> ids = new HashSet<string>();
+            foreach (PhotoSave photo in data.hand) ids.Add(photo.image);
+            foreach (PhotoSave photo in data.equippedPhotos) ids.Add(photo.image);
+            foreach (SkillSave skill in data.skills)
+            {
+                if (skill.first != null) ids.Add(skill.first.image);
+                if (skill.second != null) ids.Add(skill.second.image);
+            }
+            ids.Remove(null);
+            return ids;
+        }
+
+        void OnApplicationQuit() => Finish();
+
+        /// <summary>
+        /// 最後のセーブをして、自動セーブを終える（タイトルに戻る・ゲームを終えるとき）。
+        /// 裏で進める時間がないので、その場で全部書く。書けなければ false を返し、自動セーブを続ける。
+        /// </summary>
+        public bool Finish()
+        {
+            if (!canSave) return true;
+            StopAllCoroutines();
+            isSaving = false;
+            try
+            {
+                if (writing != null) ((IAsyncResult)writing).AsyncWaitHandle.WaitOne();
+                images.WaitUntilFinished();
+                SaveData data = Capture();
+                foreach (Photo photo in player.CollectPhotos()) images.StoreNow(photo);
+                HashSet<string> keep = ImagesIn(data);
+                keep.UnionWith(lastImages);
+                Write(JsonUtility.ToJson(data, true), keep);
+                canSave = false;
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+                saveTime = Time.unscaledTime + retryDelay;
+                return false;
+            }
+        }
+    }
+}

@@ -81,6 +81,9 @@ namespace FrameBlast.Skills
             return SynthesisResult.Ok;
         }
 
+        /// <summary>セーブしてあったスキルを slot に戻す</summary>
+        public void Restore(int slot, PhotoSkill skill) => Replace(slot, skill);
+
         void Update()
         {
             for (int i = 0; i < slots.Length; i++)

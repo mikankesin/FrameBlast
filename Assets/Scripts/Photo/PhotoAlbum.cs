@@ -60,6 +60,17 @@ namespace FrameBlast.Photography
             Select(photos.Count - 1);
         }
 
+        /// <summary>セーブしてあった手札に戻す。今の手札はなくなる</summary>
+        public void Restore(List<Photo> saved, int selected)
+        {
+            foreach (Photo photo in photos) photo.ReleaseImage();
+            photos.Clear();
+            ClearMarks();
+            photos.AddRange(saved);
+            selectedIndex = -2;
+            Select(selected);
+        }
+
         /// <summary>写真を使う（手札から取り除く）。持っていなければ false</summary>
         public bool Remove(Photo photo) => Remove(photo, true);
 

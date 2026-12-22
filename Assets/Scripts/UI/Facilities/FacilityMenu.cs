@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace FrameBlast.UI
 {
     /// <summary>施設（お店・作業台）を使ったときに、その画面を開く</summary>
-    public class FacilityMenu : PauseMenu
+    public class FacilityMenu : GameMenu
     {
         [Header("施設")]
         [Tooltip("InputSystem_Actions の UI/Equipment。これでも閉じられる")]

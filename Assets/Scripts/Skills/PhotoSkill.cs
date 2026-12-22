@@ -20,13 +20,17 @@ namespace FrameBlast.Skills
         public Photo Second { get; }
 
         public PhotoSkill(SkillData data, Element element, float power, float quality, int uses, Photo first, Photo second)
+            : this(data, element, power, quality, uses, uses, first, second) { }
+
+        /// <summary>使いかけのスキル（セーブから戻すとき）</summary>
+        public PhotoSkill(SkillData data, Element element, float power, float quality, int maxUses, int remainingUses, Photo first, Photo second)
         {
             Data = data;
             Element = element;
             Power = power;
             Quality = quality;
-            MaxUses = uses;
-            RemainingUses = uses;
+            MaxUses = maxUses;
+            RemainingUses = remainingUses;
             First = first;
             Second = second;
         }

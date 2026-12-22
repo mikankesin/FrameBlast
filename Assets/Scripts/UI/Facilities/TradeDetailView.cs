@@ -68,7 +68,6 @@ namespace FrameBlast.UI
             icon.Show(item);
             nameLabel.text = item.DisplayName;
             rarityLabel.text = new string('★', item.Rarity.Stars());
-            rarityLabel.color = item.Rarity.Color();
             statusLabel.text = shown.Status;
             descriptionLabel.text = item.Description;
             effectsLabel.text = shown.Effects;

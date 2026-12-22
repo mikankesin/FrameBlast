@@ -42,6 +42,14 @@ namespace FrameBlast.Items
         [SerializeField, Min(0f)] float minPlayerDistance = 25f;
 
         bool isDropped;
+        float returnTime;
+
+        /// <summary>敵の落とし物か</summary>
+        public bool IsDropped => isDropped;
+        /// <summary>拾われて、今は落ちていないか</summary>
+        public bool IsTaken { get; private set; }
+        /// <summary>また落ちるまでの残り時間（秒）。もう落ちないならマイナス</summary>
+        public float WaitLeft => float.IsPositiveInfinity(returnTime) ? -1f : Mathf.Max(0f, returnTime - Time.time);
 
         public ItemData Item => item;
         public int Count => count;
@@ -60,6 +68,7 @@ namespace FrameBlast.Items
         void Appear()
         {
             if (item == null) return;
+            IsTaken = false;
             glow.gameObject.SetActive(true);
             glow.Show(item.Rarity.Color(), centerHeight);
             if (!active.Contains(this)) active.Add(this);
@@ -95,7 +104,20 @@ namespace FrameBlast.Items
         public void Collect(Transform collector)
         {
             if (!active.Remove(this)) return;
+            IsTaken = true;
+            returnTime = respawnDelay > 0f ? Time.time + flyTime + respawnDelay : float.PositiveInfinity;
             StartCoroutine(FlyAndWait(collector));
+        }
+
+        /// <summary>セーブしてあった「拾ったあと」の状態に戻す。waitLeft は WaitLeft の値</summary>
+        public void RestoreTaken(float waitLeft)
+        {
+            active.Remove(this);
+            IsTaken = true;
+            returnTime = waitLeft < 0f ? float.PositiveInfinity : Time.time + waitLeft;
+            glow.gameObject.SetActive(false);
+            if (waitLeft < 0f) gameObject.SetActive(false);
+            else StartCoroutine(WaitAndAppear());
         }
 
         IEnumerator FlyAndWait(Transform collector)
@@ -115,13 +137,17 @@ namespace FrameBlast.Items
                 Destroy(gameObject);
                 yield break;
             }
-            if (respawnDelay <= 0f)
+            if (float.IsPositiveInfinity(returnTime))
             {
                 gameObject.SetActive(false);
                 yield break;
             }
+            yield return WaitAndAppear();
+        }
 
-            yield return new WaitForSeconds(respawnDelay);
+        IEnumerator WaitAndAppear()
+        {
+            yield return new WaitForSeconds(WaitLeft);
             while (IsPlayerNear()) yield return new WaitForSeconds(1f);
             Appear();
         }

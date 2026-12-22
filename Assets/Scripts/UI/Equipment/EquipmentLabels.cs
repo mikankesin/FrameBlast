@@ -69,7 +69,7 @@ namespace FrameBlast.UI
                 string next = Value(effect.Stat, effect.ValueAt(nextLevel));
                 if (text.Length > 0) text.Append('\n');
                 text.Append(StatName(effect.Stat)).Append(' ').Append(now);
-                if (next != now) text.Append(" <color=#8CE680>→ ").Append(next).Append("</color>");
+                if (next != now) text.Append(" <color=#3F8A55>→ ").Append(next).Append("</color>");
             }
             return text.ToString();
         }

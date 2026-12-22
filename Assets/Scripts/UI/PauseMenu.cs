@@ -1,83 +1,115 @@
+using System;
 using FrameBlast.Core;
+using FrameBlast.Saving;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 開いている間、時間を止め、プレイヤーの操作を切り、カーソルを出すメニューの共通部分。
-    /// 一度に開けるのは 1 つだけ。
+    /// 遊んでいる途中に開くメニュー。ゲームに戻る・設定・タイトルに戻る・ゲームを終わる を選ぶ。
+    /// タイトルに戻る前と終わる前には、必ずセーブする。
     /// </summary>
-    public abstract class PauseMenu : MonoBehaviour
+    public class PauseMenu : GameMenu
     {
-        static PauseMenu current;
-        static int closedFrame = -1;
+        const string SavedNote = "タイトルに戻るとき、ゲームを終わるときは、ここまでをセーブします";
+        const string BlockedNote = "前のセーブを開けなかったので、今回の分は残りません";
+        const string FailedNote = "セーブできませんでした。もう一度選ぶと、セーブしないで進みます";
 
-        [Tooltip("InputSystem_Actions の UI/Cancel（閉じる）")]
-        [SerializeField] InputActionReference cancelAction;
-        [Tooltip("Player の操作のどれか 1 つ。開いている間、この操作が入っている Player マップを止める")]
-        [SerializeField] InputActionReference anyPlayerAction;
+        [Header("入力")]
+        [Tooltip("InputSystem_Actions の UI/Pause（開く・閉じる）")]
+        [SerializeField] InputActionReference pauseAction;
 
-        [Header("参照")]
-        [SerializeField] GameObject panel;
-        [Tooltip("ふだんの画面表示（手札・照準など）。開いている間は隠す")]
-        [SerializeField] Canvas hud;
+        [Header("メニュー")]
+        [SerializeField] CanvasGroup buttons;
+        [SerializeField] MenuButtonView resumeButton;
+        [SerializeField] MenuButtonView settingsButton;
+        [SerializeField] MenuButtonView titleButton;
+        [SerializeField] MenuButtonView quitButton;
+        [SerializeField] TMP_Text noteLabel;
+        [SerializeField] Color noteColor = new Color(0.72f, 0.69f, 0.64f);
+        [SerializeField] Color warningColor = new Color(1f, 0.6f, 0.5f);
 
-        CursorLock cursorLock;
-        float timeScaleBefore = 1f;
+        [Header("設定")]
+        [SerializeField] SettingsScreen settings;
 
-        public bool IsOpen => current == this;
+        [Header("タイトルに戻る")]
+        [SerializeField] LoadingScreen loadingScreenPrefab;
+        [SerializeField] string titleScene = "Title";
 
-        /// <summary>今開けるか。閉じたのと同じフレームには開かない（閉じるボタンで、別のメニューが開かないように）</summary>
-        protected static bool CanOpen => current == null && closedFrame != Time.frameCount;
+        /// <summary>セーブできなくて、もう一度選ぶのを待っている行き先</summary>
+        Action waiting;
+        bool leaving;
 
-        protected bool CancelPressed => cancelAction.action.WasPressedThisFrame();
-
-        protected virtual void Awake()
+        protected override void Awake()
         {
-            panel.SetActive(false);
-            // カーソルの固定はシーン側にあるので、プレハブからはつなげない
-            cursorLock = FindFirstObjectByType<CursorLock>();
+            base.Awake();
+            resumeButton.Clicked += Close;
+            settingsButton.Clicked += settings.Open;
+            settings.Closed += settingsButton.Select;
+            titleButton.Clicked += () => Leave(GoToTitle);
+            quitButton.Clicked += () => Leave(GameExit.Quit);
         }
 
-        protected virtual void OnEnable()
+        protected override void OnEnable()
         {
-            cancelAction.action.Enable();
+            base.OnEnable();
+            pauseAction.action.Enable();
         }
 
-        protected virtual void OnDisable()
+        // ほかのメニューが同じフレームの Esc で閉じるのを待つので、LateUpdate で見る
+        void LateUpdate()
         {
-            if (IsOpen) Close();
+            bool pressed = pauseAction.action.WasPressedThisFrame();
+            if (!IsOpen)
+            {
+                if (pressed && CanOpen) OpenMenu();
+                return;
+            }
+            if (!leaving && (pressed || CancelPressed))
+            {
+                if (!settings.IsOpen)
+                {
+                    Close();
+                    return;
+                }
+                settings.Close();
+            }
+            KeepPlayerStopped();
         }
 
-        /// <summary>開いている間、毎フレーム呼ぶ。Cinemachine などが見回しの入力を有効に戻しても、止めておく</summary>
-        protected void KeepPlayerStopped()
+        void OpenMenu()
         {
-            if (anyPlayerAction.action.actionMap.enabled) anyPlayerAction.action.actionMap.Disable();
+            waiting = null;
+            bool blocked = GameSaver.Current != null && GameSaver.Current.IsBlocked;
+            ShowNote(blocked ? BlockedNote : SavedNote, blocked);
+            Open();
+            resumeButton.Select();
         }
 
-        protected void Open()
+        /// <summary>セーブしてから go に進む。セーブできなければ知らせて、もう一度選ばれたら進む</summary>
+        void Leave(Action go)
         {
-            current = this;
-            timeScaleBefore = Time.timeScale;
-            Time.timeScale = 0f;
-            if (cursorLock != null) cursorLock.enabled = false;
-            anyPlayerAction.action.actionMap.Disable();
-            if (hud != null) hud.enabled = false;
-            panel.SetActive(true);
+            if (leaving) return;
+            bool saved = GameSaver.Current == null || GameSaver.Current.Finish();
+            if (!saved && waiting != go)
+            {
+                waiting = go;
+                ShowNote(FailedNote, true);
+                return;
+            }
+            leaving = true;
+            buttons.interactable = false;
+            go();
         }
 
-        protected void Close()
+        void GoToTitle() => Instantiate(loadingScreenPrefab).Load(titleScene);
+
+        void ShowNote(string text, bool warning)
         {
-            current = null;
-            closedFrame = Time.frameCount;
-            Time.timeScale = timeScaleBefore;
-            panel.SetActive(false);
-            if (hud != null) hud.enabled = true;
-            anyPlayerAction.action.actionMap.Enable();
-            if (cursorLock == null) return;
-            cursorLock.enabled = true;
-            cursorLock.SetLocked(true);
+            noteLabel.text = text;
+            noteLabel.color = warning ? warningColor : noteColor;
         }
     }
 }

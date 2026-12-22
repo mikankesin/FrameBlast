@@ -7,11 +7,11 @@ namespace FrameBlast.Items
     {
         static readonly Color[] colors =
         {
-            new Color(0.80f, 0.84f, 0.90f),
-            new Color(0.42f, 0.86f, 0.46f),
-            new Color(0.33f, 0.66f, 1.00f),
-            new Color(0.72f, 0.46f, 1.00f),
-            new Color(1.00f, 0.74f, 0.26f),
+            new Color(0.66f, 0.69f, 0.78f),
+            new Color(0.38f, 0.80f, 0.60f),
+            new Color(0.42f, 0.66f, 1.00f),
+            new Color(0.76f, 0.52f, 1.00f),
+            new Color(1.00f, 0.70f, 0.34f),
         };
 
         public static Color Color(this ItemRarity rarity) => colors[(int)rarity];

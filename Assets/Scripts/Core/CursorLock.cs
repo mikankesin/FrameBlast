@@ -6,10 +6,9 @@ namespace FrameBlast.Core
     /// <summary>
     /// マウスカーソルを画面中央に固定して隠す。
     /// ・始まったら固定する
-    /// ・Esc で解除する（カーソルが出て、見回しが止まる）
-    /// ・解除中に画面をクリックすると、また固定する
+    /// ・メニューを開いている間は、メニュー（GameMenu）がこの部品を止めて、カーソルを出す
+    /// ・ウィンドウの切り替えなどで外れたら、画面をクリックするとまた固定する
     /// ・ウィンドウを離れて戻ってきたときも、固定していたなら固定し直す
-    /// あとでポーズメニューを作ったら、Esc はそちらに任せて、ここからは SetLocked を呼ぶ形にする。
     /// </summary>
     public class CursorLock : MonoBehaviour
     {
@@ -36,20 +35,15 @@ namespace FrameBlast.Core
 
         void Update()
         {
-            Keyboard keyboard = Keyboard.current;
             Mouse mouse = Mouse.current;
 
-            if (wantsLocked && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
-            {
-                SetLocked(false);
-            }
-            else if (!wantsLocked && mouse != null && WasAnyButtonPressed(mouse))
+            if (!wantsLocked && mouse != null && WasAnyButtonPressed(mouse))
             {
                 SetLocked(true);
             }
             else if (wantsLocked && Cursor.lockState != CursorLockMode.Locked)
             {
-                // エディターの Esc やウィンドウの切り替えで、外から解除されたとき
+                // エディターの Esc（エディターが自分で外す）やウィンドウの切り替えで、外から解除されたとき
                 SetLocked(false);
             }
 

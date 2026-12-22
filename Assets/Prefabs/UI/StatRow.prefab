@@ -75,7 +75,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.72, g: 0.69, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6627451, g: 0.6862745, b: 0.74509805, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -189,9 +189,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.StatRowView
   nameLabel: {fileID: 5629600557181630439}
   valueLabel: {fileID: 4105711817722471386}
-  normalColor: {r: 0.96, g: 0.94, b: 0.9, a: 1}
-  betterColor: {r: 0.55, g: 0.9, b: 0.5, a: 1}
-  worseColor: {r: 1, g: 0.5, b: 0.42, a: 1}
+  normalColor: {r: 0.9254902, g: 0.8980392, b: 0.84705883, a: 1}
+  betterColor: {r: 0.5764706, g: 0.85882354, b: 0.627451, a: 1}
+  worseColor: {r: 1, g: 0.6039216, b: 0.50980395, a: 1}
 --- !u!1 &4314003333631535924
 GameObject:
   m_ObjectHideFlags: 0
@@ -267,7 +267,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.96, g: 0.94, b: 0.9, a: 1}
+  m_fontColor: {r: 0.9254902, g: 0.8980392, b: 0.84705883, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

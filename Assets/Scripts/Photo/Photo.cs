@@ -1,3 +1,4 @@
+using System;
 using FrameBlast.Combat;
 using UnityEngine;
 
@@ -28,6 +29,8 @@ namespace FrameBlast.Photography
         public float TakenAt { get; }
         /// <summary>写っている絵。手札からなくなると消える。なければ null</summary>
         public RenderTexture Image { get; private set; }
+        /// <summary>絵を見分ける名前。セーブのファイル名になる</summary>
+        public string ImageId { get; private set; }
 
         public Photo(SubjectData subject, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation, float takenAt)
         {
@@ -39,11 +42,15 @@ namespace FrameBlast.Photography
             TakenAt = takenAt;
         }
 
-        /// <summary>絵を付ける。この写真が持ち主になる</summary>
-        public void AttachImage(RenderTexture image)
+        /// <summary>撮った絵を付ける。この写真が持ち主になる</summary>
+        public void AttachImage(RenderTexture image) => AttachImage(image, Guid.NewGuid().ToString("N"));
+
+        /// <summary>セーブしてあった絵を付ける。この写真が持ち主になる</summary>
+        public void AttachImage(RenderTexture image, string imageId)
         {
             ReleaseImage();
             Image = image;
+            ImageId = imageId;
         }
 
         /// <summary>絵を消して、メモリーを空ける</summary>
@@ -51,7 +58,7 @@ namespace FrameBlast.Photography
         {
             if (Image == null) return;
             Image.Release();
-            Object.Destroy(Image);
+            UnityEngine.Object.Destroy(Image);
             Image = null;
         }
     }

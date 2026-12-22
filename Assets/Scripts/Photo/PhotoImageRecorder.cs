@@ -27,7 +27,15 @@ namespace FrameBlast.Photography
         public RenderTexture Record(Camera camera)
         {
             int width = Mathf.Max(1, Mathf.RoundToInt(imageHeight * camera.aspect));
-            RenderTexture image = new RenderTexture(width, imageHeight, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+            RenderTexture image = CreateImage(width, imageHeight);
+            pass.Request(camera, image);
+            return image;
+        }
+
+        /// <summary>写真の絵を入れる、空の画像を作る</summary>
+        public static RenderTexture CreateImage(int width, int height)
+        {
+            RenderTexture image = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
             {
                 name = "Photo",
                 useMipMap = true,
@@ -36,7 +44,6 @@ namespace FrameBlast.Photography
                 wrapMode = TextureWrapMode.Clamp,
             };
             image.Create();
-            pass.Request(camera, image);
             return image;
         }
     }

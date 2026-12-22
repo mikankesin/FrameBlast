@@ -1,0 +1,173 @@
+using System;
+using System.Collections.Generic;
+using FrameBlast.Equipment;
+using FrameBlast.Items;
+using FrameBlast.Photography;
+using FrameBlast.Player;
+using FrameBlast.Skills;
+using UnityEngine;
+
+namespace FrameBlast.Saving
+{
+    /// <summary>プレイヤーの持ち物・装備・写真・スキル・場所を、セーブに出し入れする</summary>
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(PlayerItems), typeof(PhotoAlbum), typeof(PlayerSkills))]
+    [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim))]
+    public class PlayerSaver : MonoBehaviour
+    {
+        PlayerItems items;
+        PhotoAlbum album;
+        PlayerSkills skills;
+        PlayerMovement movement;
+        PlayerAim aim;
+        bool hasSafePosition;
+
+        /// <summary>残したいものが変わったとき</summary>
+        public event Action Changed;
+
+        /// <summary>最後にちゃんと地面に立っていた場所。空中や回避中に終えても、ここから始まる</summary>
+        public Vector3 SafePosition { get; private set; }
+
+        void Awake()
+        {
+            items = GetComponent<PlayerItems>();
+            album = GetComponent<PhotoAlbum>();
+            skills = GetComponent<PlayerSkills>();
+            movement = GetComponent<PlayerMovement>();
+            aim = GetComponent<PlayerAim>();
+        }
+
+        void Start()
+        {
+            items.Inventory.Changed += OnChanged;
+            items.Wallet.Changed += OnMoneyChanged;
+            items.Equipment.Changed += OnChanged;
+            album.PhotoAdded += OnPhotoChanged;
+            album.PhotoRemoved += OnPhotoChanged;
+            skills.Changed += OnChanged;
+        }
+
+        void OnDestroy()
+        {
+            if (items == null || items.Inventory == null) return;
+            items.Inventory.Changed -= OnChanged;
+            items.Wallet.Changed -= OnMoneyChanged;
+            items.Equipment.Changed -= OnChanged;
+            album.PhotoAdded -= OnPhotoChanged;
+            album.PhotoRemoved -= OnPhotoChanged;
+            skills.Changed -= OnChanged;
+        }
+
+        void OnChanged() => Changed?.Invoke();
+        void OnMoneyChanged(int _) => Changed?.Invoke();
+        void OnPhotoChanged(Photo _) => Changed?.Invoke();
+
+        void Update()
+        {
+            if (!movement.IsGrounded || movement.IsDodging || movement.IsCharging) return;
+            SafePosition = transform.position;
+            hasSafePosition = true;
+        }
+
+        /// <summary>今持っている写真（手札・装備・スキルの材料）</summary>
+        public List<Photo> CollectPhotos()
+        {
+            List<Photo> photos = new List<Photo>(album.Photos);
+            for (int i = 0; i < items.Equipment.PhotoSlotCount; i++) photos.Add(items.Equipment.PhotoAt(i));
+            for (int i = 0; i < skills.SlotCount; i++)
+            {
+                PhotoSkill skill = skills.SkillAt(i);
+                if (skill == null) continue;
+                photos.Add(skill.First);
+                photos.Add(skill.Second);
+            }
+            photos.RemoveAll(p => p == null);
+            return photos;
+        }
+
+        public void Capture(SaveData data)
+        {
+            data.money = items.Wallet.Money;
+            foreach (MaterialItemData material in items.Inventory.Materials)
+                data.materials.Add(new MaterialSave { id = material.Id, count = items.Inventory.CountOf(material) });
+
+            PlayerEquipment equipment = items.Equipment;
+            foreach (FrameData frame in equipment.OwnedFrames) data.frames.Add(frame.Id);
+            foreach (OwnedPart part in equipment.OwnedParts)
+            {
+                data.parts.Add(new PartSave { id = part.Data.Id, level = part.Level });
+                if (equipment.IsEquipped(part)) data.equippedParts.Add(part.Data.Id);
+            }
+            for (int i = 0; i < equipment.PhotoSlotCount; i++)
+            {
+                data.equippedPhotos.Add(new PhotoSave(equipment.PhotoAt(i)));
+                data.equippedFrames.Add(equipment.FrameAt(i) != null ? equipment.FrameAt(i).Id : "");
+            }
+
+            foreach (Photo photo in album.Photos) data.hand.Add(new PhotoSave(photo));
+            data.selectedPhoto = album.SelectedIndex;
+            for (int i = 0; i < skills.SlotCount; i++) data.skills.Add(new SkillSave(skills.SkillAt(i)));
+
+            data.hasPosition = hasSafePosition;
+            data.position = SafePosition;
+            data.yaw = transform.eulerAngles.y;
+        }
+
+        public void Restore(SaveData data, GameDataCatalog catalog, PhotoImageStore images, bool samePlace)
+        {
+            foreach (MaterialSave material in data.materials) items.Inventory.Add(catalog.FindItem<MaterialItemData>(material.id), material.count);
+            items.Wallet.Restore(data.money);
+            // 手札に持てる数は装備で変わるので、装備を先に戻す
+            RestoreEquipment(data, catalog, images);
+            album.Restore(ToPhotos(data.hand, catalog, images), data.selectedPhoto);
+            for (int i = 0; i < skills.SlotCount && i < data.skills.Count; i++) skills.Restore(i, data.skills[i].ToSkill(catalog, images));
+            if (samePlace && data.hasPosition) RestorePosition(data);
+        }
+
+        void RestoreEquipment(SaveData data, GameDataCatalog catalog, PhotoImageStore images)
+        {
+            List<FrameData> frames = data.frames.ConvertAll(catalog.FindItem<FrameData>);
+            frames.RemoveAll(f => f == null);
+
+            List<OwnedPart> parts = new List<OwnedPart>();
+            List<OwnedPart> equippedParts = new List<OwnedPart>();
+            foreach (PartSave save in data.parts)
+            {
+                CameraPartData part = catalog.FindItem<CameraPartData>(save.id);
+                if (part == null) continue;
+                OwnedPart owned = new OwnedPart(part, save.level);
+                parts.Add(owned);
+                if (data.equippedParts.Contains(save.id)) equippedParts.Add(owned);
+            }
+
+            List<Photo> photos = data.equippedPhotos.ConvertAll(p => p.ToPhoto(catalog, images));
+            List<FrameData> equippedFrames = data.equippedFrames.ConvertAll(id => string.IsNullOrEmpty(id) ? null : catalog.FindItem<FrameData>(id));
+            items.Equipment.Restore(frames, parts, photos, equippedFrames, equippedParts);
+        }
+
+        static List<Photo> ToPhotos(List<PhotoSave> saves, GameDataCatalog catalog, PhotoImageStore images)
+        {
+            List<Photo> photos = saves.ConvertAll(p => p.ToPhoto(catalog, images));
+            photos.RemoveAll(p => p == null);
+            return photos;
+        }
+
+        void RestorePosition(SaveData data)
+        {
+            Vector3 position = data.position;
+            // セーブのあとで地形を盛り上げていても、地面の下から始まらないようにする
+            foreach (Terrain terrain in Terrain.activeTerrains)
+            {
+                Vector3 local = position - terrain.transform.position;
+                Vector3 size = terrain.terrainData.size;
+                if (local.x < 0f || local.z < 0f || local.x > size.x || local.z > size.z) continue;
+                position.y = Mathf.Max(position.y, terrain.SampleHeight(position) + terrain.transform.position.y);
+            }
+
+            movement.Teleport(position, data.yaw);
+            aim.SetThirdPersonYaw(data.yaw);
+            SafePosition = position;
+            hasSafePosition = true;
+        }
+    }
+}

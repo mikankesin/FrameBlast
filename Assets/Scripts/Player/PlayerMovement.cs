@@ -152,6 +152,17 @@ namespace FrameBlast.Player
             chargeRemaining = duration;
         }
 
+        /// <summary>position へ、すぐに移す（セーブの続きから始めるとき）。動きは止まる</summary>
+        public void Teleport(Vector3 position, float yaw)
+        {
+            // CharacterController が付いたままだと、元の場所に戻されてしまう
+            controller.enabled = false;
+            transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            controller.enabled = true;
+            horizontalVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+        }
+
         /// <summary>すぐに direction の方を向く（上下は無視する）</summary>
         public void Face(Vector3 direction)
         {

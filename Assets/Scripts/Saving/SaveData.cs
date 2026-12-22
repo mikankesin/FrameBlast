@@ -1,0 +1,44 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace FrameBlast.Saving
+{
+    /// <summary>
+    /// セーブの中身。JSON にしてファイルに書く。アセットは id で残す（GameDataCatalog で戻す）。
+    /// 項目の名前はファイルに残るので、一度出したら変えない。意味を変えるときは CurrentVersion を上げる。
+    /// </summary>
+    [Serializable]
+    public class SaveData
+    {
+        public const int CurrentVersion = 1;
+
+        public int version = CurrentVersion;
+        public string savedAt;
+
+        [Header("持ち物")]
+        public int money;
+        public List<MaterialSave> materials = new List<MaterialSave>();
+        public List<string> frames = new List<string>();
+        public List<PartSave> parts = new List<PartSave>();
+
+        [Header("装備（枠の順。空の枠は、空の文字や空の写真）")]
+        public List<PhotoSave> equippedPhotos = new List<PhotoSave>();
+        public List<string> equippedFrames = new List<string>();
+        public List<string> equippedParts = new List<string>();
+
+        [Header("写真とスキル")]
+        public List<PhotoSave> hand = new List<PhotoSave>();
+        public int selectedPhoto;
+        public List<SkillSave> skills = new List<SkillSave>();
+
+        [Header("場所")]
+        public bool hasPosition;
+        public string scene;
+        public Vector3 position;
+        public float yaw;
+
+        [Header("マップ")]
+        public List<PickupSave> takenPickups = new List<PickupSave>();
+    }
+}

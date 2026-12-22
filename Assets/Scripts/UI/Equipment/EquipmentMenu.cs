@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 namespace FrameBlast.UI
 {
     /// <summary>いつでも開けるメニュー（装備・合成・持ち物）を開け閉めする</summary>
-    public class EquipmentMenu : PauseMenu
+    public class EquipmentMenu : GameMenu
     {
         [Header("入力")]
         [Tooltip("InputSystem_Actions の UI/Equipment（開く・閉じる）")]
