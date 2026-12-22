@@ -55,6 +55,12 @@ namespace FrameBlast.Enemies
         [Tooltip("ひるみ・転倒・凍結などから立ち直ったあと、攻撃できるようになるまでの時間（秒）")]
         [Min(0f)] public float recoverTime = 0.7f;
 
+        [Header("捕まえる")]
+        [Tooltip("体力の割合がこれ以下なら、使い捨てカメラで捕まえられる。1 なら、弱らせなくても捕まえられる")]
+        [Range(0f, 1f)] public float captureRatio = 0.3f;
+        [Tooltip("凍結・感電・転倒で動けない間の、捕まえられる体力の割合")]
+        [Range(0f, 1f)] public float captureHelplessRatio = 0.5f;
+
         [Header("倒れたあと")]
         [Tooltip("倒れてから消え始めるまでの時間（秒）")]
         [Min(0f)] public float corpseTime = 1.8f;

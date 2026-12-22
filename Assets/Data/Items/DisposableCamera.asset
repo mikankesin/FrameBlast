@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0835626bb6fdf43bc0ac4b4b3beac3, type: 3}
+  m_Name: DisposableCamera
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.CaptureCameraData
+  id: disposable_camera
+  displayName: "\u4F7F\u3044\u6368\u3066\u30AB\u30E1\u30E9"
+  description: "1 \u56DE\u3060\u3051\u64AE\u308C\u308B\u3001\u7279\u5225\u306A\u30D5\u30A3\u30EB\u30E0\u306E\u30AB\u30E1\u30E9\u3002\u5F31\u3089\u305B\u305F\u30E2\u30F3\u30B9\u30BF\u30FC\u3092\u64AE\u308B\u3068\u3001\u5199\u771F\u306E\u4E2D\u306B\u6355\u307E\u3048\u3089\u308C\u308B\u3002"
+  icon: {fileID: 21300000, guid: 29e2bc47fc4635a4fb028bc24c3bd11e, type: 3}
+  rarity: 0

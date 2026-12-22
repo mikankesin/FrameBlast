@@ -81,7 +81,7 @@ namespace FrameBlast.Combat
 
         public void ReceiveHit(Hit hit)
         {
-            if (health.IsDead) return;
+            if (health.IsDead || !enabled) return;
 
             if (filter != null) hit = filter.Filter(hit);
             float damage = status != null ? status.Apply(hit) : hit.Damage;

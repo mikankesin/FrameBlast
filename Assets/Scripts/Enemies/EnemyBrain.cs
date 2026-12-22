@@ -22,6 +22,8 @@ namespace FrameBlast.Enemies
     public class EnemyBrain : MonoBehaviour
     {
         const float ShrinkTime = 0.4f;
+        /// <summary>捕まってから、縮み始めるまでの時間（秒）。写真の絵は撮ったフレームの終わりにできるので、それまでは縮めない</summary>
+        const float CaptureHoldTime = 0.35f;
         const float ArriveDistance = 0.6f;
         const float WanderTimeout = 8f;
         /// <summary>プレイヤーがこれより離れたら休む（m）。どの敵の気づく距離・追うのをやめる距離よりも遠くする</summary>
@@ -79,7 +81,7 @@ namespace FrameBlast.Enemies
         public EnemyState State => state;
 
         /// <summary>プレイヤーに気づいて追い始めてから、見失うか倒れるまで</summary>
-        bool IsFighting
+        public bool IsFighting
         {
             get
             {
@@ -90,6 +92,7 @@ namespace FrameBlast.Enemies
                     case EnemyState.Notice:
                     case EnemyState.Return:
                     case EnemyState.Dead:
+                    case EnemyState.Captured:
                         return false;
                     default:
                         return true;
@@ -98,6 +101,15 @@ namespace FrameBlast.Enemies
         }
 
         public EnemyData Data => data;
+
+        /// <summary>動けないか（凍結・感電・転倒）。その間は、捕まえやすくなる</summary>
+        bool IsHelpless => state == EnemyState.Down || state == EnemyState.Immobilized;
+
+        /// <summary>体力の割合がこれ以下なら捕まえられる（0〜1）</summary>
+        public float CaptureRatio => IsHelpless ? Mathf.Max(data.captureRatio, data.captureHelplessRatio) : data.captureRatio;
+
+        /// <summary>今、使い捨てカメラで捕まえられるか</summary>
+        public bool CanBeCaptured => state != EnemyState.Dead && state != EnemyState.Captured && health.Ratio <= CaptureRatio;
 
         void Awake()
         {
@@ -151,9 +163,9 @@ namespace FrameBlast.Enemies
             if (isAsleep) return;
 
             stateTime += Time.deltaTime;
-            if (state == EnemyState.Dead)
+            if (state == EnemyState.Dead || state == EnemyState.Captured)
             {
-                UpdateDead();
+                UpdateVanish();
                 return;
             }
 
@@ -489,13 +501,30 @@ namespace FrameBlast.Enemies
             body.SetFrozen(false);
             body.Play(EnemyAnimator.Die);
 
-            // 倒れたら、狙えない・撮れない・ぶつからないようにする
+            Withdraw();
+        }
+
+        /// <summary>捕まえて、連れていく。倒したことにはならないので、コインも素材も落とさない</summary>
+        public void Capture()
+        {
+            CancelAttack();
+            motor.Stop();
+            // 燃えていても、消えるまでの間に倒れないようにする
+            if (status != null) status.enabled = false;
+            SetState(EnemyState.Captured, CaptureHoldTime);
+            body.SetFrozen(true);
+            Withdraw();
+        }
+
+        /// <summary>狙えない・撮れない・ぶつからないようにする（倒れた・捕まった）</summary>
+        void Withdraw()
+        {
             combat.enabled = false;
             if (subject != null) subject.enabled = false;
             GetComponent<CharacterController>().enabled = false;
         }
 
-        void UpdateDead()
+        void UpdateVanish()
         {
             float t = (stateTime - stateDuration) / ShrinkTime;
             if (t <= 0f) return;

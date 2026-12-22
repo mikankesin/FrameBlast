@@ -5,30 +5,36 @@ using UnityEngine;
 namespace FrameBlast.Skills
 {
     /// <summary>
-    /// 写真の合成の決まり。
-    /// ・1 枚目の被写体で、技の形が決まる
-    /// ・2 枚目の属性が、技の属性になる
-    /// ・2 枚の威力と写りの良さで、技の威力と属性の効き目が決まる
+    /// スキルの決まり。
+    /// ・捕まえたモンスターで、技の形と、はじめの属性が決まる
+    /// ・捕まえたときの写りの良さで、技の威力が決まる
+    /// ・写真を合成すると、技の属性が写真のものに変わる。写真の写りの良さが、属性の効き目になる
     /// </summary>
-    [CreateAssetMenu(fileName = "SkillRecipeBook", menuName = "FrameBlast/合成の決まり")]
+    [CreateAssetMenu(fileName = "SkillRecipeBook", menuName = "FrameBlast/スキルの決まり")]
     public class SkillRecipeBook : ScriptableObject
     {
         [SerializeField] List<SkillData> skills = new List<SkillData>();
 
-        /// <summary>photo を 1 枚目にしたときの技の形。技にならなければ null</summary>
-        public SkillData ShapeOf(Photo photo) => photo == null ? null : skills.Find(s => s.ComesFrom(photo.Subject));
+        /// <summary>monster を捕まえると覚える技。なければ null（捕まえられない）</summary>
+        public SkillData SkillFrom(SubjectData monster) => skills.Find(s => s.ComesFrom(monster));
 
-        /// <summary>合成してできるスキル。できなければ null（写真は減らない。画面の予告にも使う）</summary>
-        public PhotoSkill Combine(Photo first, Photo second)
+        /// <summary>捕まえた写真からできるスキル。できなければ null（画面の予告にも使う）</summary>
+        public PhotoSkill Learn(Photo capture)
         {
-            SkillData shape = ShapeOf(first);
-            if (shape == null || second == null || first == second) return null;
-
-            float power = (PowerOf(first) + PowerOf(second)) * shape.PowerScale;
-            float quality = (first.Quality + second.Quality) * 0.5f;
-            return new PhotoSkill(shape, second.Element, power, quality, first, second);
+            SkillData data = SkillFrom(capture.Subject);
+            if (data == null) return null;
+            float power = capture.Subject.Power * (0.5f + capture.Quality) * data.PowerScale;
+            return new PhotoSkill(data, capture.Element, power, capture.Quality, capture, null);
         }
 
-        static float PowerOf(Photo photo) => photo.Subject.Power * (0.5f + photo.Quality);
+        /// <summary>skill に photo を合成して、属性を変えたスキル。変わらなければ null（写真は減らない。画面の予告にも使う）</summary>
+        public PhotoSkill ChangeElement(PhotoSkill skill, Photo photo)
+        {
+            if (skill == null || photo == null) return null;
+            // 同じ属性でも、もっとよく写った写真なら、効き目を上げられる
+            bool stronger = photo.Element != Combat.Element.None && photo.Quality > skill.Potency;
+            if (photo.Element == skill.Element && !stronger) return null;
+            return new PhotoSkill(skill.Data, photo.Element, skill.Power, photo.Quality, skill.CapturePhoto, photo);
+        }
     }
 }

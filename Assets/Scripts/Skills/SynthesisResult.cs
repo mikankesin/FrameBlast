@@ -1,13 +1,15 @@
 namespace FrameBlast.Skills
 {
-    /// <summary>写真を合成しようとした結果</summary>
+    /// <summary>スキルに写真を合成しようとした結果</summary>
     public enum SynthesisResult
     {
         /// <summary>できた</summary>
         Ok,
-        /// <summary>写真が 2 枚そろっていない</summary>
-        NeedTwoPhotos,
-        /// <summary>1 枚目の写真に、対応する技がない</summary>
-        NoShape,
+        /// <summary>スキルを持っていない</summary>
+        NeedSkill,
+        /// <summary>写真を選んでいない</summary>
+        NeedPhoto,
+        /// <summary>同じ属性で、効き目も上がらない</summary>
+        NoChange,
     }
 }

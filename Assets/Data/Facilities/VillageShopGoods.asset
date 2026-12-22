@@ -17,6 +17,10 @@ MonoBehaviour:
     count: 1
     money: 40
     costs: []
+  - item: {fileID: 11400000, guid: a24dde2355868384e9924c23ed21e2d7, type: 2}
+    count: 1
+    money: 50
+    costs: []
   - item: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
     count: 1
     money: 20

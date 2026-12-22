@@ -15,8 +15,7 @@ MonoBehaviour:
   id: mimic_trap
   displayName: "\u30DF\u30DF\u30C3\u30AF\u306E\u308F\u306A"
   description: "\u5B9D\u7BB1\u3092\u7F6E\u304F\u3002\u6575\u304C\u8FD1\u3065\u304F\u3068\u3001\u307E\u308F\u308A\u306E\u6575\u3054\u3068\u304B\u307F\u3064\u304F"
-  sources:
-  - {fileID: 11400000, guid: 9fe321e560fee76408fa4ca47539c039, type: 2}
-  powerScale: 1.6
+  sources: []
+  powerScale: 3.2
   cooldown: 20
   effect: {fileID: 902075947886896065, guid: 0d57350819208b9418b9d982f5d6a9eb, type: 3}

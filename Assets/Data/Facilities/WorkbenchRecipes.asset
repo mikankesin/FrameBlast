@@ -21,6 +21,14 @@ MonoBehaviour:
       count: 2
     - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
       count: 1
+  - item: {fileID: 11400000, guid: a24dde2355868384e9924c23ed21e2d7, type: 2}
+    count: 1
+    money: 20
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 2
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 1
   - item: {fileID: 11400000, guid: b70086df9463a074ab86612f0d2c9bc4, type: 2}
     count: 1
     money: 200

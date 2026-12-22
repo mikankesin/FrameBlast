@@ -147,7 +147,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Skill1",
+                    "name": "Skill",
                     "type": "Button",
                     "id": "2af7a8fb-26c1-429f-95dd-73ac89338d2d",
                     "expectedControlType": "Button",
@@ -157,7 +157,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Skill2",
+                    "name": "SwitchCamera",
                     "type": "Button",
                     "id": "a762aed8-8986-486b-84d3-4171a1cd8fb2",
                     "expectedControlType": "Button",
@@ -724,7 +724,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Skill1",
+                    "action": "Skill",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -735,7 +735,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Skill1",
+                    "action": "Skill",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -746,7 +746,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Skill2",
+                    "action": "SwitchCamera",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -757,7 +757,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Skill2",
+                    "action": "SwitchCamera",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

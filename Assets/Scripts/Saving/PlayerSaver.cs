@@ -75,15 +75,15 @@ namespace FrameBlast.Saving
             hasSafePosition = true;
         }
 
-        /// <summary>今持っている写真（手札・装備・スキルの材料）</summary>
+        /// <summary>今持っている写真（手札・装備・スキル）</summary>
         public List<Photo> CollectPhotos()
         {
             List<Photo> photos = new List<Photo>(album.Photos);
             for (int i = 0; i < items.Equipment.PhotoSlotCount; i++) photos.Add(items.Equipment.PhotoAt(i));
             if (skills.Current != null)
             {
-                photos.Add(skills.Current.First);
-                photos.Add(skills.Current.Second);
+                photos.Add(skills.Current.CapturePhoto);
+                photos.Add(skills.Current.ElementPhoto);
             }
             photos.RemoveAll(p => p == null);
             return photos;

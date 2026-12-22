@@ -3,35 +3,45 @@ using FrameBlast.Photography;
 
 namespace FrameBlast.Skills
 {
-    /// <summary>写真 2 枚から作ったスキル。何度でも使える（待ち時間は PlayerSkills が数える）</summary>
+    /// <summary>
+    /// 捕まえたモンスターから覚えたスキル。何度でも使える（待ち時間は PlayerSkills が数える）。
+    /// 写真を合成すると、属性が変わる。
+    /// </summary>
     public class PhotoSkill
     {
         public SkillData Data { get; }
         public Element Element { get; }
-        /// <summary>威力（装備の効果を入れる前）</summary>
+        /// <summary>威力（装備の効果を入れる前）。捕まえたときの写りで決まる</summary>
         public float Power { get; }
-        /// <summary>写りの良さ（2 枚の平均、0〜1）。属性の効き目になる</summary>
-        public float Quality { get; }
-        /// <summary>材料の 1 枚目（技の形）。絵を表示に使う</summary>
-        public Photo First { get; }
-        /// <summary>材料の 2 枚目（属性）。絵を表示に使う</summary>
-        public Photo Second { get; }
+        /// <summary>属性の効き目（0〜1）。属性の元になった写真の写りの良さ</summary>
+        public float Potency { get; }
+        /// <summary>捕まえたときの写真</summary>
+        public Photo CapturePhoto { get; }
+        /// <summary>属性を変えるのに使った写真。変えていなければ null</summary>
+        public Photo ElementPhoto { get; }
 
-        public PhotoSkill(SkillData data, Element element, float power, float quality, Photo first, Photo second)
+        public PhotoSkill(SkillData data, Element element, float power, float potency, Photo capturePhoto, Photo elementPhoto)
         {
             Data = data;
             Element = element;
             Power = power;
-            Quality = quality;
-            First = first;
-            Second = second;
+            Potency = potency;
+            CapturePhoto = capturePhoto;
+            ElementPhoto = elementPhoto;
         }
 
-        /// <summary>材料の絵を消す（スキルがなくなるとき）</summary>
-        public void ReleaseImages()
+        /// <summary>絵を消す（スキルがなくなるとき）。next が引き継いだ写真の絵は残す</summary>
+        public void ReleaseImages(PhotoSkill next = null)
         {
-            First.ReleaseImage();
-            Second.ReleaseImage();
+            Release(CapturePhoto, next);
+            Release(ElementPhoto, next);
+        }
+
+        static void Release(Photo photo, PhotoSkill next)
+        {
+            if (photo == null) return;
+            if (next != null && (next.CapturePhoto == photo || next.ElementPhoto == photo)) return;
+            photo.ReleaseImage();
         }
     }
 }

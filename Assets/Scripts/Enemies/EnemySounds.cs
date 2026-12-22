@@ -52,7 +52,7 @@ namespace FrameBlast.Enemies
 
         void Update()
         {
-            if (!motor.isActiveAndEnabled || brain.State == EnemyState.Dead) return;
+            if (!motor.isActiveAndEnabled || brain.State == EnemyState.Dead || brain.State == EnemyState.Captured) return;
             moved += motor.Speed * Time.deltaTime;
             if (moved < sounds.MoveInterval) return;
             moved = 0f;

@@ -31,4 +31,6 @@ MonoBehaviour:
   knockback: 2
   downTime: 3
   recoverTime: 0.7
+  captureRatio: 0.3
+  captureHelplessRatio: 0.5
   corpseTime: 2.2

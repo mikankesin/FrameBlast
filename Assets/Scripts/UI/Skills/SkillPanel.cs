@@ -9,7 +9,8 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 合成画面の中身。手札から写真を 2 枚選ぶと、できるスキルの予告を出し、「合成する」で今のスキルと入れ替える。
+    /// 合成画面の中身。手札から写真を 1 枚選ぶと、属性が変わったスキルの予告を出し、「合成する」で変える。
+    /// スキルは、使い捨てカメラでモンスターを捕まえて覚える（CaptureMenu）。
     /// </summary>
     public class SkillPanel : MonoBehaviour
     {
@@ -17,15 +18,15 @@ namespace FrameBlast.UI
         [SerializeField] PlayerSkills skills;
         [SerializeField] PhotoAlbum album;
 
-        [Header("材料（1 枚目・2 枚目の順）")]
-        [SerializeField] SkillMaterialView[] materials;
+        [Header("材料")]
+        [SerializeField] SkillMaterialView currentSkill;
+        [SerializeField] SkillMaterialView photoMaterial;
 
         [Header("できるスキル")]
         [SerializeField] TMP_Text resultName;
         [SerializeField] TMP_Text resultDescription;
         [SerializeField] TMP_Text resultDetail;
         [SerializeField] Button combineButton;
-        [SerializeField] TMP_Text combineLabel;
 
         [Header("今のスキル")]
         [SerializeField] SkillSlotView slot;
@@ -41,66 +42,55 @@ namespace FrameBlast.UI
         [SerializeField] UiSoundSet sounds;
 
         readonly List<EquipHandPhotoView> handViews = new List<EquipHandPhotoView>();
-        readonly Photo[] picked = new Photo[2];
+        Photo picked;
 
         void Awake()
         {
-            for (int i = 0; i < materials.Length; i++)
-            {
-                int index = i;
-                materials[i].Clicked += () =>
-                {
-                    picked[index] = null;
-                    Finish("", UiSound.Cancel);
-                };
-            }
+            photoMaterial.Clicked += Unpick;
             combineButton.onClick.AddListener(Combine);
         }
 
         void OnEnable()
         {
-            picked[0] = picked[1] = null;
+            picked = null;
             messageLabel.text = "";
             Refresh();
             FocusDefault();
         }
 
+        void Unpick()
+        {
+            if (picked == null) return;
+            picked = null;
+            Finish("", UiSound.Cancel);
+        }
+
         void Pick(Photo photo)
         {
-            int index = System.Array.IndexOf(picked, photo);
-            if (index >= 0)
+            if (photo == picked)
             {
-                picked[index] = null;
-                Finish("", UiSound.Cancel);
+                Unpick();
                 return;
             }
-            if (picked[0] == null)
+            if (!CanUse(photo))
             {
-                if (skills.Recipes.ShapeOf(photo) == null)
-                {
-                    Finish(SkillLabels.Message(SynthesisResult.NoShape), UiSound.Error);
-                    return;
-                }
-                picked[0] = photo;
+                Finish(SkillLabels.Message(skills.Current == null ? SynthesisResult.NeedSkill : SynthesisResult.NoChange), UiSound.Error);
+                return;
             }
-            else
-            {
-                picked[1] = photo;
-            }
+            picked = photo;
             Finish("", UiSound.Confirm);
         }
 
         void Combine()
         {
-            SynthesisResult result = skills.Synthesize(picked[0], picked[1]);
+            SynthesisResult result = skills.Synthesize(picked);
             if (result != SynthesisResult.Ok)
             {
                 Finish(SkillLabels.Message(result), UiSound.Error);
                 return;
             }
-
-            picked[0] = picked[1] = null;
-            Finish(MessageText.Success($"「{SkillLabels.Name(skills.Current)}」ができました"), UiSound.Fuse);
+            picked = null;
+            Finish(MessageText.Success($"「{SkillLabels.Name(skills.Current)}」になりました"), UiSound.Fuse);
         }
 
         void Finish(string message, UiSound sound)
@@ -116,32 +106,36 @@ namespace FrameBlast.UI
             if (lost) FocusDefault();
         }
 
-        /// <summary>手札に写真があれば手札の 1 枚目、なければ材料の枠を選ぶ</summary>
+        /// <summary>手札に写真があれば手札の 1 枚目、なければ写真の枠を選ぶ</summary>
         void FocusDefault()
         {
             if (EventSystem.current == null) return;
             bool hasPhotos = album.Photos.Count > 0;
-            EventSystem.current.SetSelectedGameObject(hasPhotos ? handViews[0].gameObject : materials[0].SelectObject);
+            EventSystem.current.SetSelectedGameObject(hasPhotos ? handViews[0].gameObject : photoMaterial.SelectObject);
         }
+
+        /// <summary>photo を合成すると、今のスキルが変わるか</summary>
+        bool CanUse(Photo photo) => skills.Recipes.ChangeElement(skills.Current, photo) != null;
 
         void Refresh()
         {
-            for (int i = 0; i < materials.Length; i++) materials[i].Bind(picked[i]);
-            slot.Bind(skills.Current, skills.ButtonName);
-            RefreshResult();
+            PhotoSkill current = skills.Current;
+            currentSkill.Bind(current?.CapturePhoto, current != null ? SkillLabels.Name(current) : "");
+            photoMaterial.Bind(picked);
+            slot.Bind(current, skills.ButtonName);
+            RefreshResult(current);
             RefreshHand();
         }
 
-        void RefreshResult()
+        void RefreshResult(PhotoSkill current)
         {
-            PhotoSkill skill = skills.Recipes.Combine(picked[0], picked[1]);
-            SkillData shape = skills.Recipes.ShapeOf(picked[0]);
-            combineButton.interactable = skill != null;
-            combineLabel.text = skills.Current != null ? "合成して入れ替える" : "合成する";
-
-            resultName.text = skill != null ? SkillLabels.Name(skill) : shape != null ? shape.DisplayName : "？";
-            resultDescription.text = shape != null ? shape.Description : "手札から、写真を 2 枚選んでください";
-            resultDetail.text = skill != null ? SkillLabels.Detail(skill) : shape != null ? "2 枚目の写真で、属性が決まります" : "";
+            PhotoSkill next = skills.Recipes.ChangeElement(current, picked);
+            combineButton.interactable = next != null;
+            resultName.text = next != null ? SkillLabels.Name(next) : "？";
+            resultDetail.text = next != null ? SkillLabels.ElementDetail(next) : "";
+            if (current == null) resultDescription.text = "使い捨てカメラでモンスターを捕まえると、スキルを覚えます";
+            else if (next == null) resultDescription.text = "手札から、写真を 1 枚選んでください";
+            else resultDescription.text = $"今は　{SkillLabels.ElementDetail(current)}";
         }
 
         void RefreshHand()
@@ -157,16 +151,10 @@ namespace FrameBlast.UI
             {
                 bool used = i < photos.Count;
                 handViews[i].gameObject.SetActive(used);
-                if (used) handViews[i].Bind(photos[i], CanPick(photos[i]));
+                // 選んだ写真と、合成しても変わらない写真は、薄く出す
+                if (used) handViews[i].Bind(photos[i], photos[i] != picked && CanUse(photos[i]));
             }
             emptyHand.SetActive(photos.Count == 0);
-        }
-
-        /// <summary>今、材料に選べる写真か。選べない写真は薄く出す</summary>
-        bool CanPick(Photo photo)
-        {
-            if (photo == picked[0] || photo == picked[1]) return false;
-            return picked[0] != null || skills.Recipes.ShapeOf(photo) != null;
         }
     }
 }

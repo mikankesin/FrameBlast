@@ -85,6 +85,7 @@ namespace FrameBlast.UI
             {
                 case CameraPartData part: return EffectLines(part, 1, 1);
                 case HealingItemData healing: return $"体力を {healing.HealAmount:0} 回復";
+                case CaptureCameraData _: return "弱らせたモンスターを捕まえて、スキルを覚える\n1 つで 1 回だけ撮れる";
                 case FrameData frame: return $"還元率 {frame.Rate * 100f:0}%";
                 default: return "";
             }
@@ -98,6 +99,7 @@ namespace FrameBlast.UI
                 case CameraPartData part: return SlotName(part.Slot);
                 case FrameData _: return "フレーム";
                 case HealingItemData _: return "回復アイテム";
+                case CaptureCameraData _: return "捕獲の道具";
                 default: return "素材";
             }
         }

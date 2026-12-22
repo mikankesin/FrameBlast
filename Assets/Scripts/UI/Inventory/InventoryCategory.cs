@@ -6,7 +6,7 @@ namespace FrameBlast.UI
         Material,
         CameraPart,
         Frame,
-        /// <summary>道具（回復アイテム）</summary>
+        /// <summary>道具（回復アイテム・使い捨てカメラ）</summary>
         Tool,
     }
 }

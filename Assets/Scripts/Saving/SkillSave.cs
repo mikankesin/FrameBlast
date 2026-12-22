@@ -12,10 +12,13 @@ namespace FrameBlast.Saving
         public string id;
         public string element;
         public float power;
+        /// <summary>属性の効き目</summary>
         public float quality;
         /// <summary>次に使えるまでの残り時間（秒）</summary>
         public float cooldownLeft;
+        /// <summary>捕まえたときの写真</summary>
         public PhotoSave first;
+        /// <summary>属性を変えるのに使った写真。なければ空</summary>
         public PhotoSave second;
 
         public SkillSave() { }
@@ -25,10 +28,10 @@ namespace FrameBlast.Saving
             id = skill.Data.Id;
             element = skill.Element.ToString();
             power = skill.Power;
-            quality = skill.Quality;
+            quality = skill.Potency;
             this.cooldownLeft = cooldownLeft;
-            first = new PhotoSave(skill.First);
-            second = new PhotoSave(skill.Second);
+            first = new PhotoSave(skill.CapturePhoto);
+            second = new PhotoSave(skill.ElementPhoto);
         }
 
         /// <summary>スキルに戻す。空の枠（スキルが 2 つ持てたころのセーブ）や、もうない技なら null</summary>
@@ -38,14 +41,8 @@ namespace FrameBlast.Saving
             SkillData data = catalog.FindSkill(id);
             if (data == null || !Enum.TryParse(element, out Element parsed)) return null;
 
-            Photo firstPhoto = first.ToPhoto(catalog, images);
-            Photo secondPhoto = second.ToPhoto(catalog, images);
-            if (firstPhoto != null && secondPhoto != null)
-                return new PhotoSkill(data, parsed, power, quality, firstPhoto, secondPhoto);
-
-            firstPhoto?.ReleaseImage();
-            secondPhoto?.ReleaseImage();
-            return null;
+            Photo capture = first.ToPhoto(catalog, images);
+            return capture != null ? new PhotoSkill(data, parsed, power, quality, capture, second.ToPhoto(catalog, images)) : null;
         }
     }
 }

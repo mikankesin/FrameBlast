@@ -7,6 +7,8 @@ namespace FrameBlast.Skills
     /// <summary>スキルを 1 回使うときの中身。PlayerSkills が作り、SkillEffect に渡す</summary>
     public class SkillCast
     {
+        static readonly RaycastHit[] groundHits = new RaycastHit[16];
+
         /// <summary>威力（装備の効果を入れたもの）</summary>
         public float Damage { get; }
         public Element Element { get; }
@@ -34,5 +36,21 @@ namespace FrameBlast.Skills
 
         /// <summary>direction の向きに当てる攻撃。scale は威力にかける割合</summary>
         public Hit CreateHit(Vector3 direction, float scale = 1f) => new Hit(Damage * scale, Element, Potency, direction, Caster.gameObject);
+
+        /// <summary>技をさえぎる物か（地面や壁。敵・プレイヤー・弾は通す）</summary>
+        public bool IsObstacle(Collider other)
+        {
+            return !other.transform.IsChildOf(Caster) && other.GetComponentInParent<IHittable>() == null;
+        }
+
+        /// <summary>point の真下（少し上から探す）の地面の高さ。なければ false</summary>
+        public bool TryFindGround(Vector3 point, out float height)
+        {
+            height = float.NegativeInfinity;
+            int count = Physics.RaycastNonAlloc(point + Vector3.up * 2f, Vector3.down, groundHits, 6f, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                if (IsObstacle(groundHits[i].collider)) height = Mathf.Max(height, groundHits[i].point.y);
+            return !float.IsNegativeInfinity(height);
+        }
     }
 }

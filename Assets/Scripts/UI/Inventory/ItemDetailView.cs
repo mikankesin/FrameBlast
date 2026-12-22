@@ -81,6 +81,10 @@ namespace FrameBlast.UI
                     effectsLabel.text = $"{EquipmentLabels.EffectLines(healing)}\n今の体力 {Mathf.CeilToInt(health.Current)} / {health.Max:0}";
                     useButton.interactable = !health.IsFull;
                     break;
+                case CaptureCameraData captureCamera:
+                    countLabel.text = $"{EquipmentLabels.KindName(captureCamera)}　{inventory.CountOf(captureCamera)} 個";
+                    effectsLabel.text = EquipmentLabels.EffectLines(captureCamera);
+                    break;
                 case FrameData frame:
                     int owned = equipment.CountOf(frame);
                     countLabel.text = $"フレーム　{owned} 個（使っていない分 {equipment.FreeCount(frame)} 個）";

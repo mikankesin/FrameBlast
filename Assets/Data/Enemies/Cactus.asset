@@ -18,15 +18,19 @@ MonoBehaviour:
   noticeTime: 0.7
   loseRange: 20
   leashRange: 22
+  alertRadius: 0
   wanderRadius: 6
   wanderWait: {x: 1.5, y: 4}
   walkSpeed: 1.1
   chaseSpeed: 2.8
   turnSpeed: 300
   keepDistance: 2.1
+  retreatTime: 0
   flinchTime: 0.5
   flinchCooldown: 1.5
   knockback: 3
   downTime: 3
   recoverTime: 0.7
+  captureRatio: 0.3
+  captureHelplessRatio: 0.5
   corpseTime: 1.8

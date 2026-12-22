@@ -167,6 +167,7 @@ namespace FrameBlast.UI
                     break;
                 case InventoryCategory.Tool:
                     CollectStackables<HealingItemData>();
+                    CollectStackables<CaptureCameraData>();
                     break;
             }
         }
@@ -183,7 +184,7 @@ namespace FrameBlast.UI
             {
                 case InventoryCategory.Material: return "素材がありません。地面で光っているものを拾うか、写真に収めると手に入ります";
                 case InventoryCategory.CameraPart: return "カメラの部品がありません";
-                case InventoryCategory.Tool: return "道具がありません。回復薬は、村のお店で買うか、作業台で作れます";
+                case InventoryCategory.Tool: return "道具がありません。回復薬や使い捨てカメラは、村のお店で買うか、作業台で作れます";
                 default: return "フレームがありません";
             }
         }

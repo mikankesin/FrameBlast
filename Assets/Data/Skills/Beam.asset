@@ -17,7 +17,6 @@ MonoBehaviour:
   description: "\u307E\u3063\u3059\u3050\u9060\u304F\u307E\u3067\u5C4A\u304D\u3001\u6575\u3092\u8CAB\u3044\u3066\u7D9A\u3051\u3066\u5F53\u305F\u308B"
   sources:
   - {fileID: 11400000, guid: 48dee084feed2c44496140a5317404aa, type: 2}
-  - {fileID: 11400000, guid: e8ba141eb467f3f4c93870579ef37377, type: 2}
-  powerScale: 1.4
+  powerScale: 2.8
   cooldown: 18
   effect: {fileID: 6305113509609184694, guid: 13ab3eb37964d7348a728da33602c83d, type: 3}

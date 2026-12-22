@@ -12,6 +12,7 @@ namespace FrameBlast.Photography
     /// ・写っている被写体のうち、いちばん狙えているもの（SubjectFraming.AimOffset）を主役にする
     /// ・モンスターなら、部位と撮った角度も記録する
     /// ・写真は PhotoAlbum に入れる。何も写っていなければ写真にならない
+    /// ・使い捨てカメラに持ち替えている間（IShotReceiver）は、シャッターをそちらに任せる
     /// </summary>
     [RequireComponent(typeof(PlayerAim))]
     public class PhotoCamera : MonoBehaviour
@@ -40,6 +41,7 @@ namespace FrameBlast.Photography
         readonly List<SubjectFraming> visible = new List<SubjectFraming>();
         PlayerAim aim;
         PlayerStats stats;
+        IShotReceiver receiver;
         float lastShotTime = float.NegativeInfinity;
         float aimStartTime;
         bool wasAiming;
@@ -71,6 +73,7 @@ namespace FrameBlast.Photography
         {
             aim = GetComponent<PlayerAim>();
             stats = GetComponent<PlayerStats>();
+            receiver = GetComponent<IShotReceiver>();
         }
 
         void OnEnable()
@@ -86,21 +89,21 @@ namespace FrameBlast.Photography
             if (shutterAction == null || !shutterAction.action.WasPressedThisFrame()) return;
             if (!CanShoot()) return;
 
+            bool handedOver = receiver != null && receiver.IsActive;
+            if (handedOver && !receiver.TryShoot()) return;
+
             lastShotTime = Time.time;
             ShutterReleased?.Invoke();
+            if (handedOver) return;
 
-            Photo photo = Capture();
-            if (photo == null)
+            if (!TryFindMain(null, out SubjectFraming main))
             {
                 if (logShots) Debug.Log("[Photo] 何も写っていません");
                 return;
             }
 
-            if (album != null)
-            {
-                if (imageRecorder != null) photo.AttachImage(imageRecorder.Record(ViewCamera));
-                album.Add(photo);
-            }
+            Photo photo = Take(main);
+            if (album != null) album.Add(photo);
             PhotoTaken?.Invoke(photo);
             if (logShots) Debug.Log(Describe(photo));
         }
@@ -115,25 +118,33 @@ namespace FrameBlast.Photography
         /// <summary>装備による倍率</summary>
         float StatMultiplier(PlayerStat stat) => stats != null ? stats.Current.Multiplier(stat) : 1f;
 
-        /// <summary>今の画面を写真にする。何も写っていなければ null</summary>
-        public Photo Capture()
+        /// <summary>今の画面の主役を探す。filter があれば、それに合うものだけから選ぶ。何も写っていなければ false</summary>
+        public bool TryFindMain(Predicate<PhotoSubject> filter, out SubjectFraming main)
         {
+            main = default;
             Camera cam = ViewCamera;
-            if (cam == null) return null;
+            if (cam == null) return false;
 
             visible.Clear();
             foreach (PhotoSubject subject in PhotoSubject.Active)
             {
+                if (filter != null && !filter(subject)) continue;
                 if (PhotoAnalyzer.TryMeasure(cam, subject, framing, out SubjectFraming measured)) visible.Add(measured);
             }
-            if (visible.Count == 0) return null;
+            if (visible.Count == 0) return false;
 
-            SubjectFraming main = visible[0];
+            main = visible[0];
             for (int i = 1; i < visible.Count; i++)
             {
                 if (visible[i].AimOffset < main.AimOffset) main = visible[i];
             }
+            return true;
+        }
 
+        /// <summary>main を主役にして、今の画面を写真にする</summary>
+        public Photo Take(SubjectFraming main)
+        {
+            Camera cam = ViewCamera;
             PhotoSubject target = main.Subject;
             Vector3 cameraPosition = cam.transform.position;
             BodyPart part = BodyPart.None;
@@ -149,7 +160,9 @@ namespace FrameBlast.Photography
             }
 
             float quality = Mathf.Clamp01(main.Quality * StatMultiplier(PlayerStat.PhotoQuality));
-            return new Photo(target.Data, quality, part, direction, elevation, Time.time);
+            Photo photo = new Photo(target.Data, quality, part, direction, elevation, Time.time);
+            if (imageRecorder != null) photo.AttachImage(imageRecorder.Record(cam));
+            return photo;
         }
 
         static string Describe(Photo photo)
