@@ -12,5 +12,7 @@ namespace FrameBlast.Equipment
         TooManyPhotos,
         /// <summary>これ以上強化できない、または強化するものがない</summary>
         CannotLevelUp,
+        /// <summary>強化に必要な素材が足りない</summary>
+        NotEnoughMaterials,
     }
 }

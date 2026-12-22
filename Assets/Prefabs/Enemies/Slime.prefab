@@ -82,6 +82,7 @@ GameObject:
   - component: {fileID: 6099511043630642440}
   - component: {fileID: 3021704586605542916}
   - component: {fileID: 3355892451502810056}
+  - component: {fileID: 6926499614291532343}
   m_Layer: 6
   m_Name: Slime
   m_TagString: Untagged
@@ -285,6 +286,10 @@ MonoBehaviour:
   muzzle: {fileID: 1040491796346173306}
   fireTime: 0.4
   element: 2
+  shotCount: 1
+  shotInterval: 0.3
+  fanCount: 1
+  fanStep: 12
 --- !u!114 &3355892451502810056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,6 +303,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: f27e1999aaf8ec747b1617921e2ce6c9, type: 2}
+--- !u!114 &6926499614291532343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+    chance: 0.7
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &5943919578870617921
 GameObject:
   m_ObjectHideFlags: 0

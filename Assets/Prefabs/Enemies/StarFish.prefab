@@ -266,6 +266,7 @@ GameObject:
   - component: {fileID: 8701094548215847452}
   - component: {fileID: 1229366825369487292}
   - component: {fileID: 5119506587990829145}
+  - component: {fileID: 3743105240065480958}
   m_Layer: 6
   m_Name: StarFish
   m_TagString: Untagged
@@ -487,6 +488,27 @@ MonoBehaviour:
   shotInterval: 0.3
   fanCount: 1
   fanStep: 12
+--- !u!114 &3743105240065480958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5918594253367541433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+    chance: 0.8
+    count: {x: 1, y: 2}
+  - item: {fileID: 11400000, guid: 57cea3af303fdd94da5d0c339b4a52de, type: 2}
+    chance: 0.12
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &6382491644304061707
 GameObject:
   m_ObjectHideFlags: 0

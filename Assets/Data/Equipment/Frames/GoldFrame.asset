@@ -14,5 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.FrameData
   id: frame_gold
   displayName: "\u91D1\u306E\u30D5\u30EC\u30FC\u30E0"
+  description: "\u91D1\u3067\u98FE\u3089\u308C\u305F\u30D5\u30EC\u30FC\u30E0\u3002\u30E2\u30F3\u30B9\u30BF\u30FC\u306E\u529B\u3092\u3001\u4F59\u3055\u305A\u81EA\u5206\u306E\u3082\u306E\u306B\u3067\u304D\u308B\u3002\u300C\u88C5\u5099\u300D\u306E\u30DA\u30FC\u30B8\u3067\u5199\u771F\u306B\u4ED8\u3051\u308B\u3002"
+  icon: {fileID: 21300000, guid: 92e6efa8b0a212e4bb62d60084290e29, type: 3}
+  rarity: 4
   rate: 1
   color: {r: 0.83, g: 0.62, b: 0.22, a: 1}

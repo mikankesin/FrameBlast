@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 6099511043630642440}
   - component: {fileID: 3021704586605542916}
   - component: {fileID: 3355892451502810056}
+  - component: {fileID: 8096865418317083377}
   m_Layer: 6
   m_Name: BlueSlime
   m_TagString: Untagged
@@ -256,6 +257,8 @@ MonoBehaviour:
   element: 1
   shotCount: 1
   shotInterval: 0.3
+  fanCount: 1
+  fanStep: 12
 --- !u!114 &3355892451502810056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,6 +272,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: 44a61e1e3d3a4bc418adb95845ea6940, type: 2}
+--- !u!114 &8096865418317083377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+    chance: 0.7
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &3617827430259394162
 GameObject:
   m_ObjectHideFlags: 0

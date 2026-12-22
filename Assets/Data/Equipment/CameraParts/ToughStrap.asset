@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.CameraPartData
   id: strap_tough
   displayName: "\u4E08\u592B\u306A\u9769\u306E\u30B9\u30C8\u30E9\u30C3\u30D7"
+  description: "\u539A\u3044\u9769\u3092\u91CD\u306D\u305F\u30B9\u30C8\u30E9\u30C3\u30D7\u3002\u653B\u6483\u3092\u53D7\u3051\u305F\u3068\u304D\u306B\u3001\u6301\u3061\u3053\u305F\u3048\u3084\u3059\u304F\u306A\u308B\u3002"
+  icon: {fileID: 21300000, guid: ac68629db4b37ab4c937417f074efc1e, type: 3}
+  rarity: 2
   slot: 2
   maxLevel: 3
   effects:
@@ -25,3 +28,12 @@ MonoBehaviour:
   - stat: 1
     values:
     - -0.05
+  upgrades:
+  - costs:
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 4
+  - costs:
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+      count: 2

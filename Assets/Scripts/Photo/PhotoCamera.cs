@@ -51,7 +51,8 @@ namespace FrameBlast.Photography
 
         public FramingSettings Framing => framing;
 
-        Camera ViewCamera => viewCamera != null ? viewCamera : Camera.main;
+        /// <summary>写す画面のカメラ</summary>
+        public Camera ViewCamera => viewCamera != null ? viewCamera : Camera.main;
 
         void Awake()
         {

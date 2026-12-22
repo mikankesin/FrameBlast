@@ -188,6 +188,7 @@ GameObject:
   - component: {fileID: 3600704300061378373}
   - component: {fileID: 4157980737143487383}
   - component: {fileID: 2844867565587652415}
+  - component: {fileID: 2004983181913567163}
   m_Layer: 6
   m_Name: Bee
   m_TagString: Untagged
@@ -382,6 +383,24 @@ MonoBehaviour:
   dashSpeed: 10
   hitOffset: {x: 0, y: 0.8, z: 0.6}
   hitRadius: 0.7
+--- !u!114 &2004983181913567163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051796590853134781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+    chance: 0.3
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &6541847995315888797
 GameObject:
   m_ObjectHideFlags: 0

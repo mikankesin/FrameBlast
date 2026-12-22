@@ -236,6 +236,7 @@ GameObject:
   - component: {fileID: 921778929495930889}
   - component: {fileID: 2018732467948733162}
   - component: {fileID: 4231454327188736292}
+  - component: {fileID: 7559335861523051668}
   m_Layer: 6
   m_Name: Cactus
   m_TagString: Untagged
@@ -472,6 +473,27 @@ MonoBehaviour:
   shotInterval: 0.3
   fanCount: 3
   fanStep: 13
+--- !u!114 &7559335861523051668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5977486044871929841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+    chance: 0.8
+    count: {x: 1, y: 2}
+  - item: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+    chance: 0.12
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &6250658639862546590
 GameObject:
   m_ObjectHideFlags: 0

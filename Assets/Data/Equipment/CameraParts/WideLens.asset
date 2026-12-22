@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.CameraPartData
   id: lens_wide
   displayName: "\u5E83\u89D2\u30EC\u30F3\u30BA"
+  description: "\u5E83\u3044\u7BC4\u56F2\u3092\u5199\u3059\u3001\u5927\u304D\u306A\u30EC\u30F3\u30BA\u3002\u3059\u3070\u3084\u304F\u7D9A\u3051\u3066\u64AE\u308C\u308B\u3002"
+  icon: {fileID: 21300000, guid: 02ac35e12759a6641b1bef4678bd16b2, type: 3}
+  rarity: 2
   slot: 0
   maxLevel: 3
   effects:
@@ -30,3 +33,12 @@ MonoBehaviour:
     - 0.2
     - 0.3
     - 0.4
+  upgrades:
+  - costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 4
+  - costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 57cea3af303fdd94da5d0c339b4a52de, type: 2}
+      count: 2

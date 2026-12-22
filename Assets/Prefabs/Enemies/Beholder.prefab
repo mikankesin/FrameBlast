@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 3021704586605542916}
   - component: {fileID: 3355892451502810056}
   - component: {fileID: 1289171434386058064}
+  - component: {fileID: 1818790477834309933}
   m_Layer: 6
   m_Name: Beholder
   m_TagString: Untagged
@@ -303,6 +304,8 @@ MonoBehaviour:
   element: 3
   shotCount: 1
   shotInterval: 0.3
+  fanCount: 1
+  fanStep: 12
 --- !u!114 &3355892451502810056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,6 +343,29 @@ MonoBehaviour:
   element: 3
   shotCount: 3
   shotInterval: 0.35
+  fanCount: 1
+  fanStep: 12
+--- !u!114 &1818790477834309933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+    chance: 1
+    count: {x: 1, y: 2}
+  - item: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+    chance: 0.2
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &1776399818883839511
 GameObject:
   m_ObjectHideFlags: 0

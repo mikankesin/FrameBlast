@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.CameraPartData
   id: film_large
   displayName: "\u5927\u5BB9\u91CF\u30D5\u30A3\u30EB\u30E0"
+  description: "\u305F\u304F\u3055\u3093\u64AE\u308C\u308B\u3001\u9577\u3044\u30D5\u30A3\u30EB\u30E0\u3002\u624B\u672D\u306B\u6301\u3066\u308B\u5199\u771F\u304C\u5897\u3048\u308B\u3002"
+  icon: {fileID: 21300000, guid: a7786487811d06848b8a4192bec899ef, type: 3}
+  rarity: 2
   slot: 1
   maxLevel: 3
   effects:
@@ -25,3 +28,12 @@ MonoBehaviour:
   - stat: 0
     values:
     - -0.15
+  upgrades:
+  - costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 4
+  - costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2

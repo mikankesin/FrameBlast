@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 3355892451502810056}
   - component: {fileID: 4825423796712421924}
   - component: {fileID: 2775469708554909231}
+  - component: {fileID: 5932125003904644670}
   m_Layer: 6
   m_Name: TurtleShell
   m_TagString: Untagged
@@ -252,6 +253,27 @@ MonoBehaviour:
   duration: 2.5
   cooldown: {x: 5, y: 8}
   damageScale: 0.2
+--- !u!114 &5932125003904644670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+    chance: 1
+    count: {x: 1, y: 2}
+  - item: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+    chance: 0.2
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &5829426406025017963
 GameObject:
   m_ObjectHideFlags: 0

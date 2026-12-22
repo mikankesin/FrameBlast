@@ -42,7 +42,7 @@
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "Hold",
+                    "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
                 },
@@ -868,6 +868,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Inventory",
+                    "type": "Button",
+                    "id": "ad1673a6-07fd-4310-b107-be73f397798a",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "PreviousPage",
                     "type": "Button",
                     "id": "581028ee-5e78-4c4f-85fa-1df91e7dedb1",
@@ -1315,6 +1325,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Equipment",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2ea56614-9222-44fd-9883-a28b63d74c6a",
+                    "path": "<Keyboard>/b",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Inventory",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

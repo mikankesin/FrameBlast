@@ -174,6 +174,7 @@ GameObject:
   - component: {fileID: 8408622222700670597}
   - component: {fileID: 6092501189815245949}
   - component: {fileID: 230041190217805979}
+  - component: {fileID: 7059692232574283244}
   m_Layer: 6
   m_Name: Mushroom
   m_TagString: Untagged
@@ -390,6 +391,27 @@ MonoBehaviour:
   offset: {x: 0, y: 0.7, z: 0}
   releaseTime: 0.7
   element: 2
+--- !u!114 &7059692232574283244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000117765428974292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aeafae362fb54458da95be3f308ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemDropper
+  pickupPrefab: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+  drops:
+  - item: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+    chance: 0.8
+    count: {x: 1, y: 2}
+  - item: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+    chance: 0.1
+    count: {x: 1, y: 1}
+  scatter: 1.4
 --- !u!1 &7958210235796206827
 GameObject:
   m_ObjectHideFlags: 0

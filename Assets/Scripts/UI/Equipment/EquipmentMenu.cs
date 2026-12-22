@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 装備画面を開け閉めする。
+    /// メニュー（装備・合成・持ち物）を開け閉めする。
     /// 開いている間は、時間を止め、プレイヤーの操作を切り、カーソルを出す。
     /// </summary>
     public class EquipmentMenu : MonoBehaviour
@@ -13,6 +13,8 @@ namespace FrameBlast.UI
         [Header("入力")]
         [Tooltip("InputSystem_Actions の UI/Equipment（開く・閉じる）")]
         [SerializeField] InputActionReference toggleAction;
+        [Tooltip("InputSystem_Actions の UI/Inventory（持ち物のページを開く・閉じる）")]
+        [SerializeField] InputActionReference inventoryAction;
         [Tooltip("InputSystem_Actions の UI/Cancel（閉じる）")]
         [SerializeField] InputActionReference cancelAction;
         [Tooltip("Player の操作のどれか 1 つ。開いている間、この操作が入っている Player マップを止める")]
@@ -20,6 +22,9 @@ namespace FrameBlast.UI
 
         [Header("参照")]
         [SerializeField] GameObject panel;
+        [SerializeField] MenuPages pages;
+        [Tooltip("持ち物のページ")]
+        [SerializeField] GameObject inventoryPage;
         [Tooltip("ふだんの画面表示（手札・照準など）。開いている間は隠す")]
         [SerializeField] Canvas hud;
 
@@ -38,6 +43,7 @@ namespace FrameBlast.UI
         void OnEnable()
         {
             toggleAction.action.Enable();
+            inventoryAction.action.Enable();
             cancelAction.action.Enable();
         }
 
@@ -51,11 +57,26 @@ namespace FrameBlast.UI
         {
             if (!IsOpen)
             {
-                if (toggleAction.action.WasPressedThisFrame()) Open();
+                if (toggleAction.action.WasPressedThisFrame())
+                {
+                    Open();
+                }
+                else if (inventoryAction.action.WasPressedThisFrame())
+                {
+                    pages.Open(inventoryPage);
+                    Open();
+                }
                 return;
             }
 
-            if (toggleAction.action.WasPressedThisFrame() || cancelAction.action.WasPressedThisFrame())
+            bool inventoryPressed = inventoryAction.action.WasPressedThisFrame();
+            if (inventoryPressed && !pages.IsShowing(inventoryPage))
+            {
+                pages.Open(inventoryPage);
+                return;
+            }
+
+            if (inventoryPressed || toggleAction.action.WasPressedThisFrame() || cancelAction.action.WasPressedThisFrame())
             {
                 Close();
                 return;
