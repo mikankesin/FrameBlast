@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa4e7456c50be24386dad2c614975e6, type: 3}
+  m_Name: SlimeSounds
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySoundData
+  notice: {fileID: 11400000, guid: efabcb615c74cb740a5b78d6be701fdb, type: 2}
+  flinch: {fileID: 11400000, guid: b3a9c781443cfc24087feecaf4374612, type: 2}
+  death: {fileID: 11400000, guid: ca3ff5fea83d4ca4e83b3338af751c06, type: 2}
+  move: {fileID: 11400000, guid: 04abe7a03c4cd7a41866ff50499f4d85, type: 2}
+  moveInterval: 1.4
+  guard: {fileID: 0}
+  guardHit: {fileID: 0}

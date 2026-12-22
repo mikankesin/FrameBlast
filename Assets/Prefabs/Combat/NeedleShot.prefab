@@ -176,6 +176,8 @@ MonoBehaviour:
   tintRenderers:
   - {fileID: 1832748634757349610}
   - {fileID: 7369337108328271806}
+  launchSound: {fileID: 11400000, guid: fd479871b327ca54b94c8c89bf48399e, type: 2}
+  wallSound: {fileID: 11400000, guid: 8a30ffb5a3922514a8208458fac97c85, type: 2}
 --- !u!1 &6085221830160172812
 GameObject:
   m_ObjectHideFlags: 0

@@ -97,6 +97,7 @@ namespace FrameBlast.UI
             {
                 waiting = go;
                 ShowNote(FailedNote, true);
+                sounds.Play(UiSound.Error);
                 return;
             }
             leaving = true;

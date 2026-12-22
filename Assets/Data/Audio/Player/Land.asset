@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a137cf653fb8e7d4d8ba7bc709119eab, type: 3}
+  m_Name: Land
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
+  clips:
+  - {fileID: 8300000, guid: 64e6d520d0857fa4291ca5d4a01e3173, type: 3}
+  - {fileID: 8300000, guid: 82a144a5d7d78aa4d92d12eecbc4eb0b, type: 3}
+  - {fileID: 8300000, guid: 3e087ff4c5b80fd4cb119145b7a11667, type: 3}
+  - {fileID: 8300000, guid: 53a128d56ccd7284b89c80619bd2cf13, type: 3}
+  - {fileID: 8300000, guid: 620f6b2437c81d045ba93720d3a20302, type: 3}
+  bus: 0
+  volume: 0.25
+  pitch: {x: 0.85, y: 0.95}
+  minInterval: 0.1
+  nearDistance: 4
+  farDistance: 35

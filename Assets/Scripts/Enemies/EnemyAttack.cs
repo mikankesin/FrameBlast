@@ -1,3 +1,4 @@
+using FrameBlast.Audio;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -20,12 +21,19 @@ namespace FrameBlast.Enemies
         [Tooltip("使える距離の範囲（m）")]
         [SerializeField] Vector2 range = new Vector2(0f, 2.5f);
 
+        [Header("音")]
+        [Tooltip("攻撃の音（体当たり・かみつくなど）。弾の音は、弾のプレハブの方で決める")]
+        [SerializeField] SoundData sound;
+        [Tooltip("音を鳴らす時間（始まってからの秒）")]
+        [SerializeField, Min(0f)] float soundTime = 0.3f;
+
         [Header("威力")]
         [SerializeField, Min(0f)] protected float damage = 10f;
 
         static readonly Collider[] overlaps = new Collider[32];
 
         float readyTime;
+        bool hasSounded;
 
         public string AnimationState => animationState;
         public float Duration => duration;
@@ -40,6 +48,7 @@ namespace FrameBlast.Enemies
         public void Begin()
         {
             Elapsed = 0f;
+            hasSounded = false;
             OnBegin();
         }
 
@@ -47,6 +56,11 @@ namespace FrameBlast.Enemies
         public bool Tick(PlayerHitReceiver target)
         {
             Elapsed += Time.deltaTime;
+            if (!hasSounded && Elapsed >= soundTime)
+            {
+                hasSounded = true;
+                SoundPlayer.PlayAt(sound, transform.position);
+            }
             OnTick(target);
             if (Elapsed < duration) return false;
             StartCooldown();

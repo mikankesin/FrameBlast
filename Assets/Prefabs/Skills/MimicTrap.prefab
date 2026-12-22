@@ -4977,6 +4977,7 @@ MonoBehaviour:
   - {fileID: 3184006388687653057}
   - {fileID: 8787688855555748822}
   brightness: 2
+  castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   maxRange: 12
   armTime: 0.4
   lifetime: 15
@@ -4988,6 +4989,7 @@ MonoBehaviour:
   biteState: Bite
   flash: {fileID: 8059305100492439616}
   sparks: {fileID: 9222307769597635253}
+  biteSound: {fileID: 11400000, guid: 566562aade873e0419e7b85df857a7af, type: 2}
 --- !u!1 &4943164947412907316
 GameObject:
   m_ObjectHideFlags: 0

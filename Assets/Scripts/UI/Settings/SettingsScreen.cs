@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FrameBlast.Audio;
 using FrameBlast.Settings;
 using TMPro;
 using UnityEngine;
@@ -19,6 +20,7 @@ namespace FrameBlast.UI
         const int LookSpeedCount = 29;
 
         static readonly string[] speedNames = Enumerable.Range(0, LookSpeedCount).Select(i => SpeedAt(i).ToString("0.0")).ToArray();
+        static readonly string[] volumeNames = Enumerable.Range(0, SettingsData.MaxVolume + 1).Select(i => i.ToString()).ToArray();
         static readonly string[] onOff = { "オフ", "オン" };
         static readonly string[] qualityNames = { "高い", "ふつう", "軽い" };
         static readonly string[] windowNames = { "フルスクリーン", "ウィンドウ" };
@@ -37,7 +39,17 @@ namespace FrameBlast.UI
         [Tooltip("画面の設定を選んでから、反映するまでの時間（秒）。その間の変更は 1 回にまとめる")]
         [SerializeField, Min(0f)] float displayDelay = 0.5f;
 
+        [Header("音")]
+        [SerializeField] SettingRowView masterVolumeRow;
+        [SerializeField] SettingRowView musicVolumeRow;
+        [SerializeField] SettingRowView effectsVolumeRow;
+        [SerializeField] SettingRowView ambienceVolumeRow;
+        [SerializeField] SettingRowView voiceVolumeRow;
+        [Tooltip("声の音量を変えたときに、試しに鳴らす声")]
+        [SerializeField] SoundData voiceSample;
+
         [Header("共通")]
+        [SerializeField] UiSoundSet sounds;
         [SerializeField] TMP_Text descriptionLabel;
         [SerializeField] Button resetButton;
         [SerializeField] Button closeButton;
@@ -62,6 +74,16 @@ namespace FrameBlast.UI
             resolutionRow.Changed += i => ChangeDisplay(s => { s.width = sizes[i].x; s.height = sizes[i].y; });
             frameRateRow.Changed += i => ChangeDisplay(s => s.frameRate = frameRates[i]);
 
+            masterVolumeRow.Changed += i => Change(s => s.masterVolume = i);
+            musicVolumeRow.Changed += i => Change(s => s.musicVolume = i);
+            effectsVolumeRow.Changed += i => Change(s => s.effectsVolume = i);
+            ambienceVolumeRow.Changed += i => Change(s => s.ambienceVolume = i);
+            voiceVolumeRow.Changed += i =>
+            {
+                Change(s => s.voiceVolume = i);
+                SoundPlayer.Play(voiceSample);
+            };
+
             foreach (SettingRowView row in GetComponentsInChildren<SettingRowView>(true)) row.Focused += r => descriptionLabel.text = r.Description;
             resetButton.onClick.AddListener(ResetAll);
             closeButton.onClick.AddListener(Close);
@@ -83,6 +105,7 @@ namespace FrameBlast.UI
 
         public void Close()
         {
+            sounds.Play(UiSound.Cancel);
             ApplyDisplay();
             GameSettings.Save();
             gameObject.SetActive(false);
@@ -100,6 +123,11 @@ namespace FrameBlast.UI
             windowRow.Show(windowNames, settings.fullscreen ? 0 : 1);
             frameRateRow.Show(frameRates.Select(FrameRateName).ToArray(), Array.IndexOf(frameRates, settings.frameRate));
             ShowResolutions();
+            masterVolumeRow.Show(volumeNames, settings.masterVolume);
+            musicVolumeRow.Show(volumeNames, settings.musicVolume);
+            effectsVolumeRow.Show(volumeNames, settings.effectsVolume);
+            ambienceVolumeRow.Show(volumeNames, settings.ambienceVolume);
+            voiceVolumeRow.Show(volumeNames, settings.voiceVolume);
         }
 
         /// <summary>選べる解像度は、フルスクリーンかウィンドウかで変わる</summary>

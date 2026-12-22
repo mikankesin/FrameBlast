@@ -9847,6 +9847,7 @@ MonoBehaviour:
   - {fileID: 2284975570109936711}
   - {fileID: 5760554014989160060}
   brightness: 1.6
+  releaseSound: {fileID: 11400000, guid: 4ba426c81332f834eb92a223c196d656, type: 2}
 --- !u!114 &1217990275928860289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9861,5 +9862,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillCloud
   tintRenderers: []
   brightness: 2
+  castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   maxRange: 15
   height: 0.8

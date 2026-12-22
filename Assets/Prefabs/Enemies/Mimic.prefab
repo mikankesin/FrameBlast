@@ -23,6 +23,8 @@ GameObject:
   - component: {fileID: 59912070665550536}
   - component: {fileID: 8747163596742521558}
   - component: {fileID: 1968450034293353638}
+  - component: {fileID: 5408975993707171964}
+  - component: {fileID: 1537790451246165501}
   m_Layer: 6
   m_Name: Mimic
   m_TagString: Untagged
@@ -228,6 +230,8 @@ MonoBehaviour:
   trackTime: 0.3
   cooldown: {x: 1.5, y: 2.4}
   range: {x: 0, y: 2.6}
+  sound: {fileID: 11400000, guid: 566562aade873e0419e7b85df857a7af, type: 2}
+  soundTime: 0.3
   damage: 14
   hitWindow: {x: 0.38, y: 0.62}
   hitOffset: {x: 0, y: 0.7, z: 1.3}
@@ -249,6 +253,8 @@ MonoBehaviour:
   trackTime: 0.24
   cooldown: {x: 2.5, y: 3.8}
   range: {x: 1.8, y: 4.4}
+  sound: {fileID: 11400000, guid: 566562aade873e0419e7b85df857a7af, type: 2}
+  soundTime: 0.28000003
   damage: 18
   hitWindow: {x: 0.36, y: 0.62}
   hitOffset: {x: 0, y: 0.7, z: 2.6}
@@ -300,6 +306,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.MoneyDropper
   burstPrefab: {fileID: 859614079123651039, guid: 0dd55215e71b4e748bb41c222f4ade7a, type: 3}
   amount: {x: 80, y: 120}
+--- !u!114 &5408975993707171964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688182316336113004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 151a4e9eb63b607418c1c19e393f2d2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.HitSounds
+  sounds: {fileID: 11400000, guid: ba0744128b302bb42b4a0d69f86ce4e3, type: 2}
+--- !u!114 &1537790451246165501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688182316336113004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f2458566f2f7a4e8f31b8782ca70f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySounds
+  sounds: {fileID: 11400000, guid: 2adedc87a30fb5049840b303897b7579, type: 2}
 --- !u!1 &2278985805011207860
 GameObject:
   m_ObjectHideFlags: 0

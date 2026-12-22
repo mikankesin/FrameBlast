@@ -13,6 +13,7 @@ namespace FrameBlast.UI
         public override string Title => "強化";
         public override string Note => "カメラの部品の Lv を上げる。付けていない部品も強化できる";
         public override string EmptyText => "カメラの部品がありません。クラフトで作れます";
+        public override UiSound DoneSound => UiSound.Upgrade;
 
         public UpgradeMode(PlayerItems items)
         {
@@ -53,7 +54,7 @@ namespace FrameBlast.UI
         {
             EquipResult result = items.Equipment.LevelUpPart(part);
             return result == EquipResult.Ok
-                ? Success($"「{part.Data.DisplayName}」が Lv{part.Level} になりました")
+                ? MessageText.Success($"「{part.Data.DisplayName}」が Lv{part.Level} になりました")
                 : EquipmentLabels.Message(result);
         }
     }

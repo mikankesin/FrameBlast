@@ -127,6 +127,15 @@ namespace FrameBlast.Player
             if (thirdPersonOrbit != null) thirdPersonOrbit.HorizontalAxis.Value = thirdPersonOrbit.HorizontalAxis.ClampValue(Mathf.DeltaAngle(0f, yaw));
         }
 
+        /// <summary>三人称カメラを、yaw の向きを見る位置へすぐに移す（遠くへ移したとき）。前の場所からカメラが飛んでこないようにする</summary>
+        public void SnapThirdPerson(float yaw)
+        {
+            if (thirdPersonOrbit == null) return;
+            SetThirdPersonYaw(yaw);
+            thirdPersonOrbit.VerticalAxis.Value = thirdPersonOrbit.VerticalAxis.Center;
+            thirdPersonOrbit.VirtualCamera.PreviousStateIsValid = false;
+        }
+
         /// <summary>モデルを隠す（影だけにする）／元に戻す</summary>
         void SetModelHidden(bool hidden)
         {

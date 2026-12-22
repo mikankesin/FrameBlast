@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 4199655505728523979}
   - component: {fileID: 7550383921944493662}
   - component: {fileID: 1874066193912271067}
+  - component: {fileID: 4710216009085065004}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
@@ -234,6 +235,20 @@ MonoBehaviour:
   selectedBackground: {r: 0.94509804, g: 0.8352941, b: 0.54509807, a: 1}
   selectedShift: 6
   changeTime: 0.12
+--- !u!114 &4710216009085065004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279405279239873951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 0
 --- !u!1 &542321448666306651
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,6 +1035,7 @@ GameObject:
   - component: {fileID: 789727025374188452}
   - component: {fileID: 4396314162032516321}
   - component: {fileID: 3153073895866300335}
+  - component: {fileID: 9204154300616404833}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -1172,6 +1188,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &9204154300616404833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131328840873248893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 2
 --- !u!1 &2210313070555204742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1336,6 +1366,7 @@ GameObject:
   - component: {fileID: 6989926162359877226}
   - component: {fileID: 3089870054246498691}
   - component: {fileID: 7040598668798284125}
+  - component: {fileID: 2558597568810663710}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -1488,6 +1519,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &2558597568810663710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2798139991098915379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 2
 --- !u!1 &2828197848202299171
 GameObject:
   m_ObjectHideFlags: 0
@@ -1895,6 +1940,7 @@ GameObject:
   - component: {fileID: 1939555838574052009}
   - component: {fileID: 1437253458432410064}
   - component: {fileID: 2147074557721264501}
+  - component: {fileID: 3826668097273172112}
   m_Layer: 5
   m_Name: Continue
   m_TagString: Untagged
@@ -2048,6 +2094,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &3826668097273172112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3694896052637182762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 0
 --- !u!1 &3695082978864161980
 GameObject:
   m_ObjectHideFlags: 0
@@ -2388,6 +2448,7 @@ GameObject:
   - component: {fileID: 4945503992998223385}
   - component: {fileID: 114021061730322672}
   - component: {fileID: 8799716926123825447}
+  - component: {fileID: 3928647724518039115}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -2520,6 +2581,20 @@ MonoBehaviour:
   selectedBackground: {r: 0.94509804, g: 0.8352941, b: 0.54509807, a: 1}
   selectedShift: 6
   changeTime: 0.12
+--- !u!114 &3928647724518039115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3983348741394612742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 0
 --- !u!1 &4090962710195077227
 GameObject:
   m_ObjectHideFlags: 0
@@ -2691,6 +2766,7 @@ GameObject:
   - component: {fileID: 6377963587195456797}
   - component: {fileID: 3879741155731919613}
   - component: {fileID: 4557311585357406690}
+  - component: {fileID: 4723806226897795228}
   m_Layer: 5
   m_Name: NewGame
   m_TagString: Untagged
@@ -2843,6 +2919,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &4723806226897795228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4228690164844437760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 0
 --- !u!1 &4365795255533120800
 GameObject:
   m_ObjectHideFlags: 0
@@ -6059,6 +6149,7 @@ MonoBehaviour:
   quitButton: {fileID: 4396314162032516321}
   saveLabel: {fileID: 7675334514129450858}
   problemLabel: {fileID: 8827694870710740756}
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
   settings: {fileID: 2823437905885098575}
   confirm: {fileID: 6465143634993599662}
   confirmBackButton: {fileID: 8799716926123825447}

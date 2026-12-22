@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FrameBlast.Items
 {
-    /// <summary>手に入れて持ち物に入るものの、共通の情報。素材・カメラの部品・フレームが受け継ぐ</summary>
+    /// <summary>手に入れて持ち物に入るものの、共通の情報。素材・回復アイテム・カメラの部品・フレームが受け継ぐ</summary>
     public abstract class ItemData : ScriptableObject
     {
         [Tooltip("識別用の名前。セーブに残るので、一度決めたら変えない")]

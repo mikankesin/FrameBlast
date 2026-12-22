@@ -77,6 +77,10 @@ namespace FrameBlast.Photography
 
         /// <summary>写真を撃ったとき（まとめて撃ったら 1 枚ずつ）</summary>
         public event Action<Photo> PhotoFired;
+        /// <summary>1 回撃ったとき。まとめて撃った枚数を渡す</summary>
+        public event Action<int> Fired;
+        /// <summary>撃とうとしたが、撃てなかったとき（写真がない・狙う相手がいない）</summary>
+        public event Action FireFailed;
 
         /// <summary>photos をまとめて撃ったらできるコンボを result に入れ、ダメージ倍率を返す（UI の予告用）</summary>
         public float PreviewCombos(IReadOnlyList<Photo> photos, List<ComboKind> result) => comboRules.Evaluate(photos, result);
@@ -127,10 +131,15 @@ namespace FrameBlast.Photography
             if (volley.Count == 0)
             {
                 if (logShots) Debug.Log("[Fire] 撃てる写真がありません");
+                FireFailed?.Invoke();
                 return;
             }
 
-            if (!Fire(volley)) return;
+            if (!Fire(volley))
+            {
+                FireFailed?.Invoke();
+                return;
+            }
 
             lastFireTime = Time.time;
             foreach (Photo photo in volley)
@@ -138,6 +147,7 @@ namespace FrameBlast.Photography
                 album.Remove(photo);
                 PhotoFired?.Invoke(photo);
             }
+            Fired?.Invoke(volley.Count);
         }
 
         /// <summary>撃つ写真を volley に入れる。all なら手札の全部。そうでなければ、印の写真があればその全部、なければ選んでいる 1 枚</summary>

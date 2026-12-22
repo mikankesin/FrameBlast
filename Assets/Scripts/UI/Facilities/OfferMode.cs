@@ -15,15 +15,18 @@ namespace FrameBlast.UI
         public override string Title { get; }
         public override string Note { get; }
         public override string EmptyText => "今は何もありません";
+        public override UiSound DoneSound { get; }
 
         /// <param name="verb">ボタンに出す動作。例：買う</param>
         /// <param name="doneText">できたときの文の終わり。例：買いました</param>
-        public OfferMode(string title, string note, string verb, string doneText, ItemOfferList offers, PlayerItems items)
+        /// <param name="doneSound">できたときの音</param>
+        public OfferMode(string title, string note, string verb, string doneText, UiSound doneSound, ItemOfferList offers, PlayerItems items)
         {
             Title = title;
             Note = note;
             this.verb = verb;
             this.doneText = doneText;
+            DoneSound = doneSound;
             this.offers = offers;
             this.items = items;
         }
@@ -66,7 +69,7 @@ namespace FrameBlast.UI
         {
             if (!items.TryExchange(offer, times)) return "";
             int count = offer.Count * times;
-            return Success($"「{offer.Item.DisplayName}」を{(count > 1 ? $" {count} 個" : "")}{doneText}");
+            return MessageText.Success($"「{offer.Item.DisplayName}」を{(count > 1 ? $" {count} 個" : "")}{doneText}");
         }
     }
 }

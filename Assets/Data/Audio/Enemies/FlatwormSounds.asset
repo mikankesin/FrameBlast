@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa4e7456c50be24386dad2c614975e6, type: 3}
+  m_Name: FlatwormSounds
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySoundData
+  notice: {fileID: 11400000, guid: 05a27550084c1e246956a6da6bc099ab, type: 2}
+  flinch: {fileID: 11400000, guid: b3a9c781443cfc24087feecaf4374612, type: 2}
+  death: {fileID: 11400000, guid: 5f6d036d427f68046b755b80aedd45c9, type: 2}
+  move: {fileID: 11400000, guid: 04abe7a03c4cd7a41866ff50499f4d85, type: 2}
+  moveInterval: 1.6
+  guard: {fileID: 0}
+  guardHit: {fileID: 0}

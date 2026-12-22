@@ -5254,5 +5254,9 @@ MonoBehaviour:
   glow: {fileID: 9216820994426632085}
   centerHeight: 0.4
   flyTime: 0.35
+  tossTime: 0.5
+  tossHeight: 1.2
+  dropLifetime: 180
+  dropSound: {fileID: 11400000, guid: d0b3e1e33155e5d46bca6f2455be3ef5, type: 2}
   respawnDelay: 300
   minPlayerDistance: 25

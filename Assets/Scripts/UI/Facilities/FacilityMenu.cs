@@ -44,13 +44,13 @@ namespace FrameBlast.UI
                 case Shop shop:
                     return new TradeMode[]
                     {
-                        new OfferMode("買う", "コインで買い物ができる", "買う", "買いました", shop.Goods, items),
+                        new OfferMode("買う", "コインで買い物ができる", "買う", "買いました", UiSound.Trade, shop.Goods, items),
                         new SellMode(items),
                     };
                 case Workbench workbench:
                     return new TradeMode[]
                     {
-                        new OfferMode("クラフト", "素材とコインで、部品やフレームを作れる", "作る", "作りました", workbench.Recipes, items),
+                        new OfferMode("クラフト", "素材とコインで、部品や道具を作れる", "作る", "作りました", UiSound.Craft, workbench.Recipes, items),
                         new UpgradeMode(items),
                     };
                 default:

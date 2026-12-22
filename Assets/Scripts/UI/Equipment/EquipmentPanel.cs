@@ -40,6 +40,7 @@ namespace FrameBlast.UI
 
         [Tooltip("できないことを押したときの説明")]
         [SerializeField] TMP_Text messageLabel;
+        [SerializeField] UiSoundSet sounds;
 
         readonly List<EquipHandPhotoView> handViews = new List<EquipHandPhotoView>();
         readonly List<StatRowView> statRows = new List<StatRowView>();
@@ -56,9 +57,9 @@ namespace FrameBlast.UI
                 view.FrameClicked += () =>
                 {
                     equipment.SetFrame(slot, equipment.NextFrame(slot));
-                    Finish(EquipResult.Ok);
+                    Finish(EquipResult.Ok, UiSound.Equip);
                 };
-                view.RemoveClicked += () => Finish(equipment.UnequipPhoto(slot));
+                view.RemoveClicked += () => Finish(equipment.UnequipPhoto(slot), UiSound.Unequip);
                 view.FrameFocused += () => SetPreview(l => l.Frames[slot] = equipment.NextFrame(slot));
                 view.RemoveFocused += () => SetPreview(l => l.Photos[slot] = null);
                 view.Unfocused += () => SetPreview(null);
@@ -67,7 +68,7 @@ namespace FrameBlast.UI
             foreach (CameraPartRowView view in partRows)
             {
                 CameraPartSlot slot = view.Slot;
-                view.ChangeClicked += () => Finish(equipment.SetPart(slot, equipment.NextPart(slot)));
+                view.ChangeClicked += () => Finish(equipment.SetPart(slot, equipment.NextPart(slot)), UiSound.Equip);
                 view.DetailClicked += () => OpenDetail(slot);
                 view.ChangeFocused += () => SetPreview(l => PreviewPart(l, slot));
                 view.Unfocused += () => SetPreview(null);
@@ -86,7 +87,7 @@ namespace FrameBlast.UI
         void SelectSlot(int slot)
         {
             selectedSlot = slot;
-            Finish(EquipResult.Ok);
+            Finish(EquipResult.Ok, UiSound.Confirm);
         }
 
         void EquipFromHand(Photo photo)
@@ -98,7 +99,7 @@ namespace FrameBlast.UI
                 int next = FirstEmptySlot();
                 if (next >= 0) selectedSlot = next;
             }
-            Finish(result);
+            Finish(result, UiSound.Equip);
         }
 
         void OpenDetail(CameraPartSlot slot)
@@ -107,9 +108,10 @@ namespace FrameBlast.UI
             pages.Open(inventoryPanel.gameObject);
         }
 
-        /// <summary>操作の結果を画面に出す</summary>
-        void Finish(EquipResult result)
+        /// <summary>操作の結果を画面に出す。sound は、できたときの音</summary>
+        void Finish(EquipResult result, UiSound sound)
         {
+            sounds.Play(result == EquipResult.Ok ? sound : UiSound.Error);
             messageLabel.text = EquipmentLabels.Message(result);
             Refresh();
 

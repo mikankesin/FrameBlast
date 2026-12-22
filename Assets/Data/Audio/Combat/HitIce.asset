@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a137cf653fb8e7d4d8ba7bc709119eab, type: 3}
+  m_Name: HitIce
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
+  clips:
+  - {fileID: 8300000, guid: d9f1faf2ff5c6f04ba921d6502db22bc, type: 3}
+  - {fileID: 8300000, guid: 78f34a5150f0a87489ead4ef31e6ba5d, type: 3}
+  - {fileID: 8300000, guid: 17e778cdb4608f44cb105de54f3fe420, type: 3}
+  - {fileID: 8300000, guid: c82372942176f6e4eb2aca8110dc75b0, type: 3}
+  - {fileID: 8300000, guid: acc7bfb7a6257924fa5870d7a650a454, type: 3}
+  bus: 0
+  volume: 0.82
+  pitch: {x: 1, y: 1.1}
+  minInterval: 0.06
+  nearDistance: 4
+  farDistance: 45

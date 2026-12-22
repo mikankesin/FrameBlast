@@ -461,6 +461,7 @@ MonoBehaviour:
   interval: 0.05
   gatherTime: 0.35
   spinSpeed: 540
+  arriveSound: {fileID: 11400000, guid: f4c87f3588a47114b9ba812af2242d78, type: 2}
 --- !u!1 &2624115931725391150
 GameObject:
   m_ObjectHideFlags: 0

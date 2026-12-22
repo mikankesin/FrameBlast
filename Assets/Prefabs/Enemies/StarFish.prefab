@@ -268,6 +268,8 @@ GameObject:
   - component: {fileID: 5119506587990829145}
   - component: {fileID: 3743105240065480958}
   - component: {fileID: 267593992056132209}
+  - component: {fileID: 2522250326399244811}
+  - component: {fileID: 7492892505552439104}
   m_Layer: 6
   m_Name: StarFish
   m_TagString: Untagged
@@ -458,6 +460,8 @@ MonoBehaviour:
   trackTime: 0.38
   cooldown: {x: 2.5, y: 4}
   range: {x: 0, y: 7}
+  sound: {fileID: 11400000, guid: 73fae5edbed917e49b296ccb342328a3, type: 2}
+  soundTime: 0.42
   damage: 11
   dashWindow: {x: 0.42, y: 0.85}
   dashSpeed: 9
@@ -480,6 +484,8 @@ MonoBehaviour:
   trackTime: 0.35
   cooldown: {x: 2.4, y: 3.8}
   range: {x: 2.5, y: 13}
+  sound: {fileID: 0}
+  soundTime: 0.3
   damage: 8
   projectile: {fileID: 7506737164478945765, guid: 6d6a04f23297ae24b8f77fad53bdc5bb, type: 3}
   muzzle: {fileID: 541712083707034990}
@@ -524,6 +530,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.MoneyDropper
   burstPrefab: {fileID: 859614079123651039, guid: 0dd55215e71b4e748bb41c222f4ade7a, type: 3}
   amount: {x: 16, y: 22}
+--- !u!114 &2522250326399244811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5918594253367541433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 151a4e9eb63b607418c1c19e393f2d2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.HitSounds
+  sounds: {fileID: 11400000, guid: ba0744128b302bb42b4a0d69f86ce4e3, type: 2}
+--- !u!114 &7492892505552439104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5918594253367541433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f2458566f2f7a4e8f31b8782ca70f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySounds
+  sounds: {fileID: 11400000, guid: 79478c158b4ca4a4fb04afa4f91d3e39, type: 2}
 --- !u!1 &6382491644304061707
 GameObject:
   m_ObjectHideFlags: 0

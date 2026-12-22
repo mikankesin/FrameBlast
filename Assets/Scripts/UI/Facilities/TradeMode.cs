@@ -11,10 +11,10 @@ namespace FrameBlast.UI
         public abstract string Note { get; }
         /// <summary>並べるものがないときに出す文字</summary>
         public abstract string EmptyText { get; }
+        /// <summary>できたときの音</summary>
+        public abstract UiSound DoneSound { get; }
 
         /// <summary>今並べるものを entries に足す</summary>
         public abstract void Collect(List<TradeEntry> entries);
-
-        protected static string Success(string text) => $"<color=#F2D999>{text}</color>";
     }
 }

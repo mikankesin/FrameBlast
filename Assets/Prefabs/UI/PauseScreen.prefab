@@ -949,6 +949,7 @@ GameObject:
   - component: {fileID: 7023617468932373688}
   - component: {fileID: 2673241487031657264}
   - component: {fileID: 3977320713261328063}
+  - component: {fileID: 4731626618668363558}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -1101,6 +1102,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &4731626618668363558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3613529384818212837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 2
 --- !u!1 &4127469772046880839
 GameObject:
   m_ObjectHideFlags: 0
@@ -1579,6 +1594,7 @@ MonoBehaviour:
   panel: {fileID: 1314575739307406643}
   hud: {fileID: 0}
   closeButton: {fileID: 0}
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
   pauseAction: {fileID: -8372194306908449420, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   buttons: {fileID: 8272753578678272313}
   resumeButton: {fileID: 3139418984569283837}
@@ -1605,6 +1621,7 @@ GameObject:
   - component: {fileID: 6511668991832143762}
   - component: {fileID: 9126428393968827855}
   - component: {fileID: 1205820540512072390}
+  - component: {fileID: 7155774637573667219}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -1757,6 +1774,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &7155774637573667219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5364246091917479887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 2
 --- !u!1 &5440018576178986192
 GameObject:
   m_ObjectHideFlags: 0
@@ -1850,6 +1881,7 @@ GameObject:
   - component: {fileID: 5948006252617413081}
   - component: {fileID: 3139418984569283837}
   - component: {fileID: 7951740841004120257}
+  - component: {fileID: 9201266979387438256}
   m_Layer: 5
   m_Name: Resume
   m_TagString: Untagged
@@ -2002,6 +2034,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &9201266979387438256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5450753148236176223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 0
 --- !u!1 &5763561252615396434
 GameObject:
   m_ObjectHideFlags: 0
@@ -2952,6 +2998,7 @@ GameObject:
   - component: {fileID: 4163662351418878310}
   - component: {fileID: 6449886788582091851}
   - component: {fileID: 125688796285990467}
+  - component: {fileID: 4000364507425791569}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -3104,6 +3151,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &4000364507425791569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6819760382238030715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 2
 --- !u!1 &6854850371401273932
 GameObject:
   m_ObjectHideFlags: 0

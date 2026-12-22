@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FrameBlast.Audio;
 using FrameBlast.Combat;
 using UnityEngine;
 
@@ -20,6 +21,10 @@ namespace FrameBlast.Skills
         [Tooltip("色の明るさ")]
         [SerializeField, Min(0f)] float brightness = 2f;
 
+        [Header("音")]
+        [Tooltip("使ったときの音")]
+        [SerializeField] SoundData castSound;
+
         MaterialPropertyBlock block;
 
         protected SkillCast Cast { get; private set; }
@@ -31,6 +36,7 @@ namespace FrameBlast.Skills
         {
             Cast = cast;
             SetIntensity(1f);
+            SoundPlayer.PlayAt(castSound, transform.position);
             OnPlay();
         }
 

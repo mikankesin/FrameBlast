@@ -34,6 +34,7 @@ namespace FrameBlast.UI
         [SerializeField] TradeDetailView detail;
         [Tooltip("できたことの説明")]
         [SerializeField] TMP_Text messageLabel;
+        [SerializeField] UiSoundSet sounds;
 
         readonly List<InventoryCellView> cells = new List<InventoryCellView>();
         readonly List<TradeEntry> entries = new List<TradeEntry>();
@@ -47,7 +48,7 @@ namespace FrameBlast.UI
             for (int i = 0; i < tabs.Length; i++)
             {
                 int index = i;
-                tabs[i].Clicked += () => SelectMode(index);
+                tabs[i].Clicked += () => SwitchMode(index);
             }
             detail.Confirmed += Execute;
         }
@@ -69,8 +70,15 @@ namespace FrameBlast.UI
 
         void Update()
         {
-            if (previousAction.action.WasPressedThisFrame()) SelectMode((modeIndex + modes.Count - 1) % modes.Count);
-            else if (nextAction.action.WasPressedThisFrame()) SelectMode((modeIndex + 1) % modes.Count);
+            if (previousAction.action.WasPressedThisFrame()) SwitchMode((modeIndex + modes.Count - 1) % modes.Count);
+            else if (nextAction.action.WasPressedThisFrame()) SwitchMode((modeIndex + 1) % modes.Count);
+        }
+
+        /// <summary>開いている間にタブを替える</summary>
+        void SwitchMode(int index)
+        {
+            if (index != modeIndex) sounds.Play(UiSound.Page);
+            SelectMode(index);
         }
 
         void SelectMode(int index)
@@ -100,7 +108,9 @@ namespace FrameBlast.UI
         {
             int index = SelectedIndex();
             if (index < 0) return;
-            messageLabel.text = entries[index].Execute(count);
+            string message = entries[index].Execute(count);
+            messageLabel.text = message;
+            sounds.Play(message.Length > 0 ? modes[modeIndex].DoneSound : UiSound.Error);
             Refresh(false);
 
             // 押したものが消えたり押せなくなったりしたら、ゲームパッドで続けられるように選び直す

@@ -23,6 +23,8 @@ GameObject:
   - component: {fileID: 2775469708554909231}
   - component: {fileID: 5932125003904644670}
   - component: {fileID: 433861464165804037}
+  - component: {fileID: 9096457231825511935}
+  - component: {fileID: 4522116261872522818}
   m_Layer: 6
   m_Name: TurtleShell
   m_TagString: Untagged
@@ -199,6 +201,8 @@ MonoBehaviour:
   trackTime: 0.18
   cooldown: {x: 3, y: 4.5}
   range: {x: 1.6, y: 3.4}
+  sound: {fileID: 11400000, guid: 73fae5edbed917e49b296ccb342328a3, type: 2}
+  soundTime: 0.19000001
   damage: 16
   hitWindow: {x: 0.27, y: 0.52}
   hitOffset: {x: 0, y: 0.7, z: 2}
@@ -233,6 +237,8 @@ MonoBehaviour:
   trackTime: 0.2
   cooldown: {x: 1.5, y: 2.5}
   range: {x: 0, y: 2.1}
+  sound: {fileID: 11400000, guid: 73fae5edbed917e49b296ccb342328a3, type: 2}
+  soundTime: 0.19000001
   damage: 10
   hitWindow: {x: 0.27, y: 0.45}
   hitOffset: {x: 0, y: 0.6, z: 1.2}
@@ -289,6 +295,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.MoneyDropper
   burstPrefab: {fileID: 859614079123651039, guid: 0dd55215e71b4e748bb41c222f4ade7a, type: 3}
   amount: {x: 28, y: 38}
+--- !u!114 &9096457231825511935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 151a4e9eb63b607418c1c19e393f2d2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.HitSounds
+  sounds: {fileID: 11400000, guid: ba0744128b302bb42b4a0d69f86ce4e3, type: 2}
+--- !u!114 &4522116261872522818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f2458566f2f7a4e8f31b8782ca70f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySounds
+  sounds: {fileID: 11400000, guid: 13644a6b994e1ff4fb8fb51583b80774, type: 2}
 --- !u!1 &5829426406025017963
 GameObject:
   m_ObjectHideFlags: 0

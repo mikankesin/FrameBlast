@@ -9,6 +9,7 @@ namespace FrameBlast.Player
     /// ・AirTime：空中ポーズの再生位置（0〜1）。上昇中→頂点→落下中を、上下の速さで選ぶ
     /// ・Dodging：回避中か
     /// ・DodgeTime：回避アニメーションの再生位置（0〜1）。回避の進み具合で選ぶ
+    /// ・Down：体力がなくなって倒れているか
     /// どのアニメーションをどう切り替えるかは、Animator Controller 側に任せる。
     /// </summary>
     [RequireComponent(typeof(PlayerMovement))]
@@ -19,6 +20,7 @@ namespace FrameBlast.Player
         static readonly int AirTimeId = Animator.StringToHash("AirTime");
         static readonly int DodgingId = Animator.StringToHash("Dodging");
         static readonly int DodgeTimeId = Animator.StringToHash("DodgeTime");
+        static readonly int DownId = Animator.StringToHash("Down");
 
         [Tooltip("動かす Animator。空なら子オブジェクトから探す")]
         [SerializeField] Animator animator;
@@ -39,10 +41,12 @@ namespace FrameBlast.Player
         [SerializeField, Range(0f, 1f)] float dodgeEndTime = 0.95f;
 
         PlayerMovement movement;
+        PlayerDefeat defeat;
 
         void Awake()
         {
             movement = GetComponent<PlayerMovement>();
+            defeat = GetComponent<PlayerDefeat>();
             if (animator == null) animator = GetComponentInChildren<Animator>();
         }
 
@@ -62,6 +66,8 @@ namespace FrameBlast.Player
 
             animator.SetBool(DodgingId, movement.IsDodging);
             animator.SetFloat(DodgeTimeId, Mathf.Lerp(dodgeStartTime, dodgeEndTime, movement.DodgeProgress));
+
+            animator.SetBool(DownId, defeat != null && defeat.IsDown);
         }
     }
 }

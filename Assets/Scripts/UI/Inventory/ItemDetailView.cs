@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Combat;
 using FrameBlast.Equipment;
 using FrameBlast.Items;
 using TMPro;
@@ -9,7 +10,8 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 選んでいるアイテムの説明。カメラの部品なら、効果・強化に必要なコインと素材・付けるボタンも出す。強化は作業台でする
+    /// 選んでいるアイテムの説明。カメラの部品なら、効果・強化に必要なコインと素材・付けるボタンも出す（強化は作業台でする）。
+    /// 回復アイテムなら、今の体力と、使うボタンを出す
     /// </summary>
     public class ItemDetailView : MonoBehaviour
     {
@@ -35,12 +37,20 @@ namespace FrameBlast.UI
         [SerializeField] MoneyCostView moneyCost;
         [SerializeField] ItemCostView[] costViews;
 
+        [Header("回復アイテム")]
+        [Tooltip("回復アイテムのときだけ出すもの")]
+        [SerializeField] GameObject useControls;
+        [SerializeField] Button useButton;
+
         /// <summary>付ける・外すを押したとき</summary>
         public event Action EquipClicked;
+        /// <summary>使うを押したとき</summary>
+        public event Action UseClicked;
 
         void Awake()
         {
             equipButton.onClick.AddListener(() => EquipClicked?.Invoke());
+            useButton.onClick.AddListener(() => UseClicked?.Invoke());
         }
 
         /// <summary>何も選んでいないとき</summary>
@@ -49,7 +59,7 @@ namespace FrameBlast.UI
             content.SetActive(false);
         }
 
-        public void Show(InventoryEntry entry, PlayerInventory inventory, PlayerWallet wallet, PlayerEquipment equipment)
+        public void Show(InventoryEntry entry, PlayerInventory inventory, PlayerWallet wallet, PlayerEquipment equipment, Health health)
         {
             ItemData item = entry.Item;
             content.SetActive(true);
@@ -59,11 +69,17 @@ namespace FrameBlast.UI
             descriptionLabel.text = item.Description;
 
             partControls.SetActive(entry.Part != null);
+            useControls.SetActive(item is HealingItemData);
             switch (item)
             {
                 case MaterialItemData material:
                     countLabel.text = $"素材　{inventory.CountOf(material)} 個";
                     effectsLabel.text = "";
+                    break;
+                case HealingItemData healing:
+                    countLabel.text = $"{EquipmentLabels.KindName(healing)}　{inventory.CountOf(healing)} 個";
+                    effectsLabel.text = $"{EquipmentLabels.EffectLines(healing)}\n今の体力 {Mathf.CeilToInt(health.Current)} / {health.Max:0}";
+                    useButton.interactable = !health.IsFull;
                     break;
                 case FrameData frame:
                     int owned = equipment.CountOf(frame);

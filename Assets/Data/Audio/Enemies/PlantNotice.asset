@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a137cf653fb8e7d4d8ba7bc709119eab, type: 3}
+  m_Name: PlantNotice
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
+  clips:
+  - {fileID: 8300000, guid: a46d0e7a9be66ab4abf2ae0a2c31fddc, type: 3}
+  - {fileID: 8300000, guid: b8069ecc9c96e66488a7737bea249b89, type: 3}
+  bus: 0
+  volume: 0.54
+  pitch: {x: 1.15, y: 1.3}
+  minInterval: 0.1
+  nearDistance: 4
+  farDistance: 35

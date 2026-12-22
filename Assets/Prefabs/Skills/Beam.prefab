@@ -55,6 +55,7 @@ MonoBehaviour:
   - {fileID: 338884709888486769}
   - {fileID: 6897146745915331471}
   brightness: 2
+  castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   duration: 0.9
   ticks: 3
   range: 30

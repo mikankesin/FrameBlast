@@ -20,6 +20,7 @@ namespace FrameBlast.Combat
         public float Current => current;
         public float Ratio => current / maxHealth;
         public bool IsDead => current <= 0f;
+        public bool IsFull => current >= maxHealth;
 
         void Awake()
         {
@@ -32,6 +33,19 @@ namespace FrameBlast.Combat
             current = Mathf.Max(0f, current - amount);
             Damaged?.Invoke(amount);
             if (IsDead) Died?.Invoke();
+        }
+
+        /// <summary>体力を amount だけ回復する。倒れているときは回復しない</summary>
+        public void Heal(float amount)
+        {
+            if (IsDead || amount <= 0f) return;
+            current = Mathf.Min(maxHealth, current + amount);
+        }
+
+        /// <summary>セーブしてあった体力に戻す</summary>
+        public void RestoreTo(float value)
+        {
+            current = Mathf.Clamp(value, 0f, maxHealth);
         }
 
         /// <summary>体力を最大まで戻す</summary>

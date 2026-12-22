@@ -4,24 +4,24 @@ using UnityEngine;
 
 namespace FrameBlast.Items
 {
-    /// <summary>プレイヤーが持っている素材と、その数。カメラの部品とフレームは PlayerEquipment が持つ</summary>
+    /// <summary>プレイヤーが持っている素材・回復アイテムと、その数。カメラの部品とフレームは PlayerEquipment が持つ</summary>
     [DisallowMultipleComponent]
     public class PlayerInventory : MonoBehaviour
     {
-        readonly Dictionary<MaterialItemData, int> counts = new Dictionary<MaterialItemData, int>();
+        readonly Dictionary<StackableItemData, int> counts = new Dictionary<StackableItemData, int>();
 
-        /// <summary>素材の数が変わったとき</summary>
+        /// <summary>持っている数が変わったとき</summary>
         public event Action Changed;
 
-        /// <summary>1 つ以上持っている素材</summary>
-        public IReadOnlyCollection<MaterialItemData> Materials => counts.Keys;
+        /// <summary>1 つ以上持っているもの</summary>
+        public IReadOnlyCollection<StackableItemData> Items => counts.Keys;
 
-        public int CountOf(MaterialItemData material) => counts.TryGetValue(material, out int count) ? count : 0;
+        public int CountOf(StackableItemData item) => counts.TryGetValue(item, out int count) ? count : 0;
 
-        public void Add(MaterialItemData material, int count)
+        public void Add(StackableItemData item, int count)
         {
-            if (material == null || count <= 0) return;
-            counts[material] = CountOf(material) + count;
+            if (item == null || count <= 0) return;
+            counts[item] = CountOf(item) + count;
             Changed?.Invoke();
         }
 
@@ -41,20 +41,20 @@ namespace FrameBlast.Items
             return true;
         }
 
-        /// <summary>素材 1 種類を手放す。足りなければ、何も減らさずに false</summary>
-        public bool TryTake(MaterialItemData material, int count)
+        /// <summary>1 種類を手放す。足りなければ、何も減らさずに false</summary>
+        public bool TryTake(StackableItemData item, int count)
         {
-            if (count <= 0 || CountOf(material) < count) return false;
-            Remove(material, count);
+            if (count <= 0 || CountOf(item) < count) return false;
+            Remove(item, count);
             Changed?.Invoke();
             return true;
         }
 
-        void Remove(MaterialItemData material, int count)
+        void Remove(StackableItemData item, int count)
         {
-            int left = CountOf(material) - count;
-            if (left > 0) counts[material] = left;
-            else counts.Remove(material);
+            int left = CountOf(item) - count;
+            if (left > 0) counts[item] = left;
+            else counts.Remove(item);
         }
     }
 }

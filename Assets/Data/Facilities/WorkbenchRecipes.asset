@@ -13,6 +13,14 @@ MonoBehaviour:
   m_Name: WorkbenchRecipes
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemOfferList
   offers:
+  - item: {fileID: 11400000, guid: 68c4994197c3d6e41a8203300cfd3a7a, type: 2}
+    count: 1
+    money: 10
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 2
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 1
   - item: {fileID: 11400000, guid: b70086df9463a074ab86612f0d2c9bc4, type: 2}
     count: 1
     money: 200

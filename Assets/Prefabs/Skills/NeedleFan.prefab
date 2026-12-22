@@ -46,7 +46,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillNeedleFan
   tintRenderers: []
   brightness: 2
+  castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   needle: {fileID: 1307406855111420512, guid: 843b72cbc7f4d9345b5b8ff08f05c960, type: 3}
   count: 9
   fanAngle: 50
+  maxDownAngle: 5
   damageShare: 0.35

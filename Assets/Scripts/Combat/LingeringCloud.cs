@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FrameBlast.Audio;
 using UnityEngine;
 
 namespace FrameBlast.Combat
@@ -31,6 +32,10 @@ namespace FrameBlast.Combat
         [Tooltip("色の明るさ")]
         [SerializeField, Min(0f)] float brightness = 1f;
 
+        [Header("音")]
+        [Tooltip("雲が出た音")]
+        [SerializeField] SoundData releaseSound;
+
         readonly HashSet<IHittable> struck = new HashSet<IHittable>();
         Hit hit;
         bool fromEnemy;
@@ -52,6 +57,7 @@ namespace FrameBlast.Combat
             nextTickTime = growTime * 0.6f;
             Tint(ElementColors.For(payload.Element) * brightness);
             foreach (ParticleSystem p in particles) p.Play();
+            SoundPlayer.PlayAt(releaseSound, transform.position);
         }
 
         void Update()

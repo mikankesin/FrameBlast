@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa4e7456c50be24386dad2c614975e6, type: 3}
+  m_Name: TurtleShellSounds
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySoundData
+  notice: {fileID: 11400000, guid: 86670ba55558e5145ba9954d7ecbb367, type: 2}
+  flinch: {fileID: 11400000, guid: 69c33a28293b6cc40b529f92f6364d6f, type: 2}
+  death: {fileID: 11400000, guid: b9d7f971e034e77469ae03aa2acb306c, type: 2}
+  move: {fileID: 0}
+  moveInterval: 1.2
+  guard: {fileID: 11400000, guid: 469946a0cf7eab742abb16ebba011db8, type: 2}
+  guardHit: {fileID: 11400000, guid: f2ae3a04d3ab5264087bedffab4a2401, type: 2}

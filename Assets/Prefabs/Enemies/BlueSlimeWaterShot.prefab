@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: lifetime
       value: 2.5
       objectReference: {fileID: 0}
+    - target: {fileID: 284814850479095000, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
+      propertyPath: launchSound
+      value: 
+      objectReference: {fileID: 11400000, guid: c95794f6125769249829b4619a80b6b0, type: 2}
     - target: {fileID: 5172104300265341845, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

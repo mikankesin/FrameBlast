@@ -34,6 +34,16 @@ namespace FrameBlast.Enemies
         /// <summary>今シーンにいる敵（仲間に知らせるのに使う）</summary>
         static readonly List<EnemyBrain> active = new List<EnemyBrain>();
 
+        /// <summary>プレイヤーと戦っている敵がいるか（戦闘の BGM に使う）</summary>
+        public static bool AnyFighting
+        {
+            get
+            {
+                foreach (EnemyBrain enemy in active) if (enemy.IsFighting) return true;
+                return false;
+            }
+        }
+
         [SerializeField] EnemyData data;
 
         CombatTarget combat;
@@ -67,6 +77,26 @@ namespace FrameBlast.Enemies
         public event Action<EnemyBrain> Removed;
 
         public EnemyState State => state;
+
+        /// <summary>プレイヤーに気づいて追い始めてから、見失うか倒れるまで</summary>
+        bool IsFighting
+        {
+            get
+            {
+                switch (state)
+                {
+                    case EnemyState.Wander:
+                    case EnemyState.Disguise:
+                    case EnemyState.Notice:
+                    case EnemyState.Return:
+                    case EnemyState.Dead:
+                        return false;
+                    default:
+                        return true;
+                }
+            }
+        }
+
         public EnemyData Data => data;
 
         void Awake()

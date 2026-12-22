@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2044249876298531242}
   - component: {fileID: 5670705748123103576}
   - component: {fileID: 2810289257071019563}
+  - component: {fileID: 6019864235829229978}
   m_Layer: 5
   m_Name: EquipHandPhoto
   m_TagString: Untagged
@@ -166,6 +167,20 @@ MonoBehaviour:
   picture: {fileID: 5682107585531614545}
   group: {fileID: 159327898115916433}
   unusableAlpha: 0.3
+--- !u!114 &6019864235829229978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790809008016858210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 050bd1f87c746cd4990ea18c69fdc7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
+  sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  click: 0
 --- !u!1 &1571832857581244838
 GameObject:
   m_ObjectHideFlags: 0

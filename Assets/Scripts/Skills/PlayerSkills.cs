@@ -36,6 +36,8 @@ namespace FrameBlast.Skills
 
         /// <summary>スキルが変わったとき・使ったとき</summary>
         public event Action Changed;
+        /// <summary>スキルを使ったとき</summary>
+        public event Action Used;
 
         public SkillRecipeBook Recipes => recipes;
         public int SlotCount => skillActions.Length;
@@ -109,6 +111,7 @@ namespace FrameBlast.Skills
             current = Instantiate(skill.Data.Effect, launcher.MuzzlePosition, transform.rotation);
             current.Play(new SkillCast(damage, skill.Element, skill.Quality, transform, launcher.Muzzle, launcher.GetAimPoint));
 
+            Used?.Invoke();
             if (skill.RemainingUses > 0) Changed?.Invoke();
             else Replace(slot, null);
             return true;

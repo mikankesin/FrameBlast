@@ -38,6 +38,8 @@ namespace FrameBlast.Combat
         public event Action<ElementCondition, ElementCondition> ConditionChanged;
 
         public ElementCondition Condition => condition;
+        /// <summary>前の状態が、時間がたって自然に終わったか（攻撃で変わったのなら false）</summary>
+        public bool TimedOut { get; private set; }
         public float Remaining => remaining;
         /// <summary>動けない状態か（凍結・感電）。敵の動きを止めるのに使う</summary>
         public bool IsImmobilized => condition == ElementCondition.Frozen || condition == ElementCondition.Shocked;
@@ -54,7 +56,10 @@ namespace FrameBlast.Combat
             if (condition == ElementCondition.Burning) health.TakeDamage(burnDamagePerSecond * Time.deltaTime);
 
             remaining -= Time.deltaTime;
-            if (remaining <= 0f) SetCondition(ElementCondition.None, 0f);
+            if (remaining > 0f) return;
+            TimedOut = true;
+            SetCondition(ElementCondition.None, 0f);
+            TimedOut = false;
         }
 
         /// <summary>攻撃の属性を受けて状態を変え、反応で変わったダメージを返す</summary>

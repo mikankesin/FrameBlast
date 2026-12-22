@@ -12,6 +12,7 @@ namespace FrameBlast.UI
         public override string Title => "売る";
         public override string Note => "集めた素材をコインにできる";
         public override string EmptyText => "売れる素材がありません";
+        public override UiSound DoneSound => UiSound.Trade;
 
         public SellMode(PlayerItems items)
         {
@@ -20,7 +21,7 @@ namespace FrameBlast.UI
 
         public override void Collect(List<TradeEntry> entries)
         {
-            IEnumerable<MaterialItemData> materials = items.Inventory.Materials
+            IEnumerable<MaterialItemData> materials = items.Inventory.Items.OfType<MaterialItemData>()
                 .Where(m => m.SellPrice > 0).OrderByDescending(m => m.Rarity).ThenBy(m => m.Id);
             foreach (MaterialItemData material in materials)
             {
@@ -44,7 +45,7 @@ namespace FrameBlast.UI
         string Sell(MaterialItemData material, int count)
         {
             if (!items.TrySell(material, count)) return "";
-            return Success($"「{material.DisplayName}」を {count} 個売って、{material.SellPrice * count:N0} コインもらいました");
+            return MessageText.Success($"「{material.DisplayName}」を {count} 個売って、{material.SellPrice * count:N0} コインもらいました");
         }
     }
 }

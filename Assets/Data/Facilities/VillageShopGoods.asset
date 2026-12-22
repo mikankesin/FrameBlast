@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: VillageShopGoods
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.ItemOfferList
   offers:
+  - item: {fileID: 11400000, guid: 68c4994197c3d6e41a8203300cfd3a7a, type: 2}
+    count: 1
+    money: 40
+    costs: []
   - item: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
     count: 1
     money: 20

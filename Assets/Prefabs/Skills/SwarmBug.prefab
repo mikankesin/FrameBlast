@@ -175,6 +175,8 @@ MonoBehaviour:
   impactCloud: {fileID: 0}
   tintRenderers:
   - {fileID: 6964715922354837875}
+  launchSound: {fileID: 0}
+  wallSound: {fileID: 11400000, guid: 8a30ffb5a3922514a8208458fac97c85, type: 2}
 --- !u!1001 &8365191864810193898
 PrefabInstance:
   m_ObjectHideFlags: 0

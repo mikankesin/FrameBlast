@@ -11,6 +11,9 @@ namespace FrameBlast.Settings
         /// <summary>frameRate がこの値なら、上限なし</summary>
         public const int Unlimited = -1;
 
+        /// <summary>音量の最大。0 なら鳴らない</summary>
+        public const int MaxVolume = 10;
+
         /// <summary>見回しの速さ（ふだん）</summary>
         public float lookSpeed = 1f;
         /// <summary>見回しの速さ（構えている間）</summary>
@@ -25,5 +28,12 @@ namespace FrameBlast.Settings
         public int width;
         public int height;
         public int frameRate = MatchDisplay;
+
+        /// <summary>全体の音量。ほかの音量すべてにかかる</summary>
+        public int masterVolume = MaxVolume;
+        public int musicVolume = MaxVolume;
+        public int effectsVolume = MaxVolume;
+        public int ambienceVolume = MaxVolume;
+        public int voiceVolume = MaxVolume;
     }
 }

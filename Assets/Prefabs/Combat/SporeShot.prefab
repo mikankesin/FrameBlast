@@ -266,3 +266,5 @@ MonoBehaviour:
   tintRenderers:
   - {fileID: 3080726756559724235}
   - {fileID: 2554557091854864201}
+  launchSound: {fileID: 11400000, guid: 4ba426c81332f834eb92a223c196d656, type: 2}
+  wallSound: {fileID: 11400000, guid: 8a30ffb5a3922514a8208458fac97c85, type: 2}

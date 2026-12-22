@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Combat;
 using FrameBlast.Equipment;
 using FrameBlast.Items;
 using FrameBlast.Photography;
@@ -9,10 +10,10 @@ using UnityEngine;
 
 namespace FrameBlast.Saving
 {
-    /// <summary>プレイヤーの持ち物・装備・写真・スキル・場所を、セーブに出し入れする</summary>
+    /// <summary>プレイヤーの体力・持ち物・装備・写真・スキル・場所を、セーブに出し入れする</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerItems), typeof(PhotoAlbum), typeof(PlayerSkills))]
-    [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim))]
+    [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim), typeof(Health))]
     public class PlayerSaver : MonoBehaviour
     {
         PlayerItems items;
@@ -20,6 +21,7 @@ namespace FrameBlast.Saving
         PlayerSkills skills;
         PlayerMovement movement;
         PlayerAim aim;
+        Health health;
         bool hasSafePosition;
 
         /// <summary>残したいものが変わったとき</summary>
@@ -35,6 +37,7 @@ namespace FrameBlast.Saving
             skills = GetComponent<PlayerSkills>();
             movement = GetComponent<PlayerMovement>();
             aim = GetComponent<PlayerAim>();
+            health = GetComponent<Health>();
         }
 
         void Start()
@@ -87,9 +90,10 @@ namespace FrameBlast.Saving
 
         public void Capture(SaveData data)
         {
+            data.health = health.IsDead ? health.Max : health.Current;
             data.money = items.Wallet.Money;
-            foreach (MaterialItemData material in items.Inventory.Materials)
-                data.materials.Add(new MaterialSave { id = material.Id, count = items.Inventory.CountOf(material) });
+            foreach (StackableItemData item in items.Inventory.Items)
+                data.materials.Add(new MaterialSave { id = item.Id, count = items.Inventory.CountOf(item) });
 
             PlayerEquipment equipment = items.Equipment;
             foreach (FrameData frame in equipment.OwnedFrames) data.frames.Add(frame.Id);
@@ -108,14 +112,16 @@ namespace FrameBlast.Saving
             data.selectedPhoto = album.SelectedIndex;
             for (int i = 0; i < skills.SlotCount; i++) data.skills.Add(new SkillSave(skills.SkillAt(i)));
 
-            data.hasPosition = hasSafePosition;
+            // 倒れている間に終えたら、次は村から始める（場所を残さなければ、シーンに置いてある場所になる）
+            data.hasPosition = hasSafePosition && !health.IsDead;
             data.position = SafePosition;
             data.yaw = transform.eulerAngles.y;
         }
 
         public void Restore(SaveData data, GameDataCatalog catalog, PhotoImageStore images, bool samePlace)
         {
-            foreach (MaterialSave material in data.materials) items.Inventory.Add(catalog.FindItem<MaterialItemData>(material.id), material.count);
+            if (data.health > 0f) health.RestoreTo(data.health);
+            foreach (MaterialSave item in data.materials) items.Inventory.Add(catalog.FindItem<StackableItemData>(item.id), item.count);
             items.Wallet.Restore(data.money);
             // 手札に持てる数は装備で変わるので、装備を先に戻す
             RestoreEquipment(data, catalog, images);

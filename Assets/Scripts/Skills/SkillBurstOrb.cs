@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FrameBlast.Audio;
 using FrameBlast.Combat;
 using UnityEngine;
 
@@ -29,6 +30,8 @@ namespace FrameBlast.Skills
         [Tooltip("爆発の見た目（半径 1 m の球）")]
         [SerializeField] Transform blastVisual;
         [SerializeField] ParticleSystem blastParticles;
+        [Tooltip("爆発した音")]
+        [SerializeField] SoundData blastSound;
 
         static readonly RaycastHit[] hits = new RaycastHit[16];
 
@@ -89,6 +92,7 @@ namespace FrameBlast.Skills
             blastVisual.gameObject.SetActive(true);
             blastVisual.localScale = Vector3.zero;
             if (blastParticles != null) blastParticles.Play();
+            SoundPlayer.PlayAt(blastSound, transform.position);
             HitInSphere(transform.position, blastRadius, new HashSet<CombatTarget>());
         }
 

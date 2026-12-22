@@ -17,6 +17,10 @@ PrefabInstance:
       value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 284814850479095000, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
+      propertyPath: launchSound
+      value: 
+      objectReference: {fileID: 11400000, guid: fd479871b327ca54b94c8c89bf48399e, type: 2}
+    - target: {fileID: 284814850479095000, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
       propertyPath: tintRenderers.Array.size
       value: 2
       objectReference: {fileID: 0}

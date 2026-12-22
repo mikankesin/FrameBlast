@@ -67,6 +67,8 @@ GameObject:
   - component: {fileID: 4258099711597980937}
   - component: {fileID: 2579057767156430051}
   - component: {fileID: 4097487081073475503}
+  - component: {fileID: 239220648729365158}
+  - component: {fileID: 6075507650006504021}
   m_Layer: 6
   m_Name: Flatworm
   m_TagString: Untagged
@@ -256,6 +258,8 @@ MonoBehaviour:
   trackTime: 0.3
   cooldown: {x: 1.5, y: 2.8}
   range: {x: 0, y: 5}
+  sound: {fileID: 11400000, guid: 73fae5edbed917e49b296ccb342328a3, type: 2}
+  soundTime: 0.34
   damage: 6
   dashWindow: {x: 0.34, y: 0.72}
   dashSpeed: 10
@@ -293,6 +297,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.MoneyDropper
   burstPrefab: {fileID: 859614079123651039, guid: 0dd55215e71b4e748bb41c222f4ade7a, type: 3}
   amount: {x: 4, y: 6}
+--- !u!114 &239220648729365158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784644690233585922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 151a4e9eb63b607418c1c19e393f2d2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.HitSounds
+  sounds: {fileID: 11400000, guid: ba0744128b302bb42b4a0d69f86ce4e3, type: 2}
+--- !u!114 &6075507650006504021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784644690233585922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f2458566f2f7a4e8f31b8782ca70f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySounds
+  sounds: {fileID: 11400000, guid: ffd19c03dbb7d5443a4525ef0159ff56, type: 2}
 --- !u!1 &2692875800608668505
 GameObject:
   m_ObjectHideFlags: 0

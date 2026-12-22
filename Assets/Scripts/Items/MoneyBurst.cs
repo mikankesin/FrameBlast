@@ -1,3 +1,4 @@
+using FrameBlast.Audio;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -40,6 +41,10 @@ namespace FrameBlast.Items
         [SerializeField, Min(0.01f)] float gatherTime = 0.35f;
         [Tooltip("回る速さ（度/秒）")]
         [SerializeField] float spinSpeed = 540f;
+
+        [Header("音")]
+        [Tooltip("コインが 1 枚届いた音")]
+        [SerializeField] SoundData arriveSound;
 
         /// <summary>地面にめり込まないように浮かせる高さ（m）</summary>
         const float GroundOffset = 0.15f;
@@ -116,6 +121,7 @@ namespace FrameBlast.Items
             coin.Body.gameObject.SetActive(false);
             remaining--;
             wallet.Add(coin.Value);
+            SoundPlayer.Play(arriveSound);
         }
     }
 }

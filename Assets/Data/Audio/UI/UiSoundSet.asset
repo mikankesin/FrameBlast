@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8ea922988dbd54408fea2547ee01e2f, type: 3}
+  m_Name: UiSoundSet
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.UiSoundSet
+  select: {fileID: 11400000, guid: b8809540876c274468fa183db80660a7, type: 2}
+  confirm: {fileID: 11400000, guid: e0a00ee20597e9c419ebdd3e72e76328, type: 2}
+  cancel: {fileID: 11400000, guid: 19af8603e85e76b42a2c4331fb975c91, type: 2}
+  open: {fileID: 11400000, guid: 100edced739dbeb4f86b55a28dc7d5f2, type: 2}
+  page: {fileID: 11400000, guid: 8101bf4acf1cf1f46bf64e565f807e6b, type: 2}
+  change: {fileID: 11400000, guid: ed0734f9c52ad3145992db9a95209e81, type: 2}
+  error: {fileID: 11400000, guid: 2667c504d65daeb44b91b54cdcde5add, type: 2}
+  start: {fileID: 11400000, guid: e12ec609f48b9d64da9727a07932e732, type: 2}
+  equip: {fileID: 11400000, guid: 5ee322899981ec047b61aa8cccbc87f4, type: 2}
+  unequip: {fileID: 11400000, guid: ab800560c46cb6e4a82934b6696348ab, type: 2}
+  trade: {fileID: 11400000, guid: 7544e0f1a63bfa34da440f866075b002, type: 2}
+  craft: {fileID: 11400000, guid: e12693a371c7a634ea9587e51cee668e, type: 2}
+  upgrade: {fileID: 11400000, guid: 1ec02d7017e80e947a9e7479bd0bd7cb, type: 2}
+  fuse: {fileID: 11400000, guid: 8a7519878ec5a484f85079ecfae56706, type: 2}

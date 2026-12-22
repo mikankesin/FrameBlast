@@ -5,7 +5,7 @@ namespace FrameBlast.Items
 {
     /// <summary>
     /// どの種類のアイテムも同じように、手に入れる・交換する・売るための窓口。
-    /// 素材は PlayerInventory、カメラの部品とフレームは PlayerEquipment、コインは PlayerWallet が持つ。
+    /// 素材と回復アイテムは PlayerInventory、カメラの部品とフレームは PlayerEquipment、コインは PlayerWallet が持つ。
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerInventory), typeof(PlayerEquipment), typeof(PlayerWallet))]
@@ -29,7 +29,7 @@ namespace FrameBlast.Items
         {
             switch (item)
             {
-                case MaterialItemData material: return Inventory.CountOf(material);
+                case StackableItemData stackable: return Inventory.CountOf(stackable);
                 case FrameData frame: return Equipment.CountOf(frame);
                 case CameraPartData part: return Equipment.Owns(part) ? 1 : 0;
                 default: return 0;
@@ -40,8 +40,8 @@ namespace FrameBlast.Items
         {
             switch (item)
             {
-                case MaterialItemData material:
-                    Inventory.Add(material, count);
+                case StackableItemData stackable:
+                    Inventory.Add(stackable, count);
                     break;
                 case FrameData frame:
                     for (int i = 0; i < count; i++) Equipment.AddFrame(frame);

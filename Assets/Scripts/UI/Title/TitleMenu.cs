@@ -31,6 +31,8 @@ namespace FrameBlast.UI
         [Tooltip("セーブを読めない・消せないときのお知らせ")]
         [SerializeField] TMP_Text problemLabel;
 
+        [SerializeField] UiSoundSet sounds;
+
         [Header("設定")]
         [SerializeField] SettingsScreen settings;
 
@@ -113,9 +115,16 @@ namespace FrameBlast.UI
             menu.interactable = false;
             confirm.SetActive(true);
             confirmBackButton.Select();
+            sounds.Play(UiSound.Confirm);
         }
 
         void CloseConfirm()
+        {
+            sounds.Play(UiSound.Cancel);
+            HideConfirm();
+        }
+
+        void HideConfirm()
         {
             confirm.SetActive(false);
             menu.interactable = true;
@@ -131,7 +140,8 @@ namespace FrameBlast.UI
             catch (Exception exception)
             {
                 Debug.LogWarning($"[Title] {exception}", this);
-                CloseConfirm();
+                HideConfirm();
+                sounds.Play(UiSound.Error);
                 problemLabel.text = "前のセーブを消せませんでした。ほかのソフトが使っていないか、確かめてください";
                 return;
             }
@@ -140,6 +150,7 @@ namespace FrameBlast.UI
 
         void StartGame()
         {
+            sounds.Play(UiSound.Start);
             menu.interactable = false;
             loadingScreen.Load(gameScene);
         }

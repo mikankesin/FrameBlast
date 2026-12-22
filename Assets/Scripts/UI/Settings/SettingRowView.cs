@@ -20,6 +20,7 @@ namespace FrameBlast.UI
         [SerializeField] GameObject selectedOutline;
         [Tooltip("数の設定だけに付ける")]
         [SerializeField] SettingBar bar;
+        [SerializeField] UiSoundSet sounds;
         [Tooltip("選んでいるときに、画面の下に出す説明")]
         [SerializeField, TextArea] string description;
 
@@ -59,6 +60,8 @@ namespace FrameBlast.UI
             index = next;
             Refresh();
             Changed?.Invoke(index);
+            // 音量を変えたときに、変えたあとの大きさで聞こえるように、最後に鳴らす
+            sounds.Play(UiSound.Change);
         }
 
         void Refresh()

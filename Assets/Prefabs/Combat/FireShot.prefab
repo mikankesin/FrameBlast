@@ -262,6 +262,9 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  impactCloud: {fileID: 0}
   tintRenderers:
   - {fileID: 7428782232042540946}
   - {fileID: 1886558556442896348}
+  launchSound: {fileID: 11400000, guid: 7ad42797d6da01547a24adb0493f44fe, type: 2}
+  wallSound: {fileID: 11400000, guid: 8a30ffb5a3922514a8208458fac97c85, type: 2}

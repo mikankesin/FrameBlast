@@ -27,8 +27,8 @@ namespace FrameBlast.Photography
         [SerializeField] PhotoAlbum album;
         [Tooltip("写真の絵を作る部品。空なら、絵のない写真になる")]
         [SerializeField] PhotoImageRecorder imageRecorder;
-        [Tooltip("次に撮れるまでの時間（秒）")]
-        [SerializeField, Min(0f)] float shutterCooldown = 0.4f;
+        [Tooltip("次に撮れるまでの時間（秒）。部品の強化（PlayerStat.ShutterInterval）で短くなる")]
+        [SerializeField, Min(0f)] float shutterCooldown = 1.5f;
         [Tooltip("構えてから撮れるようになるまでの時間（秒）。カメラの切り替えが終わる前に撮らないようにする")]
         [SerializeField, Min(0f)] float readyDelay = 0.2f;
         [SerializeField] FramingSettings framing = new FramingSettings();
@@ -50,6 +50,19 @@ namespace FrameBlast.Photography
         public event Action<Photo> PhotoTaken;
 
         public FramingSettings Framing => framing;
+
+        /// <summary>次に撮れるまでの進み具合（0〜1）。1 なら撮れる</summary>
+        public float ShutterCharge
+        {
+            get
+            {
+                float interval = ShutterInterval;
+                return interval <= 0f ? 1f : Mathf.Clamp01((Time.time - lastShotTime) / interval);
+            }
+        }
+
+        /// <summary>装備を合わせた、次に撮れるまでの時間（秒）</summary>
+        float ShutterInterval => shutterCooldown * StatMultiplier(PlayerStat.ShutterInterval);
 
         /// <summary>写す画面のカメラ</summary>
         public Camera ViewCamera => viewCamera != null ? viewCamera : Camera.main;
@@ -96,7 +109,7 @@ namespace FrameBlast.Photography
         {
             return aim.IsAiming
                 && Time.time - aimStartTime >= readyDelay
-                && Time.time - lastShotTime >= shutterCooldown * StatMultiplier(PlayerStat.ShutterInterval);
+                && ShutterCharge >= 1f;
         }
 
         /// <summary>装備による倍率</summary>

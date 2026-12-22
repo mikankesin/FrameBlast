@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33f3ae3b7f8a31c479be995d81168bbe, type: 3}
+  m_Name: HitSoundSet
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.HitSoundSet
+  none: {fileID: 11400000, guid: 61a79a444c779544e99b8d72dd93dc57, type: 2}
+  water: {fileID: 11400000, guid: 507b808f9fbe0724b91e908fe1e99b5e, type: 2}
+  fire: {fileID: 11400000, guid: d804b6173721a7b42b80f572c7be06c1, type: 2}
+  thunder: {fileID: 11400000, guid: d2e2d2acb73e867488c1b660d4f7d04f, type: 2}
+  ice: {fileID: 11400000, guid: 59769e0968bc9284cb132e5a2db957b9, type: 2}
+  shocked: {fileID: 11400000, guid: bc33cb67ffb3b9f49aadb7cfde7b7781, type: 2}
+  frozen: {fileID: 11400000, guid: cc2e62b160f6a61488fc5bb4a16fecea, type: 2}
+  thawed: {fileID: 11400000, guid: b38d7429f7a0d11489f9962b9303534e, type: 2}
+  steam: {fileID: 11400000, guid: 9a517e0d66eee5241a3fd919ba84b181, type: 2}
+  press: {fileID: 11400000, guid: 8a53c4842d60a68438225a27ea8a0555, type: 2}
+  topple: {fileID: 11400000, guid: d6d0013b8ab96834297370e3e23e6fae, type: 2}
+  focusFire: {fileID: 11400000, guid: 8bdb14b23a0031c49b77172304ff027e, type: 2}

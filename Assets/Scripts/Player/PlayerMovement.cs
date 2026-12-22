@@ -1,3 +1,4 @@
+using System;
 using FrameBlast.Equipment;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -87,6 +88,14 @@ namespace FrameBlast.Player
         bool isAimMode;
         Vector3 chargeVelocity;
         float chargeRemaining;
+        bool wasAirborne;
+
+        /// <summary>ジャンプしたとき</summary>
+        public event Action Jumped;
+        /// <summary>空中から地面に着いたとき。落ちてきた速さ（m/秒）を渡す</summary>
+        public event Action<float> Landed;
+        /// <summary>回避を始めたとき</summary>
+        public event Action Dodged;
 
         /// <summary>今の水平方向の速度（アニメーションの切り替えに使う）</summary>
         public Vector3 HorizontalVelocity => horizontalVelocity;
@@ -195,6 +204,12 @@ namespace FrameBlast.Player
             {
                 lastGroundedTime = Time.time;
                 if (verticalVelocity <= 0f) isJumping = false;
+                if (wasAirborne) Landed?.Invoke(-verticalVelocity);
+                wasAirborne = false;
+            }
+            else if (IsAirborne)
+            {
+                wasAirborne = true;
             }
 
             Vector3 direction = GetMoveDirection();
@@ -302,6 +317,7 @@ namespace FrameBlast.Player
             verticalVelocity = JumpSpeed;
             isJumping = true;
             lastJumpPressedTime = float.NegativeInfinity;
+            Jumped?.Invoke();
         }
 
         /// <summary>
@@ -320,6 +336,7 @@ namespace FrameBlast.Player
             currentDodgeDistance = dodgeDistance * StatMultiplier(PlayerStat.DodgeDistance);
             isDodging = true;
             transform.rotation = Quaternion.LookRotation(dodgeDirection, Vector3.up);
+            Dodged?.Invoke();
         }
 
         /// <summary>

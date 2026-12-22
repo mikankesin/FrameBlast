@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using FrameBlast.Combat;
 using FrameBlast.Equipment;
 using FrameBlast.Items;
 using TMPro;
@@ -10,8 +11,8 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 持ち物画面の中身。素材・カメラの部品・フレームを種類ごとに並べ、選んだものの説明を右に出す。
-    /// カメラの部品は、ここで付け替えができる（強化は作業台でする）。
+    /// 持ち物画面の中身。素材・カメラの部品・フレーム・道具を種類ごとに並べ、選んだものの説明を右に出す。
+    /// カメラの部品は付け替え、回復アイテムは使うことができる（強化は作業台でする）。
     /// </summary>
     public class InventoryPanel : MonoBehaviour
     {
@@ -19,6 +20,8 @@ namespace FrameBlast.UI
         [SerializeField] PlayerInventory inventory;
         [SerializeField] PlayerWallet wallet;
         [SerializeField] PlayerEquipment equipment;
+        [SerializeField] HealingItemUser healing;
+        [SerializeField] Health health;
 
         [Header("一覧")]
         [SerializeField] CategoryTabView[] tabs;
@@ -31,6 +34,7 @@ namespace FrameBlast.UI
         [SerializeField] ItemDetailView detail;
         [Tooltip("できたとき・できないことを押したときの説明")]
         [SerializeField] TMP_Text messageLabel;
+        [SerializeField] UiSoundSet sounds;
 
         readonly List<InventoryCellView> cells = new List<InventoryCellView>();
         readonly List<InventoryEntry> entries = new List<InventoryEntry>();
@@ -41,6 +45,7 @@ namespace FrameBlast.UI
         {
             foreach (CategoryTabView tab in tabs) tab.Clicked += SelectCategory;
             detail.EquipClicked += ToggleEquip;
+            detail.UseClicked += UseSelected;
         }
 
         void OnEnable()
@@ -75,8 +80,16 @@ namespace FrameBlast.UI
         void ToggleEquip()
         {
             if (!TryGetSelectedPart(out OwnedPart part)) return;
-            EquipResult result = equipment.SetPart(part.Data.Slot, equipment.IsEquipped(part) ? null : part);
+            bool remove = equipment.IsEquipped(part);
+            EquipResult result = equipment.SetPart(part.Data.Slot, remove ? null : part);
+            sounds.Play(result != EquipResult.Ok ? UiSound.Error : remove ? UiSound.Unequip : UiSound.Equip);
             Finish(EquipmentLabels.Message(result));
+        }
+
+        void UseSelected()
+        {
+            // 音は PlayerItemSounds が鳴らす
+            if (selected is HealingItemData item) Finish(EquipmentLabels.Message(healing.Use(item), item));
         }
 
         /// <summary>操作の結果を画面に出す</summary>
@@ -132,7 +145,7 @@ namespace FrameBlast.UI
             emptyLabel.text = EmptyText(category);
 
             int index = SelectedIndex();
-            if (index >= 0) detail.Show(entries[index], inventory, wallet, equipment);
+            if (index >= 0) detail.Show(entries[index], inventory, wallet, equipment, health);
             else detail.Clear();
         }
 
@@ -142,8 +155,7 @@ namespace FrameBlast.UI
             switch (category)
             {
                 case InventoryCategory.Material:
-                    foreach (MaterialItemData material in inventory.Materials.OrderByDescending(m => m.Rarity).ThenBy(m => m.Id))
-                        entries.Add(new InventoryEntry(material, inventory.CountOf(material).ToString()));
+                    CollectStackables<MaterialItemData>();
                     break;
                 case InventoryCategory.CameraPart:
                     foreach (OwnedPart part in equipment.OwnedParts.OrderBy(p => p.Data.Slot))
@@ -153,7 +165,16 @@ namespace FrameBlast.UI
                     foreach (IGrouping<FrameData, FrameData> group in equipment.OwnedFrames.GroupBy(f => f).OrderByDescending(g => g.Key.Rate))
                         entries.Add(new InventoryEntry(group.Key, group.Count().ToString(), equipment.FreeCount(group.Key) < group.Count()));
                     break;
+                case InventoryCategory.Tool:
+                    CollectStackables<HealingItemData>();
+                    break;
             }
+        }
+
+        void CollectStackables<T>() where T : StackableItemData
+        {
+            foreach (T item in inventory.Items.OfType<T>().OrderByDescending(i => i.Rarity).ThenBy(i => i.Id))
+                entries.Add(new InventoryEntry(item, inventory.CountOf(item).ToString()));
         }
 
         static string EmptyText(InventoryCategory category)
@@ -162,6 +183,7 @@ namespace FrameBlast.UI
             {
                 case InventoryCategory.Material: return "素材がありません。地面で光っているものを拾うか、写真に収めると手に入ります";
                 case InventoryCategory.CameraPart: return "カメラの部品がありません";
+                case InventoryCategory.Tool: return "道具がありません。回復薬は、村のお店で買うか、作業台で作れます";
                 default: return "フレームがありません";
             }
         }

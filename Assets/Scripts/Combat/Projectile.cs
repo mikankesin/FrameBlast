@@ -1,3 +1,4 @@
+using FrameBlast.Audio;
 using UnityEngine;
 
 namespace FrameBlast.Combat
@@ -22,6 +23,12 @@ namespace FrameBlast.Combat
         [SerializeField] LingeringCloud impactCloud;
         [Tooltip("属性の色に染める見た目")]
         [SerializeField] Renderer[] tintRenderers = new Renderer[0];
+
+        [Header("音")]
+        [Tooltip("撃ち出した音。空なら鳴らさない")]
+        [SerializeField] SoundData launchSound;
+        [Tooltip("地面や壁に当たった音。相手に当たった音は、当たった側（HitSounds）が鳴らす")]
+        [SerializeField] SoundData wallSound;
 
         static readonly RaycastHit[] hits = new RaycastHit[16];
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -48,6 +55,7 @@ namespace FrameBlast.Combat
             launched = true;
             transform.rotation = Quaternion.LookRotation(direction);
             Tint(ElementColors.For(payload.Element));
+            SoundPlayer.PlayAt(launchSound, transform.position);
         }
 
         void Update()
@@ -103,6 +111,8 @@ namespace FrameBlast.Combat
             bool friendly = firedByTarget && target is CombatTarget;
             if (target != null && !friendly)
                 target.ReceiveHit(new Hit(hit.Damage, hit.Element, hit.Potency, direction, hit.Source));
+            else
+                SoundPlayer.PlayAt(wallSound, transform.position);
             if (impactCloud != null)
                 Instantiate(impactCloud, transform.position, Quaternion.identity).Release(hit, firedByTarget);
             Destroy(gameObject);

@@ -16,8 +16,13 @@ namespace FrameBlast.Saving
         public int version = CurrentVersion;
         public string savedAt;
 
+        [Header("体力")]
+        /// <summary>残りの体力。体力がなかったころのセーブではマイナスのままで、満タンから始まる</summary>
+        public float health = -1f;
+
         [Header("持ち物")]
         public int money;
+        /// <summary>数で持つもの（素材・回復アイテム）</summary>
         public List<MaterialSave> materials = new List<MaterialSave>();
         public List<string> frames = new List<string>();
         public List<PartSave> parts = new List<PartSave>();

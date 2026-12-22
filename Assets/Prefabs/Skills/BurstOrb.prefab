@@ -5012,6 +5012,7 @@ MonoBehaviour:
   - {fileID: 1906077898753022868}
   - {fileID: 1603106117886395336}
   brightness: 2
+  castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   speed: 16
   maxRange: 25
   gravity: 14
@@ -5022,6 +5023,7 @@ MonoBehaviour:
   orbVisual: {fileID: 8717163114882903657}
   blastVisual: {fileID: 4112671790629177823}
   blastParticles: {fileID: 4662164493788471138}
+  blastSound: {fileID: 11400000, guid: 8ef7bf30cd3a8774f9972248a5efe8f3, type: 2}
 --- !u!1 &4225207031713067689
 GameObject:
   m_ObjectHideFlags: 0

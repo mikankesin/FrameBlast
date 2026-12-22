@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillSwarm
   tintRenderers: []
   brightness: 2
+  castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   bug: {fileID: 4693275961928083746, guid: 09346c06157fe644aafd3b97825ef5df, type: 3}
   count: 8
   interval: 0.07

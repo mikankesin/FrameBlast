@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FrameBlast.UI
 {
-    /// <summary>敵の攻撃が当たったときに、画面のふちを一瞬赤くする</summary>
+    /// <summary>敵の攻撃が当たったときに、画面のふちを一瞬赤くする。体力が少ない間は、うっすら赤いままにする</summary>
     [RequireComponent(typeof(CanvasGroup))]
     public class HitFlash : MonoBehaviour
     {
@@ -13,6 +13,13 @@ namespace FrameBlast.UI
         [SerializeField, Range(0f, 1f)] float peakAlpha = 0.55f;
         [Tooltip("消えるまでの時間（秒）")]
         [SerializeField, Min(0.01f)] float fadeTime = 0.5f;
+
+        [Header("体力が少ないとき")]
+        [SerializeField] Health health;
+        [Tooltip("残りがこの割合を下回ったら、ふちを赤いままにする")]
+        [SerializeField, Range(0f, 1f)] float lowRatio = 0.3f;
+        [Tooltip("いちばん少ないときの濃さ")]
+        [SerializeField, Range(0f, 1f)] float lowAlpha = 0.32f;
 
         CanvasGroup group;
 
@@ -39,7 +46,9 @@ namespace FrameBlast.UI
 
         void Update()
         {
-            if (group.alpha > 0f) group.alpha = Mathf.MoveTowards(group.alpha, 0f, peakAlpha / fadeTime * Time.deltaTime);
+            // 少なくなるほど、濃くする
+            float rest = Mathf.InverseLerp(lowRatio, 0f, health.Ratio) * lowAlpha;
+            if (group.alpha != rest) group.alpha = Mathf.MoveTowards(group.alpha, rest, peakAlpha / fadeTime * Time.deltaTime);
         }
     }
 }

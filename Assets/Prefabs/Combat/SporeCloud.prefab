@@ -4952,6 +4952,7 @@ MonoBehaviour:
   - {fileID: 7913166971037199347}
   - {fileID: 6816213534784116628}
   brightness: 1.6
+  releaseSound: {fileID: 11400000, guid: 4ba426c81332f834eb92a223c196d656, type: 2}
 --- !u!1 &8046548956142786215
 GameObject:
   m_ObjectHideFlags: 0

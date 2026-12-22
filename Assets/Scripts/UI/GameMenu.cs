@@ -1,4 +1,5 @@
 using FrameBlast.Core;
+using FrameBlast.Player;
 using FrameBlast.Saving;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -27,14 +28,15 @@ namespace FrameBlast.UI
         [SerializeField] Canvas hud;
         [Tooltip("右上の閉じるボタン。なければ空のまま")]
         [SerializeField] Button closeButton;
+        [SerializeField] protected UiSoundSet sounds;
 
         CursorLock cursorLock;
         float timeScaleBefore = 1f;
 
         public bool IsOpen => current == this;
 
-        /// <summary>今開けるか。閉じたのと同じフレームには開かない（閉じるボタンで、別のメニューが開かないように）</summary>
-        protected static bool CanOpen => current == null && closedFrame != Time.frameCount;
+        /// <summary>今開けるか。閉じたのと同じフレームには開かない（閉じるボタンで、別のメニューが開かないように）。倒れている間も開かない</summary>
+        protected static bool CanOpen => current == null && closedFrame != Time.frameCount && !PlayerDefeat.InProgress;
 
         protected bool CancelPressed => cancelAction.action.WasPressedThisFrame();
 
@@ -53,7 +55,7 @@ namespace FrameBlast.UI
 
         protected virtual void OnDisable()
         {
-            if (IsOpen) Close();
+            if (IsOpen) CloseSilently();
         }
 
         /// <summary>開いている間、毎フレーム呼ぶ。Cinemachine などが見回しの入力を有効に戻しても、止めておく</summary>
@@ -71,9 +73,16 @@ namespace FrameBlast.UI
             anyPlayerAction.action.actionMap.Disable();
             if (hud != null) hud.enabled = false;
             panel.SetActive(true);
+            sounds.Play(UiSound.Open);
         }
 
         protected void Close()
+        {
+            sounds.Play(UiSound.Cancel);
+            CloseSilently();
+        }
+
+        void CloseSilently()
         {
             current = null;
             closedFrame = Time.frameCount;

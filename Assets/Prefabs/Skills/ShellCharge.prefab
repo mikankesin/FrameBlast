@@ -4976,6 +4976,7 @@ MonoBehaviour:
   - {fileID: 7044804449524946097}
   - {fileID: 9034702459755176855}
   brightness: 0.85
+  castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   distance: 10
   duration: 0.75
   hitRadius: 1.6

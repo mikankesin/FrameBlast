@@ -26,6 +26,7 @@ namespace FrameBlast.UI
         [SerializeField] InputActionReference nextAction;
 
         [SerializeField] Page[] pages;
+        [SerializeField] UiSoundSet sounds;
 
         int current;
 
@@ -34,7 +35,7 @@ namespace FrameBlast.UI
             for (int i = 0; i < pages.Length; i++)
             {
                 int index = i;
-                pages[i].tab.onClick.AddListener(() => Show(index));
+                pages[i].tab.onClick.AddListener(() => Switch(index));
             }
         }
 
@@ -47,8 +48,8 @@ namespace FrameBlast.UI
 
         void Update()
         {
-            if (previousAction.action.WasPressedThisFrame()) Show((current + pages.Length - 1) % pages.Length);
-            else if (nextAction.action.WasPressedThisFrame()) Show((current + 1) % pages.Length);
+            if (previousAction.action.WasPressedThisFrame()) Switch((current + pages.Length - 1) % pages.Length);
+            else if (nextAction.action.WasPressedThisFrame()) Switch((current + 1) % pages.Length);
         }
 
         /// <summary>root のページを開く。メニューが閉じていれば、次に開いたときに出す</summary>
@@ -56,12 +57,19 @@ namespace FrameBlast.UI
         {
             int index = Array.FindIndex(pages, p => p.root == root);
             if (index < 0) return;
-            if (isActiveAndEnabled) Show(index);
+            if (isActiveAndEnabled) Switch(index);
             else current = index;
         }
 
         /// <summary>root のページを出しているか</summary>
         public bool IsShowing(GameObject root) => isActiveAndEnabled && pages[current].root == root;
+
+        /// <summary>開いている間にページを替える</summary>
+        void Switch(int index)
+        {
+            if (index != current) sounds.Play(UiSound.Page);
+            Show(index);
+        }
 
         void Show(int index)
         {

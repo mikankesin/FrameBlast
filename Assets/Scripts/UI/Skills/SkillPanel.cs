@@ -38,6 +38,7 @@ namespace FrameBlast.UI
 
         [Tooltip("できたとき・できないことを押したときの説明")]
         [SerializeField] TMP_Text messageLabel;
+        [SerializeField] UiSoundSet sounds;
 
         readonly List<EquipHandPhotoView> handViews = new List<EquipHandPhotoView>();
         readonly Photo[] picked = new Photo[2];
@@ -51,7 +52,7 @@ namespace FrameBlast.UI
                 materials[i].Clicked += () =>
                 {
                     picked[index] = null;
-                    Finish("");
+                    Finish("", UiSound.Cancel);
                 };
             }
             for (int i = 0; i < slots.Length; i++)
@@ -60,7 +61,7 @@ namespace FrameBlast.UI
                 slots[i].Clicked += () =>
                 {
                     selectedSlot = slot;
-                    Finish("");
+                    Finish("", UiSound.Confirm);
                 };
             }
             combineButton.onClick.AddListener(Combine);
@@ -81,12 +82,14 @@ namespace FrameBlast.UI
             if (index >= 0)
             {
                 picked[index] = null;
+                Finish("", UiSound.Cancel);
+                return;
             }
-            else if (picked[0] == null)
+            if (picked[0] == null)
             {
                 if (skills.Recipes.ShapeOf(photo) == null)
                 {
-                    Finish(SkillLabels.Message(SynthesisResult.NoShape));
+                    Finish(SkillLabels.Message(SynthesisResult.NoShape), UiSound.Error);
                     return;
                 }
                 picked[0] = photo;
@@ -95,7 +98,7 @@ namespace FrameBlast.UI
             {
                 picked[1] = photo;
             }
-            Finish("");
+            Finish("", UiSound.Confirm);
         }
 
         void Combine()
@@ -103,7 +106,7 @@ namespace FrameBlast.UI
             SynthesisResult result = skills.Synthesize(selectedSlot, picked[0], picked[1]);
             if (result != SynthesisResult.Ok)
             {
-                Finish(SkillLabels.Message(result));
+                Finish(SkillLabels.Message(result), UiSound.Error);
                 return;
             }
 
@@ -112,11 +115,12 @@ namespace FrameBlast.UI
             // 続けて作れるように、空いている枠へ進む
             int next = FirstEmptySlot();
             if (next >= 0) selectedSlot = next;
-            Finish($"<color=#F2D999>「{made}」ができました</color>");
+            Finish($"<color=#F2D999>「{made}」ができました</color>", UiSound.Fuse);
         }
 
-        void Finish(string message)
+        void Finish(string message, UiSound sound)
         {
+            sounds.Play(sound);
             messageLabel.text = message;
             Refresh();
 

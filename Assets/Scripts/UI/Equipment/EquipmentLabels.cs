@@ -78,12 +78,13 @@ namespace FrameBlast.UI
         public static string EffectLines(OwnedPart part) =>
             EffectLines(part.Data, part.Level, part.IsMaxLevel ? part.Level : part.Level + 1);
 
-        /// <summary>手に入れたときの効果。素材なら空</summary>
+        /// <summary>手に入れたときの効果や、使ったときの効果。素材なら空</summary>
         public static string EffectLines(ItemData item)
         {
             switch (item)
             {
                 case CameraPartData part: return EffectLines(part, 1, 1);
+                case HealingItemData healing: return $"体力を {healing.HealAmount:0} 回復";
                 case FrameData frame: return $"還元率 {frame.Rate * 100f:0}%";
                 default: return "";
             }
@@ -96,7 +97,20 @@ namespace FrameBlast.UI
             {
                 case CameraPartData part: return SlotName(part.Slot);
                 case FrameData _: return "フレーム";
+                case HealingItemData _: return "回復アイテム";
                 default: return "素材";
+            }
+        }
+
+        /// <summary>回復アイテムを使おうとした結果</summary>
+        public static string Message(HealingResult result, HealingItemData item)
+        {
+            switch (result)
+            {
+                case HealingResult.Ok: return MessageText.Success($"「{item.DisplayName}」を使いました");
+                case HealingResult.FullHealth: return "体力は満タンです";
+                case HealingResult.NoItem: return $"「{item.DisplayName}」を持っていません";
+                default: return "";
             }
         }
 

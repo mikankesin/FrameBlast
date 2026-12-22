@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FrameBlast.Audio;
 using FrameBlast.Combat;
 using UnityEngine;
 
@@ -32,6 +33,8 @@ namespace FrameBlast.Skills
         [Tooltip("かみついたときの光（半径 1 m の球）")]
         [SerializeField] Transform flash;
         [SerializeField] ParticleSystem sparks;
+        [Tooltip("かみついた音")]
+        [SerializeField] SoundData biteSound;
 
         /// <summary>出てくるとき・消えるときに、大きさを変える時間（秒）</summary>
         const float ScaleTime = 0.2f;
@@ -123,6 +126,7 @@ namespace FrameBlast.Skills
             flash.gameObject.SetActive(true);
             flash.localScale = Vector3.zero;
             if (sparks != null) sparks.Play();
+            SoundPlayer.PlayAt(biteSound, transform.position);
             HitInSphere(transform.position + Vector3.up * 0.7f, biteRadius, new HashSet<CombatTarget>());
             Enter(Phase.Bitten);
         }

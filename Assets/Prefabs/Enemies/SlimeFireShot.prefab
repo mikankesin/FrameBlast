@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8027209273225665472, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
       propertyPath: m_Name
-      value: SlimeWaterShot
+      value: SlimeFireShot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

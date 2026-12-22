@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using FrameBlast.Audio;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -34,6 +35,9 @@ namespace FrameBlast.Items
         [SerializeField, Min(0f)] float tossHeight = 1.2f;
         [Tooltip("拾わないと消えるまでの時間（秒）")]
         [SerializeField, Min(1f)] float dropLifetime = 180f;
+
+        [Tooltip("地面に落ちた音")]
+        [SerializeField] SoundData dropSound;
 
         [Header("また落ちるまで")]
         [Tooltip("拾ってから、また落ちているようになるまでの時間（秒）。0 なら 1 回だけ")]
@@ -94,6 +98,7 @@ namespace FrameBlast.Items
                 yield return null;
             }
             Appear();
+            SoundPlayer.PlayAt(dropSound, transform.position);
 
             yield return new WaitForSeconds(dropLifetime);
             // もう拾われていたら、吸い込まれたあとに自分で消える
