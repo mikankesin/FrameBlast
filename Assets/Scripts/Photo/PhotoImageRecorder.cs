@@ -9,25 +9,29 @@ namespace FrameBlast.Photography
         [Tooltip("画像の縦の大きさ（ピクセル）。横は画面の比率で決まる")]
         [SerializeField, Range(90, 1080)] int imageHeight = 540;
 
-        PhotoImagePass pass;
+        readonly PhotoImagePass pass = new PhotoImagePass();
+        CustomPassVolume volume;
 
-        void OnEnable()
+        void Awake()
         {
-            pass = new PhotoImagePass();
+            // RegisterGlobalCustomPass では登録しない。製品用のビルドの HDRP は、Volume の処理がないと、
+            // 仕上げの絵を画面に直接描いてしまい、写し取る元の絵が残らない（写真が真っ白になる）
+            volume = gameObject.AddComponent<CustomPassVolume>();
             // ブルームや色の調整が終わったあとの、見えているとおりの画面を写す
-            CustomPassVolume.RegisterGlobalCustomPass(CustomPassInjectionPoint.AfterPostProcess, pass);
+            volume.injectionPoint = CustomPassInjectionPoint.AfterPostProcess;
+            volume.customPasses.Add(pass);
         }
 
-        void OnDisable()
-        {
-            CustomPassVolume.UnregisterGlobalCustomPass(CustomPassInjectionPoint.AfterPostProcess, pass);
-        }
+        void OnEnable() => volume.enabled = true;
+
+        void OnDisable() => volume.enabled = false;
 
         /// <summary>今のフレームの画面を写す画像を作る。中身は、このフレームを描き終わったときに入る</summary>
         public RenderTexture Record(Camera camera)
         {
             int width = Mathf.Max(1, Mathf.RoundToInt(imageHeight * camera.aspect));
             RenderTexture image = CreateImage(width, imageHeight);
+            volume.targetCamera = camera;
             pass.Request(camera, image);
             return image;
         }
