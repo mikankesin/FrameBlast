@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Equipment;
 using FrameBlast.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -38,6 +39,7 @@ namespace FrameBlast.Photography
 
         readonly List<SubjectFraming> visible = new List<SubjectFraming>();
         PlayerAim aim;
+        PlayerStats stats;
         float lastShotTime = float.NegativeInfinity;
         float aimStartTime;
         bool wasAiming;
@@ -54,6 +56,7 @@ namespace FrameBlast.Photography
         void Awake()
         {
             aim = GetComponent<PlayerAim>();
+            stats = GetComponent<PlayerStats>();
         }
 
         void OnEnable()
@@ -92,8 +95,11 @@ namespace FrameBlast.Photography
         {
             return aim.IsAiming
                 && Time.time - aimStartTime >= readyDelay
-                && Time.time - lastShotTime >= shutterCooldown;
+                && Time.time - lastShotTime >= shutterCooldown * StatMultiplier(PlayerStat.ShutterInterval);
         }
+
+        /// <summary>装備による倍率</summary>
+        float StatMultiplier(PlayerStat stat) => stats != null ? stats.Current.Multiplier(stat) : 1f;
 
         /// <summary>今の画面を写真にする。何も写っていなければ null</summary>
         public Photo Capture()
@@ -128,7 +134,8 @@ namespace FrameBlast.Photography
                 elevation = PhotoAnalyzer.GetElevation(bounds.center, cameraPosition, framing);
             }
 
-            return new Photo(target.Data, main.Quality, part, direction, elevation, Time.time);
+            float quality = Mathf.Clamp01(main.Quality * StatMultiplier(PlayerStat.PhotoQuality));
+            return new Photo(target.Data, quality, part, direction, elevation, Time.time);
         }
 
         static string Describe(Photo photo)

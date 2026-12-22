@@ -16,3 +16,7 @@ MonoBehaviour:
   displayName: "\u30C6\u30B9\u30C8\u7528\u30E2\u30F3\u30B9\u30BF\u30FC"
   kind: 0
   element: 2
+  power: 10
+  copiedAttack: {fileID: 0}
+  equipAttack: 0.1
+  equipSpeed: 0.12

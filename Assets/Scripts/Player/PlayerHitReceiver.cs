@@ -1,5 +1,6 @@
 using System;
 using FrameBlast.Combat;
+using FrameBlast.Equipment;
 using UnityEngine;
 
 namespace FrameBlast.Player
@@ -21,6 +22,7 @@ namespace FrameBlast.Player
         [SerializeField] bool logHits = true;
 
         PlayerMovement movement;
+        PlayerStats stats;
         float lastHitTime = float.NegativeInfinity;
 
         /// <summary>今シーンにいるプレイヤー（敵が狙う相手）。いなければ null</summary>
@@ -35,6 +37,7 @@ namespace FrameBlast.Player
         void Awake()
         {
             movement = GetComponent<PlayerMovement>();
+            stats = GetComponent<PlayerStats>();
         }
 
         void OnEnable()
@@ -54,7 +57,8 @@ namespace FrameBlast.Player
                 if (logHits) Debug.Log("[Player] 攻撃を回避した");
                 return;
             }
-            if (Time.time - lastHitTime < invincibleTime) return;
+            float invincible = invincibleTime * (stats != null ? stats.Current.Multiplier(PlayerStat.InvincibleTime) : 1f);
+            if (Time.time - lastHitTime < invincible) return;
 
             lastHitTime = Time.time;
             HitTaken?.Invoke(hit);

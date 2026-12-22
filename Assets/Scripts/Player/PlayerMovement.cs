@@ -1,3 +1,4 @@
+using FrameBlast.Equipment;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -70,6 +71,7 @@ namespace FrameBlast.Player
         [SerializeField] Transform cameraTransform;
 
         CharacterController controller;
+        PlayerStats stats;
         Vector3 horizontalVelocity;
         float verticalVelocity;
         bool isDashing;
@@ -80,6 +82,7 @@ namespace FrameBlast.Player
         bool isDodging;
         Vector3 dodgeDirection;
         float dodgeElapsed;
+        float currentDodgeDistance;
         float lastDodgeEndTime = float.NegativeInfinity;
         bool isAimMode;
 
@@ -117,6 +120,7 @@ namespace FrameBlast.Player
         void Awake()
         {
             controller = GetComponent<CharacterController>();
+            stats = GetComponent<PlayerStats>();
         }
 
         /// <summary>
@@ -210,9 +214,12 @@ namespace FrameBlast.Player
         /// <summary>今の状態での最高速度（構え中 → ダッシュ中 → ふだん の順に決める）</summary>
         float CurrentMaxSpeed()
         {
-            if (isAimMode) return aimMoveSpeed;
-            return isDashing ? dashSpeed : moveSpeed;
+            float speed = isAimMode ? aimMoveSpeed * StatMultiplier(PlayerStat.AimSpeed) : isDashing ? dashSpeed : moveSpeed;
+            return speed * StatMultiplier(PlayerStat.Speed);
         }
+
+        /// <summary>装備による倍率</summary>
+        float StatMultiplier(PlayerStat stat) => stats != null ? stats.Current.Multiplier(stat) : 1f;
 
         /// <summary>
         /// ダッシュするかを決める。
@@ -272,6 +279,7 @@ namespace FrameBlast.Player
 
             dodgeDirection = direction.sqrMagnitude > 0.01f ? direction.normalized : transform.forward;
             dodgeElapsed = 0f;
+            currentDodgeDistance = dodgeDistance * StatMultiplier(PlayerStat.DodgeDistance);
             isDodging = true;
             transform.rotation = Quaternion.LookRotation(dodgeDirection, Vector3.up);
         }
@@ -279,13 +287,13 @@ namespace FrameBlast.Player
         /// <summary>
         /// 回避中の速さを決める。
         /// 最初は平均の 2 倍の速さで飛び出し、まっすぐ減速して dodgeDuration で止まる
-        /// （この減り方だと、進む距離がちょうど dodgeDistance になる）。
+        /// （この減り方だと、進む距離がちょうど currentDodgeDistance になる）。
         /// </summary>
         void UpdateDodge()
         {
             dodgeElapsed += Time.deltaTime;
             float t = Mathf.Clamp01(dodgeElapsed / dodgeDuration);
-            float speed = 2f * dodgeDistance / dodgeDuration * (1f - t);
+            float speed = 2f * currentDodgeDistance / dodgeDuration * (1f - t);
             horizontalVelocity = dodgeDirection * speed;
 
             if (t >= 1f)

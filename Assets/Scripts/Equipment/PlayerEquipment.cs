@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+using FrameBlast.Photography;
+using UnityEngine;
+
+namespace FrameBlast.Equipment
+{
+    /// <summary>
+    /// プレイヤーの装備。
+    /// ・写真の枠：モンスターの写真を付けると、そのモンスターの力で強くなる。フレームに入れると還元率が上がる
+    /// ・カメラの部品：レンズ・フィルム・ストラップを 1 つずつ付ける。強化で Lv が上がる
+    /// 装備した写真は手札から抜け（撃ってもなくならない）、外すと手札に戻る。
+    /// 変わるたびに能力を計算し直して、PlayerStats に書き込む。
+    /// </summary>
+    [RequireComponent(typeof(PlayerStats), typeof(PhotoAlbum))]
+    public class PlayerEquipment : MonoBehaviour
+    {
+        static readonly int partSlotCount = Enum.GetValues(typeof(CameraPartSlot)).Length;
+
+        [Tooltip("写真を装備できる枠の数")]
+        [SerializeField, Min(1)] int photoSlotCount = 3;
+        [SerializeField] PhotoEquipRules rules = new PhotoEquipRules();
+
+        [Header("最初から持っているもの")]
+        [Tooltip("フレーム。同じものを複数入れると、その数だけ使える")]
+        [SerializeField] List<FrameData> startingFrames = new List<FrameData>();
+        [SerializeField] List<CameraPartData> startingParts = new List<CameraPartData>();
+
+        readonly List<FrameData> ownedFrames = new List<FrameData>();
+        readonly List<OwnedPart> ownedParts = new List<OwnedPart>();
+        Photo[] photos;
+        FrameData[] frames;
+        OwnedPart[] parts;
+        PhotoAlbum album;
+        PlayerStats stats;
+
+        /// <summary>装備が変わったとき</summary>
+        public event Action Changed;
+
+        public PhotoEquipRules Rules => rules;
+        public int PhotoSlotCount => photoSlotCount;
+
+        void Awake()
+        {
+            album = GetComponent<PhotoAlbum>();
+            stats = GetComponent<PlayerStats>();
+            photos = new Photo[photoSlotCount];
+            frames = new FrameData[photoSlotCount];
+            parts = new OwnedPart[partSlotCount];
+            foreach (FrameData frame in startingFrames) AddFrame(frame);
+            foreach (CameraPartData part in startingParts) AddPart(part);
+        }
+
+        void OnDestroy()
+        {
+            if (photos == null) return;
+            foreach (Photo photo in photos) photo?.ReleaseImage();
+        }
+
+        public Photo PhotoAt(int slot) => photos[slot];
+        public FrameData FrameAt(int slot) => frames[slot];
+        /// <summary>slot に付けている部品。なければ null</summary>
+        public OwnedPart PartAt(CameraPartSlot slot) => parts[(int)slot];
+
+        /// <summary>フレームを手に入れる</summary>
+        public void AddFrame(FrameData frame)
+        {
+            if (frame != null) ownedFrames.Add(frame);
+        }
+
+        /// <summary>カメラの部品を手に入れる。もう持っていれば何もしない</summary>
+        public void AddPart(CameraPartData part)
+        {
+            if (part != null && !ownedParts.Exists(p => p.Data == part)) ownedParts.Add(new OwnedPart(part));
+        }
+
+        /// <summary>今の装備の写し</summary>
+        public Loadout CreateLoadout()
+        {
+            Loadout loadout = new Loadout(rules, photos.Length, parts.Length);
+            photos.CopyTo(loadout.Photos, 0);
+            frames.CopyTo(loadout.Frames, 0);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (parts[i] == null) continue;
+                loadout.Parts[i] = parts[i].Data;
+                loadout.PartLevels[i] = parts[i].Level;
+            }
+            return loadout;
+        }
+
+        /// <summary>手札の写真を装備する。付いていた写真は手札に戻る</summary>
+        public EquipResult EquipPhoto(int slot, Photo photo)
+        {
+            if (!rules.CanEquip(photo)) return EquipResult.NotMonster;
+            if (!album.Take(photo)) return EquipResult.NotMonster;
+
+            Photo previous = photos[slot];
+            photos[slot] = photo;
+            if (previous != null) album.Add(previous);
+            Recalculate();
+            return EquipResult.Ok;
+        }
+
+        /// <summary>写真を外して手札に戻す。フレームは枠に残る</summary>
+        public EquipResult UnequipPhoto(int slot)
+        {
+            if (photos[slot] == null) return EquipResult.Ok;
+            if (album.IsFull) return EquipResult.HandFull;
+
+            Photo photo = photos[slot];
+            photos[slot] = null;
+            album.Add(photo);
+            Recalculate();
+            return EquipResult.Ok;
+        }
+
+        /// <summary>slot で次に使えるフレーム（なし → 還元率の低い順 → なし）。ほかの枠で使っている分は飛ばす</summary>
+        public FrameData NextFrame(int slot)
+        {
+            List<FrameData> choices = new List<FrameData>();
+            foreach (FrameData frame in ownedFrames)
+            {
+                if (!choices.Contains(frame) && (frame == frames[slot] || FreeCount(frame) > 0)) choices.Add(frame);
+            }
+            choices.Sort((a, b) => a.Rate.CompareTo(b.Rate));
+
+            int next = frames[slot] == null ? 0 : choices.IndexOf(frames[slot]) + 1;
+            return next < choices.Count ? choices[next] : null;
+        }
+
+        public void SetFrame(int slot, FrameData frame)
+        {
+            if (frame != null && frame != frames[slot] && FreeCount(frame) <= 0) return;
+            frames[slot] = frame;
+            Recalculate();
+        }
+
+        /// <summary>slot で次に使える部品（なし → 持っている順 → なし）</summary>
+        public OwnedPart NextPart(CameraPartSlot slot)
+        {
+            List<OwnedPart> choices = ownedParts.FindAll(p => p.Data.Slot == slot);
+            OwnedPart current = PartAt(slot);
+            int next = current == null ? 0 : choices.IndexOf(current) + 1;
+            return next < choices.Count ? choices[next] : null;
+        }
+
+        /// <summary>部品を付け替える。part が null なら外す</summary>
+        public EquipResult SetPart(CameraPartSlot slot, OwnedPart part)
+        {
+            OwnedPart previous = parts[(int)slot];
+            parts[(int)slot] = part;
+
+            // 手札に持てる数が減って、今の写真が入りきらなくなるなら、写真を捨てずに付け替えをやめる
+            StatSheet sheet = CreateLoadout().Evaluate();
+            if (album.Photos.Count > album.CapacityWith(sheet) && album.CapacityWith(sheet) < album.Capacity)
+            {
+                parts[(int)slot] = previous;
+                return EquipResult.TooManyPhotos;
+            }
+
+            Recalculate();
+            return EquipResult.Ok;
+        }
+
+        /// <summary>付けている部品を 1 段階強化する。お金や素材の仕組みができたら、ここで支払う</summary>
+        public EquipResult LevelUpPart(CameraPartSlot slot)
+        {
+            OwnedPart part = PartAt(slot);
+            if (part == null || !part.LevelUp()) return EquipResult.CannotLevelUp;
+            Recalculate();
+            return EquipResult.Ok;
+        }
+
+        /// <summary>まだどの枠でも使っていないフレームの数</summary>
+        int FreeCount(FrameData frame)
+        {
+            int count = 0;
+            foreach (FrameData owned in ownedFrames) if (owned == frame) count++;
+            foreach (FrameData used in frames) if (used == frame) count--;
+            return count;
+        }
+
+        void Recalculate()
+        {
+            stats.Apply(CreateLoadout().Evaluate());
+            Changed?.Invoke();
+        }
+    }
+}

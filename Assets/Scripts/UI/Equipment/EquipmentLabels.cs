@@ -1,0 +1,72 @@
+using System.Collections.Generic;
+using FrameBlast.Equipment;
+using UnityEngine;
+
+namespace FrameBlast.UI
+{
+    /// <summary>装備の中身を、画面に出す日本語にする</summary>
+    public static class EquipmentLabels
+    {
+        public static string StatName(PlayerStat stat)
+        {
+            switch (stat)
+            {
+                case PlayerStat.Attack: return "攻撃";
+                case PlayerStat.Speed: return "速さ";
+                case PlayerStat.WaterAttack: return "水の威力";
+                case PlayerStat.FireAttack: return "火の威力";
+                case PlayerStat.ThunderAttack: return "雷の威力";
+                case PlayerStat.IceAttack: return "氷の威力";
+                case PlayerStat.PhotoQuality: return "写り";
+                case PlayerStat.FieldOfView: return "視野";
+                case PlayerStat.ShutterInterval: return "撮る間隔";
+                case PlayerStat.AimSpeed: return "構え中の速さ";
+                case PlayerStat.HandCapacity: return "手札";
+                case PlayerStat.DodgeDistance: return "回避の距離";
+                default: return "無敵時間";
+            }
+        }
+
+        /// <summary>例：「+14%」「-5%」「+2枚」</summary>
+        public static string Value(PlayerStat stat, float value)
+        {
+            bool isCount = stat == PlayerStat.HandCapacity;
+            int number = Mathf.RoundToInt(isCount ? value : value * 100f);
+            return (number >= 0 ? "+" : "") + number + (isCount ? "枚" : "%");
+        }
+
+        /// <summary>上がると損をする能力か（撮る間隔）</summary>
+        public static bool LowerIsBetter(PlayerStat stat) => stat == PlayerStat.ShutterInterval;
+
+        public static string SlotName(CameraPartSlot slot)
+        {
+            switch (slot)
+            {
+                case CameraPartSlot.Lens: return "レンズ";
+                case CameraPartSlot.Film: return "フィルム";
+                default: return "ストラップ";
+            }
+        }
+
+        /// <summary>部品の効果を並べたもの。例：「視野 -30%　写り +5%」。1 つの効果の途中では改行しない</summary>
+        public static string Effects(CameraPartData part, int level)
+        {
+            List<string> texts = new List<string>();
+            foreach (PartEffect effect in part.Effects)
+                texts.Add($"<nobr>{StatName(effect.Stat)} {Value(effect.Stat, effect.ValueAt(level))}</nobr>");
+            return string.Join("　", texts);
+        }
+
+        public static string Message(EquipResult result)
+        {
+            switch (result)
+            {
+                case EquipResult.NotMonster: return "装備できるのは、モンスターの写真だけです";
+                case EquipResult.HandFull: return "手札がいっぱいなので、写真を外せません";
+                case EquipResult.TooManyPhotos: return "手札の写真が多すぎて、付け替えられません。先に写真を減らしてください";
+                case EquipResult.CannotLevelUp: return "これ以上は強化できません";
+                default: return "";
+            }
+        }
+    }
+}

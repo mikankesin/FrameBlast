@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Equipment;
 using UnityEngine;
 
 namespace FrameBlast.Photography
@@ -19,6 +20,7 @@ namespace FrameBlast.Photography
 
         readonly List<Photo> photos = new List<Photo>();
         readonly List<Photo> marked = new List<Photo>();
+        PlayerStats stats;
         int selectedIndex = -1;
 
         /// <summary>写真が増えたとき</summary>
@@ -33,27 +35,42 @@ namespace FrameBlast.Photography
         public IReadOnlyList<Photo> Photos => photos;
         /// <summary>印の付いた写真（付けた順）</summary>
         public IReadOnlyList<Photo> Marked => marked;
-        public int Capacity => capacity;
+        /// <summary>今持てる写真の数（装備の効果を含む）</summary>
+        public int Capacity => stats != null ? CapacityWith(stats.Current) : capacity;
+        public bool IsFull => photos.Count >= Capacity;
         public int MarkLimit => markLimit;
         public int SelectedIndex => selectedIndex;
         /// <summary>選んでいる写真。何も持っていなければ null</summary>
         public Photo Selected => selectedIndex >= 0 && selectedIndex < photos.Count ? photos[selectedIndex] : null;
 
+        void Awake()
+        {
+            stats = GetComponent<PlayerStats>();
+        }
+
+        /// <summary>sheet の能力のときに持てる写真の数</summary>
+        public int CapacityWith(StatSheet sheet) => Mathf.Max(1, capacity + Mathf.RoundToInt(sheet.Get(PlayerStat.HandCapacity)));
+
         public void Add(Photo photo)
         {
             if (photo == null) return;
-            while (photos.Count >= capacity) RemoveAt(0);
+            while (IsFull) RemoveAt(0, true);
             photos.Add(photo);
             PhotoAdded?.Invoke(photo);
             Select(photos.Count - 1);
         }
 
         /// <summary>写真を使う（手札から取り除く）。持っていなければ false</summary>
-        public bool Remove(Photo photo)
+        public bool Remove(Photo photo) => Remove(photo, true);
+
+        /// <summary>写真を絵が付いたまま手札から取り出す（装備するときなど）。絵を消すのは、受け取った側の役目になる</summary>
+        public bool Take(Photo photo) => Remove(photo, false);
+
+        bool Remove(Photo photo, bool releaseImage)
         {
             int index = photos.IndexOf(photo);
             if (index < 0) return false;
-            RemoveAt(index);
+            RemoveAt(index, releaseImage);
             return true;
         }
 
@@ -96,7 +113,7 @@ namespace FrameBlast.Photography
             MarksChanged?.Invoke();
         }
 
-        void RemoveAt(int index)
+        void RemoveAt(int index, bool releaseImage)
         {
             Photo photo = photos[index];
             photos.RemoveAt(index);
@@ -109,7 +126,7 @@ namespace FrameBlast.Photography
             Select(next);
 
             // 表示の更新が終わってから、絵を消す
-            photo.ReleaseImage();
+            if (releaseImage) photo.ReleaseImage();
         }
 
         void OnDestroy()

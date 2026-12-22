@@ -18,3 +18,5 @@ MonoBehaviour:
   element: 2
   power: 10
   copiedAttack: {fileID: 0}
+  equipAttack: 0.2
+  equipSpeed: 0.06

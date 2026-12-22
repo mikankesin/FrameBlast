@@ -3,6 +3,7 @@ using FrameBlast.Combat;
 using FrameBlast.Photography;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
@@ -19,7 +20,7 @@ namespace FrameBlast.UI
         [Tooltip("写真 1 枚のカード")]
         [SerializeField] PhotoCardView cardPrefab;
         [Tooltip("カードを並べる場所（Horizontal Layout Group を付ける）")]
-        [SerializeField] RectTransform container;
+        [SerializeField] HorizontalLayoutGroup container;
         [Tooltip("写真が 1 枚もないときに出すもの")]
         [SerializeField] GameObject emptyHint;
         [Tooltip("印の写真でできるコンボを出す文字。コンボがなければ隠す")]
@@ -53,16 +54,28 @@ namespace FrameBlast.UI
         {
             IReadOnlyList<Photo> photos = album.Photos;
 
-            while (cards.Count < photos.Count) cards.Add(Instantiate(cardPrefab, container));
+            while (cards.Count < photos.Count) cards.Add(Instantiate(cardPrefab, container.transform));
+            float cardWidth = FitCardWidth(photos.Count);
             for (int i = 0; i < cards.Count; i++)
             {
                 bool used = i < photos.Count;
                 cards[i].gameObject.SetActive(used);
-                if (used) cards[i].Bind(photos[i], i == album.SelectedIndex, album.MarkOrder(photos[i]));
+                if (!used) continue;
+                cards[i].SetWidth(cardWidth);
+                cards[i].Bind(photos[i], i == album.SelectedIndex, album.MarkOrder(photos[i]));
             }
 
             if (emptyHint != null) emptyHint.SetActive(photos.Count == 0);
             RefreshCombo();
+        }
+
+        /// <summary>count 枚が横に収まるカードの幅。収まるときは、元の幅のまま</summary>
+        float FitCardWidth(int count)
+        {
+            float width = ((RectTransform)cardPrefab.transform).sizeDelta.x;
+            if (count == 0) return width;
+            float available = ((RectTransform)container.transform).rect.width - container.spacing * (count - 1);
+            return Mathf.Min(width, available / count);
         }
 
         void RefreshCombo()

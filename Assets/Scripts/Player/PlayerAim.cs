@@ -1,3 +1,4 @@
+using FrameBlast.Equipment;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -36,6 +37,8 @@ namespace FrameBlast.Player
         [SerializeField, Min(0f)] float hideModelDelay = 0.1f;
 
         PlayerMovement movement;
+        PlayerStats stats;
+        float baseFieldOfView;
         CinemachinePanTilt aimPanTilt;
         Renderer[] modelRenderers;
         ShadowCastingMode[] originalShadowModes;
@@ -49,7 +52,12 @@ namespace FrameBlast.Player
         void Awake()
         {
             movement = GetComponent<PlayerMovement>();
-            if (aimCamera != null) aimPanTilt = aimCamera.GetComponent<CinemachinePanTilt>();
+            stats = GetComponent<PlayerStats>();
+            if (aimCamera != null)
+            {
+                aimPanTilt = aimCamera.GetComponent<CinemachinePanTilt>();
+                baseFieldOfView = aimCamera.Lens.FieldOfView;
+            }
 
             modelRenderers = modelRoot != null ? modelRoot.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
             originalShadowModes = new ShadowCastingMode[modelRenderers.Length];
@@ -60,11 +68,21 @@ namespace FrameBlast.Player
         {
             if (aimAction != null) aimAction.action.Enable();
             if (aimCamera != null) aimCamera.Priority = idlePriority;
+            if (stats != null) stats.Changed += ApplyFieldOfView;
+            ApplyFieldOfView();
         }
 
         void OnDisable()
         {
             if (isAiming) SetAiming(false);
+            if (stats != null) stats.Changed -= ApplyFieldOfView;
+        }
+
+        /// <summary>構えたときの視野を、装備（レンズ）に合わせる</summary>
+        void ApplyFieldOfView()
+        {
+            if (aimCamera == null || stats == null) return;
+            aimCamera.Lens.FieldOfView = baseFieldOfView * stats.Current.Multiplier(PlayerStat.FieldOfView);
         }
 
         void Update()

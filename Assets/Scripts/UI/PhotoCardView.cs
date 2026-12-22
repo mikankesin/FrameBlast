@@ -19,29 +19,23 @@ namespace FrameBlast.UI
         [Tooltip("印の目印に出す、撃つ順の番号")]
         [SerializeField] TMP_Text markNumber;
 
+        /// <summary>カードの幅を変える（高さも同じ比率で変わる）。枚数が多いときに、小さくして並べる</summary>
+        public void SetWidth(float width)
+        {
+            RectTransform rect = (RectTransform)transform;
+            Vector2 size = rect.sizeDelta;
+            if (Mathf.Approximately(size.x, width)) return;
+            rect.sizeDelta = new Vector2(width, size.y * width / size.x);
+        }
+
         /// <param name="markOrder">印を付けた順番（0 から）。付いていなければ -1</param>
         public void Bind(Photo photo, bool selected, int markOrder)
         {
-            ShowPicture(photo.Image);
+            PhotoPictureFitter.Show(picture, photo.Image);
             if (selectedFrame != null) selectedFrame.SetActive(selected);
             if (markBadge != null) markBadge.SetActive(markOrder >= 0);
             if (markNumber != null && markOrder >= 0) markNumber.text = (markOrder + 1).ToString();
             transform.localScale = Vector3.one * (selected ? selectedScale : 1f);
-        }
-
-        /// <summary>絵を、枠の比率に合わせて真ん中で切り取って出す（つぶれないように）</summary>
-        void ShowPicture(Texture image)
-        {
-            if (picture == null) return;
-            picture.texture = image;
-            picture.color = image != null ? Color.white : new Color(0.2f, 0.2f, 0.22f);
-            if (image == null) return;
-
-            Rect area = picture.rectTransform.rect;
-            float ratio = (float)image.width / image.height / (area.width / area.height);
-            picture.uvRect = ratio > 1f
-                ? new Rect((1f - 1f / ratio) * 0.5f, 0f, 1f / ratio, 1f)
-                : new Rect(0f, (1f - ratio) * 0.5f, 1f, ratio);
         }
     }
 }

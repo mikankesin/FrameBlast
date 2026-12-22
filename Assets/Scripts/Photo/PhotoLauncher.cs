@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using FrameBlast.Combat;
+using FrameBlast.Equipment;
 using FrameBlast.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,6 +15,7 @@ namespace FrameBlast.Photography
     /// ・環境の写真：写っていたものの属性を、狙った方向へ撃つ
     /// 狙いは画面の中央。中央の近くに相手がいれば、その相手を狙う（狙いの補助）。
     /// 手札で印を付けた写真があれば、印の写真をまとめて撃つ。モンスターの写真の構図がそろうとコンボになる（PhotoComboRules）。
+    /// FireAll を押すと、印に関係なく、手札の写真を全部まとめて撃つ。
     /// 撃った写真は手札からなくなる。
     /// </summary>
     [RequireComponent(typeof(PlayerAim))]
@@ -28,6 +30,8 @@ namespace FrameBlast.Photography
         [SerializeField] InputActionReference nextAction;
         [Tooltip("InputSystem_Actions の Player/Mark（選んでいる写真に、まとめて撃つ印を付ける・外す）")]
         [SerializeField] InputActionReference markAction;
+        [Tooltip("InputSystem_Actions の Player/FireAll（手札の写真を全部まとめて撃つ）")]
+        [SerializeField] InputActionReference fireAllAction;
 
         [Header("参照")]
         [Tooltip("手札")]
@@ -66,6 +70,7 @@ namespace FrameBlast.Photography
         [SerializeField] bool logShots = true;
 
         PlayerAim aim;
+        PlayerStats stats;
         float lastFireTime = float.NegativeInfinity;
         readonly List<Photo> volley = new List<Photo>();
         readonly List<ComboKind> combos = new List<ComboKind>();
@@ -79,6 +84,7 @@ namespace FrameBlast.Photography
         void Awake()
         {
             aim = GetComponent<PlayerAim>();
+            stats = GetComponent<PlayerStats>();
         }
 
         void OnEnable()
@@ -87,6 +93,7 @@ namespace FrameBlast.Photography
             if (previousAction != null) previousAction.action.Enable();
             if (nextAction != null) nextAction.action.Enable();
             if (markAction != null) markAction.action.Enable();
+            if (fireAllAction != null) fireAllAction.action.Enable();
         }
 
         void Update()
@@ -97,15 +104,13 @@ namespace FrameBlast.Photography
             if (nextAction != null && nextAction.action.WasPressedThisFrame()) album.SelectOffset(1);
             if (markAction != null && markAction.action.WasPressedThisFrame()) album.ToggleMarkSelected();
 
-            if (fireAction == null || !fireAction.action.WasPressedThisFrame()) return;
+            bool fireAll = fireAllAction != null && fireAllAction.action.WasPressedThisFrame();
+            bool fire = fireAction != null && fireAction.action.WasPressedThisFrame();
+            if (!fireAll && !fire) return;
             if (aim.IsAiming || Cursor.lockState != CursorLockMode.Locked) return;
             if (Time.time - lastFireTime < fireCooldown) return;
 
-            // 印の写真があればまとめて、なければ選んでいる 1 枚を撃つ
-            volley.Clear();
-            if (album.Marked.Count > 0) volley.AddRange(album.Marked);
-            else if (album.Selected != null) volley.Add(album.Selected);
-
+            ChooseVolley(fireAll);
             if (volley.Count == 0)
             {
                 if (logShots) Debug.Log("[Fire] 撃てる写真がありません");
@@ -120,6 +125,15 @@ namespace FrameBlast.Photography
                 album.Remove(photo);
                 PhotoFired?.Invoke(photo);
             }
+        }
+
+        /// <summary>撃つ写真を volley に入れる。all なら手札の全部。そうでなければ、印の写真があればその全部、なければ選んでいる 1 枚</summary>
+        void ChooseVolley(bool all)
+        {
+            volley.Clear();
+            if (all) volley.AddRange(album.Photos);
+            else if (album.Marked.Count > 0) volley.AddRange(album.Marked);
+            else if (album.Selected != null) volley.Add(album.Selected);
         }
 
         /// <summary>写真をまとめて撃つ。撃てなかったら false（写真は手札に残る）</summary>
@@ -145,6 +159,7 @@ namespace FrameBlast.Photography
             {
                 Photo photo = photos[i];
                 float damage = photo.Subject.Power * (0.5f + photo.Quality);
+                if (stats != null) damage *= stats.Current.AttackMultiplier(photo.Element);
                 Vector3 spread = SpreadOffset(i);
 
                 switch (photo.Kind)

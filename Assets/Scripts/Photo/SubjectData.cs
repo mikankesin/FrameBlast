@@ -25,11 +25,19 @@ namespace FrameBlast.Photography
         [Tooltip("攻撃の写真のとき、コピーして撃つ弾。空なら写真の弾で撃つ")]
         [SerializeField] Projectile copiedAttack;
 
+        [Header("装備したとき（モンスターのみ）")]
+        [Tooltip("写真を装備したときに上がる攻撃（0.2 = +20%）。写りの良さとフレームの還元率をかける")]
+        [SerializeField, Min(0f)] float equipAttack;
+        [Tooltip("写真を装備したときに上がる速さ（0.1 = +10%）。写りの良さとフレームの還元率をかける")]
+        [SerializeField, Min(0f)] float equipSpeed;
+
         public string Id => id;
         public string DisplayName => displayName;
         public SubjectKind Kind => kind;
         public Element Element => element;
         public float Power => power;
         public Projectile CopiedAttack => copiedAttack;
+        public float EquipAttack => equipAttack;
+        public float EquipSpeed => equipSpeed;
     }
 }
