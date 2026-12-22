@@ -17,7 +17,7 @@ namespace FrameBlast.Equipment
         [Tooltip("強化できる上限の Lv")]
         [SerializeField, Min(1)] int maxLevel = 3;
         [SerializeField] PartEffect[] effects = new PartEffect[0];
-        [Tooltip("強化に必要な素材。Lv1 → 2、Lv2 → 3 の順")]
+        [Tooltip("強化に必要なコインと素材。Lv1 → 2、Lv2 → 3 の順")]
         [SerializeField] PartUpgrade[] upgrades = new PartUpgrade[0];
 
         public CameraPartSlot Slot => slot;
@@ -25,10 +25,15 @@ namespace FrameBlast.Equipment
         public IReadOnlyList<PartEffect> Effects => effects;
 
         /// <summary>level から次の段階へ強化するのに必要な素材</summary>
-        public IReadOnlyList<ItemCost> CostsFrom(int level)
+        public IReadOnlyList<ItemCost> CostsFrom(int level) => UpgradeFrom(level)?.Costs ?? Array.Empty<ItemCost>();
+
+        /// <summary>level から次の段階へ強化するのに必要なコイン</summary>
+        public int MoneyFrom(int level) => UpgradeFrom(level)?.Money ?? 0;
+
+        PartUpgrade UpgradeFrom(int level)
         {
             int index = level - 1;
-            return index >= 0 && index < upgrades.Length ? upgrades[index].Costs : Array.Empty<ItemCost>();
+            return index >= 0 && index < upgrades.Length ? upgrades[index] : null;
         }
     }
 }

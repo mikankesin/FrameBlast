@@ -14,5 +14,7 @@ namespace FrameBlast.Equipment
         CannotLevelUp,
         /// <summary>強化に必要な素材が足りない</summary>
         NotEnoughMaterials,
+        /// <summary>強化に必要なコインが足りない</summary>
+        NotEnoughMoney,
     }
 }

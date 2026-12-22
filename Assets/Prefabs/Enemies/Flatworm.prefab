@@ -66,6 +66,7 @@ GameObject:
   - component: {fileID: 4531364687614911515}
   - component: {fileID: 4258099711597980937}
   - component: {fileID: 2579057767156430051}
+  - component: {fileID: 4097487081073475503}
   m_Layer: 6
   m_Name: Flatworm
   m_TagString: Untagged
@@ -278,6 +279,20 @@ MonoBehaviour:
     chance: 0.35
     count: {x: 1, y: 1}
   scatter: 1.4
+--- !u!114 &4097487081073475503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784644690233585922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 176a2967eb3dac342866641b1ded4dd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.MoneyDropper
+  burstPrefab: {fileID: 859614079123651039, guid: 0dd55215e71b4e748bb41c222f4ade7a, type: 3}
+  amount: {x: 4, y: 6}
 --- !u!1 &2692875800608668505
 GameObject:
   m_ObjectHideFlags: 0

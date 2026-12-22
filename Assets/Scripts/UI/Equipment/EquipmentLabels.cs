@@ -66,6 +66,7 @@ namespace FrameBlast.UI
                 case EquipResult.TooManyPhotos: return "手札の写真が多すぎて、付け替えられません。先に写真を減らしてください";
                 case EquipResult.CannotLevelUp: return "これ以上は強化できません";
                 case EquipResult.NotEnoughMaterials: return "強化に必要な素材が足りません";
+                case EquipResult.NotEnoughMoney: return "強化に必要なコインが足りません";
                 default: return "";
             }
         }

@@ -29,10 +29,12 @@ MonoBehaviour:
     values:
     - -0.05
   upgrades:
-  - costs:
+  - money: 100
+    costs:
     - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
       count: 4
-  - costs:
+  - money: 300
+    costs:
     - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
       count: 6
     - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}

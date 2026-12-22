@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 4825423796712421924}
   - component: {fileID: 2775469708554909231}
   - component: {fileID: 5932125003904644670}
+  - component: {fileID: 433861464165804037}
   m_Layer: 6
   m_Name: TurtleShell
   m_TagString: Untagged
@@ -274,6 +275,20 @@ MonoBehaviour:
     chance: 0.2
     count: {x: 1, y: 1}
   scatter: 1.4
+--- !u!114 &433861464165804037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 176a2967eb3dac342866641b1ded4dd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.MoneyDropper
+  burstPrefab: {fileID: 859614079123651039, guid: 0dd55215e71b4e748bb41c222f4ade7a, type: 3}
+  amount: {x: 28, y: 38}
 --- !u!1 &5829426406025017963
 GameObject:
   m_ObjectHideFlags: 0

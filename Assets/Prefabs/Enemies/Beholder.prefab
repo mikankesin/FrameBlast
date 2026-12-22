@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 3355892451502810056}
   - component: {fileID: 1289171434386058064}
   - component: {fileID: 1818790477834309933}
+  - component: {fileID: 2876156605471229011}
   m_Layer: 6
   m_Name: Beholder
   m_TagString: Untagged
@@ -366,6 +367,20 @@ MonoBehaviour:
     chance: 0.2
     count: {x: 1, y: 1}
   scatter: 1.4
+--- !u!114 &2876156605471229011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 176a2967eb3dac342866641b1ded4dd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.MoneyDropper
+  burstPrefab: {fileID: 859614079123651039, guid: 0dd55215e71b4e748bb41c222f4ade7a, type: 3}
+  amount: {x: 24, y: 34}
 --- !u!1 &1776399818883839511
 GameObject:
   m_ObjectHideFlags: 0

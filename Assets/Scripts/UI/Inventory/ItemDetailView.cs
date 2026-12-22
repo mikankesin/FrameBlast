@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 選んでいるアイテムの説明。カメラの部品なら、効果・強化に必要な素材・付けるボタンと強化のボタンも出す
+    /// 選んでいるアイテムの説明。カメラの部品なら、効果・強化に必要なコインと素材・付けるボタンと強化のボタンも出す
     /// </summary>
     public class ItemDetailView : MonoBehaviour
     {
@@ -33,6 +33,7 @@ namespace FrameBlast.UI
         [Tooltip("まだ強化できるときだけ出すもの")]
         [SerializeField] GameObject upgradeContent;
         [SerializeField] TMP_Text upgradeHeading;
+        [SerializeField] MoneyCostView moneyCost;
         [SerializeField] ItemCostView[] costViews;
         [SerializeField] Button upgradeButton;
 
@@ -53,7 +54,7 @@ namespace FrameBlast.UI
             content.SetActive(false);
         }
 
-        public void Show(InventoryEntry entry, PlayerInventory inventory, PlayerEquipment equipment)
+        public void Show(InventoryEntry entry, PlayerInventory inventory, PlayerWallet wallet, PlayerEquipment equipment)
         {
             ItemData item = entry.Item;
             content.SetActive(true);
@@ -76,12 +77,12 @@ namespace FrameBlast.UI
                     effectsLabel.text = $"還元率 {frame.Rate * 100f:0}%";
                     break;
                 default:
-                    ShowPart(entry.Part, entry.Equipped, inventory);
+                    ShowPart(entry.Part, entry.Equipped, inventory, wallet);
                     break;
             }
         }
 
-        void ShowPart(OwnedPart part, bool equipped, PlayerInventory inventory)
+        void ShowPart(OwnedPart part, bool equipped, PlayerInventory inventory, PlayerWallet wallet)
         {
             countLabel.text = $"{EquipmentLabels.SlotName(part.Data.Slot)}　Lv{part.Level}{(part.IsMaxLevel ? "（最大）" : "")}";
             effectsLabel.text = EffectLines(part);
@@ -91,6 +92,8 @@ namespace FrameBlast.UI
             if (part.IsMaxLevel) return;
 
             upgradeHeading.text = $"強化　Lv{part.Level} → Lv{part.Level + 1}";
+            int money = part.Data.MoneyFrom(part.Level);
+            moneyCost.Show(money, wallet.Money);
             IReadOnlyList<ItemCost> costs = part.Data.CostsFrom(part.Level);
             for (int i = 0; i < costViews.Length; i++)
             {
@@ -98,7 +101,7 @@ namespace FrameBlast.UI
                 costViews[i].gameObject.SetActive(used);
                 if (used) costViews[i].Show(costs[i], inventory.CountOf(costs[i].Material));
             }
-            upgradeButton.interactable = inventory.CanPay(costs);
+            upgradeButton.interactable = wallet.CanPay(money) && inventory.CanPay(costs);
         }
 
         /// <summary>効果を 1 行ずつ。強化で変わるものは「今 → 強化した後」にする</summary>

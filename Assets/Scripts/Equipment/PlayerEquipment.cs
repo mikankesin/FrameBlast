@@ -9,11 +9,12 @@ namespace FrameBlast.Equipment
     /// <summary>
     /// プレイヤーの装備。
     /// ・写真の枠：モンスターの写真を付けると、そのモンスターの力で強くなる。フレームに入れると還元率が上がる
-    /// ・カメラの部品：レンズ・フィルム・ストラップを 1 つずつ付ける。素材を使って強化すると Lv が上がる
+    /// ・カメラの部品：レンズ・フィルム・ストラップを 1 つずつ付ける。コインと素材を使って強化すると Lv が上がる
     /// 装備した写真は手札から抜け（撃ってもなくならない）、外すと手札に戻る。
     /// 変わるたびに能力を計算し直して、PlayerStats に書き込む。
     /// </summary>
     [RequireComponent(typeof(PlayerStats), typeof(PhotoAlbum), typeof(PlayerInventory))]
+    [RequireComponent(typeof(PlayerWallet))]
     public class PlayerEquipment : MonoBehaviour
     {
         static readonly int partSlotCount = Enum.GetValues(typeof(CameraPartSlot)).Length;
@@ -35,6 +36,7 @@ namespace FrameBlast.Equipment
         PhotoAlbum album;
         PlayerStats stats;
         PlayerInventory inventory;
+        PlayerWallet wallet;
 
         /// <summary>装備が変わったとき</summary>
         public event Action Changed;
@@ -51,6 +53,7 @@ namespace FrameBlast.Equipment
             album = GetComponent<PhotoAlbum>();
             stats = GetComponent<PlayerStats>();
             inventory = GetComponent<PlayerInventory>();
+            wallet = GetComponent<PlayerWallet>();
             photos = new Photo[photoSlotCount];
             frames = new FrameData[photoSlotCount];
             parts = new OwnedPart[partSlotCount];
@@ -179,7 +182,11 @@ namespace FrameBlast.Equipment
         public EquipResult LevelUpPart(OwnedPart part)
         {
             if (part == null || part.IsMaxLevel) return EquipResult.CannotLevelUp;
+            int money = part.Data.MoneyFrom(part.Level);
+            // 片方だけ払ってしまわないように、先に両方を確かめる
+            if (!wallet.CanPay(money)) return EquipResult.NotEnoughMoney;
             if (!inventory.TryPay(part.Data.CostsFrom(part.Level))) return EquipResult.NotEnoughMaterials;
+            wallet.TryPay(money);
             part.LevelUp();
             Recalculate();
             return EquipResult.Ok;

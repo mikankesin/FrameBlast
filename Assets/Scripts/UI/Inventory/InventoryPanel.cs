@@ -17,6 +17,7 @@ namespace FrameBlast.UI
     {
         [Header("参照")]
         [SerializeField] PlayerInventory inventory;
+        [SerializeField] PlayerWallet wallet;
         [SerializeField] PlayerEquipment equipment;
 
         [Header("一覧")]
@@ -141,7 +142,7 @@ namespace FrameBlast.UI
             emptyLabel.text = EmptyText(category);
 
             int index = SelectedIndex();
-            if (index >= 0) detail.Show(entries[index], inventory, equipment);
+            if (index >= 0) detail.Show(entries[index], inventory, wallet, equipment);
             else detail.Clear();
         }
 
