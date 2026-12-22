@@ -169,3 +169,5 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+# TerrainData is saved as binary by Unity: keep git from rewriting its line endings
+Assets/Art/Terrain/*.asset binary
