@@ -61,8 +61,6 @@ namespace FrameBlast.Audio
                 holder.transform.SetParent(transform);
                 AudioSource source = holder.AddComponent<AudioSource>();
                 source.playOnAwake = false;
-                source.dopplerLevel = 0f;
-                source.rolloffMode = AudioRolloffMode.Linear;
                 sources[i] = source;
             }
         }
@@ -80,9 +78,7 @@ namespace FrameBlast.Audio
 
             AudioSource source = TakeSource();
             source.transform.position = position ?? Vector3.zero;
-            source.spatialBlend = position.HasValue ? 1f : 0f;
-            source.minDistance = sound.NearDistance;
-            source.maxDistance = sound.FarDistance;
+            SoundPlacement.Apply(source, sound, position.HasValue);
             source.clip = clip;
             source.pitch = sound.RandomPitch();
             source.volume = sound.Volume * AudioVolume.Of(sound.Bus);

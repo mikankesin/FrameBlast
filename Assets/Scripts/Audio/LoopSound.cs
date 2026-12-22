@@ -39,11 +39,7 @@ namespace FrameBlast.Audio
             AudioSource created = gameObject.AddComponent<AudioSource>();
             created.playOnAwake = false;
             created.loop = true;
-            created.dopplerLevel = 0f;
-            created.spatialBlend = hasPosition ? 1f : 0f;
-            created.rolloffMode = AudioRolloffMode.Linear;
-            created.minDistance = sound.NearDistance;
-            created.maxDistance = sound.FarDistance;
+            SoundPlacement.Apply(created, sound, hasPosition);
             return created;
         }
 
