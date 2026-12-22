@@ -1,0 +1,69 @@
+using FrameBlast.Facilities;
+using FrameBlast.Items;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace FrameBlast.UI
+{
+    /// <summary>施設（お店・作業台）を使ったときに、その画面を開く</summary>
+    public class FacilityMenu : PauseMenu
+    {
+        [Header("施設")]
+        [Tooltip("InputSystem_Actions の UI/Equipment。これでも閉じられる")]
+        [SerializeField] InputActionReference closeAction;
+        [SerializeField] FacilityUser user;
+        [SerializeField] PlayerItems items;
+        [SerializeField] TradePanel tradePanel;
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            closeAction.action.Enable();
+            user.Used += Use;
+        }
+
+        protected override void OnDisable()
+        {
+            user.Used -= Use;
+            base.OnDisable();
+        }
+
+        void Use(Facility facility)
+        {
+            if (!CanOpen) return;
+            TradeMode[] modes = CreateModes(facility);
+            if (modes == null) return;
+            tradePanel.Setup(facility.DisplayName, modes, items);
+            Open();
+        }
+
+        TradeMode[] CreateModes(Facility facility)
+        {
+            switch (facility)
+            {
+                case Shop shop:
+                    return new TradeMode[]
+                    {
+                        new OfferMode("買う", "コインで買い物ができる", "買う", "買いました", shop.Goods, items),
+                        new SellMode(items),
+                    };
+                case Workbench workbench:
+                    return new TradeMode[]
+                    {
+                        new OfferMode("クラフト", "素材とコインで、部品やフレームを作れる", "作る", "作りました", workbench.Recipes, items),
+                        new UpgradeMode(items),
+                    };
+                default:
+                    return null;
+            }
+        }
+
+        // CursorLock が同じフレームの Esc を先に見終わるように、LateUpdate で閉じる
+        void LateUpdate()
+        {
+            if (!IsOpen) return;
+            if (closeAction.action.WasPressedThisFrame() || CancelPressed) Close();
+            else KeepPlayerStopped();
+        }
+    }
+}

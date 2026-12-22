@@ -25,25 +25,36 @@ namespace FrameBlast.Items
             Changed?.Invoke();
         }
 
-        /// <summary>必要な素材がそろっているか</summary>
-        public bool CanPay(IReadOnlyList<ItemCost> costs)
+        /// <summary>必要な素材が、times 回分そろっているか</summary>
+        public bool CanPay(IReadOnlyList<ItemCost> costs, int times = 1)
         {
-            foreach (ItemCost cost in costs) if (CountOf(cost.Material) < cost.Count) return false;
+            foreach (ItemCost cost in costs) if (CountOf(cost.Material) < cost.Count * times) return false;
             return true;
         }
 
-        /// <summary>素材を使う。足りなければ、何も使わずに false</summary>
-        public bool TryPay(IReadOnlyList<ItemCost> costs)
+        /// <summary>素材を times 回分使う。足りなければ、何も使わずに false</summary>
+        public bool TryPay(IReadOnlyList<ItemCost> costs, int times = 1)
         {
-            if (!CanPay(costs)) return false;
-            foreach (ItemCost cost in costs)
-            {
-                int left = CountOf(cost.Material) - cost.Count;
-                if (left > 0) counts[cost.Material] = left;
-                else counts.Remove(cost.Material);
-            }
+            if (!CanPay(costs, times)) return false;
+            foreach (ItemCost cost in costs) Remove(cost.Material, cost.Count * times);
             Changed?.Invoke();
             return true;
+        }
+
+        /// <summary>素材 1 種類を手放す。足りなければ、何も減らさずに false</summary>
+        public bool TryTake(MaterialItemData material, int count)
+        {
+            if (count <= 0 || CountOf(material) < count) return false;
+            Remove(material, count);
+            Changed?.Invoke();
+            return true;
+        }
+
+        void Remove(MaterialItemData material, int count)
+        {
+            int left = CountOf(material) - count;
+            if (left > 0) counts[material] = left;
+            else counts.Remove(material);
         }
     }
 }

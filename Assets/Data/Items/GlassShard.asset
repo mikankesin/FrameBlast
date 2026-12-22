@@ -17,3 +17,4 @@ MonoBehaviour:
   description: "\u78E8\u3051\u3070\u30EC\u30F3\u30BA\u306B\u306A\u308B\u3001\u900F\u304D\u3068\u304A\u3063\u305F\u304B\u3051\u3089\u3002\u30EC\u30F3\u30BA\u306E\u5F37\u5316\u306B\u4F7F\u3046\u3002"
   icon: {fileID: 21300000, guid: 80feb7a20e53c48498db71e44d46cd3d, type: 3}
   rarity: 0
+  sellPrice: 6

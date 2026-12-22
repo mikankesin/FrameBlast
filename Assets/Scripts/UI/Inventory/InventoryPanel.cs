@@ -11,7 +11,7 @@ namespace FrameBlast.UI
 {
     /// <summary>
     /// 持ち物画面の中身。素材・カメラの部品・フレームを種類ごとに並べ、選んだものの説明を右に出す。
-    /// カメラの部品は、ここで付け替えと強化ができる。
+    /// カメラの部品は、ここで付け替えができる（強化は作業台でする）。
     /// </summary>
     public class InventoryPanel : MonoBehaviour
     {
@@ -41,7 +41,6 @@ namespace FrameBlast.UI
         {
             foreach (CategoryTabView tab in tabs) tab.Clicked += SelectCategory;
             detail.EquipClicked += ToggleEquip;
-            detail.UpgradeClicked += Upgrade;
         }
 
         void OnEnable()
@@ -51,7 +50,7 @@ namespace FrameBlast.UI
             FocusSelected();
         }
 
-        /// <summary>次に開いたとき、part を選んだ状態にする（装備画面の「強化」から来るとき）</summary>
+        /// <summary>次に開いたとき、part を選んだ状態にする（装備画面の「詳細」から来るとき）</summary>
         public void Select(CameraPartData part)
         {
             category = InventoryCategory.CameraPart;
@@ -78,15 +77,6 @@ namespace FrameBlast.UI
             if (!TryGetSelectedPart(out OwnedPart part)) return;
             EquipResult result = equipment.SetPart(part.Data.Slot, equipment.IsEquipped(part) ? null : part);
             Finish(EquipmentLabels.Message(result));
-        }
-
-        void Upgrade()
-        {
-            if (!TryGetSelectedPart(out OwnedPart part)) return;
-            EquipResult result = equipment.LevelUpPart(part);
-            Finish(result == EquipResult.Ok
-                ? $"<color=#F2D999>「{part.Data.DisplayName}」が Lv{part.Level} になりました</color>"
-                : EquipmentLabels.Message(result));
         }
 
         /// <summary>操作の結果を画面に出す</summary>

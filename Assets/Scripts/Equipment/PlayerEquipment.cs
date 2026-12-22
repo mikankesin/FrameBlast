@@ -81,10 +81,13 @@ namespace FrameBlast.Equipment
             Changed?.Invoke();
         }
 
+        /// <summary>もう持っている部品か</summary>
+        public bool Owns(CameraPartData part) => ownedParts.Exists(p => p.Data == part);
+
         /// <summary>カメラの部品を手に入れる。もう持っていれば何もしない</summary>
         public void AddPart(CameraPartData part)
         {
-            if (part == null || ownedParts.Exists(p => p.Data == part)) return;
+            if (part == null || Owns(part)) return;
             ownedParts.Add(new OwnedPart(part));
             Changed?.Invoke();
         }
@@ -192,11 +195,18 @@ namespace FrameBlast.Equipment
             return EquipResult.Ok;
         }
 
-        /// <summary>まだどの枠でも使っていないフレームの数</summary>
-        public int FreeCount(FrameData frame)
+        /// <summary>持っている frame の数</summary>
+        public int CountOf(FrameData frame)
         {
             int count = 0;
             foreach (FrameData owned in ownedFrames) if (owned == frame) count++;
+            return count;
+        }
+
+        /// <summary>まだどの枠でも使っていないフレームの数</summary>
+        public int FreeCount(FrameData frame)
+        {
+            int count = CountOf(frame);
             foreach (FrameData used in frames) if (used == frame) count--;
             return count;
         }

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Text;
 using FrameBlast.Equipment;
+using FrameBlast.Items;
 using UnityEngine;
 
 namespace FrameBlast.UI
@@ -55,6 +57,47 @@ namespace FrameBlast.UI
             foreach (PartEffect effect in part.Effects)
                 texts.Add($"<nobr>{StatName(effect.Stat)} {Value(effect.Stat, effect.ValueAt(level))}</nobr>");
             return string.Join("　", texts);
+        }
+
+        /// <summary>効果を 1 行ずつ。nextLevel で変わるものは「今 → 強化した後」にする</summary>
+        public static string EffectLines(CameraPartData part, int level, int nextLevel)
+        {
+            StringBuilder text = new StringBuilder();
+            foreach (PartEffect effect in part.Effects)
+            {
+                string now = Value(effect.Stat, effect.ValueAt(level));
+                string next = Value(effect.Stat, effect.ValueAt(nextLevel));
+                if (text.Length > 0) text.Append('\n');
+                text.Append(StatName(effect.Stat)).Append(' ').Append(now);
+                if (next != now) text.Append(" <color=#8CE680>→ ").Append(next).Append("</color>");
+            }
+            return text.ToString();
+        }
+
+        /// <summary>強化で変わる効果</summary>
+        public static string EffectLines(OwnedPart part) =>
+            EffectLines(part.Data, part.Level, part.IsMaxLevel ? part.Level : part.Level + 1);
+
+        /// <summary>手に入れたときの効果。素材なら空</summary>
+        public static string EffectLines(ItemData item)
+        {
+            switch (item)
+            {
+                case CameraPartData part: return EffectLines(part, 1, 1);
+                case FrameData frame: return $"還元率 {frame.Rate * 100f:0}%";
+                default: return "";
+            }
+        }
+
+        /// <summary>アイテムの種類。例：「素材」「レンズ」</summary>
+        public static string KindName(ItemData item)
+        {
+            switch (item)
+            {
+                case CameraPartData part: return SlotName(part.Slot);
+                case FrameData _: return "フレーム";
+                default: return "素材";
+            }
         }
 
         public static string Message(EquipResult result)

@@ -13,12 +13,14 @@ namespace FrameBlast.UI
         [SerializeField] Color enoughColor = new Color(0.96f, 0.94f, 0.9f);
         [SerializeField] Color lackingColor = new Color(1f, 0.5f, 0.42f);
 
-        public void Show(ItemCost cost, int owned)
+        /// <param name="times">何回分の素材か</param>
+        public void Show(ItemCost cost, int owned, int times = 1)
         {
+            int needed = cost.Count * times;
             icon.Show(cost.Material);
             nameLabel.text = cost.Material.DisplayName;
-            countLabel.text = $"{owned} / {cost.Count}";
-            countLabel.color = owned >= cost.Count ? enoughColor : lackingColor;
+            countLabel.text = $"{owned} / {needed}";
+            countLabel.color = owned >= needed ? enoughColor : lackingColor;
         }
     }
 }

@@ -10,7 +10,7 @@ namespace FrameBlast.UI
 {
     /// <summary>
     /// 装備画面の中身。写真の枠・手札・カメラの部品・今の能力を並べ、押されたら PlayerEquipment に伝える。
-    /// 部品の「強化」を押すと、持ち物画面でその部品を開く。
+    /// 部品の「詳細」を押すと、持ち物画面でその部品を開く。
     /// ボタンや写真にマウスを乗せる（ゲームパッドで選ぶ）と、付け替えた後の能力を試しに出す。
     /// </summary>
     public class EquipmentPanel : MonoBehaviour
@@ -18,7 +18,7 @@ namespace FrameBlast.UI
         [Header("参照")]
         [SerializeField] PlayerEquipment equipment;
         [SerializeField] PhotoAlbum album;
-        [Tooltip("部品の強化をする、持ち物画面")]
+        [Tooltip("部品の説明を出す、持ち物画面")]
         [SerializeField] InventoryPanel inventoryPanel;
         [SerializeField] MenuPages pages;
 
@@ -68,9 +68,8 @@ namespace FrameBlast.UI
             {
                 CameraPartSlot slot = view.Slot;
                 view.ChangeClicked += () => Finish(equipment.SetPart(slot, equipment.NextPart(slot)));
-                view.LevelUpClicked += () => OpenUpgrade(slot);
+                view.DetailClicked += () => OpenDetail(slot);
                 view.ChangeFocused += () => SetPreview(l => PreviewPart(l, slot));
-                view.LevelUpFocused += () => SetPreview(l => PreviewLevelUp(l, slot));
                 view.Unfocused += () => SetPreview(null);
             }
         }
@@ -102,7 +101,7 @@ namespace FrameBlast.UI
             Finish(result);
         }
 
-        void OpenUpgrade(CameraPartSlot slot)
+        void OpenDetail(CameraPartSlot slot)
         {
             inventoryPanel.Select(equipment.PartAt(slot).Data);
             pages.Open(inventoryPanel.gameObject);
@@ -175,12 +174,6 @@ namespace FrameBlast.UI
             OwnedPart next = equipment.NextPart(slot);
             loadout.Parts[(int)slot] = next?.Data;
             loadout.PartLevels[(int)slot] = next?.Level ?? 0;
-        }
-
-        void PreviewLevelUp(Loadout loadout, CameraPartSlot slot)
-        {
-            OwnedPart part = equipment.PartAt(slot);
-            if (part != null && !part.IsMaxLevel) loadout.PartLevels[(int)slot] = part.Level + 1;
         }
 
         /// <summary>能力の一覧を作り直す。攻撃と速さはいつも、ほかは変化があるものだけ出す</summary>
