@@ -15,18 +15,6 @@ namespace FrameBlast.Photography
             }
         }
 
-        public static string ElementName(Element element)
-        {
-            switch (element)
-            {
-                case Element.Water: return "水";
-                case Element.Fire: return "火";
-                case Element.Thunder: return "雷";
-                case Element.Ice: return "氷";
-                default: return "なし";
-            }
-        }
-
         public static string PartName(BodyPart part)
         {
             switch (part)
@@ -76,7 +64,7 @@ namespace FrameBlast.Photography
             }
         }
 
-        /// <summary>手札のカードに出す説明。例：「写り 38%・頭・右から」</summary>
+        /// <summary>手札のカードに出す説明。例：「写り 38%・頭・右から」。属性は、カードの色の印で出す</summary>
         public static string Detail(Photo photo)
         {
             string text = $"写り {photo.Quality * 100f:0}%";
@@ -90,7 +78,6 @@ namespace FrameBlast.Photography
             {
                 text += "・" + KindName(photo.Kind);
             }
-            if (photo.Element != Element.None) text += "・" + ElementName(photo.Element);
             return text;
         }
     }

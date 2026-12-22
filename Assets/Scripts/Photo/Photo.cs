@@ -1,4 +1,5 @@
 using FrameBlast.Combat;
+using UnityEngine;
 
 namespace FrameBlast.Photography
 {
@@ -25,6 +26,8 @@ namespace FrameBlast.Photography
         public ShotElevation Elevation { get; }
         /// <summary>撮った時刻（ゲーム開始からの秒）</summary>
         public float TakenAt { get; }
+        /// <summary>写っている絵。手札からなくなると消える。なければ null</summary>
+        public RenderTexture Image { get; private set; }
 
         public Photo(SubjectData subject, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation, float takenAt)
         {
@@ -34,6 +37,22 @@ namespace FrameBlast.Photography
             Direction = direction;
             Elevation = elevation;
             TakenAt = takenAt;
+        }
+
+        /// <summary>絵を付ける。この写真が持ち主になる</summary>
+        public void AttachImage(RenderTexture image)
+        {
+            ReleaseImage();
+            Image = image;
+        }
+
+        /// <summary>絵を消して、メモリーを空ける</summary>
+        public void ReleaseImage()
+        {
+            if (Image == null) return;
+            Image.Release();
+            Object.Destroy(Image);
+            Image = null;
         }
     }
 }

@@ -5,6 +5,7 @@ namespace FrameBlast.UI
 {
     /// <summary>
     /// 狙いの表示。構えていないときは照準（写真を撃つ狙い）、構えているときはファインダーの枠（撮る範囲）を出す。
+    /// 構えている間は、手札が枠の中をふさがないように小さくする。
     /// </summary>
     public class AimHud : MonoBehaviour
     {
@@ -14,6 +15,10 @@ namespace FrameBlast.UI
         [SerializeField] GameObject reticle;
         [Tooltip("構えているときに出すファインダーの枠")]
         [SerializeField] GameObject viewfinder;
+        [Tooltip("手札。構えている間は小さくする")]
+        [SerializeField] RectTransform hand;
+        [Tooltip("構えている間の、手札の大きさ")]
+        [SerializeField, Range(0.1f, 1f)] float aimingHandScale = 0.48f;
 
         bool? shownAiming;
 
@@ -24,6 +29,7 @@ namespace FrameBlast.UI
             shownAiming = aiming;
             if (reticle != null) reticle.SetActive(!aiming);
             if (viewfinder != null) viewfinder.SetActive(aiming);
+            if (hand != null) hand.localScale = Vector3.one * (aiming ? aimingHandScale : 1f);
         }
     }
 }

@@ -16,6 +16,12 @@ namespace FrameBlast.Photography
         [Tooltip("写りの良さに対する「中央」の効き具合。0 なら大きさだけ、1 なら端に写ると 0 になる")]
         [Range(0f, 1f)] public float centerWeight = 0.5f;
 
+        [Tooltip("主役を決めるとき、写っている範囲をこれだけ広げて考える（画面の割合）")]
+        [Range(0f, 0.2f)] public float aimMargin = 0.01f;
+
+        [Tooltip("攻撃（火の玉など）のときの、主役を決める範囲の広げ方。小さくて速いので、大きめにして撮りやすくする")]
+        [Range(0f, 0.2f)] public float attackAimMargin = 0.06f;
+
         [Tooltip("さえぎる物として扱うレイヤー")]
         public LayerMask occlusionMask = ~0;
 

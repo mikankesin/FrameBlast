@@ -8,7 +8,7 @@ namespace FrameBlast.Photography
 {
     /// <summary>
     /// シャッター。構えている間に Shutter を押すと、画面に写っている被写体を調べて写真にする。
-    /// ・写っている被写体のうち、画面の中央にいちばん近いものを主役にする
+    /// ・写っている被写体のうち、いちばん狙えているもの（SubjectFraming.AimOffset）を主役にする
     /// ・モンスターなら、部位と撮った角度も記録する
     /// ・写真は PhotoAlbum に入れる。何も写っていなければ写真にならない
     /// </summary>
@@ -24,6 +24,8 @@ namespace FrameBlast.Photography
         [SerializeField] Camera viewCamera;
         [Tooltip("撮った写真を入れる場所")]
         [SerializeField] PhotoAlbum album;
+        [Tooltip("写真の絵を作る部品。空なら、絵のない写真になる")]
+        [SerializeField] PhotoImageRecorder imageRecorder;
         [Tooltip("次に撮れるまでの時間（秒）")]
         [SerializeField, Min(0f)] float shutterCooldown = 0.4f;
         [Tooltip("構えてから撮れるようになるまでの時間（秒）。カメラの切り替えが終わる前に撮らないようにする")]
@@ -46,6 +48,8 @@ namespace FrameBlast.Photography
         public event Action<Photo> PhotoTaken;
 
         public FramingSettings Framing => framing;
+
+        Camera ViewCamera => viewCamera != null ? viewCamera : Camera.main;
 
         void Awake()
         {
@@ -75,7 +79,11 @@ namespace FrameBlast.Photography
                 return;
             }
 
-            if (album != null) album.Add(photo);
+            if (album != null)
+            {
+                if (imageRecorder != null) photo.AttachImage(imageRecorder.Record(ViewCamera));
+                album.Add(photo);
+            }
             PhotoTaken?.Invoke(photo);
             if (logShots) Debug.Log(Describe(photo));
         }
@@ -90,7 +98,7 @@ namespace FrameBlast.Photography
         /// <summary>今の画面を写真にする。何も写っていなければ null</summary>
         public Photo Capture()
         {
-            Camera cam = viewCamera != null ? viewCamera : Camera.main;
+            Camera cam = ViewCamera;
             if (cam == null) return null;
 
             visible.Clear();
@@ -103,7 +111,7 @@ namespace FrameBlast.Photography
             SubjectFraming main = visible[0];
             for (int i = 1; i < visible.Count; i++)
             {
-                if (visible[i].CenterDistance < main.CenterDistance) main = visible[i];
+                if (visible[i].AimOffset < main.AimOffset) main = visible[i];
             }
 
             PhotoSubject target = main.Subject;

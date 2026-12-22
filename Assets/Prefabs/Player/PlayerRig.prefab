@@ -271,6 +271,7 @@ GameObject:
   - component: {fileID: 422516233085279941}
   - component: {fileID: 4116448855242868671}
   - component: {fileID: 6455744383534218020}
+  - component: {fileID: 1919255426501231608}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -419,12 +420,15 @@ MonoBehaviour:
   shutterAction: {fileID: -5564228624024609476, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   viewCamera: {fileID: 4393184373895363590}
   album: {fileID: 3046698902291723767}
+  imageRecorder: {fileID: 1919255426501231608}
   shutterCooldown: 0.4
   readyDelay: 0.2
   framing:
     fullSizeScreenFraction: 0.25
     minScreenFraction: 0.002
     centerWeight: 0.5
+    aimMargin: 0.01
+    attackAimMargin: 0.06
     occlusionMask:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -482,6 +486,19 @@ MonoBehaviour:
   invincibleTime: 0.8
   aimHeight: 1
   logHits: 1
+--- !u!114 &1919255426501231608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742778175293198540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0da89170e06b88b44bf7e5abb8fea717, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.PhotoImageRecorder
+  imageHeight: 540
 --- !u!1 &831526046540741285
 GameObject:
   m_ObjectHideFlags: 0
@@ -974,6 +991,8 @@ MonoBehaviour:
   aim: {fileID: 5685632389174829144}
   reticle: {fileID: 2845639228523604862}
   viewfinder: {fileID: 340829984638925743}
+  hand: {fileID: 3765605507271191509}
+  aimingHandScale: 0.52
 --- !u!1 &1782609498607156186
 GameObject:
   m_ObjectHideFlags: 0
@@ -1423,8 +1442,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 28}
-  m_SizeDelta: {x: 1500, y: 140}
+  m_AnchoredPosition: {x: 0, y: 20}
+  m_SizeDelta: {x: 1860, y: 128}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &4549877972247647403
 MonoBehaviour:
@@ -1444,7 +1463,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 7
-  m_Spacing: 14
+  m_Spacing: 18
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -2081,7 +2100,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 190}
+  m_AnchoredPosition: {x: 0, y: 166}
   m_SizeDelta: {x: 1000, y: 50}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &8002184827371001963

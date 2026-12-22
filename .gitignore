@@ -145,3 +145,7 @@ desktop.ini
 # clone した後は Package Manager の「My Assets」から入れ直せば、参照（GUID）はそのまま戻る。
 /[Aa]ssets/ThirdParty/
 /[Aa]ssets/ThirdParty.meta
+
+# ---- 公開しないもの ----
+# 設計メモ。手元にだけ置く（Git には入らないので、バックアップは別に取る）
+/[Dd]ocs/

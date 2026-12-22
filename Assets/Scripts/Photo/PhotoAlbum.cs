@@ -107,6 +107,14 @@ namespace FrameBlast.Photography
             int next = index < selectedIndex ? selectedIndex - 1 : selectedIndex;
             selectedIndex = -2;
             Select(next);
+
+            // 表示の更新が終わってから、絵を消す
+            photo.ReleaseImage();
+        }
+
+        void OnDestroy()
+        {
+            foreach (Photo photo in photos) photo.ReleaseImage();
         }
     }
 }

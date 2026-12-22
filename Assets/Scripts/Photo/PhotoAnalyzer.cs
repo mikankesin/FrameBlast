@@ -5,6 +5,7 @@ namespace FrameBlast.Photography
     /// <summary>
     /// 画面に何がどう写っているかを調べる計算。
     /// ・写りの良さ：画面に占める大きさ × 中央への近さ（ピントは使わない）
+    /// ・狙いのずれ：何を狙って撮ったか（主役を決めるのに使う）
     /// ・部位：画面の中央にいちばん近い部位
     /// ・角度：被写体の向きから見て、どちら側・どの高さから撮ったか
     /// 状態を持たないので、どこからでも呼べる。
@@ -33,8 +34,21 @@ namespace FrameBlast.Photography
             float centerScore = 1f - Mathf.Clamp01(centerDistance / 0.5f);
             float quality = sizeScore * Mathf.Lerp(1f, centerScore, settings.centerWeight);
 
-            framing = new SubjectFraming(subject, rect, fraction, centerDistance, quality);
+            float margin = subject.Data.Kind == SubjectKind.Attack ? settings.attackAimMargin : settings.aimMargin;
+            framing = new SubjectFraming(subject, rect, fraction, GetAimOffset(rect, margin), quality);
             return true;
+        }
+
+        /// <summary>
+        /// 狙いのずれ。中心からの距離を、写っている大きさ（＋おまけの margin）で割る。
+        /// 目の前の大きな敵を撮ったのに、奥の小さな敵が主役になるのを防ぐ。
+        /// </summary>
+        static float GetAimOffset(Rect rect, float margin)
+        {
+            Vector2 toCenter = rect.center - screenCenter;
+            return new Vector2(
+                toCenter.x / (rect.width * 0.5f + margin),
+                toCenter.y / (rect.height * 0.5f + margin)).magnitude;
         }
 
         /// <summary>写っている部位のうち、画面の中央にいちばん近いもの。部位が写っていなければ None</summary>
