@@ -15,6 +15,7 @@ namespace FrameBlast.Enemies
     /// EnemyGuard が付いていれば、ひるんだあとに守ることがある。
     /// EnemyData の設定しだいで、仲間に知らせて群れで襲ったり、攻撃のあとにいったん離れたりする。
     /// EnemyAmbush が付いていれば、うろうろせずに物のふりをして待ちぶせする。体力が 0 になると倒れて消える。
+    /// プレイヤーから遠く離れている間は、処理を軽くするために動きを止めて休む。
     /// </summary>
     [RequireComponent(typeof(CombatTarget), typeof(EnemyMotor), typeof(EnemySenses))]
     [RequireComponent(typeof(EnemyAnimator))]
@@ -23,6 +24,12 @@ namespace FrameBlast.Enemies
         const float ShrinkTime = 0.4f;
         const float ArriveDistance = 0.6f;
         const float WanderTimeout = 8f;
+        /// <summary>プレイヤーがこれより離れたら休む（m）。どの敵の気づく距離・追うのをやめる距離よりも遠くする</summary>
+        const float SleepDistance = 70f;
+        /// <summary>プレイヤーがこれより近づいたら起きる（m）。境目で切り替わり続けないように、休む距離より近くする</summary>
+        const float WakeDistance = 60f;
+        /// <summary>出てきてから休めるようになるまでの時間（秒）。地面に着いて、最初の姿勢になるのを待つ</summary>
+        const float SleepDelay = 2f;
 
         /// <summary>今シーンにいる敵（仲間に知らせるのに使う）</summary>
         static readonly List<EnemyBrain> active = new List<EnemyBrain>();
@@ -51,6 +58,8 @@ namespace FrameBlast.Enemies
         float nextFlinchTime;
         float nextAttackTime;
         Vector3 fullScale;
+        bool isAsleep;
+        float sleepableTime;
 
         /// <summary>状態が変わったとき（演出・音に使う）</summary>
         public event Action<EnemyState> StateChanged;
@@ -97,6 +106,7 @@ namespace FrameBlast.Enemies
             // 待ちぶせする敵は、置かれた場所を守る（群れの中心に集まらないように）
             if (ambush != null) home = transform.position;
             if (state == EnemyState.Wander) Rest();
+            sleepableTime = Time.time + SleepDelay;
         }
 
         /// <summary>縄張りの中心を決める（EnemySpawner から呼ぶ）</summary>
@@ -107,6 +117,9 @@ namespace FrameBlast.Enemies
 
         void Update()
         {
+            UpdateSleep();
+            if (isAsleep) return;
+
             stateTime += Time.deltaTime;
             if (state == EnemyState.Dead)
             {
@@ -147,6 +160,29 @@ namespace FrameBlast.Enemies
                     break;
                 case EnemyState.Return: UpdateReturn(player); break;
             }
+        }
+
+        // ---- 遠くにいる間は休む ----
+
+        void UpdateSleep()
+        {
+            // 戦っている途中や、縄張りに戻る途中では休まない
+            bool resting = state == EnemyState.Wander || state == EnemyState.Disguise;
+            PlayerHitReceiver player = PlayerHitReceiver.Current;
+            if (!resting || player == null || Time.time < sleepableTime || (status != null && status.IsImmobilized))
+            {
+                SetAsleep(false);
+                return;
+            }
+            SetAsleep(FlatDistance(player.transform.position) > (isAsleep ? WakeDistance : SleepDistance));
+        }
+
+        void SetAsleep(bool asleep)
+        {
+            if (isAsleep == asleep) return;
+            isAsleep = asleep;
+            motor.enabled = !asleep;
+            body.SetPaused(asleep);
         }
 
         // ---- うろうろ・気づく ----

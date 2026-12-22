@@ -31,6 +31,13 @@ namespace FrameBlast.Enemies
             animator.CrossFadeInFixedTime(state, blendTime, 0, 0f);
         }
 
+        /// <summary>アニメーションの計算を休む。今の姿勢のまま止まり、戻すと続きから動く</summary>
+        public void SetPaused(bool paused)
+        {
+            animator.enabled = !paused;
+            enabled = !paused;
+        }
+
         /// <summary>動きを止める（凍結）</summary>
         public void SetFrozen(bool frozen)
         {

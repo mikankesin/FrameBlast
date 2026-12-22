@@ -21,7 +21,7 @@ namespace FrameBlast.EditorTools
         /// <summary>このプロジェクトのもの（自作・Git で管理するもの）。Assets 直下のこれらは移さない</summary>
         static readonly HashSet<string> ProjectEntries = new HashSet<string>
         {
-            "Art", "Data", "Fonts", "Scenes", "Scripts", "Settings", "ThirdParty", "TextMesh Pro",
+            "Art", "Data", "Fonts", "Prefabs", "Scenes", "Scripts", "Settings", "ThirdParty", "TextMesh Pro",
             "InputSystem_Actions.inputactions",
         };
 
@@ -100,6 +100,9 @@ namespace FrameBlast.EditorTools
                     "意図しない変更なら、Git で元に戻してください（ProjectSettings も変わっていないか確かめてください）。\n" +
                     string.Join("\n", overwritten.Take(50)) + (overwritten.Count > 50 ? "\n…" : ""));
             }
+
+            int compressed = ThirdPartyTextureCompressor.CompressAll();
+            if (compressed > 0) Debug.Log(LogPrefix + $"圧縮されていないテクスチャを {compressed} 枚圧縮しました（ビデオメモリの節約）");
         }
 
         [MenuItem("Assets/FrameBlast/Assets 直下の外部アセットを ThirdParty にまとめる")]

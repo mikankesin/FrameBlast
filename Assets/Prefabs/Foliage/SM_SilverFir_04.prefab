@@ -54,19 +54,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3076106796210866277, guid: b250310415941cc4a83bd5f05f02bd6f, type: 3}
       propertyPath: m_LODs.Array.data[0].screenRelativeHeight
-      value: 0.3
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 3076106796210866277, guid: b250310415941cc4a83bd5f05f02bd6f, type: 3}
       propertyPath: m_LODs.Array.data[1].screenRelativeHeight
-      value: 0.14
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: 3076106796210866277, guid: b250310415941cc4a83bd5f05f02bd6f, type: 3}
       propertyPath: m_LODs.Array.data[2].screenRelativeHeight
-      value: 0.06
+      value: 0.12
       objectReference: {fileID: 0}
     - target: {fileID: 3076106796210866277, guid: b250310415941cc4a83bd5f05f02bd6f, type: 3}
       propertyPath: m_LODs.Array.data[3].screenRelativeHeight
-      value: 0.012
+      value: 0.015
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
