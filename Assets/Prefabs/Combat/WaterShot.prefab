@@ -263,6 +263,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   impactCloud: {fileID: 0}
+  impactEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  impactScale: 1
   tintRenderers:
   - {fileID: 7428782232042540946}
   - {fileID: 1886558556442896348}

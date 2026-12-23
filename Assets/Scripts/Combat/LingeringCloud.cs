@@ -32,6 +32,12 @@ namespace FrameBlast.Combat
         [Tooltip("色の明るさ")]
         [SerializeField, Min(0f)] float brightness = 1f;
 
+        [Header("エフェクト")]
+        [Tooltip("中の相手に当たったときのエフェクトの組。空なら出さない")]
+        [SerializeField] ImpactEffectSet impactEffects;
+        [Tooltip("当たったときのエフェクトの大きさの倍率")]
+        [SerializeField, Min(0f)] float impactScale = 0.5f;
+
         [Header("音")]
         [Tooltip("雲が出た音")]
         [SerializeField] SoundData releaseSound;
@@ -83,7 +89,9 @@ namespace FrameBlast.Combat
             {
                 IHittable target = overlaps[i].GetComponentInParent<IHittable>();
                 if (target == null || target is CombatTarget == fromEnemy) continue;
-                if (struck.Add(target)) target.ReceiveHit(hit);
+                if (!struck.Add(target)) continue;
+                target.ReceiveHit(hit);
+                if (impactEffects != null) impactEffects.PlayHit(hit.Element, overlaps[i].bounds.center, Vector3.zero, impactScale);
             }
         }
 

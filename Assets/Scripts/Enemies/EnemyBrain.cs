@@ -13,6 +13,7 @@ namespace FrameBlast.Enemies
     /// うろうろ → 気づく → 追う → 攻撃。見失うと縄張りに戻る。
     /// 攻撃を受けるとひるみ、コンボの「転倒」で倒れ、凍結・感電の間は動けない。
     /// EnemyGuard が付いていれば、ひるんだあとに守ることがある。
+    /// EnemyHitStop が付いていれば、強い一撃を受けたときに一瞬止まる。
     /// EnemyData の設定しだいで、仲間に知らせて群れで襲ったり、攻撃のあとにいったん離れたりする。
     /// EnemyAmbush が付いていれば、うろうろせずに物のふりをして待ちぶせする。体力が 0 になると倒れて消える。
     /// プレイヤーから遠く離れている間は、処理を軽くするために動きを止めて休む。
@@ -21,9 +22,10 @@ namespace FrameBlast.Enemies
     [RequireComponent(typeof(EnemyAnimator))]
     public class EnemyBrain : MonoBehaviour
     {
-        const float ShrinkTime = 0.4f;
+        /// <summary>倒れたあと・捕まったあとに、縮んで消えるまでの時間（秒）</summary>
+        public const float ShrinkTime = 0.4f;
         /// <summary>捕まってから、縮み始めるまでの時間（秒）。写真の絵は撮ったフレームの終わりにできるので、それまでは縮めない</summary>
-        const float CaptureHoldTime = 0.35f;
+        public const float CaptureHoldTime = 0.35f;
         const float ArriveDistance = 0.6f;
         const float WanderTimeout = 8f;
         /// <summary>プレイヤーがこれより離れたら休む（m）。どの敵の気づく距離・追うのをやめる距離よりも遠くする</summary>
@@ -58,6 +60,8 @@ namespace FrameBlast.Enemies
         EnemyAttack[] attacks;
         EnemyGuard guard;
         EnemyAmbush ambush;
+        EnemyHitStop hitStop;
+        CharacterController controller;
 
         EnemyState state;
         float stateTime;
@@ -70,6 +74,7 @@ namespace FrameBlast.Enemies
         float nextFlinchTime;
         float nextAttackTime;
         Vector3 fullScale;
+        Vector3 capturedPosition;
         bool isAsleep;
         float sleepableTime;
 
@@ -102,6 +107,16 @@ namespace FrameBlast.Enemies
 
         public EnemyData Data => data;
 
+        /// <summary>体の範囲（ワールド）。倒れたあとや捕まったあとでも分かる</summary>
+        public Bounds BodyBounds
+        {
+            get
+            {
+                Vector3 size = new Vector3(controller.radius * 2f, controller.height, controller.radius * 2f);
+                return new Bounds(transform.TransformPoint(controller.center), Vector3.Scale(size, transform.lossyScale));
+            }
+        }
+
         /// <summary>動けないか（凍結・感電・転倒）。その間は、捕まえやすくなる</summary>
         bool IsHelpless => state == EnemyState.Down || state == EnemyState.Immobilized;
 
@@ -123,8 +138,10 @@ namespace FrameBlast.Enemies
             attacks = GetComponents<EnemyAttack>();
             guard = GetComponent<EnemyGuard>();
             ambush = GetComponent<EnemyAmbush>();
+            hitStop = GetComponent<EnemyHitStop>();
             home = transform.position;
             fullScale = transform.localScale;
+            controller = GetComponent<CharacterController>();
         }
 
         void OnEnable()
@@ -160,7 +177,7 @@ namespace FrameBlast.Enemies
         void Update()
         {
             UpdateSleep();
-            if (isAsleep) return;
+            if (isAsleep || (hitStop != null && hitStop.IsActive)) return;
 
             stateTime += Time.deltaTime;
             if (state == EnemyState.Dead || state == EnemyState.Captured)
@@ -512,6 +529,7 @@ namespace FrameBlast.Enemies
             // 燃えていても、消えるまでの間に倒れないようにする
             if (status != null) status.enabled = false;
             SetState(EnemyState.Captured, CaptureHoldTime);
+            capturedPosition = transform.position;
             body.SetFrozen(true);
             Withdraw();
         }
@@ -521,7 +539,7 @@ namespace FrameBlast.Enemies
         {
             combat.enabled = false;
             if (subject != null) subject.enabled = false;
-            GetComponent<CharacterController>().enabled = false;
+            controller.enabled = false;
         }
 
         void UpdateVanish()
@@ -534,7 +552,17 @@ namespace FrameBlast.Enemies
                 Destroy(gameObject);
                 return;
             }
-            transform.localScale = fullScale * (1f - t);
+            if (state == EnemyState.Captured) ShrinkToCenter(t);
+            else transform.localScale = fullScale * (1f - t);
+        }
+
+        /// <summary>体の真ん中に向けて、細くなりながら吸い込まれるように縮む</summary>
+        void ShrinkToCenter(float t)
+        {
+            float height = 1f - t * t * t;
+            float width = 1f - t * t * 0.6f - t * 0.4f;
+            transform.localScale = Vector3.Scale(fullScale, new Vector3(width, height, width));
+            transform.position = capturedPosition + Vector3.up * (controller.center.y * fullScale.y * (1f - height));
         }
 
         void SetState(EnemyState next, float duration)

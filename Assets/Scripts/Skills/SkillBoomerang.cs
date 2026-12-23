@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using UnityEngine;
 
 namespace FrameBlast.Skills
@@ -24,6 +25,9 @@ namespace FrameBlast.Skills
         [SerializeField] Transform visual;
         [Tooltip("回る速さ（度/秒）")]
         [SerializeField] float spinSpeed = 1080f;
+
+        [Tooltip("手元に戻ったときに出すもの")]
+        [SerializeField] OneShotEffect catchEffect;
 
         /// <summary>手元に着いたとみなす距離（m）</summary>
         const float CatchDistance = 0.9f;
@@ -81,6 +85,7 @@ namespace FrameBlast.Skills
             float step = speed * Time.deltaTime;
             if (to.magnitude <= CatchDistance + step || age > MaxReturnTime)
             {
+                PlayEffect(catchEffect, transform.position, transform.rotation, 0.7f);
                 Destroy(gameObject);
                 return;
             }

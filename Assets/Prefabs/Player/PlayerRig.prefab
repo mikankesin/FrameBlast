@@ -754,6 +754,7 @@ GameObject:
   - component: {fileID: 325761247951606519}
   - component: {fileID: 2324645398559610558}
   - component: {fileID: 5827284058058555625}
+  - component: {fileID: 1666136771535401918}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1304,6 +1305,21 @@ MonoBehaviour:
   ready: {fileID: 11400000, guid: fb17a07873a4d124c8e9b354421178f9, type: 2}
   captured: {fileID: 11400000, guid: 377910eeaf2a754469964fa146c006c3, type: 2}
   failed: {fileID: 11400000, guid: eb0ca3db7cef27c4b90fc19083cc962f, type: 2}
+--- !u!114 &1666136771535401918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742778175293198540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8115b74012159854281673472b475cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Capturing.CaptureEffects
+  capturedEffect: {fileID: 3056953138235630924, guid: 4c2699785bb2e4145bc9acafe5b45d5b, type: 3}
+  escapedEffect: {fileID: 6777651556718669451, guid: 78d4a463d5ab9a141bec3795ab8ba953, type: 3}
+  handOffset: {x: 0, y: 0.95, z: 0.15}
 --- !u!1 &831526046540741285
 GameObject:
   m_ObjectHideFlags: 0

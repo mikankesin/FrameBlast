@@ -129,7 +129,7 @@ namespace FrameBlast.Skills
             {
                 PlayAttackSound();
                 Vector3 direction = to.sqrMagnitude > 0.0001f ? to.normalized : transform.forward;
-                Group.Strike(Target, direction);
+                Group.Strike(Target, transform.position, direction);
             }
             BackOff();
         }

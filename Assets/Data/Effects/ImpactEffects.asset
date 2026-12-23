@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45cf00a1360b0d84e84df4e48eafd374, type: 3}
+  m_Name: ImpactEffects
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ImpactEffectSet
+  none: {fileID: 6918163468894847967, guid: adbe996288121e04a836b09e94e1b39b, type: 3}
+  water: {fileID: 4052870932785095468, guid: c302999fcfaca5b45bbc8840c209a0ce, type: 3}
+  fire: {fileID: 1250574160612235516, guid: 76683e90b5e711840ad0d065996b1cca, type: 3}
+  thunder: {fileID: 1041974545146624647, guid: fc04ad8de88b2ac4d9c047400b05d06c, type: 3}
+  ice: {fileID: 1568944287031073121, guid: c6bef9e091c179343a5fd143867a1698, type: 3}
+  wall: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
+  wallElementScale: 0.6

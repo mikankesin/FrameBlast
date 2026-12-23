@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -25,6 +26,8 @@ namespace FrameBlast.Skills
         [SerializeField] float spinSpeed = 1500f;
         [Tooltip("終わったあと、残った光が消えるまでの時間（秒）")]
         [SerializeField, Min(0f)] float lingerTime = 0.5f;
+        [Tooltip("突進の始まりと終わりに、地面に出すもの")]
+        [SerializeField] OneShotEffect groundEffect;
 
         readonly HashSet<CombatTarget> struck = new HashSet<CombatTarget>();
         static readonly Collider[] ahead = new Collider[32];
@@ -52,6 +55,7 @@ namespace FrameBlast.Skills
             PassThroughEnemies();
             movement.StartCharge(Cast.AimPoint - Cast.Caster.position, distance, duration);
             Follow();
+            PlayGroundEffect(groundEffect, transform.position, 0.6f);
         }
 
         // プレイヤーが動いたあとの位置に合わせる
@@ -82,6 +86,7 @@ namespace FrameBlast.Skills
         void Finish()
         {
             Restore();
+            PlayGroundEffect(groundEffect, transform.position, 0.7f);
             shell.gameObject.SetActive(false);
             Destroy(gameObject, lingerTime);
         }

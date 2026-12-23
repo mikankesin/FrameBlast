@@ -44,12 +44,20 @@ namespace FrameBlast.Skills
         }
 
         /// <summary>point の真下（少し上から探す）の地面の高さ。なければ false</summary>
-        public bool TryFindGround(Vector3 point, out float height)
+        public bool TryFindGround(Vector3 point, out float height) => TryFindGround(point, out height, out _);
+
+        /// <summary>地面の高さと、面の向きを調べる</summary>
+        public bool TryFindGround(Vector3 point, out float height, out Vector3 normal)
         {
             height = float.NegativeInfinity;
+            normal = Vector3.up;
             int count = Physics.RaycastNonAlloc(point + Vector3.up * 2f, Vector3.down, groundHits, 6f, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
-                if (IsObstacle(groundHits[i].collider)) height = Mathf.Max(height, groundHits[i].point.y);
+            {
+                if (groundHits[i].point.y <= height || !IsObstacle(groundHits[i].collider)) continue;
+                height = groundHits[i].point.y;
+                normal = groundHits[i].normal;
+            }
             return !float.IsNegativeInfinity(height);
         }
     }

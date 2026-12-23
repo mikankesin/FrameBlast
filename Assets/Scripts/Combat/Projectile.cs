@@ -21,6 +21,10 @@ namespace FrameBlast.Combat
         [SerializeField] LayerMask hitMask = ~0;
         [Tooltip("当たった場所に残す雲（胞子の玉など）。空なら何も残さない")]
         [SerializeField] LingeringCloud impactCloud;
+        [Tooltip("当たった瞬間のエフェクト。空なら出さない")]
+        [SerializeField] ImpactEffectSet impactEffects;
+        [Tooltip("当たった瞬間のエフェクトの大きさの倍率")]
+        [SerializeField, Min(0f)] float impactScale = 1f;
         [Tooltip("属性の色に染める見た目")]
         [SerializeField] Renderer[] tintRenderers = new Renderer[0];
 
@@ -79,7 +83,7 @@ namespace FrameBlast.Combat
             if (TryFindHit(step, out RaycastHit found))
             {
                 transform.position = found.point;
-                OnImpact(found.collider);
+                OnImpact(found);
                 return;
             }
 
@@ -104,15 +108,21 @@ namespace FrameBlast.Combat
             return best < float.MaxValue;
         }
 
-        void OnImpact(Collider other)
+        void OnImpact(RaycastHit found)
         {
-            IHittable target = other.GetComponentInParent<IHittable>();
+            IHittable target = found.collider.GetComponentInParent<IHittable>();
             // 敵の弾は、ほかの敵にはダメージを与えない
             bool friendly = firedByTarget && target is CombatTarget;
             if (target != null && !friendly)
+            {
                 target.ReceiveHit(new Hit(hit.Damage, hit.Element, hit.Potency, direction, hit.Source));
+                if (impactEffects != null) impactEffects.PlayHit(hit.Element, transform.position, direction, impactScale);
+            }
             else
+            {
                 SoundPlayer.PlayAt(wallSound, transform.position);
+                if (impactEffects != null) impactEffects.PlayWall(hit.Element, transform.position, found.normal, impactScale);
+            }
             if (impactCloud != null)
                 Instantiate(impactCloud, transform.position, Quaternion.identity).Release(hit, firedByTarget);
             Destroy(gameObject);

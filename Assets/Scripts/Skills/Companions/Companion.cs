@@ -1,5 +1,6 @@
 using FrameBlast.Audio;
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using UnityEngine;
 
 namespace FrameBlast.Skills
@@ -22,8 +23,12 @@ namespace FrameBlast.Skills
         [Tooltip("属性の色に染めるもの（光の跡・足元の輪）")]
         [SerializeField] Renderer[] tintRenderers = new Renderer[0];
         [SerializeField, Min(0f)] float brightness = 2f;
-        [Tooltip("出てくるとき・帰るときの光")]
-        [SerializeField] ParticleSystem burst;
+        [Tooltip("出てくるときに出すもの")]
+        [SerializeField] OneShotEffect appearEffect;
+        [Tooltip("帰るときに出すもの")]
+        [SerializeField] OneShotEffect leaveEffect;
+        [Tooltip("帰るときに出すものの大きさの倍率")]
+        [SerializeField, Min(0f)] float leaveScale = 1f;
 
         [Header("音")]
         [SerializeField] SoundData attackSound;
@@ -59,7 +64,7 @@ namespace FrameBlast.Skills
         {
             age = 0f;
             UpdateScale();
-            burst.Play();
+            PlayEffect(appearEffect, 1f);
         }
 
         /// <summary>帰る</summary>
@@ -69,7 +74,7 @@ namespace FrameBlast.Skills
             isLeaving = true;
             age = 0f;
             Target = null;
-            burst.Play();
+            PlayEffect(leaveEffect, leaveScale);
             OnLeave();
         }
 
@@ -97,6 +102,11 @@ namespace FrameBlast.Skills
             amount = Mathf.SmoothStep(0f, 1f, amount);
             model.localScale = fullScale * amount;
             ElementTint.Apply(tintRenderers, Cast.Element, brightness, amount);
+        }
+
+        void PlayEffect(OneShotEffect effect, float scale)
+        {
+            EffectPlayer.PlayAt(effect, transform.position, Quaternion.identity, scale, ElementColors.For(Cast.Element));
         }
 
         static bool IsValid(CombatTarget target) => target != null && target.isActiveAndEnabled && !target.Health.IsDead;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using FrameBlast.Audio;
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using UnityEngine;
 
 namespace FrameBlast.Skills
@@ -23,13 +24,20 @@ namespace FrameBlast.Skills
         [SerializeField, Min(0.1f)] float blastRadius = 4f;
         [Tooltip("爆発の見た目が消えるまでの時間（秒）")]
         [SerializeField, Min(0.1f)] float blastDuration = 0.55f;
+        [Tooltip("爆発の広がりを見せる球の濃さ。濃いと、中の炎や敵が見えにくくなる")]
+        [SerializeField, Range(0f, 1f)] float blastOpacity = 0.35f;
 
         [Header("参照")]
         [Tooltip("飛んでいる間の見た目")]
         [SerializeField] GameObject orbVisual;
         [Tooltip("爆発の見た目（半径 1 m の球）")]
         [SerializeField] Transform blastVisual;
-        [SerializeField] ParticleSystem blastParticles;
+        [Tooltip("爆発したときに出すもの")]
+        [SerializeField] OneShotEffect blastEffect;
+        [Tooltip("爆発した下の地面に出すもの")]
+        [SerializeField] OneShotEffect groundEffect;
+        [Tooltip("爆発に重ねる、属性のエフェクトの大きさの倍率")]
+        [SerializeField, Min(0f)] float elementScale = 2.4f;
         [Tooltip("爆発した音")]
         [SerializeField] SoundData blastSound;
 
@@ -91,8 +99,10 @@ namespace FrameBlast.Skills
             orbVisual.SetActive(false);
             blastVisual.gameObject.SetActive(true);
             blastVisual.localScale = Vector3.zero;
-            if (blastParticles != null) blastParticles.Play();
             SoundPlayer.PlayAt(blastSound, transform.position);
+            PlayEffect(blastEffect, transform.position, Quaternion.identity);
+            PlayGroundEffect(groundEffect, transform.position);
+            PlayElementBurst(transform.position + Vector3.up * 0.5f, elementScale);
             HitInSphere(transform.position, blastRadius, new HashSet<CombatTarget>());
         }
 
@@ -102,7 +112,7 @@ namespace FrameBlast.Skills
             // 勢いよく広がって、ゆっくり止まる
             float grow = 1f - Mathf.Pow(1f - Mathf.Clamp01(t * 1.4f), 3f);
             blastVisual.localScale = Vector3.one * (blastRadius * grow);
-            SetIntensity(Mathf.Clamp01(1f - t));
+            SetIntensity(blastOpacity * Mathf.Clamp01(1f - t));
             if (t >= 1f) Destroy(gameObject, 0.6f);
         }
     }

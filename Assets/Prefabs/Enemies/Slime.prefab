@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 2270058401571464232}
   - component: {fileID: 6542106952572935827}
   - component: {fileID: 3652009548620097973}
+  - component: {fileID: 1188407732355303902}
   m_Layer: 6
   m_Name: Slime
   m_TagString: Untagged
@@ -355,6 +356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.HitSounds
   sounds: {fileID: 11400000, guid: ba0744128b302bb42b4a0d69f86ce4e3, type: 2}
+  comboStep: 0.16
 --- !u!114 &3652009548620097973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,6 +370,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySounds
   sounds: {fileID: 11400000, guid: 57d50036dabbc334191b0b99d413aa29, type: 2}
+--- !u!114 &1188407732355303902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea381a02cc0e76745a8bc6495a5e12db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyHitStop
+  strongRatio: 0.3
+  duration: 0.09
+  killDuration: 0.14
+  cooldown: 0.35
+  shakeWidth: 0.06
+  shakeFrequency: 28
+  effect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
 --- !u!1 &5943919578870617921
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,6 +11,8 @@ namespace FrameBlast.EditorTools
     ///   Assets 直下に新しくできたフォルダやファイルを ThirdParty へ移す
     /// ・移動は AssetDatabase.MoveAsset で行うので GUID が変わらず、プレハブやシーンからの参照は切れない
     /// ・同じパッケージを入れ直したときは、Unity が GUID で ThirdParty の中のものを更新する
+    /// ・スクリプト入りのパッケージは、取り込みの途中でスクリプトが読み込み直されて static の中身が消える。
+    ///   そのため、取り込み中の記録は SessionState に残し、読み込み直しが終わってから移す
     /// ・このプロジェクトのフォルダ（Scripts や Settings など）の中身を上書きしたときは、コンソールに一覧を出す
     /// </summary>
     public class ThirdPartyImporter : AssetPostprocessor
@@ -31,8 +33,10 @@ namespace FrameBlast.EditorTools
             "Plugins", "Editor", "Editor Default Resources", "Gizmos", "Resources", "StreamingAssets", "Standard Assets",
         };
 
-        static readonly HashSet<string> importedDuringPackage = new HashSet<string>();
-        static bool importingPackage;
+        /// <summary>取り込み中のパッケージの名前。取り込み中でなければ空</summary>
+        const string PackageKey = "FrameBlast.ThirdPartyImporter.Package";
+        /// <summary>取り込み中に入ってきたもののパスを、改行でつないだもの</summary>
+        const string PathsKey = "FrameBlast.ThirdPartyImporter.Paths";
 
         [InitializeOnLoadMethod]
         static void Register()
@@ -41,37 +45,54 @@ namespace FrameBlast.EditorTools
             AssetDatabase.importPackageCompleted += OnImportFinished;
             AssetDatabase.importPackageCancelled += OnImportCancelled;
             AssetDatabase.importPackageFailed += OnImportFailed;
+            // 取り込みの途中で読み込み直されたときは、ここから続ける
+            if (IsImporting) WaitAndOrganize();
         }
+
+        static bool IsImporting => SessionState.GetString(PackageKey, "") != "";
 
         static void OnImportStarted(string packageName)
         {
-            importingPackage = true;
-            importedDuringPackage.Clear();
+            SessionState.SetString(PackageKey, string.IsNullOrEmpty(packageName) ? "?" : packageName);
+            SessionState.EraseString(PathsKey);
         }
 
         static void OnImportCancelled(string packageName) => EndImport();
 
         static void OnImportFailed(string packageName, string error) => EndImport();
 
+        static void OnImportFinished(string packageName) => WaitAndOrganize();
+
         static void EndImport()
         {
-            importingPackage = false;
-            importedDuringPackage.Clear();
+            SessionState.EraseString(PackageKey);
+            SessionState.EraseString(PathsKey);
         }
 
         static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
         {
-            if (!importingPackage) return;
-            foreach (string path in importedAssets) importedDuringPackage.Add(path);
+            if (!IsImporting || importedAssets.Length == 0) return;
+            string known = SessionState.GetString(PathsKey, "");
+            SessionState.SetString(PathsKey, known + string.Join("\n", importedAssets) + "\n");
         }
 
-        static void OnImportFinished(string packageName)
+        /// <summary>取り込み処理の途中で動かすと不安定なので、取り込みとコンパイルが落ち着いてから移す</summary>
+        static void WaitAndOrganize()
         {
-            List<string> imported = importedDuringPackage.ToList();
-            EndImport();
+            EditorApplication.update -= OrganizeWhenReady;
+            EditorApplication.update += OrganizeWhenReady;
+        }
 
-            // 取り込み処理の途中で動かすと不安定なので、取り込みが落ち着いてから移す
-            EditorApplication.delayCall += () => Organize(packageName, imported);
+        static void OrganizeWhenReady()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+            EditorApplication.update -= OrganizeWhenReady;
+            if (!IsImporting) return;
+
+            string packageName = SessionState.GetString(PackageKey, "");
+            List<string> imported = SessionState.GetString(PathsKey, "").Split('\n').Where(p => p != "").Distinct().ToList();
+            EndImport();
+            Organize(packageName, imported);
         }
 
         static void Organize(string packageName, List<string> imported)

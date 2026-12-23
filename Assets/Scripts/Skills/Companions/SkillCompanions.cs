@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using FrameBlast.Enemies;
 using FrameBlast.Photography;
 using UnityEngine;
@@ -28,6 +29,10 @@ namespace FrameBlast.Skills
         [Tooltip("ほかの仲間が狙っている敵を、これだけ遠くにいるとみなす（分かれて戦うように）")]
         [SerializeField, Min(0f)] float sharePenalty = 3f;
 
+        [Header("出てくるとき")]
+        [Tooltip("プレイヤーの足元に出すもの。空なら出さない")]
+        [SerializeField] OneShotEffect summonEffect;
+
         readonly List<Companion> companions = new List<Companion>();
         readonly HashSet<CombatTarget> struck = new HashSet<CombatTarget>();
         IShotReceiver captureCamera;
@@ -39,6 +44,7 @@ namespace FrameBlast.Skills
         protected override void OnPlay()
         {
             captureCamera = Cast.Caster.GetComponent<IShotReceiver>();
+            PlayGroundEffect(summonEffect, Cast.Caster.position);
             for (int i = 0; i < count; i++)
             {
                 Companion companion = Instantiate(companionPrefab, transform.position, Cast.Caster.rotation, transform);
@@ -103,7 +109,7 @@ namespace FrameBlast.Skills
         }
 
         /// <summary>target 1 体に、仲間の攻撃を当てる</summary>
-        public void Strike(CombatTarget target, Vector3 direction) => target.ReceiveHit(Cast.CreateHit(direction, damageShare));
+        public void Strike(CombatTarget target, Vector3 point, Vector3 direction) => HitTarget(target, point, direction, damageShare);
 
         /// <summary>丸い範囲の敵に、仲間の攻撃を当てる</summary>
         public void StrikeAround(Vector3 center, float radius)

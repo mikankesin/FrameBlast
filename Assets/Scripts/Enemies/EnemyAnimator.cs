@@ -21,6 +21,12 @@ namespace FrameBlast.Enemies
         [Tooltip("状態を切り替えるときに、前の動きと混ぜる時間（秒）")]
         [SerializeField, Min(0f)] float blendTime = 0.1f;
 
+        bool isFrozen;
+        bool isHeld;
+
+        /// <summary>動く見た目（モデル）</summary>
+        public Transform Model => animator.transform;
+
         void Update()
         {
             animator.SetFloat(SpeedId, motor.Speed, 0.1f, Time.deltaTime);
@@ -41,7 +47,20 @@ namespace FrameBlast.Enemies
         /// <summary>動きを止める（凍結）</summary>
         public void SetFrozen(bool frozen)
         {
-            animator.speed = frozen ? 0f : 1f;
+            isFrozen = frozen;
+            UpdateSpeed();
+        }
+
+        /// <summary>動きを一瞬止める（強い一撃を受けたとき）。凍結とは別に数えるので、戻しても凍結は解けない</summary>
+        public void SetHeld(bool held)
+        {
+            isHeld = held;
+            UpdateSpeed();
+        }
+
+        void UpdateSpeed()
+        {
+            animator.speed = isFrozen || isHeld ? 0f : 1f;
         }
     }
 }

@@ -33,6 +33,9 @@ namespace FrameBlast.Enemies
         /// <summary>自分で進んでいる速さ（m/秒、押された動きは含まない）</summary>
         public float Speed => velocity.magnitude;
 
+        /// <summary>その場で止めておくか（強い一撃を受けたとき）。戻すと、続きから動く</summary>
+        public bool IsHeld { get; set; }
+
         void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -83,7 +86,7 @@ namespace FrameBlast.Enemies
 
         void LateUpdate()
         {
-            if (!controller.enabled) return;
+            if (!controller.enabled || IsHeld) return;
 
             float dt = Time.deltaTime;
             velocity = Vector3.MoveTowards(velocity, desiredVelocity, acceleration * dt);

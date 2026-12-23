@@ -78,7 +78,7 @@ namespace FrameBlast.Skills
             for (int i = 0; i < count; i++)
             {
                 CombatTarget target = overlaps[i].GetComponentInParent<CombatTarget>();
-                if (target != null && struck.Add(target)) target.ReceiveHit(Cast.CreateHit(direction));
+                if (target != null && struck.Add(target)) HitTarget(target, NearestPoint(overlaps[i], transform.position + Vector3.up * half.y), direction);
             }
         }
     }

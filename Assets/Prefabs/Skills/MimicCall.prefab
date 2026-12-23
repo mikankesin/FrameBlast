@@ -46,6 +46,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillCompanions
   tintRenderers: []
   brightness: 2
+  castEffect: {fileID: 430580060025735065, guid: 1b60b24ca1b61db43897e28d2436e77a, type: 3}
+  impactEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  impactScale: 0.9
   castSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   companionPrefab: {fileID: 2160553279163692415, guid: 3f358a2cd0e73bb459aa0e9a5044d3e8, type: 3}
   count: 1
@@ -54,3 +57,4 @@ MonoBehaviour:
   fightRange: 18
   searchRange: 11
   sharePenalty: 3
+  summonEffect: {fileID: 0}

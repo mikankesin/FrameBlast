@@ -17,8 +17,8 @@ namespace FrameBlast.UI
         [SerializeField] CaptureCamera captureCamera;
         [SerializeField] PlayerSkills skills;
         [SerializeField] PhotoAlbum album;
-        [Tooltip("捕まえてから開くまでの時間（秒）。捕まえたところを見せる")]
-        [SerializeField, Min(0f)] float openDelay = 0.8f;
+        [Tooltip("捕まえてから開くまでの時間（秒）。写真が手元に届くまで見せる（CapturedPhotoEffect）")]
+        [SerializeField, Min(0f)] float openDelay = 1.45f;
 
         [Header("画面")]
         [SerializeField] TMP_Text titleLabel;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using FrameBlast.Audio;
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using UnityEngine;
 
 namespace FrameBlast.Skills
@@ -33,6 +34,10 @@ namespace FrameBlast.Skills
         [Tooltip("かみついたときの光（半径 1 m の球）")]
         [SerializeField] Transform flash;
         [SerializeField] ParticleSystem sparks;
+        [Tooltip("置いたときに、地面に出すもの")]
+        [SerializeField] OneShotEffect placeEffect;
+        [Tooltip("かみついたときに、地面に出すもの")]
+        [SerializeField] OneShotEffect biteEffect;
         [Tooltip("かみついた音")]
         [SerializeField] SoundData biteSound;
 
@@ -59,6 +64,7 @@ namespace FrameBlast.Skills
             fullScale = animator.transform.localScale;
             animator.transform.localScale = Vector3.zero;
             flash.gameObject.SetActive(false);
+            PlayGroundEffect(placeEffect, position, 0.7f);
         }
 
         void Update()
@@ -127,6 +133,7 @@ namespace FrameBlast.Skills
             flash.localScale = Vector3.zero;
             if (sparks != null) sparks.Play();
             SoundPlayer.PlayAt(biteSound, transform.position);
+            PlayGroundEffect(biteEffect, transform.position, 0.8f);
             HitInSphere(transform.position + Vector3.up * 0.7f, biteRadius, new HashSet<CombatTarget>());
             Enter(Phase.Bitten);
         }

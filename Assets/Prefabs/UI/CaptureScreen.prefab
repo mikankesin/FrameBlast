@@ -2288,7 +2288,7 @@ MonoBehaviour:
   captureCamera: {fileID: 0}
   skills: {fileID: 0}
   album: {fileID: 0}
-  openDelay: 0.8
+  openDelay: 1.45
   titleLabel: {fileID: 8881520175448047469}
   newSkill: {fileID: 404582445555290767}
   currentSkill: {fileID: 3163193408532591034}

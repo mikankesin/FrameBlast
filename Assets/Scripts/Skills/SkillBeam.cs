@@ -29,6 +29,8 @@ namespace FrameBlast.Skills
         [SerializeField] LineRenderer[] lines;
         [Tooltip("ビームの先の光")]
         [SerializeField] Transform impact;
+        [Tooltip("ビームの根元の光")]
+        [SerializeField] Transform muzzleVisual;
 
         static readonly RaycastHit[] hits = new RaycastHit[64];
 
@@ -40,6 +42,7 @@ namespace FrameBlast.Skills
         int ticked;
 
         public override bool IsBusy => age < duration;
+        protected override Vector3 CastPosition => FindOrigin();
 
         protected override void OnPlay()
         {
@@ -108,7 +111,9 @@ namespace FrameBlast.Skills
                 for (int p = 0; p <= last; p++) lines[i].SetPosition(p, Vector3.Lerp(origin, end, (float)p / last));
                 lines[i].widthMultiplier = lineWidths[i] * shape * flicker;
             }
-            impact.localScale = Vector3.one * Mathf.Max(0.01f, shape * flicker);
+            Vector3 scale = Vector3.one * Mathf.Max(0.01f, shape * flicker);
+            impact.localScale = scale;
+            if (muzzleVisual != null) muzzleVisual.localScale = scale;
             return length;
         }
 
@@ -120,7 +125,10 @@ namespace FrameBlast.Skills
             for (int i = 0; i < count; i++)
             {
                 CombatTarget target = hits[i].collider.GetComponentInParent<CombatTarget>();
-                if (target != null && struck.Add(target)) target.ReceiveHit(Cast.CreateHit(direction, 1f / ticks));
+                if (target == null || !struck.Add(target)) continue;
+                // 始めから重なっているときは、当たった位置が取れない
+                Vector3 point = hits[i].distance > 0f ? hits[i].point : target.AimPoint;
+                HitTarget(target, point, direction, 1f / ticks);
             }
         }
     }
