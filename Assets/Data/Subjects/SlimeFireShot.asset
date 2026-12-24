@@ -17,7 +17,7 @@ MonoBehaviour:
   kind: 1
   element: 2
   power: 14
-  copiedAttack: {fileID: 284814850479095000, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
+  copiedAttack: {fileID: 8258101303477791575, guid: 5e434eb72465b4d4993ba01a7da346ce, type: 3}
   equipAttack: 0
   equipSpeed: 0
   sellPrice: 10

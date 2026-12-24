@@ -1,4 +1,5 @@
 using FrameBlast.Audio;
+using FrameBlast.Effects;
 using UnityEngine;
 
 namespace FrameBlast.Combat
@@ -27,6 +28,8 @@ namespace FrameBlast.Combat
         [SerializeField, Min(0f)] float impactScale = 1f;
         [Tooltip("属性の色に染める見た目")]
         [SerializeField] Renderer[] tintRenderers = new Renderer[0];
+        [Tooltip("引く尾。弾が消えても、尾は自然に消えるまで残る。空なら弾と一緒に消える")]
+        [SerializeField] ShotTrail trail;
 
         [Header("音")]
         [Tooltip("撃ち出した音。空なら鳴らさない")]
@@ -69,7 +72,7 @@ namespace FrameBlast.Combat
             age += Time.deltaTime;
             if (age >= lifetime)
             {
-                Destroy(gameObject);
+                Remove();
                 return;
             }
 
@@ -125,6 +128,12 @@ namespace FrameBlast.Combat
             }
             if (impactCloud != null)
                 Instantiate(impactCloud, transform.position, Quaternion.identity).Release(hit, firedByTarget);
+            Remove();
+        }
+
+        void Remove()
+        {
+            if (trail != null) trail.Detach();
             Destroy(gameObject);
         }
 

@@ -1,4 +1,5 @@
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -27,19 +28,34 @@ namespace FrameBlast.Enemies
         [Tooltip("となりの弾との角度（度）")]
         [SerializeField, Min(0f)] float fanStep = 12f;
 
+        [Header("見た目")]
+        [Tooltip("撃つ前の溜め（muzzle の子に、消した状態で置いたもの）。空なら出さない")]
+        [SerializeField] ChargeEffect chargeEffect;
+        [Tooltip("撃った瞬間に、口元に出すエフェクト。空なら出さない")]
+        [SerializeField] OneShotEffect muzzleEffect;
+
         int firedCount;
 
         protected override void OnBegin()
         {
             firedCount = 0;
+            if (chargeEffect != null) chargeEffect.Play(fireTime);
+        }
+
+        protected override void OnCancel()
+        {
+            if (chargeEffect != null) chargeEffect.Stop();
         }
 
         protected override void OnTick(PlayerHitReceiver target)
         {
+            // 相手がいなくなって撃たないときも、溜めは残さない
+            if (chargeEffect != null && Elapsed >= fireTime) chargeEffect.Stop();
             if (target == null || firedCount >= shotCount || Elapsed < fireTime + shotInterval * firedCount) return;
             firedCount++;
 
             Vector3 direction = target.AimPoint - muzzle.position;
+            EffectPlayer.PlayAt(muzzleEffect, muzzle.position, Quaternion.LookRotation(direction));
             for (int i = 0; i < fanCount; i++)
                 Fire(Quaternion.AngleAxis((i - (fanCount - 1) * 0.5f) * fanStep, Vector3.up) * direction);
         }

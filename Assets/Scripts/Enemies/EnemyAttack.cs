@@ -70,6 +70,7 @@ namespace FrameBlast.Enemies
         /// <summary>途中でやめる（ひるんだときなど）</summary>
         public void Cancel()
         {
+            OnCancel();
             StartCooldown();
         }
 
@@ -90,5 +91,8 @@ namespace FrameBlast.Enemies
 
         protected abstract void OnBegin();
         protected abstract void OnTick(PlayerHitReceiver target);
+
+        /// <summary>途中でやめたときの後始末</summary>
+        protected virtual void OnCancel() { }
     }
 }
