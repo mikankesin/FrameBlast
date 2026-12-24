@@ -14,6 +14,9 @@ namespace FrameBlast.Combat
     [RequireComponent(typeof(Health))]
     public class ElementStatus : MonoBehaviour
     {
+        /// <summary>燃えて減った体力を、まとめて知らせる間隔（秒）</summary>
+        const float BurnReportInterval = 1f;
+
         [Header("続く時間（秒、効き目が最大のとき）")]
         [SerializeField, Min(0f)] float soakedDuration = 10f;
         [SerializeField, Min(0f)] float burningDuration = 5f;
@@ -33,9 +36,13 @@ namespace FrameBlast.Combat
         Health health;
         ElementCondition condition;
         float remaining;
+        float burned;
+        float burnTime;
 
         /// <summary>状態が変わったとき（前の状態、新しい状態）</summary>
         public event Action<ElementCondition, ElementCondition> ConditionChanged;
+        /// <summary>燃えて体力が減ったとき。体力は毎フレーム減るが、これは 1 秒ごとにまとめた量で知らせる</summary>
+        public event Action<float> Burned;
 
         public ElementCondition Condition => condition;
         /// <summary>前の状態が、時間がたって自然に終わったか（攻撃で変わったのなら false）</summary>
@@ -53,13 +60,32 @@ namespace FrameBlast.Combat
         {
             if (condition == ElementCondition.None) return;
 
-            if (condition == ElementCondition.Burning) health.TakeDamage(burnDamagePerSecond * Time.deltaTime);
+            if (condition == ElementCondition.Burning) Burn();
 
             remaining -= Time.deltaTime;
             if (remaining > 0f) return;
             TimedOut = true;
             SetCondition(ElementCondition.None, 0f);
             TimedOut = false;
+        }
+
+        void Burn()
+        {
+            if (health.IsDead) return;
+            float before = health.Current;
+            health.TakeDamage(burnDamagePerSecond * Time.deltaTime);
+            burned += before - health.Current;
+            burnTime += Time.deltaTime;
+            if (burnTime >= BurnReportInterval || health.IsDead) ReportBurn();
+        }
+
+        void ReportBurn()
+        {
+            float amount = burned;
+            burned = 0f;
+            burnTime = 0f;
+            // 端数だけの残りは知らせない
+            if (amount >= 0.5f) Burned?.Invoke(amount);
         }
 
         /// <summary>攻撃の属性を受けて状態を変え、反応で変わったダメージを返す</summary>
@@ -101,6 +127,7 @@ namespace FrameBlast.Combat
             ElementCondition previous = condition;
             condition = next;
             remaining = duration;
+            if (previous == ElementCondition.Burning && next != previous) ReportBurn();
             if (previous != next) ConditionChanged?.Invoke(previous, next);
         }
     }

@@ -16,6 +16,9 @@ namespace FrameBlast.Combat
         /// <summary>今シーンにいる、攻撃が当たる相手の一覧（狙いの補助に使う）</summary>
         public static IReadOnlyList<CombatTarget> Active => active;
 
+        /// <summary>どれかの相手がダメージを受けたとき（画面に数字を出すのに使う）</summary>
+        public static event Action<DamageReport> DamageTaken;
+
         [Tooltip("狙う中心。空なら、子の Renderer をまとめた範囲の中心")]
         [SerializeField] Transform aimPoint;
 
@@ -47,11 +50,13 @@ namespace FrameBlast.Combat
         void OnEnable()
         {
             if (!active.Contains(this)) active.Add(this);
+            if (status != null) status.Burned += OnBurned;
         }
 
         void OnDisable()
         {
             active.Remove(this);
+            if (status != null) status.Burned -= OnBurned;
         }
 
         /// <summary>狙う中心（ワールド座標）</summary>
@@ -83,11 +88,13 @@ namespace FrameBlast.Combat
         {
             if (health.IsDead || !enabled) return;
 
+            float original = hit.Damage;
             if (filter != null) hit = filter.Filter(hit);
             float damage = status != null ? status.Apply(hit) : hit.Damage;
             Hit applied = hit.WithDamage(damage);
             health.TakeDamage(damage);
             HitReceived?.Invoke(applied);
+            DamageTaken?.Invoke(new DamageReport(this, damage, hit.Element, original > 0f ? damage / original : 1f, false));
 
             if (logHits)
             {
@@ -95,6 +102,8 @@ namespace FrameBlast.Combat
                 Debug.Log($"[Hit] {name} に {damage:0.#} ダメージ（属性 {hit.Element}）→ 体力 {health.Current:0}/{health.Max:0}・状態 {state}");
             }
         }
+
+        void OnBurned(float amount) => DamageTaken?.Invoke(new DamageReport(this, amount, Element.Fire, 1f, true));
 
         /// <summary>コンボを受ける。ダメージは、それぞれの攻撃に倍率をかけて ReceiveHit で受ける</summary>
         public void ReceiveCombo(IReadOnlyList<ComboKind> combos)
