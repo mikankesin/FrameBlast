@@ -1,4 +1,5 @@
 using FrameBlast.Combat;
+using FrameBlast.Effects;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -18,17 +19,28 @@ namespace FrameBlast.Enemies
         [SerializeField, Min(0f)] float releaseTime = 0.5f;
         [SerializeField] Element element = Element.None;
 
+        [Header("見た目")]
+        [Tooltip("雲を出す前の溜め（頭などの子に、消した状態で置いたもの）。空なら出さない")]
+        [SerializeField] ChargeEffect chargeEffect;
+
         bool released;
 
         protected override void OnBegin()
         {
             released = false;
+            if (chargeEffect != null) chargeEffect.Play(releaseTime);
+        }
+
+        protected override void OnCancel()
+        {
+            if (chargeEffect != null) chargeEffect.Stop();
         }
 
         protected override void OnTick(PlayerHitReceiver target)
         {
             if (released || Elapsed < releaseTime) return;
             released = true;
+            if (chargeEffect != null) chargeEffect.Stop();
             LingeringCloud spawned = Instantiate(cloud, transform.TransformPoint(offset), Quaternion.identity);
             spawned.Release(new Hit(damage, element, 1f, Vector3.zero, gameObject), true);
         }

@@ -17,6 +17,7 @@ namespace FrameBlast.Effects
         Vector3 fullSize;
         float duration;
         float age;
+        Vector3? aimPoint;
 
         void Awake()
         {
@@ -39,6 +40,15 @@ namespace FrameBlast.Effects
             }
         }
 
+        /// <summary>
+        /// 撃つ相手の方へ向ける。矢や針のように細長い玉の先が、飛んでいく方を指す。
+        /// 呼ばなければ、置いた向きのまま
+        /// </summary>
+        public void AimAt(Vector3 point)
+        {
+            aimPoint = point;
+        }
+
         /// <summary>消す（撃った・ひるんだ）</summary>
         public void Stop()
         {
@@ -49,6 +59,14 @@ namespace FrameBlast.Effects
         {
             age += Time.deltaTime;
             Grow();
+        }
+
+        // 骨の子に置くので、アニメーションが骨を動かしたあとで向きを決める
+        void LateUpdate()
+        {
+            if (!aimPoint.HasValue) return;
+            Vector3 direction = aimPoint.Value - transform.position;
+            if (direction.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(direction);
         }
 
         void Grow()

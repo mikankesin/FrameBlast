@@ -5117,7 +5117,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 0.17}
+      maxColor: {r: 1, g: 1, b: 1, a: 0.18}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -9734,7 +9734,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: af44d82e3b4994848a272acc9da2e216, type: 2}
+  - {fileID: 2100000, guid: d44d9bc0f732c994ab02546749519a39, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9847,6 +9847,8 @@ MonoBehaviour:
   - {fileID: 1950356780516317690}
   - {fileID: 7294569301084176561}
   brightness: 1.6
+  impactEffects: {fileID: 0}
+  impactScale: 0.5
   releaseSound: {fileID: 11400000, guid: 4ba426c81332f834eb92a223c196d656, type: 2}
 --- !u!114 &7994343900916873636
 MonoBehaviour:

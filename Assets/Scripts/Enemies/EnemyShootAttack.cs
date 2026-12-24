@@ -49,15 +49,20 @@ namespace FrameBlast.Enemies
 
         protected override void OnTick(PlayerHitReceiver target)
         {
+            if (chargeEffect != null && target != null) chargeEffect.AimAt(target.AimPoint);
+            if (Elapsed < fireTime + shotInterval * firedCount) return;
             // 相手がいなくなって撃たないときも、溜めは残さない
-            if (chargeEffect != null && Elapsed >= fireTime) chargeEffect.Stop();
-            if (target == null || firedCount >= shotCount || Elapsed < fireTime + shotInterval * firedCount) return;
+            if (chargeEffect != null) chargeEffect.Stop();
+            if (target == null || firedCount >= shotCount) return;
             firedCount++;
 
             Vector3 direction = target.AimPoint - muzzle.position;
             EffectPlayer.PlayAt(muzzleEffect, muzzle.position, Quaternion.LookRotation(direction));
             for (int i = 0; i < fanCount; i++)
                 Fire(Quaternion.AngleAxis((i - (fanCount - 1) * 0.5f) * fanStep, Vector3.up) * direction);
+
+            // 続けて撃つときは、次の弾もすぐに溜め始める
+            if (chargeEffect != null && firedCount < shotCount) chargeEffect.Play(shotInterval);
         }
 
         void Fire(Vector3 direction)
