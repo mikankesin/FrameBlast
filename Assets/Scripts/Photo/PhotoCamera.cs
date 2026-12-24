@@ -42,12 +42,13 @@ namespace FrameBlast.Photography
         PlayerAim aim;
         PlayerStats stats;
         IShotReceiver receiver;
+        IShutterCatch shutterCatch;
         float lastShotTime = float.NegativeInfinity;
         float aimStartTime;
         bool wasAiming;
 
         /// <summary>シャッターを切ったとき（写真になったかどうかにかかわらず）。演出・音に使う</summary>
-        public event Action ShutterReleased;
+        public event Action<ShutterResult> ShutterReleased;
         /// <summary>写真が撮れたとき</summary>
         public event Action<Photo> PhotoTaken;
 
@@ -66,6 +67,12 @@ namespace FrameBlast.Photography
         /// <summary>装備を合わせた、次に撮れるまでの時間（秒）</summary>
         float ShutterInterval => shutterCooldown * StatMultiplier(PlayerStat.ShutterInterval);
 
+        /// <summary>構え終わって、撮れる状態か（次に撮れるまでの待ち時間は含まない）</summary>
+        public bool IsReady => aim.IsAiming && wasAiming && Time.time - aimStartTime >= readyDelay;
+
+        /// <summary>シャッターを、使い捨てカメラに任せているか</summary>
+        public bool IsHandedOver => receiver != null && receiver.IsActive;
+
         /// <summary>写す画面のカメラ</summary>
         public Camera ViewCamera => viewCamera != null ? viewCamera : Camera.main;
 
@@ -74,6 +81,7 @@ namespace FrameBlast.Photography
             aim = GetComponent<PlayerAim>();
             stats = GetComponent<PlayerStats>();
             receiver = GetComponent<IShotReceiver>();
+            shutterCatch = GetComponent<IShutterCatch>();
         }
 
         void OnEnable()
@@ -89,20 +97,25 @@ namespace FrameBlast.Photography
             if (shutterAction == null || !shutterAction.action.WasPressedThisFrame()) return;
             if (!CanShoot()) return;
 
-            bool handedOver = receiver != null && receiver.IsActive;
-            if (handedOver && !receiver.TryShoot()) return;
+            if (IsHandedOver)
+            {
+                if (!receiver.TryShoot()) return;
+                lastShotTime = Time.time;
+                ShutterReleased?.Invoke(ShutterResult.HandedOver);
+                return;
+            }
 
             lastShotTime = Time.time;
-            ShutterReleased?.Invoke();
-            if (handedOver) return;
-
-            if (!TryFindMain(null, out SubjectFraming main))
+            bool taken = TryPreview(out PhotoPreview preview);
+            bool caught = shutterCatch != null && shutterCatch.HasCatch;
+            ShutterReleased?.Invoke(taken ? ShutterResult.Photo : caught ? ShutterResult.ItemsOnly : ShutterResult.Missed);
+            if (!taken)
             {
                 if (logShots) Debug.Log("[Photo] 何も写っていません");
                 return;
             }
 
-            Photo photo = Take(main);
+            Photo photo = Take(preview);
             if (album != null) album.Add(photo);
             PhotoTaken?.Invoke(photo);
             if (logShots) Debug.Log(Describe(photo));
@@ -110,9 +123,7 @@ namespace FrameBlast.Photography
 
         bool CanShoot()
         {
-            return aim.IsAiming
-                && Time.time - aimStartTime >= readyDelay
-                && ShutterCharge >= 1f;
+            return IsReady && ShutterCharge >= 1f;
         }
 
         /// <summary>装備による倍率</summary>
@@ -141,8 +152,16 @@ namespace FrameBlast.Photography
             return true;
         }
 
-        /// <summary>main を主役にして、今の画面を写真にする</summary>
-        public Photo Take(SubjectFraming main)
+        /// <summary>今撮ったら、どんな写真になるかを調べる。何も写らなければ false</summary>
+        public bool TryPreview(out PhotoPreview preview)
+        {
+            bool found = TryFindMain(null, out SubjectFraming main);
+            preview = found ? Examine(main) : default;
+            return found;
+        }
+
+        /// <summary>main を主役にした写真の中身（部位・角度・写りの良さ）を決める</summary>
+        PhotoPreview Examine(SubjectFraming main)
         {
             Camera cam = ViewCamera;
             PhotoSubject target = main.Subject;
@@ -160,8 +179,16 @@ namespace FrameBlast.Photography
             }
 
             float quality = Mathf.Clamp01(main.Quality * StatMultiplier(PlayerStat.PhotoQuality));
-            Photo photo = new Photo(target.Data, quality, part, direction, elevation, Time.time);
-            if (imageRecorder != null) photo.AttachImage(imageRecorder.Record(cam));
+            return new PhotoPreview(main, quality, part, direction, elevation);
+        }
+
+        /// <summary>main を主役にして、今の画面を写真にする</summary>
+        public Photo Take(SubjectFraming main) => Take(Examine(main));
+
+        Photo Take(PhotoPreview preview)
+        {
+            Photo photo = preview.ToPhoto(Time.time);
+            if (imageRecorder != null) photo.AttachImage(imageRecorder.Record(ViewCamera));
             return photo;
         }
 

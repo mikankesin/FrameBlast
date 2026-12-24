@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FrameBlast.Photography
@@ -13,6 +14,8 @@ namespace FrameBlast.Photography
     public static class PhotoAnalyzer
     {
         static readonly Vector3[] corners = new Vector3[8];
+        static readonly Vector3[] outlineDirections = CreateOutlineDirections();
+        static readonly Vector3[] outline = new Vector3[outlineDirections.Length];
         static readonly Vector2 screenCenter = new Vector2(0.5f, 0.5f);
 
         /// <summary>
@@ -94,10 +97,38 @@ namespace FrameBlast.Photography
             return ShotElevation.Level;
         }
 
+        /// <summary>
+        /// 見た目の輪郭に近い、画面の範囲（0〜1）。ファインダーの枠を出すのに使う。
+        /// 箱の角まで含めると、丸いモンスターでは枠が大きくなりすぎるので、箱に収まる楕円体で測る。
+        /// さえぎる物は調べないので軽く、毎フレーム呼べる。
+        /// </summary>
+        public static bool TryGetOutlineRect(Camera camera, PhotoSubject subject, out Rect rect)
+        {
+            rect = default;
+            if (!subject.TryGetWorldBounds(out Bounds bounds)) return false;
+            for (int i = 0; i < outline.Length; i++)
+            {
+                outline[i] = bounds.center + Vector3.Scale(bounds.extents, outlineDirections[i]);
+            }
+            return TryProject(camera, outline, out rect);
+        }
+
+        /// <summary>球の表面に散らばった向き（軸・辺・角の 26 方向）</summary>
+        static Vector3[] CreateOutlineDirections()
+        {
+            List<Vector3> directions = new List<Vector3>();
+            for (int x = -1; x <= 1; x++)
+            for (int y = -1; y <= 1; y++)
+            for (int z = -1; z <= 1; z++)
+            {
+                if (x != 0 || y != 0 || z != 0) directions.Add(new Vector3(x, y, z).normalized);
+            }
+            return directions.ToArray();
+        }
+
         /// <summary>範囲の 8 つの角を画面に写し、画面に入っている部分の四角形を求める</summary>
         static bool TryGetScreenRect(Camera camera, Bounds bounds, out Rect rect)
         {
-            rect = default;
             Vector3 min = bounds.min;
             Vector3 max = bounds.max;
             corners[0] = new Vector3(min.x, min.y, min.z);
@@ -108,12 +139,18 @@ namespace FrameBlast.Photography
             corners[5] = new Vector3(max.x, min.y, max.z);
             corners[6] = new Vector3(min.x, max.y, max.z);
             corners[7] = new Vector3(max.x, max.y, max.z);
+            return TryProject(camera, corners, out rect);
+        }
 
+        /// <summary>点を画面に写し、画面に入っている部分の四角形を求める</summary>
+        static bool TryProject(Camera camera, Vector3[] points, out Rect rect)
+        {
+            rect = default;
             float xMin = float.MaxValue, yMin = float.MaxValue, xMax = float.MinValue, yMax = float.MinValue;
             int inFront = 0;
-            foreach (Vector3 corner in corners)
+            foreach (Vector3 point in points)
             {
-                Vector3 viewport = camera.WorldToViewportPoint(corner);
+                Vector3 viewport = camera.WorldToViewportPoint(point);
                 if (viewport.z <= 0f) continue;
                 inFront++;
                 xMin = Mathf.Min(xMin, viewport.x);

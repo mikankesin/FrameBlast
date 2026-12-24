@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FrameBlast.Effects;
 using UnityEngine;
 
 namespace FrameBlast.Photography
@@ -25,12 +26,16 @@ namespace FrameBlast.Photography
 
         public SubjectData Data => data;
 
+        /// <summary>物のふりをしているか（宝箱のふりをしたミミック）。撮れるが、正体が分かるので、ファインダーには何も出さない</summary>
+        public bool IsDisguised { get; set; }
+
         /// <summary>モンスターの部位の目印（子オブジェクトに置いたもの）</summary>
         public IReadOnlyList<PhotoSubjectPart> Parts => parts;
 
         void Awake()
         {
-            renderers = GetComponentsInChildren<Renderer>(true);
+            // 撃つ前の溜めは体ではないので、写っている大きさに入れない
+            renderers = System.Array.FindAll(GetComponentsInChildren<Renderer>(true), r => r.GetComponentInParent<ChargeEffect>(true) == null);
             parts = GetComponentsInChildren<PhotoSubjectPart>(true);
         }
 

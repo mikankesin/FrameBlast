@@ -570,6 +570,7 @@ namespace FrameBlast.Enemies
             bool changed = state != next;
             if (guard != null && next != EnemyState.Guard) guard.Lower();
             state = next;
+            if (subject != null) subject.IsDisguised = next == EnemyState.Disguise;
             stateTime = 0f;
             stateDuration = duration;
             if (changed) StateChanged?.Invoke(next);

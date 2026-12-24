@@ -1,3 +1,4 @@
+using DG.Tweening;
 using FrameBlast.Photography;
 using TMPro;
 using UnityEngine;
@@ -18,6 +19,13 @@ namespace FrameBlast.UI
         [SerializeField] GameObject markBadge;
         [Tooltip("印の目印に出す、撃つ順の番号")]
         [SerializeField] TMP_Text markNumber;
+        [Tooltip("カード全体の濃さ（チェキが飛んでくる間、見えなくするのに使う）")]
+        [SerializeField] CanvasGroup group;
+        [Tooltip("手札に入ったときに、はねる大きさ")]
+        [SerializeField, Range(0f, 0.5f)] float punchSize = 0.14f;
+        [SerializeField, Min(0.01f)] float punchTime = 0.22f;
+
+        Tween punch;
 
         /// <summary>カードの幅を変える（高さも同じ比率で変わる）。枚数が多いときに、小さくして並べる</summary>
         public void SetWidth(float width)
@@ -35,7 +43,20 @@ namespace FrameBlast.UI
             if (selectedFrame != null) selectedFrame.SetActive(selected);
             if (markBadge != null) markBadge.SetActive(markOrder >= 0);
             if (markNumber != null && markOrder >= 0) markNumber.text = (markOrder + 1).ToString();
+            punch?.Kill();
             transform.localScale = Vector3.one * (selected ? selectedScale : 1f);
+        }
+
+        public void SetVisible(bool visible)
+        {
+            group.alpha = visible ? 1f : 0f;
+        }
+
+        /// <summary>軽くはねさせる（手札に入った手ごたえ）</summary>
+        public void Punch()
+        {
+            punch?.Complete();
+            punch = transform.DOPunchScale(Vector3.one * punchSize, punchTime, 6, 0.6f).SetUpdate(true).SetLink(gameObject);
         }
     }
 }

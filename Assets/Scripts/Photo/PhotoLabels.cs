@@ -64,6 +64,24 @@ namespace FrameBlast.Photography
             }
         }
 
+        /// <summary>ファインダーの枠に付ける説明。例：「スライム［頭・右から］88%」</summary>
+        public static string FocusTag(PhotoPreview preview)
+        {
+            SubjectData data = preview.Subject.Data;
+            string text = data.DisplayName;
+            if (data.Kind == SubjectKind.Monster)
+            {
+                string part = PartName(preview.Part);
+                string direction = DirectionName(preview.Direction, preview.Elevation);
+                text += part.Length > 0 ? $"［{part}・{direction}］" : $"［{direction}］";
+            }
+            else
+            {
+                text += "　";
+            }
+            return text + $"{preview.Quality * 100f:0}%";
+        }
+
         /// <summary>手札のカードに出す説明。例：「写り 38%・頭・右から」。属性は、カードの色の印で出す</summary>
         public static string Detail(Photo photo)
         {

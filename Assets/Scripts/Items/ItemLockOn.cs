@@ -12,7 +12,7 @@ namespace FrameBlast.Items
     /// </summary>
     [DefaultExecutionOrder(1000)]
     [RequireComponent(typeof(PlayerAim), typeof(PhotoCamera), typeof(ItemCollector))]
-    public class ItemLockOn : MonoBehaviour
+    public class ItemLockOn : MonoBehaviour, IShutterCatch
     {
         [Tooltip("ロックオンできる距離（m）")]
         [SerializeField, Min(1f)] float range = 25f;
@@ -26,6 +26,7 @@ namespace FrameBlast.Items
 
         /// <summary>今ロックオンしているアイテム</summary>
         public IReadOnlyList<ItemPickup> Locked => locked;
+        public bool HasCatch => locked.Count > 0;
 
         void Awake()
         {
@@ -73,7 +74,7 @@ namespace FrameBlast.Items
             return hit.transform.IsChildOf(transform);
         }
 
-        void CollectLocked()
+        void CollectLocked(ShutterResult result)
         {
             foreach (ItemPickup pickup in locked) collector.Collect(pickup);
             locked.Clear();

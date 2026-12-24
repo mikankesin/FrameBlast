@@ -39,6 +39,7 @@ namespace FrameBlast.Player
         PlayerMovement movement;
         PlayerStats stats;
         float baseFieldOfView;
+        float fieldOfViewOffset;
         CinemachinePanTilt aimPanTilt;
         Renderer[] modelRenderers;
         ShadowCastingMode[] originalShadowModes;
@@ -48,6 +49,17 @@ namespace FrameBlast.Player
 
         /// <summary>構えているか</summary>
         public bool IsAiming => isAiming;
+
+        /// <summary>構えたときの視野に足す角度（度）。シャッターの演出で使う</summary>
+        public float FieldOfViewOffset
+        {
+            get => fieldOfViewOffset;
+            set
+            {
+                fieldOfViewOffset = value;
+                ApplyFieldOfView();
+            }
+        }
 
         void Awake()
         {
@@ -82,7 +94,7 @@ namespace FrameBlast.Player
         void ApplyFieldOfView()
         {
             if (aimCamera == null || stats == null) return;
-            aimCamera.Lens.FieldOfView = baseFieldOfView * stats.Current.Multiplier(PlayerStat.FieldOfView);
+            aimCamera.Lens.FieldOfView = baseFieldOfView * stats.Current.Multiplier(PlayerStat.FieldOfView) + fieldOfViewOffset;
         }
 
         void Update()

@@ -28,6 +28,7 @@ namespace FrameBlast.UI
 
         readonly List<PhotoCardView> cards = new List<PhotoCardView>();
         readonly List<ComboKind> combos = new List<ComboKind>();
+        Photo hiddenPhoto;
 
         void OnEnable()
         {
@@ -50,6 +51,24 @@ namespace FrameBlast.UI
 
         void OnChanged(Photo _) => Refresh();
 
+        /// <summary>この写真のカードだけ見えなくする（場所は空けておく）。チェキが飛んでくる間に使う。null で全部見せる</summary>
+        public void HideCard(Photo photo)
+        {
+            hiddenPhoto = photo;
+            Refresh();
+        }
+
+        /// <summary>この写真を出しているカード。手札になければ false</summary>
+        public bool TryGetCard(Photo photo, out PhotoCardView card)
+        {
+            card = null;
+            for (int i = 0; i < album.Photos.Count && i < cards.Count; i++)
+            {
+                if (album.Photos[i] == photo) card = cards[i];
+            }
+            return card != null;
+        }
+
         void Refresh()
         {
             IReadOnlyList<Photo> photos = album.Photos;
@@ -63,6 +82,7 @@ namespace FrameBlast.UI
                 if (!used) continue;
                 cards[i].SetWidth(cardWidth);
                 cards[i].Bind(photos[i], i == album.SelectedIndex, album.MarkOrder(photos[i]));
+                cards[i].SetVisible(photos[i] != hiddenPhoto);
             }
 
             if (emptyHint != null) emptyHint.SetActive(photos.Count == 0);
