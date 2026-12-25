@@ -74,7 +74,7 @@ namespace FrameBlast.UI
             return text.ToString();
         }
 
-        /// <summary>強化で変わる効果</summary>
+        /// <summary>次の強化で変わる効果（作業台の画面用）</summary>
         public static string EffectLines(OwnedPart part) =>
             EffectLines(part.Data, part.Level, part.IsMaxLevel ? part.Level : part.Level + 1);
 

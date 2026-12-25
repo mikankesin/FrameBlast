@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FrameBlast.Facilities
 {
-    /// <summary>作業台。素材からアイテムを作る・カメラの部品を強化する</summary>
+    /// <summary>作業台。素材からアイテムを作る・カメラの部品を強化する・スキルに写真を合成する</summary>
     public class Workbench : Facility
     {
         [Tooltip("作れるもの")]

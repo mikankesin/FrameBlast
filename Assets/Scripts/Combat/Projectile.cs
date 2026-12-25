@@ -1,3 +1,4 @@
+using System;
 using FrameBlast.Audio;
 using FrameBlast.Effects;
 using UnityEngine;
@@ -6,6 +7,7 @@ namespace FrameBlast.Combat
 {
     /// <summary>
     /// まっすぐ（狙う相手がいれば曲がりながら）飛んで、当たった相手に攻撃を渡す弾。
+    /// 道すじ（IProjectilePath）を渡すと、それに沿って飛ぶ。
     /// 当たり判定は毎フレームの SphereCast で行うので、速くてもすり抜けない。
     /// </summary>
     public class Projectile : MonoBehaviour
@@ -50,10 +52,15 @@ namespace FrameBlast.Combat
         bool firedByTarget;
         float age;
         bool launched;
+        IProjectilePath path;
 
-        /// <summary>撃ち出す。homingTarget があれば、その中心に向かって曲がる</summary>
-        public void Launch(Hit payload, Vector3 launchDirection, CombatTarget target, Transform shooter)
+        /// <summary>相手に当たって、ダメージを渡す直前</summary>
+        public event Action<CombatTarget> Striking;
+
+        /// <summary>撃ち出す。target があれば、その中心に向かって曲がる。route があれば、それに沿って飛ぶ</summary>
+        public void Launch(Hit payload, Vector3 launchDirection, CombatTarget target, Transform shooter, IProjectilePath route = null)
         {
+            path = route;
             hit = payload;
             direction = launchDirection.sqrMagnitude > 0f ? launchDirection.normalized : transform.forward;
             homingTarget = target;
@@ -76,25 +83,49 @@ namespace FrameBlast.Combat
                 return;
             }
 
+            if (path != null)
+            {
+                FollowPath();
+                return;
+            }
+
             if (homingTarget != null && homingTarget.isActiveAndEnabled)
             {
                 Vector3 toTarget = homingTarget.AimPoint - transform.position;
                 direction = Vector3.RotateTowards(direction, toTarget.normalized, turnSpeed * Mathf.Deg2Rad * Time.deltaTime, 0f);
             }
 
-            float step = speed * Time.deltaTime;
-            if (TryFindHit(step, out RaycastHit found))
+            Move(speed * Time.deltaTime, true, true);
+        }
+
+        void FollowPath()
+        {
+            Vector3 step = path.Advance(Time.deltaTime) - transform.position;
+            float distance = step.magnitude;
+            if (distance > 0.0001f) direction = step / distance;
+            bool solid = path.IsSolid;
+            bool hitsScenery = path.HitsScenery;
+            // 終わりまで来ても当たらなかったら、あとはまっすぐ飛ぶ
+            if (path.IsFinished) path = null;
+            Move(distance, solid, hitsScenery);
+        }
+
+        /// <summary>今の向きに進む。solid なら、途中のものに当たる。hitsScenery でなければ、岩や木は通り抜ける</summary>
+        void Move(float distance, bool solid, bool hitsScenery)
+        {
+            if (solid && TryFindHit(distance, hitsScenery, out RaycastHit found))
             {
-                transform.position = found.point;
+                // 始めから重なっているときは、当たった場所が分からない
+                if (found.distance > 0f) transform.position = found.point;
                 OnImpact(found);
                 return;
             }
 
-            transform.position += direction * step;
+            transform.position += direction * distance;
             transform.rotation = Quaternion.LookRotation(direction);
         }
 
-        bool TryFindHit(float distance, out RaycastHit nearest)
+        bool TryFindHit(float distance, bool hitsScenery, out RaycastHit nearest)
         {
             nearest = default;
             int count = Physics.SphereCastNonAlloc(transform.position, radius, direction, hits, distance, hitMask, QueryTriggerInteraction.Ignore);
@@ -102,6 +133,7 @@ namespace FrameBlast.Combat
             for (int i = 0; i < count; i++)
             {
                 if (owner != null && hits[i].transform.IsChildOf(owner)) continue;
+                if (!hitsScenery && hits[i].collider.GetComponentInParent<IHittable>() == null) continue;
                 if (hits[i].distance < best)
                 {
                     best = hits[i].distance;
@@ -118,6 +150,7 @@ namespace FrameBlast.Combat
             bool friendly = firedByTarget && target is CombatTarget;
             if (target != null && !friendly)
             {
+                if (target is CombatTarget enemy) Striking?.Invoke(enemy);
                 target.ReceiveHit(new Hit(hit.Damage, hit.Element, hit.Potency, direction, hit.Source));
                 if (impactEffects != null) impactEffects.PlayHit(hit.Element, transform.position, direction, impactScale);
             }

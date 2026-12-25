@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace FrameBlast.UI
 {
-    /// <summary>お店と作業台でできること 1 つ（買う・売る・クラフト・強化）。並べるものと、押したときの動きを決める</summary>
+    /// <summary>お店と作業台でできること 1 つ（買う・売る・クラフト・強化・合成）。並べるものと、押したときの動きを決める</summary>
     public abstract class TradeMode
     {
         /// <summary>タブに出す名前</summary>

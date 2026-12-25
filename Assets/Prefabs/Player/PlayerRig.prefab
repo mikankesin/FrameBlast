@@ -1027,6 +1027,16 @@ MonoBehaviour:
   strikeHeight: 3
   environmentDamageScale: 0.2
   volleySpread: 0.7
+  flight:
+    speed: 26
+    timeRange: {x: 0.32, y: 0.9}
+    stagger: 0.04
+    throwSwing: 0.16
+    maxThrowSwing: 2
+    strikeSwing: 0.45
+    strikeSwingRange: {x: 2, y: 6}
+    strikeLift: 1.2
+    strikeSolidFrom: 0.65
   comboRules:
     pressMultiplier: 1.5
     toppleMultiplier: 1.3
@@ -9155,13 +9165,13 @@ MonoBehaviour:
   bodyHeight: 0.45
   maxDistance: 45
   farScale: 0.65
-  spreadReset: 0.5
   maxCount: 24
+  brighten: 0.25
+  weakTint: {r: 0.55, g: 0.58, b: 0.65, a: 1}
   strongRatio: 0.3
   strongScale: 1.4
   weakScale: 0.75
   overTimeScale: 0.7
-  weakTint: {r: 0.55, g: 0.58, b: 0.65, a: 1}
 --- !u!1 &6139619711227529905
 GameObject:
   m_ObjectHideFlags: 0
@@ -12072,10 +12082,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8207577569873641024}
     - target: {fileID: 1652838781620533502, guid: b0a0ba6c8bea6764c9401974356bb9b1, type: 3}
-      propertyPath: wallet
-      value: 
-      objectReference: {fileID: 7542564079090738013}
-    - target: {fileID: 1652838781620533502, guid: b0a0ba6c8bea6764c9401974356bb9b1, type: 3}
       propertyPath: healing
       value: 
       objectReference: {fileID: 1622956342345743903}
@@ -12095,14 +12101,6 @@ PrefabInstance:
       propertyPath: equipment
       value: 
       objectReference: {fileID: 5161887077519467307}
-    - target: {fileID: 2975520295971930144, guid: b0a0ba6c8bea6764c9401974356bb9b1, type: 3}
-      propertyPath: album
-      value: 
-      objectReference: {fileID: 3046698902291723767}
-    - target: {fileID: 2975520295971930144, guid: b0a0ba6c8bea6764c9401974356bb9b1, type: 3}
-      propertyPath: equipment
-      value: 
-      objectReference: {fileID: 5161887077519467307}
     - target: {fileID: 3077690585172031763, guid: b0a0ba6c8bea6764c9401974356bb9b1, type: 3}
       propertyPath: wallet
       value: 
@@ -12111,14 +12109,6 @@ PrefabInstance:
       propertyPath: hud
       value: 
       objectReference: {fileID: 2692542577375817294}
-    - target: {fileID: 8575000934595538896, guid: b0a0ba6c8bea6764c9401974356bb9b1, type: 3}
-      propertyPath: album
-      value: 
-      objectReference: {fileID: 3046698902291723767}
-    - target: {fileID: 8575000934595538896, guid: b0a0ba6c8bea6764c9401974356bb9b1, type: 3}
-      propertyPath: skills
-      value: 
-      objectReference: {fileID: 1713383914287498937}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

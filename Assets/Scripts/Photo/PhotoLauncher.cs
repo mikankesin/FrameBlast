@@ -16,7 +16,7 @@ namespace FrameBlast.Photography
     /// 狙いは画面の中央。中央の近くに相手がいれば、その相手を狙う（狙いの補助）。
     /// 手札で印を付けた写真があれば、印の写真をまとめて撃つ。モンスターの写真の構図がそろうとコンボになる（PhotoComboRules）。
     /// FireAll を押すと、印に関係なく、手札の写真を全部まとめて撃つ。
-    /// 撃った写真は手札からなくなる。
+    /// 撃った写真は手札からなくなり、写真の紙（PhotoPaper）が弧を描いて飛んでいく。攻撃の写真だけは、写っていた攻撃になって飛ぶ。
     /// </summary>
     [RequireComponent(typeof(PlayerAim))]
     public class PhotoLauncher : MonoBehaviour
@@ -54,14 +54,17 @@ namespace FrameBlast.Photography
         [Header("撃つ")]
         [Tooltip("次に撃てるまでの時間（秒）")]
         [SerializeField, Min(0f)] float fireCooldown = 0.3f;
-        [Tooltip("モンスターの写真の攻撃が、相手からどれだけ離れたところから飛んでくるか（m）")]
+        [Tooltip("モンスターの写真が、相手からどれだけ離れたところまで回り込むか（m）")]
         [SerializeField, Min(0.5f)] float strikeDistance = 4f;
-        [Tooltip("上から（俯瞰）の写真の攻撃が、どれだけ上から飛んでくるか（m）")]
+        [Tooltip("上から（俯瞰）の写真が、どれだけ上まで回り込むか（m）")]
         [SerializeField, Min(0f)] float strikeHeight = 3f;
         [Tooltip("環境の写真の威力の倍率。属性を与えるのが主なので、ダメージは小さめにする")]
         [SerializeField, Min(0f)] float environmentDamageScale = 0.2f;
         [Tooltip("まとめて撃つとき、弾が重ならないように出る位置をずらす距離（m）")]
         [SerializeField, Min(0f)] float volleySpread = 0.7f;
+
+        [Header("飛び方")]
+        [SerializeField] PhotoFlight flight = new PhotoFlight();
 
         [Header("コンボ")]
         [SerializeField] PhotoComboRules comboRules = new PhotoComboRules();
@@ -74,6 +77,8 @@ namespace FrameBlast.Photography
         float lastFireTime = float.NegativeInfinity;
         readonly List<Photo> volley = new List<Photo>();
         readonly List<ComboKind> combos = new List<ComboKind>();
+        /// <summary>紙になって飛んでいった写真。絵は、飛んでいる紙が持っている</summary>
+        readonly HashSet<Photo> flying = new HashSet<Photo>();
 
         /// <summary>写真を撃ったとき（まとめて撃ったら 1 枚ずつ）</summary>
         public event Action<Photo> PhotoFired;
@@ -144,7 +149,8 @@ namespace FrameBlast.Photography
             lastFireTime = Time.time;
             foreach (Photo photo in volley)
             {
-                album.Remove(photo);
+                if (flying.Contains(photo)) album.Take(photo);
+                else album.Remove(photo);
                 PhotoFired?.Invoke(photo);
             }
             Fired?.Invoke(volley.Count);
@@ -175,7 +181,9 @@ namespace FrameBlast.Photography
                 return false;
             }
 
+            flying.Clear();
             float comboMultiplier = comboRules.Evaluate(photos, combos);
+            Action<CombatTarget> onStrike = combos.Count > 0 ? ComboOnFirstStrike(target) : null;
             Vector3 origin = MuzzlePosition;
 
             for (int i = 0; i < photos.Count; i++)
@@ -184,21 +192,23 @@ namespace FrameBlast.Photography
                 float damage = photo.Subject.Power * (0.5f + photo.Quality);
                 if (stats != null) damage *= stats.Current.AttackMultiplier(photo.Element);
                 Vector3 spread = SpreadOffset(i);
+                // 手元では、写真を束から配るくらいのずれにする
+                Vector3 hand = origin + spread * 0.2f;
 
                 switch (photo.Kind)
                 {
                     case SubjectKind.Monster:
                         Vector3 strikeOrigin = GetStrikeOrigin(target, photo) + spread;
-                        Launch(photoProjectile, strikeOrigin, target.AimPoint - strikeOrigin, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                        LaunchPhoto(photo, i, flight.CreateStrike(hand, strikeOrigin, target, i), hand, target.AimPoint - hand, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject), onStrike);
                         break;
 
-                    case SubjectKind.Attack:
-                        Projectile copied = photo.Subject.CopiedAttack != null ? photo.Subject.CopiedAttack : photoProjectile;
-                        Launch(copied, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                    case SubjectKind.Attack when photo.Subject.CopiedAttack != null:
+                        Launch(photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
                         break;
 
                     default:
-                        Launch(photoProjectile, origin + spread, aimPoint - origin, target, new Hit(damage * environmentDamageScale, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                        float scale = photo.Kind == SubjectKind.Environment ? environmentDamageScale : 1f;
+                        LaunchPhoto(photo, i, flight.CreateThrow(hand, aimPoint, target, i), hand, aimPoint - hand, target, new Hit(damage * scale, photo.Element, photo.Quality, Vector3.zero, gameObject), null);
                         break;
                 }
 
@@ -208,10 +218,22 @@ namespace FrameBlast.Photography
 
             if (combos.Count > 0)
             {
-                target.ReceiveCombo(combos);
                 if (logShots) Debug.Log($"[Fire] コンボ：{string.Join("・", combos.ConvertAll(PhotoLabels.ComboName))}（モンスターの写真のダメージ ×{comboMultiplier:0.##}）");
             }
             return true;
+        }
+
+        /// <summary>最初の 1 枚が target に当たった瞬間に、コンボを起こす（飛んでいる間に、先に転ばないように）</summary>
+        Action<CombatTarget> ComboOnFirstStrike(CombatTarget target)
+        {
+            ComboKind[] kinds = combos.ToArray();
+            bool done = false;
+            return struck =>
+            {
+                if (done || struck != target) return;
+                done = true;
+                target.ReceiveCombo(kinds);
+            };
         }
 
         /// <summary>まとめて撃つとき、i 枚目の弾の出る位置をずらす量。1 枚目はずらさない</summary>
@@ -220,6 +242,19 @@ namespace FrameBlast.Photography
             if (index == 0) return Vector3.zero;
             float angle = index * 137.5f;
             return Quaternion.Euler(0f, angle, 0f) * Vector3.right * volleySpread + Vector3.up * (index % 2 == 0 ? 0.3f : -0.3f) * volleySpread;
+        }
+
+        /// <summary>写真の紙を、path に沿って飛ばす</summary>
+        void LaunchPhoto(Photo photo, int index, PhotoPath path, Vector3 origin, Vector3 direction, CombatTarget target, Hit hit, Action<CombatTarget> onStrike)
+        {
+            Projectile projectile = Instantiate(photoProjectile, origin, Quaternion.LookRotation(direction));
+            if (onStrike != null) projectile.Striking += onStrike;
+            projectile.Launch(hit, direction, target, transform, path);
+            if (projectile.TryGetComponent(out PhotoPaper paper))
+            {
+                paper.Show(photo, index % 2 != 0);
+                flying.Add(photo);
+            }
         }
 
         void Launch(Projectile prefab, Vector3 origin, Vector3 direction, CombatTarget target, Hit hit)

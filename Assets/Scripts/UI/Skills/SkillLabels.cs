@@ -31,13 +31,21 @@ namespace FrameBlast.UI
         /// <summary>例：「威力 36　待ち時間 14 秒」</summary>
         public static string Detail(PhotoSkill skill) => $"威力 {Mathf.RoundToInt(skill.Power)}　待ち時間 {skill.Data.Cooldown:0} 秒";
 
+        /// <summary>合成の画面に出す、今のスキルと合成した後のスキル。next が null なら、今のスキルだけ</summary>
+        public static string SynthesisLines(PhotoSkill current, PhotoSkill next)
+        {
+            if (current == null) return "";
+            string now = $"今　{Name(current)}（{ElementDetail(current)}）";
+            return next == null ? now : $"{now}\n<color=#3F8A55>→　{Name(next)}（{ElementDetail(next)}）</color>";
+        }
+
         public static string Message(SynthesisResult result)
         {
             switch (result)
             {
-                case SynthesisResult.NeedSkill: return "先に、使い捨てカメラでモンスターを捕まえて、スキルを覚えてください";
+                case SynthesisResult.NeedSkill: return "先に、モンスターを捕まえてスキルを覚えてください";
                 case SynthesisResult.NeedPhoto: return "写真を選んでください";
-                case SynthesisResult.NoChange: return "今のスキルと同じ属性です。もっとよく写った写真なら、属性の効き目を上げられます";
+                case SynthesisResult.NoChange: return "同じ属性なら、もっとよく写った写真が必要です";
                 default: return "";
             }
         }

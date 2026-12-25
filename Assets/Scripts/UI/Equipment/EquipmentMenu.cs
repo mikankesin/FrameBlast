@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace FrameBlast.UI
 {
-    /// <summary>いつでも開けるメニュー（装備・合成・持ち物）を開け閉めする</summary>
+    /// <summary>いつでも開けるメニュー（装備・持ち物）を開け閉めする</summary>
     public class EquipmentMenu : GameMenu
     {
         [Header("入力")]

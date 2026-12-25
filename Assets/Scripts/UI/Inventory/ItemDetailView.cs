@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using FrameBlast.Combat;
 using FrameBlast.Equipment;
 using FrameBlast.Items;
@@ -10,7 +9,7 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 選んでいるアイテムの説明。カメラの部品なら、効果・強化に必要なコインと素材・付けるボタンも出す（強化は作業台でする）。
+    /// 選んでいるアイテムの説明。カメラの部品なら、今の効果と付けるボタンも出す（強化のことは作業台の画面だけに出す）。
     /// 回復アイテムなら、今の体力と、使うボタンを出す
     /// </summary>
     public class ItemDetailView : MonoBehaviour
@@ -31,11 +30,8 @@ namespace FrameBlast.UI
         [SerializeField] GameObject partControls;
         [SerializeField] Button equipButton;
         [SerializeField] TMP_Text equipLabel;
-        [Tooltip("まだ強化できるときだけ出すもの")]
-        [SerializeField] GameObject upgradeContent;
-        [SerializeField] TMP_Text upgradeHeading;
-        [SerializeField] MoneyCostView moneyCost;
-        [SerializeField] ItemCostView[] costViews;
+        [Tooltip("「強化は作業台で」の案内。まだ強化できるときだけ出す")]
+        [SerializeField] GameObject workbenchHint;
 
         [Header("回復アイテム")]
         [Tooltip("回復アイテムのときだけ出すもの")]
@@ -59,7 +55,7 @@ namespace FrameBlast.UI
             content.SetActive(false);
         }
 
-        public void Show(InventoryEntry entry, PlayerInventory inventory, PlayerWallet wallet, PlayerEquipment equipment, Health health)
+        public void Show(InventoryEntry entry, PlayerInventory inventory, PlayerEquipment equipment, Health health)
         {
             ItemData item = entry.Item;
             content.SetActive(true);
@@ -91,29 +87,17 @@ namespace FrameBlast.UI
                     effectsLabel.text = EquipmentLabels.EffectLines(frame);
                     break;
                 default:
-                    ShowPart(entry.Part, entry.Equipped, inventory, wallet);
+                    ShowPart(entry.Part, entry.Equipped);
                     break;
             }
         }
 
-        void ShowPart(OwnedPart part, bool equipped, PlayerInventory inventory, PlayerWallet wallet)
+        void ShowPart(OwnedPart part, bool equipped)
         {
             countLabel.text = $"{EquipmentLabels.SlotName(part.Data.Slot)}　Lv{part.Level}{(part.IsMaxLevel ? "（最大）" : "")}";
-            effectsLabel.text = EquipmentLabels.EffectLines(part);
+            effectsLabel.text = EquipmentLabels.EffectLines(part.Data, part.Level, part.Level);
             equipLabel.text = equipped ? "外す" : "付ける";
-
-            upgradeContent.SetActive(!part.IsMaxLevel);
-            if (part.IsMaxLevel) return;
-
-            upgradeHeading.text = $"強化　Lv{part.Level} → Lv{part.Level + 1}";
-            moneyCost.Show(part.Data.MoneyFrom(part.Level), wallet.Money);
-            IReadOnlyList<ItemCost> costs = part.Data.CostsFrom(part.Level);
-            for (int i = 0; i < costViews.Length; i++)
-            {
-                bool used = i < costs.Count;
-                costViews[i].gameObject.SetActive(used);
-                if (used) costViews[i].Show(costs[i], inventory.CountOf(costs[i].Material));
-            }
+            workbenchHint.SetActive(!part.IsMaxLevel);
         }
     }
 }

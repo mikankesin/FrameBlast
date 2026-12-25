@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
-    /// <summary>メニューのページ（装備・合成・持ち物）を切り替える。前に開いていたページを覚えておく</summary>
+    /// <summary>メニューのページ（装備・持ち物）を切り替える。前に開いていたページを覚えておく</summary>
     public class MenuPages : MonoBehaviour
     {
         [Serializable]

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FrameBlast.UI
 {
-    /// <summary>スキル 1 つの説明の札（合成画面の今のスキル・捕まえたときの新しいスキルと今のスキル）</summary>
+    /// <summary>スキル 1 つの説明の札（捕まえたときの新しいスキルと今のスキル）</summary>
     public class SkillSlotView : MonoBehaviour
     {
         [Tooltip("使うボタンの名前。なければ空のまま")]

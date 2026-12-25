@@ -1,5 +1,7 @@
 using FrameBlast.Facilities;
 using FrameBlast.Items;
+using FrameBlast.Photography;
+using FrameBlast.Skills;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -53,6 +55,7 @@ namespace FrameBlast.UI
                     {
                         new OfferMode("クラフト", "素材とコインで、部品や道具を作れる", "作る", "作りました", UiSound.Craft, workbench.Recipes, items),
                         new UpgradeMode(items),
+                        new SynthesisMode(items.GetComponent<PlayerSkills>(), items.GetComponent<PhotoAlbum>()),
                     };
                 default:
                     return null;
