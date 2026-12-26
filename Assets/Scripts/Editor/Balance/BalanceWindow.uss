@@ -1,0 +1,24 @@
+/* バランス調整ウィンドウの見た目 */
+.balance-help { padding: 4px 8px; white-space: normal; color: var(--unity-colors-helpbox-text); }
+.balance-content { flex-grow: 1; }
+.balance-table { flex-grow: 1; min-height: 80px; }
+.balance-detail { flex-grow: 1; min-height: 60px; padding: 4px 8px; }
+
+.balance-column-title { -unity-text-align: middle-center; -unity-font-style: bold; flex-grow: 1; }
+.balance-name { -unity-text-align: middle-left; padding-left: 6px; flex-grow: 1; overflow: hidden; text-overflow: ellipsis; }
+.balance-text { -unity-text-align: middle-center; flex-grow: 1; overflow: hidden; text-overflow: ellipsis; }
+.balance-none { -unity-text-align: middle-center; opacity: 0.35; padding-top: 4px; }
+
+.balance-field { flex-direction: row; align-items: center; flex-grow: 1; padding: 1px 3px; border-radius: 3px; }
+.balance-input { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin: 0; min-width: 30px; }
+/* 保存したときの値から変えたもの */
+.balance-field--changed { background-color: rgba(255, 170, 40, 0.38); }
+
+.balance-detail-title { flex-direction: row; align-items: center; margin-top: 6px; margin-bottom: 2px; }
+.balance-detail-title > Label { font-size: 14px; -unity-font-style: bold; margin-right: 8px; }
+.balance-part { margin-bottom: 6px; }
+.balance-header { -unity-font-style: bold; margin-top: 6px; opacity: 0.75; }
+.balance-line { flex-direction: row; align-items: center; min-height: 21px; }
+.balance-line-label { width: 380px; flex-shrink: 1; white-space: normal; }
+.balance-line > .balance-field { flex-grow: 0; width: 190px; }
+.balance-line > .balance-field--wide { width: 300px; }
