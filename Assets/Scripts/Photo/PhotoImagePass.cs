@@ -11,6 +11,9 @@ namespace FrameBlast.Photography
     /// </summary>
     class PhotoImagePass : CustomPass
     {
+        /// <summary>透明度を「不透明」にそろえるマテリアル（FrameBlast/OpaqueAlpha）</summary>
+        public Material OpaqueAlpha { get; set; }
+
         readonly List<(Camera camera, RenderTexture image)> requests = new List<(Camera, RenderTexture)>();
 
         public PhotoImagePass()
@@ -38,6 +41,12 @@ namespace FrameBlast.Photography
 
                 RTHandle handle = RTHandles.Alloc(image);
                 CustomPassUtils.Copy(ctx, ctx.cameraColorBuffer, handle);
+                // 炎や水などを描いたところに残る透明度を消す（残すと、写真のその部分が透けて白く見える）
+                if (OpaqueAlpha != null)
+                {
+                    CoreUtils.SetRenderTarget(ctx.cmd, handle);
+                    ctx.cmd.DrawProcedural(Matrix4x4.identity, OpaqueAlpha, 0, MeshTopology.Triangles, 3);
+                }
                 // 小さく表示してもちらつかないように、縮小した画像も作っておく
                 ctx.cmd.GenerateMips(image);
                 handle.Release();

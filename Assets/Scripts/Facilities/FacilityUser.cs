@@ -39,7 +39,9 @@ namespace FrameBlast.Facilities
         {
             bool busy = aim.IsAiming || collector.PickedThisFrame || collector.Nearby.Count > 0;
             Current = busy ? null : FindNearest();
-            if (Current != null && interactAction.action.WasPressedThisFrame()) Used?.Invoke(Current);
+            if (Current == null || !interactAction.action.WasPressedThisFrame()) return;
+            Current.Use();
+            Used?.Invoke(Current);
         }
 
         Facility FindNearest()

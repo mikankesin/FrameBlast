@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FrameBlast.Facilities
 {
-    /// <summary>近づいて使う施設（お店・作業台）の、共通の部分</summary>
+    /// <summary>近づいて使う施設（お店・作業台・宝箱）の、共通の部分</summary>
     public abstract class Facility : MonoBehaviour
     {
         static readonly List<Facility> active = new List<Facility>();
@@ -24,6 +24,9 @@ namespace FrameBlast.Facilities
         public string ActionText => actionText;
         public float Reach => reach;
         public Vector3 UsePosition => usePoint != null ? usePoint.position : transform.position;
+
+        /// <summary>使われたときにすること。画面を開くだけの施設は、何もしなくてよい（FacilityMenu が開く）</summary>
+        public virtual void Use() { }
 
         void OnEnable()
         {

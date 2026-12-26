@@ -40,6 +40,10 @@ namespace FrameBlast.Saving
         /// <summary>最近売った写真（続けて売ったときの値下がり）</summary>
         public List<SoldPhotoSave> soldPhotos = new List<SoldPhotoSave>();
 
+        [Header("カメラの能力")]
+        /// <summary>手に入れた能力（手に入れた順）</summary>
+        public List<string> abilities = new List<string>();
+
         [Header("場所")]
         public bool hasPosition;
         public string scene;

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 
 namespace FrameBlast.Photography
@@ -8,9 +9,12 @@ namespace FrameBlast.Photography
     {
         [Tooltip("画像の縦の大きさ（ピクセル）。横は画面の比率で決まる")]
         [SerializeField, Range(90, 1080)] int imageHeight = 540;
+        [Tooltip("写真を不透明にそろえるシェーダー（FrameBlast/OpaqueAlpha）")]
+        [SerializeField] Shader opaqueAlphaShader;
 
         readonly PhotoImagePass pass = new PhotoImagePass();
         CustomPassVolume volume;
+        Material opaqueAlpha;
 
         void Awake()
         {
@@ -20,7 +24,11 @@ namespace FrameBlast.Photography
             // ブルームや色の調整が終わったあとの、見えているとおりの画面を写す
             volume.injectionPoint = CustomPassInjectionPoint.AfterPostProcess;
             volume.customPasses.Add(pass);
+            opaqueAlpha = CoreUtils.CreateEngineMaterial(opaqueAlphaShader);
+            pass.OpaqueAlpha = opaqueAlpha;
         }
+
+        void OnDestroy() => CoreUtils.Destroy(opaqueAlpha);
 
         void OnEnable() => volume.enabled = true;
 

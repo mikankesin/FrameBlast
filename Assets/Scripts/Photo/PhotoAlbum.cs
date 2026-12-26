@@ -14,7 +14,7 @@ namespace FrameBlast.Photography
     public class PhotoAlbum : MonoBehaviour
     {
         [Tooltip("持てる写真の数。いっぱいのときに撮ると、いちばん古い写真が押し出される")]
-        [SerializeField, Min(1)] int capacity = 10;
+        [SerializeField, Min(1)] int capacity = 5;
         [Tooltip("まとめて撃つために印を付けられる写真の数")]
         [SerializeField, Min(1)] int markLimit = 5;
 

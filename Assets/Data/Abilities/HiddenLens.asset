@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e23343e52c1f6f641932fb16777e17dc, type: 3}
+  m_Name: HiddenLens
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Abilities.CameraAbilityData
+  id: ability_hidden_lens
+  displayName: "\u898B\u901A\u3057\u306E\u30EC\u30F3\u30BA"
+  summary: "\u69CB\u3048\u308B\u3068\u3001\u96A0\u308C\u305F\u3082\u306E\u304C\u898B\u3048\u308B"
+  description: "\u3075\u3060\u3093\u306F\u898B\u3048\u306A\u3044\u8DB3\u5834\u3084\u8DB3\u3042\u3068\u304C\u3001\u69CB\u3048\u3066\u3044\u308B\u9593\u3060\u3051\u898B\u3048\u308B\u3002\n\u64AE\u308B\u3068\u3001\u69CB\u3048\u3092\u3084\u3081\u3066\u3082\u3001\u3057\u3070\u3089\u304F\u898B\u3048\u305F\u307E\u307E\u306B\u306A\u308B\u3002"
+  picture: {fileID: 0}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using FrameBlast.Abilities;
 using FrameBlast.Items;
 using FrameBlast.Photography;
 using FrameBlast.Saving;
@@ -51,6 +52,7 @@ namespace FrameBlast.EditorTools
             Fill(target.FindProperty("items"), FindAll<ItemData>(), i => i.Id);
             Fill(target.FindProperty("subjects"), FindAll<SubjectData>(), s => s.Id);
             Fill(target.FindProperty("skills"), FindAll<SkillData>(), s => s.Id);
+            Fill(target.FindProperty("abilities"), FindAll<CameraAbilityData>(), a => a.Id);
             if (target.ApplyModifiedPropertiesWithoutUndo()) AssetDatabase.SaveAssetIfDirty(catalog);
         }
 

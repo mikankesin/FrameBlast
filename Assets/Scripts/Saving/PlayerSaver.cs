@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Abilities;
 using FrameBlast.Combat;
 using FrameBlast.Equipment;
 using FrameBlast.Items;
@@ -10,17 +11,18 @@ using UnityEngine;
 
 namespace FrameBlast.Saving
 {
-    /// <summary>プレイヤーの体力・持ち物・装備・写真・スキル・場所を、セーブに出し入れする</summary>
+    /// <summary>プレイヤーの体力・持ち物・装備・写真・スキル・能力・場所を、セーブに出し入れする</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerItems), typeof(PhotoAlbum), typeof(PlayerSkills))]
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim), typeof(Health))]
-    [RequireComponent(typeof(PhotoSeller))]
+    [RequireComponent(typeof(PhotoSeller), typeof(PlayerAbilities))]
     public class PlayerSaver : MonoBehaviour
     {
         PlayerItems items;
         PhotoAlbum album;
         PhotoSeller seller;
         PlayerSkills skills;
+        PlayerAbilities abilities;
         PlayerMovement movement;
         PlayerAim aim;
         Health health;
@@ -38,6 +40,7 @@ namespace FrameBlast.Saving
             album = GetComponent<PhotoAlbum>();
             seller = GetComponent<PhotoSeller>();
             skills = GetComponent<PlayerSkills>();
+            abilities = GetComponent<PlayerAbilities>();
             movement = GetComponent<PlayerMovement>();
             aim = GetComponent<PlayerAim>();
             health = GetComponent<Health>();
@@ -51,6 +54,7 @@ namespace FrameBlast.Saving
             album.PhotoAdded += OnPhotoChanged;
             album.PhotoRemoved += OnPhotoChanged;
             skills.Changed += OnChanged;
+            abilities.Unlocked += OnAbilityUnlocked;
         }
 
         void OnDestroy()
@@ -62,11 +66,13 @@ namespace FrameBlast.Saving
             album.PhotoAdded -= OnPhotoChanged;
             album.PhotoRemoved -= OnPhotoChanged;
             skills.Changed -= OnChanged;
+            abilities.Unlocked -= OnAbilityUnlocked;
         }
 
         void OnChanged() => Changed?.Invoke();
         void OnMoneyChanged(int _) => Changed?.Invoke();
         void OnPhotoChanged(Photo _) => Changed?.Invoke();
+        void OnAbilityUnlocked(CameraAbilityData _) => Changed?.Invoke();
 
         void Update()
         {
@@ -112,6 +118,7 @@ namespace FrameBlast.Saving
             foreach (Photo photo in album.Photos) data.hand.Add(new PhotoSave(photo));
             data.selectedPhoto = album.SelectedIndex;
             if (skills.Current != null) data.skills.Add(new SkillSave(skills.Current, skills.CooldownLeft));
+            foreach (CameraAbilityData ability in abilities.Owned) data.abilities.Add(ability.Id);
             foreach (SubjectData subject in seller.SoldSubjects)
             {
                 float count = seller.SoldCount(subject);
@@ -139,6 +146,7 @@ namespace FrameBlast.Saving
                 skills.Restore(skill, save.cooldownLeft);
                 break;
             }
+            abilities.Restore(data.abilities.ConvertAll(catalog.FindAbility));
             foreach (SoldPhotoSave sold in data.soldPhotos)
             {
                 SubjectData subject = catalog.FindSubject(sold.subject);
