@@ -179,6 +179,7 @@ GameObject:
   - component: {fileID: 5108662121576267226}
   - component: {fileID: 3248874424847074450}
   - component: {fileID: 1777710795128526057}
+  - component: {fileID: 1868479775154725046}
   m_Layer: 6
   m_Name: Mushroom
   m_TagString: Untagged
@@ -254,14 +255,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aa53de40e461484ebe55c9fa7ba382d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementStatus
-  soakedDuration: 10
-  burningDuration: 5
-  frozenDuration: 4
-  shockedDuration: 2
-  minPotencyScale: 0.4
-  burnDamagePerSecond: 4
-  shockDamageMultiplier: 2
-  frozenDamageMultiplier: 1.5
+  rules: {fileID: 11400000, guid: 96813a0e0afa3cd4f9850fec6b92e7ff, type: 2}
 --- !u!114 &7687561652120149798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,6 +475,19 @@ MonoBehaviour:
   shakeWidth: 0.06
   shakeFrequency: 28
   effect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
+--- !u!114 &1868479775154725046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000117765428974292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d3ed7264b3eaa24391393afea756177, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ConditionVisuals
+  effects: {fileID: 11400000, guid: 07195ba295386af44b971cd70b4af75d, type: 2}
 --- !u!1 &7958210235796206827
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554394e79ca20054db161594a76e28dd, type: 3}
+  m_Name: Melt
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementReaction
+  first: 2
+  second: 4
+  displayName: "\u878D\u89E3\u30D0\u30FC\u30B9\u30C8"
+  color: {r: 1, g: 0.55, b: 0.35, a: 1}
+  damageMultiplier: 2
+  grants: []
+  breaksGuard: 0
+  areaElement: 0
+  areaDamage: 0
+  areaDamageRatio: 0
+  burstRadius: 0
+  knockback: 0
+  pullRadius: 0
+  pullDelay: 0.3
+  chainCount: 0
+  chainRange: 6
+  chainStun: 0.8
+  chainArc: {fileID: 0}
+  effects:
+  - effect: {fileID: 1250574160612235516, guid: 76683e90b5e711840ad0d065996b1cca, type: 3}
+    scale: 1.9
+    delay: 0
+    onGround: 0
+    facesUp: 1
+  - effect: {fileID: 1568944287031073121, guid: c6bef9e091c179343a5fd143867a1698, type: 3}
+    scale: 1.4
+    delay: 0
+    onGround: 0
+    facesUp: 1
+  sounds:
+  - {fileID: 11400000, guid: b38d7429f7a0d11489f9962b9303534e, type: 2}
+  - {fileID: 11400000, guid: 8ef7bf30cd3a8774f9972248a5efe8f3, type: 2}

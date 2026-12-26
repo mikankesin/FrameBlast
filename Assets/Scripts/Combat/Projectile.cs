@@ -39,7 +39,7 @@ namespace FrameBlast.Combat
         [Tooltip("地面や壁に当たった音。相手に当たった音は、当たった側（HitSounds）が鳴らす")]
         [SerializeField] SoundData wallSound;
 
-        static readonly RaycastHit[] hits = new RaycastHit[16];
+        static readonly RaycastHit[] hits = new RaycastHit[32];
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         static readonly int EmissiveColorId = Shader.PropertyToID("_EmissiveColor");
         /// <summary>光る軌跡（FrameBlast/Energy）の色</summary>
@@ -47,7 +47,7 @@ namespace FrameBlast.Combat
 
         Hit hit;
         Vector3 direction;
-        CombatTarget homingTarget;
+        AimTarget homingTarget;
         Transform owner;
         bool firedByTarget;
         float age;
@@ -56,9 +56,11 @@ namespace FrameBlast.Combat
 
         /// <summary>相手に当たって、ダメージを渡す直前</summary>
         public event Action<CombatTarget> Striking;
+        /// <summary>攻撃を受けるもの（敵・仕掛け）に当たったとき。攻撃を渡したあとに呼ぶ</summary>
+        public event Action<IHittable, Hit> Landed;
 
         /// <summary>撃ち出す。target があれば、その中心に向かって曲がる。route があれば、それに沿って飛ぶ</summary>
-        public void Launch(Hit payload, Vector3 launchDirection, CombatTarget target, Transform shooter, IProjectilePath route = null)
+        public void Launch(Hit payload, Vector3 launchDirection, AimTarget target, Transform shooter, IProjectilePath route = null)
         {
             path = route;
             hit = payload;
@@ -128,12 +130,14 @@ namespace FrameBlast.Combat
         bool TryFindHit(float distance, bool hitsScenery, out RaycastHit nearest)
         {
             nearest = default;
-            int count = Physics.SphereCastNonAlloc(transform.position, radius, direction, hits, distance, hitMask, QueryTriggerInteraction.Ignore);
+            int count = Physics.SphereCastNonAlloc(transform.position, radius, direction, hits, distance, hitMask, QueryTriggerInteraction.Collide);
             float best = float.MaxValue;
             for (int i = 0; i < count; i++)
             {
                 if (owner != null && hits[i].transform.IsChildOf(owner)) continue;
-                if (!hitsScenery && hits[i].collider.GetComponentInParent<IHittable>() == null) continue;
+                if (!ShotSurface.Stops(hits[i].collider)) continue;
+                // 回り込んでいる写真は、敵と仕掛けにだけ当たる（途中の水面には落ちない）
+                if (!hitsScenery && (hits[i].collider.isTrigger || hits[i].collider.GetComponentInParent<IHittable>() == null)) continue;
                 if (hits[i].distance < best)
                 {
                     best = hits[i].distance;
@@ -151,7 +155,9 @@ namespace FrameBlast.Combat
             if (target != null && !friendly)
             {
                 if (target is CombatTarget enemy) Striking?.Invoke(enemy);
-                target.ReceiveHit(new Hit(hit.Damage, hit.Element, hit.Potency, direction, hit.Source));
+                Hit landed = hit.At(transform.position, direction);
+                target.ReceiveHit(landed);
+                Landed?.Invoke(target, landed);
                 if (impactEffects != null) impactEffects.PlayHit(hit.Element, transform.position, direction, impactScale);
             }
             else

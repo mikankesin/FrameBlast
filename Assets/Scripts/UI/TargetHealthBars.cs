@@ -44,7 +44,7 @@ namespace FrameBlast.UI
         static bool ShouldShow(CombatTarget target)
         {
             if (target.Health.IsDead) return false;
-            bool hasCondition = target.Status != null && target.Status.Condition != ElementCondition.None;
+            bool hasCondition = target.Status != null && target.Status.Conditions != ElementCondition.None;
             return hasCondition || target.Health.Ratio < 1f;
         }
     }

@@ -8,6 +8,7 @@ namespace FrameBlast.Skills
     public class SkillWave : SkillEffect
     {
         [Header("進む")]
+        [Tooltip("波が進む速さ（m/秒）")]
         [SerializeField, Min(0.1f)] float speed = 13f;
         [Tooltip("届く距離（m）")]
         [SerializeField, Min(1f)] float range = 14f;
@@ -15,6 +16,7 @@ namespace FrameBlast.Skills
         [SerializeField, Min(0.1f)] float startHalfWidth = 1.2f;
         [Tooltip("届ききったときの横幅の半分（m）")]
         [SerializeField, Min(0.1f)] float endHalfWidth = 4.5f;
+        [Tooltip("波の、当たる高さ（m）")]
         [SerializeField, Min(0.1f)] float height = 1.8f;
         [Tooltip("消えるのにかかる距離（m、届く距離の終わりのところ）")]
         [SerializeField, Min(0.1f)] float fadeDistance = 3.5f;

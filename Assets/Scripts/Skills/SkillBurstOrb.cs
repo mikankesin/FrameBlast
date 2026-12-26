@@ -16,11 +16,13 @@ namespace FrameBlast.Skills
         [SerializeField, Min(1f)] float maxRange = 25f;
         [Tooltip("飛んでいる間の重力（m/秒²）")]
         [SerializeField, Min(0f)] float gravity = 14f;
+        [Tooltip("飛んでいる玉の、当たる広さ（半径、m）")]
         [SerializeField, Min(0.05f)] float orbRadius = 0.35f;
         [Tooltip("何にも当たらないときに爆発するまでの時間（秒）")]
         [SerializeField, Min(0.1f)] float lifetime = 3f;
 
         [Header("爆発")]
+        [Tooltip("爆発の広さ（半径、m）")]
         [SerializeField, Min(0.1f)] float blastRadius = 4f;
         [Tooltip("爆発の見た目が消えるまでの時間（秒）")]
         [SerializeField, Min(0.1f)] float blastDuration = 0.55f;

@@ -22,6 +22,7 @@ namespace FrameBlast.Skills
         [SerializeField] Transform model;
         [Tooltip("属性の色に染めるもの（光の跡・足元の輪）")]
         [SerializeField] Renderer[] tintRenderers = new Renderer[0];
+        [Tooltip("属性の色の明るさ")]
         [SerializeField, Min(0f)] float brightness = 2f;
         [Tooltip("出てくるときに出すもの")]
         [SerializeField] OneShotEffect appearEffect;

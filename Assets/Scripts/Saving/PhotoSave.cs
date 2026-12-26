@@ -13,6 +13,7 @@ namespace FrameBlast.Saving
         public string part;
         public string direction;
         public string elevation;
+        public string motion;
         public string image;
 
         public PhotoSave() { }
@@ -26,6 +27,7 @@ namespace FrameBlast.Saving
             part = photo.Part.ToString();
             direction = photo.Direction.ToString();
             elevation = photo.Elevation.ToString();
+            motion = photo.Motion.ToString();
             image = photo.Image != null ? photo.ImageId : "";
         }
 
@@ -36,7 +38,7 @@ namespace FrameBlast.Saving
             SubjectData data = catalog.FindSubject(subject);
             if (data == null) return null;
 
-            Photo photo = new Photo(data, quality, Parse<BodyPart>(part), Parse<ShotDirection>(direction), Parse<ShotElevation>(elevation), 0f);
+            Photo photo = new Photo(data, quality, Parse<BodyPart>(part), Parse<ShotDirection>(direction), Parse<ShotElevation>(elevation), 0f, Parse<PhotoMotion>(motion));
             images.LoadInto(photo, image);
             return photo;
         }

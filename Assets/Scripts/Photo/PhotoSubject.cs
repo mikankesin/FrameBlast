@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using FrameBlast.Effects;
 using UnityEngine;
@@ -23,8 +24,15 @@ namespace FrameBlast.Photography
 
         Renderer[] renderers;
         PhotoSubjectPart[] parts;
+        IPhotoMotion motion;
+
+        /// <summary>これを主役にした写真が撮れたとき（撮ると反応する仕掛けに使う）</summary>
+        public event Action<Photo> Taken;
 
         public SubjectData Data => data;
+
+        /// <summary>今の動き。動かないもの・止まっているものは None</summary>
+        public PhotoMotion Motion => motion != null ? motion.CurrentMotion : PhotoMotion.None;
 
         /// <summary>物のふりをしているか（宝箱のふりをしたミミック）。撮れるが、正体が分かるので、ファインダーには何も出さない</summary>
         public bool IsDisguised { get; set; }
@@ -35,9 +43,13 @@ namespace FrameBlast.Photography
         void Awake()
         {
             // 撃つ前の溜めは体ではないので、写っている大きさに入れない
-            renderers = System.Array.FindAll(GetComponentsInChildren<Renderer>(true), r => r.GetComponentInParent<ChargeEffect>(true) == null);
+            renderers = Array.FindAll(GetComponentsInChildren<Renderer>(true), r => r.GetComponentInParent<ChargeEffect>(true) == null);
             parts = GetComponentsInChildren<PhotoSubjectPart>(true);
+            motion = GetComponentInParent<IPhotoMotion>(true);
         }
+
+        /// <summary>写真に撮られたことを知らせる（PhotoCamera から呼ぶ）</summary>
+        public void NotifyTaken(Photo photo) => Taken?.Invoke(photo);
 
         void OnEnable()
         {

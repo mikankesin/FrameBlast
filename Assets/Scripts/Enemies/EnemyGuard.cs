@@ -5,7 +5,7 @@ namespace FrameBlast.Enemies
 {
     /// <summary>
     /// 守り（甲羅にこもるなど）。EnemyBrain が、ひるんだあとに始める。
-    /// 守っている間は、受けるダメージが減り、ひるまない。転倒・凍結・感電で崩れる。
+    /// 守っている間は、受けるダメージが減り、ひるまない。転倒・凍結・感電と、守りを崩す反応（過熱爆発）で崩れる。
     /// </summary>
     public class EnemyGuard : MonoBehaviour, IHitFilter
     {

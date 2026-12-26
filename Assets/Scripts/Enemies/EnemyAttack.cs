@@ -28,6 +28,7 @@ namespace FrameBlast.Enemies
         [SerializeField, Min(0f)] float soundTime = 0.3f;
 
         [Header("威力")]
+        [Tooltip("プレイヤーに与えるダメージ")]
         [SerializeField, Min(0f)] protected float damage = 10f;
 
         static readonly Collider[] overlaps = new Collider[32];

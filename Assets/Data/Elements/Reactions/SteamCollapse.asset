@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554394e79ca20054db161594a76e28dd, type: 3}
+  m_Name: SteamCollapse
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementReaction
+  first: 1
+  second: 2
+  displayName: "\u84B8\u6C17\u7206\u7E2E"
+  color: {r: 1, g: 0.4, b: 0.85, a: 1}
+  damageMultiplier: 1
+  grants: []
+  breaksGuard: 0
+  areaElement: 2
+  areaDamage: 8
+  areaDamageRatio: 0.4
+  burstRadius: 3
+  knockback: 0
+  pullRadius: 7
+  pullDelay: 0.32
+  chainCount: 0
+  chainRange: 6
+  chainStun: 0.8
+  chainArc: {fileID: 0}
+  effects:
+  - effect: {fileID: 4366638106967959089, guid: 41b29b697a7ea554e9522ac69c89ff5b, type: 3}
+    scale: 0.55
+    delay: 0
+    onGround: 0
+    facesUp: 0
+  - effect: {fileID: 931688955333366631, guid: a21cc8be1a0202c4d968d0b0a382970f, type: 3}
+    scale: 3.2
+    delay: 0.26
+    onGround: 0
+    facesUp: 0
+  sounds:
+  - {fileID: 11400000, guid: 9a517e0d66eee5241a3fd919ba84b181, type: 2}
+  - {fileID: 11400000, guid: 8ef7bf30cd3a8774f9972248a5efe8f3, type: 2}

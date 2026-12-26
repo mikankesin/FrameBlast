@@ -2530,14 +2530,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aa53de40e461484ebe55c9fa7ba382d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementStatus
-  soakedDuration: 10
-  burningDuration: 5
-  frozenDuration: 4
-  shockedDuration: 2
-  minPotencyScale: 0.4
-  burnDamagePerSecond: 4
-  shockDamageMultiplier: 2
-  frozenDamageMultiplier: 1.5
+  rules: {fileID: 11400000, guid: 96813a0e0afa3cd4f9850fec6b92e7ff, type: 2}
 --- !u!114 &1325766531
 MonoBehaviour:
   m_ObjectHideFlags: 0

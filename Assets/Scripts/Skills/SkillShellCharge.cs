@@ -13,8 +13,11 @@ namespace FrameBlast.Skills
     public class SkillShellCharge : SkillEffect
     {
         [Header("突進")]
+        [Tooltip("突進する距離（m）")]
         [SerializeField, Min(0.1f)] float distance = 10f;
+        [Tooltip("突進にかかる時間（秒）")]
         [SerializeField, Min(0.05f)] float duration = 0.75f;
+        [Tooltip("当たる広さ（半径、m）")]
         [SerializeField, Min(0.1f)] float hitRadius = 1.6f;
         [Tooltip("すり抜けるレイヤー（敵）")]
         [SerializeField] LayerMask passThrough;

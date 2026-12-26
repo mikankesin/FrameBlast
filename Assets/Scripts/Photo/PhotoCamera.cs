@@ -47,6 +47,11 @@ namespace FrameBlast.Photography
         float aimStartTime;
         bool wasAiming;
 
+        /// <summary>今シーンで使っているカメラ。なければ null</summary>
+        public static PhotoCamera Current { get; private set; }
+        /// <summary>ふつうの写真のシャッターを切ったとき。何も写っていなくても呼ぶ（構図を見る仕掛けに使う）</summary>
+        public static event Action<PhotoCamera> ShutterOpened;
+
         /// <summary>シャッターを切ったとき（写真になったかどうかにかかわらず）。演出・音に使う</summary>
         public event Action<ShutterResult> ShutterReleased;
         /// <summary>写真が撮れたとき</summary>
@@ -86,7 +91,13 @@ namespace FrameBlast.Photography
 
         void OnEnable()
         {
+            Current = this;
             if (shutterAction != null) shutterAction.action.Enable();
+        }
+
+        void OnDisable()
+        {
+            if (Current == this) Current = null;
         }
 
         void Update()
@@ -109,6 +120,7 @@ namespace FrameBlast.Photography
             bool taken = TryPreview(out PhotoPreview preview);
             bool caught = shutterCatch != null && shutterCatch.HasCatch;
             ShutterReleased?.Invoke(taken ? ShutterResult.Photo : caught ? ShutterResult.ItemsOnly : ShutterResult.Missed);
+            ShutterOpened?.Invoke(this);
             if (!taken)
             {
                 if (logShots) Debug.Log("[Photo] 何も写っていません");
@@ -118,6 +130,7 @@ namespace FrameBlast.Photography
             Photo photo = Take(preview);
             if (album != null) album.Add(photo);
             PhotoTaken?.Invoke(photo);
+            preview.Subject.NotifyTaken(photo);
             if (logShots) Debug.Log(Describe(photo));
         }
 
@@ -197,6 +210,7 @@ namespace FrameBlast.Photography
             string text = $"[Photo] {photo.Subject.DisplayName}（{photo.Kind}／属性 {photo.Element}）写り {photo.Quality:P0}";
             if (photo.Kind == SubjectKind.Monster)
                 text += $"／部位 {photo.Part}／方向 {photo.Direction}／高さ {photo.Elevation}";
+            if (photo.Motion != PhotoMotion.None) text += $"／動き {photo.Motion}";
             return text;
         }
     }

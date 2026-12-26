@@ -14,6 +14,8 @@ namespace FrameBlast.Skills
     public class SkillRecipeBook : ScriptableObject
     {
         [SerializeField] List<SkillData> skills = new List<SkillData>();
+        [Tooltip("捕まえたときの写りの良さによる、威力の倍率（いちばん悪いとき、いちばん良いとき）")]
+        [SerializeField] Vector2 qualityPowerRange = new Vector2(0.5f, 1.5f);
 
         /// <summary>monster を捕まえると覚える技。なければ null（捕まえられない）</summary>
         public SkillData SkillFrom(SubjectData monster) => skills.Find(s => s.ComesFrom(monster));
@@ -23,7 +25,7 @@ namespace FrameBlast.Skills
         {
             SkillData data = SkillFrom(capture.Subject);
             if (data == null) return null;
-            float power = capture.Subject.Power * (0.5f + capture.Quality) * data.PowerScale;
+            float power = capture.Subject.Power * capture.QualityScale(qualityPowerRange) * data.PowerScale;
             return new PhotoSkill(data, capture.Element, power, capture.Quality, capture, null);
         }
 

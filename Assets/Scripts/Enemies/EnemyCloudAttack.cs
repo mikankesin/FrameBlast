@@ -17,6 +17,7 @@ namespace FrameBlast.Enemies
         [SerializeField] Vector3 offset = new Vector3(0f, 0.7f, 0f);
         [Tooltip("雲を出す時間（始まってからの秒）")]
         [SerializeField, Min(0f)] float releaseTime = 0.5f;
+        [Tooltip("雲の属性")]
         [SerializeField] Element element = Element.None;
 
         [Header("見た目")]

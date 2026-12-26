@@ -6,10 +6,11 @@ namespace FrameBlast.Combat
 {
     /// <summary>
     /// 攻撃が当たる相手。当たった攻撃を、属性の反応（ElementStatus）を通してから体力（Health）に渡す。
+    /// 反応が起きたら、爆発や連鎖など、まわりに広がる分を ReactionSequence に任せる。
     /// コライダーはこのオブジェクトか、その子に付ける。
     /// </summary>
     [RequireComponent(typeof(Health))]
-    public class CombatTarget : MonoBehaviour, IHittable
+    public class CombatTarget : AimTarget, IHittable
     {
         static readonly List<CombatTarget> active = new List<CombatTarget>();
 
@@ -19,9 +20,6 @@ namespace FrameBlast.Combat
         /// <summary>どれかの相手がダメージを受けたとき（画面に数字を出すのに使う）</summary>
         public static event Action<DamageReport> DamageTaken;
 
-        [Tooltip("狙う中心。空なら、子の Renderer をまとめた範囲の中心")]
-        [SerializeField] Transform aimPoint;
-
         [Header("開発用")]
         [Tooltip("当たった攻撃の中身をコンソールに出す")]
         [SerializeField] bool logHits = true;
@@ -29,81 +27,75 @@ namespace FrameBlast.Combat
         Health health;
         ElementStatus status;
         IHitFilter filter;
-        Renderer[] renderers;
 
         /// <summary>攻撃が当たったとき（反応で変わったあとのダメージ）</summary>
         public event Action<Hit> HitReceived;
         /// <summary>コンボを受けたとき（転倒などの動きは、敵の側でこれを受けて行う）</summary>
         public event Action<IReadOnlyList<ComboKind>> ComboReceived;
+        /// <summary>属性の反応が起きたとき。HitReceived より先に知らせる</summary>
+        public event Action<ElementReaction> Reacted;
+        /// <summary>動かされたとき（動かす向きと距離、m）</summary>
+        public event Action<Vector3> Shoved;
 
         public Health Health => health;
         public ElementStatus Status => status;
 
-        void Awake()
+        public override bool CanBeAimed => base.CanBeAimed && !health.IsDead;
+
+        protected override void Awake()
         {
+            base.Awake();
             health = GetComponent<Health>();
             status = GetComponent<ElementStatus>();
             filter = GetComponent<IHitFilter>();
-            renderers = GetComponentsInChildren<Renderer>();
         }
 
-        void OnEnable()
+        protected override void OnEnable()
         {
+            base.OnEnable();
             if (!active.Contains(this)) active.Add(this);
             if (status != null) status.Burned += OnBurned;
         }
 
-        void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             active.Remove(this);
             if (status != null) status.Burned -= OnBurned;
         }
 
-        /// <summary>狙う中心（ワールド座標）</summary>
-        public Vector3 AimPoint
-        {
-            get
-            {
-                if (aimPoint != null) return aimPoint.position;
-                Bounds bounds = GetBounds();
-                return bounds.size == Vector3.zero ? transform.position : bounds.center;
-            }
-        }
+        public void ReceiveHit(Hit hit) => Receive(hit, null);
 
-        /// <summary>見た目の範囲（ワールド空間）</summary>
-        public Bounds GetBounds()
-        {
-            Bounds bounds = new Bounds(transform.position, Vector3.zero);
-            bool found = false;
-            foreach (Renderer r in renderers)
-            {
-                if (r == null || !r.enabled) continue;
-                if (found) bounds.Encapsulate(r.bounds);
-                else { bounds = r.bounds; found = true; }
-            }
-            return bounds;
-        }
+        /// <summary>反応の爆発や連鎖を受ける。下地は付かず、続けて反応もしない</summary>
+        public void ReceiveReactionHit(Hit hit, ElementReaction cause) => Receive(hit, cause);
 
-        public void ReceiveHit(Hit hit)
+        void Receive(Hit hit, ElementReaction cause)
         {
             if (health.IsDead || !enabled) return;
 
             float original = hit.Damage;
             if (filter != null) hit = filter.Filter(hit);
-            float damage = status != null ? status.Apply(hit) : hit.Damage;
+            ElementReaction reaction = null;
+            float damage = hit.Damage;
+            if (status != null) damage = cause == null ? status.Apply(hit, out reaction) : status.Amplify(hit);
             Hit applied = hit.WithDamage(damage);
             health.TakeDamage(damage);
+            if (reaction != null) Reacted?.Invoke(reaction);
             HitReceived?.Invoke(applied);
-            DamageTaken?.Invoke(new DamageReport(this, damage, hit.Element, original > 0f ? damage / original : 1f, false));
+            DamageTaken?.Invoke(new DamageReport(this, damage, hit.Element, original > 0f ? damage / original : 1f, false, reaction != null ? reaction : cause));
+            if (reaction != null) ReactionSequence.Play(reaction, status.Rules, this, hit);
 
             if (logHits)
             {
-                string state = status != null ? status.Condition.ToString() : "-";
-                Debug.Log($"[Hit] {name} に {damage:0.#} ダメージ（属性 {hit.Element}）→ 体力 {health.Current:0}/{health.Max:0}・状態 {state}");
+                string state = status != null ? status.Conditions.ToString() : "-";
+                Debug.Log($"[Hit] {name} に {damage:0.#} ダメージ（属性 {hit.Element}）→ 体力 {health.Current:0}/{health.Max:0}・状態 {state}{(reaction != null ? $"・反応 {reaction.DisplayName}" : "")}");
             }
         }
 
         void OnBurned(float amount) => DamageTaken?.Invoke(new DamageReport(this, amount, Element.Fire, 1f, true));
+
+        /// <summary>offset の分だけ動かす（吹き飛ばし・吸い込み）</summary>
+        public void Shove(Vector3 offset) => Shoved?.Invoke(offset);
 
         /// <summary>コンボを受ける。ダメージは、それぞれの攻撃に倍率をかけて ReceiveHit で受ける</summary>
         public void ReceiveCombo(IReadOnlyList<ComboKind> combos)

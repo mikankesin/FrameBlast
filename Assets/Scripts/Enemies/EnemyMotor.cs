@@ -31,7 +31,10 @@ namespace FrameBlast.Enemies
         Vector3 desiredVelocity;
 
         /// <summary>自分で進んでいる速さ（m/秒、押された動きは含まない）</summary>
-        public float Speed => velocity.magnitude;
+        public float Speed => velocity.magnitude * SpeedScale;
+
+        /// <summary>自分で進む速さの倍率（冷気で遅い、足止めで 0）。押された動きには影響しない</summary>
+        public float SpeedScale { get; set; } = 1f;
 
         /// <summary>その場で止めておくか（強い一撃を受けたとき）。戻すと、続きから動く</summary>
         public bool IsHeld { get; set; }
@@ -84,6 +87,13 @@ namespace FrameBlast.Enemies
             if (direction.sqrMagnitude > 0.0001f) push = direction.normalized * speed;
         }
 
+        /// <summary>offset の分だけ動かす（吹き飛ばし・吸い込み）。止まるまでに、ちょうどその距離を進む勢いで押す</summary>
+        public void Shove(Vector3 offset)
+        {
+            offset = Flat(offset);
+            Push(offset, Mathf.Sqrt(2f * knockbackDamping * offset.magnitude));
+        }
+
         void LateUpdate()
         {
             if (!controller.enabled || IsHeld) return;
@@ -92,7 +102,7 @@ namespace FrameBlast.Enemies
             velocity = Vector3.MoveTowards(velocity, desiredVelocity, acceleration * dt);
             push = Vector3.MoveTowards(push, Vector3.zero, knockbackDamping * dt);
             verticalVelocity = controller.isGrounded && verticalVelocity <= 0f ? -2f : verticalVelocity - gravity * dt;
-            controller.Move((velocity + push + Vector3.up * verticalVelocity) * dt);
+            controller.Move((velocity * SpeedScale + push + Vector3.up * verticalVelocity) * dt);
         }
 
         void Turn(Vector3 direction, float turnSpeed)

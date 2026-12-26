@@ -15,6 +15,7 @@ namespace FrameBlast.Skills
     {
         [Header("仲間")]
         [SerializeField] Companion companionPrefab;
+        [Tooltip("出す仲間の数")]
         [SerializeField, Min(1)] int count = 3;
         [Tooltip("一緒にいる時間（秒）")]
         [SerializeField, Min(1f)] float duration = 15f;

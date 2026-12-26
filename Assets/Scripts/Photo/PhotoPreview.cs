@@ -27,6 +27,6 @@ namespace FrameBlast.Photography
         }
 
         /// <summary>この内容の写真を作る。絵は付いていない</summary>
-        public Photo ToPhoto(float takenAt) => new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt);
+        public Photo ToPhoto(float takenAt) => new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt, Subject.Motion);
     }
 }

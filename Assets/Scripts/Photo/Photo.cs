@@ -19,12 +19,16 @@ namespace FrameBlast.Photography
         public Element Element => Subject.Element;
         /// <summary>写りの良さ（0〜1）。撃ったときの強さになる</summary>
         public float Quality { get; }
+        /// <summary>写りの良さで決まる倍率。range は、いちばん悪いときと、いちばん良いときの倍率</summary>
+        public float QualityScale(Vector2 range) => Mathf.Lerp(range.x, range.y, Quality);
         /// <summary>写っていた部位（モンスター以外は None）</summary>
         public BodyPart Part { get; }
         /// <summary>どちら側から撮ったか（モンスターのときに使う）</summary>
         public ShotDirection Direction { get; }
         /// <summary>どの高さから撮ったか（モンスターのときに使う）</summary>
         public ShotElevation Elevation { get; }
+        /// <summary>写っていた動き（動いているものを撮ったとき。止まっていれば None）</summary>
+        public PhotoMotion Motion { get; }
         /// <summary>撮った時刻（ゲーム開始からの秒）</summary>
         public float TakenAt { get; }
         /// <summary>写っている絵。手札からなくなると消える。なければ null</summary>
@@ -32,7 +36,7 @@ namespace FrameBlast.Photography
         /// <summary>絵を見分ける名前。セーブのファイル名になる</summary>
         public string ImageId { get; private set; }
 
-        public Photo(SubjectData subject, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation, float takenAt)
+        public Photo(SubjectData subject, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation, float takenAt, PhotoMotion motion = PhotoMotion.None)
         {
             Subject = subject;
             Quality = quality;
@@ -40,6 +44,7 @@ namespace FrameBlast.Photography
             Direction = direction;
             Elevation = elevation;
             TakenAt = takenAt;
+            Motion = motion;
         }
 
         /// <summary>撮った絵を付ける。この写真が持ち主になる</summary>

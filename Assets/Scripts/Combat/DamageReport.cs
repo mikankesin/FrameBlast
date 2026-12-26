@@ -13,14 +13,17 @@ namespace FrameBlast.Combat
         public readonly float Multiplier;
         /// <summary>燃えているときのように、少しずつ減ったものか</summary>
         public readonly bool IsOverTime;
+        /// <summary>このダメージを出した属性の反応。なければ null</summary>
+        public readonly ElementReaction Reaction;
 
-        public DamageReport(CombatTarget target, float amount, Element element, float multiplier, bool isOverTime)
+        public DamageReport(CombatTarget target, float amount, Element element, float multiplier, bool isOverTime, ElementReaction reaction = null)
         {
             Target = target;
             Amount = amount;
             Element = element;
             Multiplier = multiplier;
             IsOverTime = isOverTime;
+            Reaction = reaction;
         }
     }
 }

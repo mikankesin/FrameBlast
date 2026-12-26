@@ -16,7 +16,9 @@ namespace FrameBlast.Skills
         [SerializeField] float followBack = 0.5f;
 
         [Header("飛ぶ")]
+        [Tooltip("飛ぶ速さ（m/秒）")]
         [SerializeField, Min(0.1f)] float flySpeed = 10f;
+        [Tooltip("加速の強さ。大きいほど、すばやく向きを変える")]
         [SerializeField, Min(0.1f)] float acceleration = 45f;
         [Tooltip("地面からの最低の高さ（m）")]
         [SerializeField, Min(0f)] float minHeight = 0.5f;
@@ -29,6 +31,7 @@ namespace FrameBlast.Skills
         [SerializeField, Min(0.1f)] float stingRange = 1.8f;
         [Tooltip("刺す前に、狙いを付ける時間（秒）")]
         [SerializeField, Min(0f)] float aimTime = 0.22f;
+        [Tooltip("刺しに行くときの速さ（m/秒）")]
         [SerializeField, Min(0.1f)] float dashSpeed = 13f;
         [Tooltip("刺したあと、離れている時間（秒）")]
         [SerializeField] Vector2 backOffTime = new Vector2(0.45f, 0.8f);

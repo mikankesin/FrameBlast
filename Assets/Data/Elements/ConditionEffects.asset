@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd4269607adcd94d8aac1863940ce64, type: 3}
+  m_Name: ConditionEffects
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ConditionEffectSet
+  entries:
+  - condition: 1
+    effect: {fileID: 1499298446082204101, guid: 2a32b51204fa12c4d9f8a5ec10ba3cde, type: 3}
+    atFeet: 0
+  - condition: 2
+    effect: {fileID: 989861846789399919, guid: e479a97e2be6d1b429c1fd3392e1b7ec, type: 3}
+    atFeet: 0
+  - condition: 36
+    effect: {fileID: 7404611830774102750, guid: 0d2bf1ccf99506e4ea6125be46d628d4, type: 3}
+    atFeet: 0
+  - condition: 8
+    effect: {fileID: 1806508135325844274, guid: 70c9b4f2ab615d744b0fd18b1db7ae1d, type: 3}
+    atFeet: 0
+  - condition: 16
+    effect: {fileID: 600892105428840710, guid: de7a5a2da9f96e743a9ef176c0adeb59, type: 3}
+    atFeet: 1
+  - condition: 64
+    effect: {fileID: 8618340710298789273, guid: 650a0b32f34dab44f9c3f51af2b13eb4, type: 3}
+    atFeet: 1

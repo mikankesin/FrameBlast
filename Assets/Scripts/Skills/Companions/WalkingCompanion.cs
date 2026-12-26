@@ -18,12 +18,16 @@ namespace FrameBlast.Skills
         [SerializeField, Min(0.5f)] float stuckTime = 2f;
 
         [Header("走る")]
+        [Tooltip("敵を追う速さ（m/秒）")]
         [SerializeField, Min(0.1f)] float chaseSpeed = 5.5f;
+        [Tooltip("プレイヤーについていく速さ（m/秒）")]
         [SerializeField, Min(0.1f)] float followSpeed = 8f;
+        [Tooltip("向きを変える速さ（度/秒）")]
         [SerializeField, Min(1f)] float turnSpeed = 420f;
 
         [Header("出てくる")]
         [SerializeField] string arriveState = "Reveal";
+        [Tooltip("出てきてから、動き始めるまでの時間（秒）")]
         [SerializeField, Min(0f)] float arriveTime = 0.8f;
 
         [Header("かみつく")]
@@ -39,6 +43,7 @@ namespace FrameBlast.Skills
         [SerializeField, Min(0f)] float restTime = 0.7f;
         [Tooltip("当たる範囲の中心までの、前への距離と、半径（m）")]
         [SerializeField, Min(0f)] float hitForward = 1.3f;
+        [Tooltip("かみつきが当たる広さ（半径、m）")]
         [SerializeField, Min(0.1f)] float hitRadius = 1.5f;
 
         CharacterController controller;

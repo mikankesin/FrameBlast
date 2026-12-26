@@ -14,6 +14,7 @@ namespace FrameBlast.Combat
         static readonly Collider[] overlaps = new Collider[64];
 
         [Header("当たり判定")]
+        [Tooltip("雲の広さ（半径、m）")]
         [SerializeField, Min(0.1f)] float radius = 2.6f;
         [Tooltip("残っている時間（秒）")]
         [SerializeField, Min(0.1f)] float duration = 4f;

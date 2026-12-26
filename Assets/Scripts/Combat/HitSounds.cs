@@ -45,7 +45,9 @@ namespace FrameBlast.Combat
         void OnConditionChanged(ElementCondition previous, ElementCondition next)
         {
             if (target.Health.IsDead) return;
-            SoundPlayer.PlayAt(sounds.ForChange(previous, next, status.TimedOut), target.AimPoint);
+            // 反応で消えたときの音は、反応の側で鳴らす
+            bool thawed = status.TimedOut && (previous & ~next & ElementCondition.Frozen) != 0;
+            if (thawed) SoundPlayer.PlayAt(sounds.Thawed, target.AimPoint);
         }
     }
 }

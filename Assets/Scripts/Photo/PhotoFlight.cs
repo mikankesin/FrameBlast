@@ -30,7 +30,7 @@ namespace FrameBlast.Photography
         [SerializeField, Range(0f, 1f)] float strikeSolidFrom = 0.65f;
 
         /// <summary>手元から、狙った場所（相手がいれば、その相手）へ、横に弧を描いて飛ぶ</summary>
-        public PhotoPath CreateThrow(Vector3 start, Vector3 aimPoint, CombatTarget target, int index)
+        public PhotoPath CreateThrow(Vector3 start, Vector3 aimPoint, AimTarget target, int index)
         {
             Vector3 end = target != null ? target.AimPoint : aimPoint;
             Vector3 toEnd = end - start;
@@ -42,7 +42,7 @@ namespace FrameBlast.Photography
         }
 
         /// <summary>手元から、相手の strikeOrigin の側へ回り込んで、そちらから当たる</summary>
-        public PhotoPath CreateStrike(Vector3 start, Vector3 strikeOrigin, CombatTarget target, int index)
+        public PhotoPath CreateStrike(Vector3 start, Vector3 strikeOrigin, AimTarget target, int index)
         {
             Vector3 end = target.AimPoint;
             Vector3 toEnd = end - start;
@@ -64,7 +64,7 @@ namespace FrameBlast.Photography
             return Create(target, start, control1, control2, end, index, strikeSolidFrom, false);
         }
 
-        PhotoPath Create(CombatTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, int index, float solidFrom, bool hitsScenery)
+        PhotoPath Create(AimTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, int index, float solidFrom, bool hitsScenery)
         {
             float length = PhotoPath.EstimateLength(start, control1, end + control2FromEnd, end);
             float duration = Mathf.Clamp(length / speed, timeRange.x, timeRange.y) + index * stagger;

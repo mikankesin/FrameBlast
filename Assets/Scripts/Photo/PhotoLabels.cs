@@ -52,16 +52,29 @@ namespace FrameBlast.Photography
             }
         }
 
-        public static string ConditionName(ElementCondition condition)
+        /// <summary>状態の名前を並べる順。目立つものから出す</summary>
+        static readonly (ElementCondition condition, string name)[] conditionNames =
         {
-            switch (condition)
+            (ElementCondition.Frozen, "凍結"),
+            (ElementCondition.Shocked, "感電"),
+            (ElementCondition.Snared, "足止め"),
+            (ElementCondition.Weakened, "防御ダウン"),
+            (ElementCondition.Soaked, "水びたし"),
+            (ElementCondition.Burning, "燃焼"),
+            (ElementCondition.Charged, "帯電"),
+            (ElementCondition.Chilled, "冷気"),
+        };
+
+        /// <summary>今の状態の名前。重なっていれば「感電・水びたし」のようにつなげる</summary>
+        public static string ConditionNames(ElementCondition conditions)
+        {
+            string text = "";
+            foreach ((ElementCondition condition, string name) in conditionNames)
             {
-                case ElementCondition.Soaked: return "水びたし";
-                case ElementCondition.Burning: return "燃焼";
-                case ElementCondition.Frozen: return "凍結";
-                case ElementCondition.Shocked: return "感電";
-                default: return "";
+                if ((conditions & condition) == 0) continue;
+                text = text.Length == 0 ? name : text + "・" + name;
             }
+            return text;
         }
 
         /// <summary>ファインダーの枠に付ける説明。例：「スライム［頭・右から］88%」</summary>

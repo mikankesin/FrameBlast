@@ -6,12 +6,14 @@ namespace FrameBlast.Equipment
 {
     /// <summary>
     /// 装備した写真から、上がる能力を決める計算。
-    /// 上がる量 = モンスターのステータス × 写り（0.5〜1.5）× フレームの還元率。
+    /// 上がる量 = モンスターのステータス × 写りの良さの倍率× フレームの還元率。
     /// 頭の写真は攻撃が、脚の写真は速さが多めに上がる。
     /// </summary>
     [Serializable]
     public class PhotoEquipRules
     {
+        [Tooltip("写りの良さによる、上がる量の倍率（いちばん悪いとき、いちばん良いとき）")]
+        [SerializeField] Vector2 qualityRange = new Vector2(0.5f, 1.5f);
         [Tooltip("フレームなしのときの還元率")]
         [SerializeField, Range(0f, 1f)] float noFrameRate = 0.5f;
         [Tooltip("頭の写真の、攻撃の倍率")]
@@ -36,6 +38,6 @@ namespace FrameBlast.Equipment
             return photo.Subject.EquipSpeed * Scale(photo, frame) * (photo.Part == BodyPart.Legs ? legsSpeedScale : 1f);
         }
 
-        float Scale(Photo photo, FrameData frame) => (0.5f + photo.Quality) * RateOf(frame);
+        float Scale(Photo photo, FrameData frame) => photo.QualityScale(qualityRange) * RateOf(frame);
     }
 }

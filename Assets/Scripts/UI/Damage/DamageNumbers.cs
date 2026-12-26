@@ -5,7 +5,7 @@ using UnityEngine;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 敵に当てたダメージを、敵の体の上に数字で出す。色は属性、大きさは一撃の強さで変わる。
+    /// 敵に当てたダメージを、敵の体の上に数字で出す。色は属性（反応なら、混ざって生まれた色）、大きさは一撃の強さで変わる。
     /// 一度作った数字は使い回す。
     /// </summary>
     public class DamageNumbers : MonoBehaviour
@@ -87,7 +87,7 @@ namespace FrameBlast.UI
             playing.Add(view);
 
             int amount = Mathf.Max(1, Mathf.RoundToInt(report.Amount));
-            Color color = Color.Lerp(ElementColors.For(report.Element), Color.white, brighten);
+            Color color = Color.Lerp(report.Reaction != null ? report.Reaction.Color : ElementColors.For(report.Element), Color.white, brighten);
             float size = 1f;
             bool hops = true;
             if (report.IsOverTime)

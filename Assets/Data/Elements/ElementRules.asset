@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2755964e92b0b429225cef57c21257, type: 3}
+  m_Name: ElementRules
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementRules
+  soakedDuration: 10
+  burningDuration: 5
+  chargedDuration: 8
+  chilledDuration: 8
+  minPotencyScale: 0.4
+  burnDamagePerSecond: 4
+  twitchInterval: 3
+  chilledSpeedScale: 0.7
+  frozenDamageMultiplier: 1.5
+  weakenedDamageMultiplier: 1.3
+  maxDamageMultiplier: 5
+  reactions:
+  - {fileID: 11400000, guid: ec199004098566e4b9c2581635de4d00, type: 2}
+  - {fileID: 11400000, guid: 124cff6150068ed4a99cac4a1c5547ec, type: 2}
+  - {fileID: 11400000, guid: b4e454d67357d984681aa0d8324626b3, type: 2}
+  - {fileID: 11400000, guid: 754038e95b91f294cb76626751460da3, type: 2}
+  - {fileID: 11400000, guid: 36e16850fe4eb2445bb739991efea48f, type: 2}
+  - {fileID: 11400000, guid: 70720c884ad8b5a4d859cca874dd8992, type: 2}
+  mixTime: 0.18
+  mixEffect: {fileID: 6879337585978467222, guid: 465f0f8d88129894a948b0a00957a15b, type: 3}
+  bornEffect: {fileID: 4872809764073917762, guid: 50ad9d19fe3db1245b5e020d53a18d7e, type: 3}

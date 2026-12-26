@@ -16,6 +16,7 @@ namespace FrameBlast.Skills
         [SerializeField, Min(0.1f)] float duration = 0.9f;
         [Tooltip("当たる回数。威力はこの数で分ける")]
         [SerializeField, Min(1)] int ticks = 3;
+        [Tooltip("届く距離（m）")]
         [SerializeField, Min(1f)] float range = 30f;
         [Tooltip("当たり判定の太さ（半径、m）")]
         [SerializeField, Min(0.05f)] float radius = 0.6f;

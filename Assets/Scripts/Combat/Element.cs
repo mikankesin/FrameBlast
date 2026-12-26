@@ -1,17 +1,19 @@
+using UnityEngine;
+
 namespace FrameBlast.Combat
 {
     /// <summary>被写体が持つ属性。写真を撃つと、当たった相手や場所にこの属性を与える</summary>
     public enum Element
     {
         /// <summary>属性なし</summary>
-        None,
+        [InspectorName("なし")] None,
         /// <summary>水（水びたし）</summary>
-        Water,
+        [InspectorName("水")] Water,
         /// <summary>火（燃える・乾かす）</summary>
-        Fire,
+        [InspectorName("火")] Fire,
         /// <summary>雷（しびれる・機械を動かす）</summary>
-        Thunder,
+        [InspectorName("雷")] Thunder,
         /// <summary>氷（凍る・足場を作る）</summary>
-        Ice,
+        [InspectorName("氷")] Ice,
     }
 }

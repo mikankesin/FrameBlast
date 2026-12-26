@@ -7,7 +7,9 @@ namespace FrameBlast.Items
     [Serializable]
     public class ItemCost
     {
+        [Tooltip("必要な素材")]
         [SerializeField] MaterialItemData material;
+        [Tooltip("必要な数")]
         [SerializeField, Min(1)] int count = 1;
 
         public MaterialItemData Material => material;

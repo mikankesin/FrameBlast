@@ -21,10 +21,10 @@ namespace FrameBlast.UI
             transform.position = new Vector3(screenPoint.x, screenPoint.y, 0f);
             fill.anchorMax = new Vector2(target.Health.Ratio, 1f);
 
-            ElementCondition condition = target.Status != null ? target.Status.Condition : ElementCondition.None;
+            ElementCondition condition = target.Status != null ? target.Status.Conditions : ElementCondition.None;
             if (shownCondition == condition) return;
             shownCondition = condition;
-            conditionLabel.text = PhotoLabels.ConditionName(condition);
+            conditionLabel.text = PhotoLabels.ConditionNames(condition);
         }
     }
 }

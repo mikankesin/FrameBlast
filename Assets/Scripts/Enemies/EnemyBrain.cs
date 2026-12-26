@@ -12,6 +12,7 @@ namespace FrameBlast.Enemies
     /// 敵の頭。今の状態（EnemyState）を決めて、動き・アニメーション・攻撃の部品に指示する。
     /// うろうろ → 気づく → 追う → 攻撃。見失うと縄張りに戻る。
     /// 攻撃を受けるとひるみ、コンボの「転倒」で倒れ、凍結・感電の間は動けない。
+    /// 足止めされるとその場から動けず、帯電しているとときどき一瞬ひるむ。
     /// EnemyGuard が付いていれば、ひるんだあとに守ることがある。
     /// EnemyHitStop が付いていれば、強い一撃を受けたときに一瞬止まる。
     /// EnemyData の設定しだいで、仲間に知らせて群れで襲ったり、攻撃のあとにいったん離れたりする。
@@ -149,6 +150,9 @@ namespace FrameBlast.Enemies
             active.Add(this);
             combat.HitReceived += OnHit;
             combat.ComboReceived += OnCombo;
+            combat.Reacted += OnReacted;
+            combat.Shoved += motor.Shove;
+            if (status != null) status.Twitched += OnTwitched;
             health.Died += OnDied;
         }
 
@@ -157,6 +161,9 @@ namespace FrameBlast.Enemies
             active.Remove(this);
             combat.HitReceived -= OnHit;
             combat.ComboReceived -= OnCombo;
+            combat.Reacted -= OnReacted;
+            combat.Shoved -= motor.Shove;
+            if (status != null) status.Twitched -= OnTwitched;
             health.Died -= OnDied;
         }
 
@@ -188,6 +195,7 @@ namespace FrameBlast.Enemies
 
             bool immobilized = status != null && status.IsImmobilized;
             if (immobilized && state != EnemyState.Immobilized) EnterImmobilized();
+            if (status != null) motor.SpeedScale = status.SpeedScale;
 
             PlayerHitReceiver player = PlayerHitReceiver.Current;
             switch (state)
@@ -211,11 +219,9 @@ namespace FrameBlast.Enemies
                     break;
                 case EnemyState.Immobilized:
                     motor.Stop();
-                    if (!immobilized)
-                    {
-                        body.SetFrozen(false);
-                        Recover();
-                    }
+                    // 感電している間に凍ることも、その逆もある
+                    body.SetFrozen(status.Has(ElementCondition.Frozen));
+                    if (!immobilized) Recover();
                     break;
                 case EnemyState.Return: UpdateReturn(player); break;
             }
@@ -479,6 +485,23 @@ namespace FrameBlast.Enemies
             }
         }
 
+        void OnReacted(ElementReaction reaction)
+        {
+            if (health.IsDead || state != EnemyState.Guard || !reaction.BreaksGuard) return;
+            SetState(EnemyState.Flinch, data.flinchTime);
+            body.Play(EnemyAnimator.Flinch);
+        }
+
+        /// <summary>帯電して、一瞬ひるむ。攻撃の途中なら止まる</summary>
+        void OnTwitched()
+        {
+            bool canTwitch = IsFighting && state != EnemyState.Down && state != EnemyState.Immobilized && state != EnemyState.Guard && state != EnemyState.Flinch;
+            if (!canTwitch) return;
+            CancelAttack();
+            SetState(EnemyState.Flinch, status.Rules.TwitchDuration);
+            body.Play(EnemyAnimator.Flinch);
+        }
+
         void OnCombo(IReadOnlyList<ComboKind> combos)
         {
             if (health.IsDead || state == EnemyState.Immobilized) return;
@@ -497,7 +520,7 @@ namespace FrameBlast.Enemies
             CancelAttack();
             SetState(EnemyState.Immobilized, 0f);
             // 凍結はその場で固まり、感電はふらつく
-            if (status.Condition == ElementCondition.Frozen) body.SetFrozen(true);
+            if (status.Has(ElementCondition.Frozen)) body.SetFrozen(true);
             else body.Play(EnemyAnimator.Down);
         }
 
@@ -528,6 +551,7 @@ namespace FrameBlast.Enemies
             motor.Stop();
             // 燃えていても、消えるまでの間に倒れないようにする
             if (status != null) status.enabled = false;
+            if (TryGetComponent(out ConditionVisuals visuals)) visuals.StopAll();
             SetState(EnemyState.Captured, CaptureHoldTime);
             capturedPosition = transform.position;
             body.SetFrozen(true);

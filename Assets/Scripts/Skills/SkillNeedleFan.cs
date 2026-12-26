@@ -8,6 +8,7 @@ namespace FrameBlast.Skills
     {
         [Header("針")]
         [SerializeField] Projectile needle;
+        [Tooltip("出す針の数")]
         [SerializeField, Min(1)] int count = 9;
         [Tooltip("扇の広がり（度、端から端まで）")]
         [SerializeField, Range(0f, 180f)] float fanAngle = 50f;

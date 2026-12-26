@@ -9,6 +9,7 @@ namespace FrameBlast.Skills
     {
         [Header("虫")]
         [SerializeField] Projectile bug;
+        [Tooltip("出す虫の数")]
         [SerializeField, Min(1)] int count = 8;
         [Tooltip("1 匹ずつ放つ間隔（秒）")]
         [SerializeField, Min(0f)] float interval = 0.07f;

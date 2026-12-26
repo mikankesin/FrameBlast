@@ -17,6 +17,7 @@ namespace FrameBlast.Enemies
         [SerializeField] Transform muzzle;
         [Tooltip("弾を出す時間（始まってからの秒）")]
         [SerializeField, Min(0f)] float fireTime = 0.4f;
+        [Tooltip("弾の属性")]
         [SerializeField] Element element = Element.None;
         [Tooltip("1 回の攻撃で撃つ数")]
         [SerializeField, Min(1)] int shotCount = 1;

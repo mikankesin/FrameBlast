@@ -9,7 +9,7 @@ namespace FrameBlast.Photography
     /// </summary>
     public class PhotoPath : IProjectilePath
     {
-        readonly CombatTarget target;
+        readonly AimTarget target;
         readonly Vector3 start;
         readonly Vector3 control1;
         readonly Vector3 control2FromEnd;
@@ -22,7 +22,7 @@ namespace FrameBlast.Photography
         /// <param name="control2FromEnd">終わりの場所から見た、2 つ目の曲げる点</param>
         /// <param name="solidFrom">道すじのどこから、物に当たるか（0〜1）</param>
         /// <param name="hitsScenery">岩や木にも当たるか</param>
-        public PhotoPath(CombatTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, float duration, float solidFrom, bool hitsScenery)
+        public PhotoPath(AimTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, float duration, float solidFrom, bool hitsScenery)
         {
             this.target = target;
             this.start = start;
@@ -43,7 +43,7 @@ namespace FrameBlast.Photography
         public Vector3 Advance(float deltaTime)
         {
             progress = Mathf.Min(1f, progress + deltaTime / duration);
-            if (target != null && target.isActiveAndEnabled && !target.Health.IsDead) end = target.AimPoint;
+            if (target != null && target.CanBeAimed) end = target.AimPoint;
             return Evaluate(start, control1, end + control2FromEnd, end, Eased);
         }
 

@@ -13,7 +13,7 @@ namespace FrameBlast.Photography
     /// ・モンスターの写真：狙った相手に、写真を撮った方向（前後左右・上下）から攻撃が飛んでくる
     /// ・攻撃の写真：写っていた攻撃をコピーして、狙った方向へ撃つ
     /// ・環境の写真：写っていたものの属性を、狙った方向へ撃つ
-    /// 狙いは画面の中央。中央の近くに相手がいれば、その相手を狙う（狙いの補助）。
+    /// 狙いは画面の中央。中央の近くに相手がいれば、その相手を狙う（狙いの補助）。敵のほかに、マップの仕掛けも狙える。
     /// 手札で印を付けた写真があれば、印の写真をまとめて撃つ。モンスターの写真の構図がそろうとコンボになる（PhotoComboRules）。
     /// FireAll を押すと、印に関係なく、手札の写真を全部まとめて撃つ。
     /// 撃った写真は手札からなくなり、写真の紙（PhotoPaper）が弧を描いて飛んでいく。攻撃の写真だけは、写っていた攻撃になって飛ぶ。
@@ -58,6 +58,8 @@ namespace FrameBlast.Photography
         [SerializeField, Min(0.5f)] float strikeDistance = 4f;
         [Tooltip("上から（俯瞰）の写真が、どれだけ上まで回り込むか（m）")]
         [SerializeField, Min(0f)] float strikeHeight = 3f;
+        [Tooltip("写りの良さによる、ダメージの倍率（いちばん悪いとき、いちばん良いとき）")]
+        [SerializeField] Vector2 qualityDamageRange = new Vector2(0.5f, 1.5f);
         [Tooltip("環境の写真の威力の倍率。属性を与えるのが主なので、ダメージは小さめにする")]
         [SerializeField, Min(0f)] float environmentDamageScale = 0.2f;
         [Tooltip("まとめて撃つとき、弾が重ならないように出る位置をずらす距離（m）")]
@@ -99,7 +101,7 @@ namespace FrameBlast.Photography
         {
             Camera cam = viewCamera != null ? viewCamera : Camera.main;
             if (cam == null) return MuzzlePosition + transform.forward * aimRange;
-            FindAim(cam, out Vector3 aimPoint, out CombatTarget target);
+            FindAim(cam, out Vector3 aimPoint, out AimTarget target);
             return target != null ? target.AimPoint : aimPoint;
         }
 
@@ -171,7 +173,7 @@ namespace FrameBlast.Photography
             Camera cam = viewCamera != null ? viewCamera : Camera.main;
             if (cam == null || photoProjectile == null) return false;
 
-            FindAim(cam, out Vector3 aimPoint, out CombatTarget target);
+            FindAim(cam, out Vector3 aimPoint, out AimTarget target);
 
             bool hasMonster = false;
             foreach (Photo photo in photos) hasMonster |= photo.Kind == SubjectKind.Monster;
@@ -183,13 +185,13 @@ namespace FrameBlast.Photography
 
             flying.Clear();
             float comboMultiplier = comboRules.Evaluate(photos, combos);
-            Action<CombatTarget> onStrike = combos.Count > 0 ? ComboOnFirstStrike(target) : null;
+            Action<CombatTarget> onStrike = combos.Count > 0 && target is CombatTarget enemy ? ComboOnFirstStrike(enemy) : null;
             Vector3 origin = MuzzlePosition;
 
             for (int i = 0; i < photos.Count; i++)
             {
                 Photo photo = photos[i];
-                float damage = photo.Subject.Power * (0.5f + photo.Quality);
+                float damage = photo.Subject.Power * photo.QualityScale(qualityDamageRange);
                 if (stats != null) damage *= stats.Current.AttackMultiplier(photo.Element);
                 Vector3 spread = SpreadOffset(i);
                 // 手元では、写真を束から配るくらいのずれにする
@@ -199,11 +201,11 @@ namespace FrameBlast.Photography
                 {
                     case SubjectKind.Monster:
                         Vector3 strikeOrigin = GetStrikeOrigin(target, photo) + spread;
-                        LaunchPhoto(photo, i, flight.CreateStrike(hand, strikeOrigin, target, i), hand, target.AimPoint - hand, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject), onStrike);
+                        LaunchPhoto(photo, i, flight.CreateStrike(hand, strikeOrigin, target, i), hand, target.AimPoint - hand, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject, comboMultiplier), onStrike);
                         break;
 
                     case SubjectKind.Attack when photo.Subject.CopiedAttack != null:
-                        Launch(photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                        Launch(photo, photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
                         break;
 
                     default:
@@ -245,10 +247,11 @@ namespace FrameBlast.Photography
         }
 
         /// <summary>写真の紙を、path に沿って飛ばす</summary>
-        void LaunchPhoto(Photo photo, int index, PhotoPath path, Vector3 origin, Vector3 direction, CombatTarget target, Hit hit, Action<CombatTarget> onStrike)
+        void LaunchPhoto(Photo photo, int index, PhotoPath path, Vector3 origin, Vector3 direction, AimTarget target, Hit hit, Action<CombatTarget> onStrike)
         {
             Projectile projectile = Instantiate(photoProjectile, origin, Quaternion.LookRotation(direction));
             if (onStrike != null) projectile.Striking += onStrike;
+            HandOver(photo, projectile);
             projectile.Launch(hit, direction, target, transform, path);
             if (projectile.TryGetComponent(out PhotoPaper paper))
             {
@@ -257,43 +260,53 @@ namespace FrameBlast.Photography
             }
         }
 
-        void Launch(Projectile prefab, Vector3 origin, Vector3 direction, CombatTarget target, Hit hit)
+        void Launch(Photo photo, Projectile prefab, Vector3 origin, Vector3 direction, AimTarget target, Hit hit)
         {
             Projectile projectile = Instantiate(prefab, origin, Quaternion.LookRotation(direction));
+            HandOver(photo, projectile);
             projectile.Launch(hit, direction, target, transform);
+        }
+
+        /// <summary>当たった相手が写真の中身を見るもの（仕掛け）なら、写真を渡す</summary>
+        static void HandOver(Photo photo, Projectile projectile)
+        {
+            projectile.Landed += (struck, hit) => (struck as IPhotoReceiver)?.ReceivePhoto(photo, hit);
         }
 
         /// <summary>
         /// 画面の中央に向かう線で狙う場所を決める。
         /// 線が相手に当たればその相手を、当たらなくても中央の近くに相手がいればその相手を狙う。
         /// </summary>
-        void FindAim(Camera cam, out Vector3 aimPoint, out CombatTarget target)
+        void FindAim(Camera cam, out Vector3 aimPoint, out AimTarget target)
         {
             Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
             aimPoint = ray.GetPoint(aimRange);
             target = null;
 
-            RaycastHit[] hits = Physics.RaycastAll(ray, aimRange, aimMask, QueryTriggerInteraction.Ignore);
+            RaycastHit[] hits = Physics.RaycastAll(ray, aimRange, aimMask, QueryTriggerInteraction.Collide);
             float nearest = float.MaxValue;
             foreach (RaycastHit hit in hits)
             {
-                if (hit.transform.IsChildOf(transform) || hit.distance >= nearest) continue;
+                if (hit.transform.IsChildOf(transform) || hit.distance >= nearest || !ShotSurface.Stops(hit.collider)) continue;
                 nearest = hit.distance;
                 aimPoint = hit.point;
-                target = hit.collider.GetComponentInParent<CombatTarget>();
+                target = hit.collider.GetComponentInParent<AimTarget>();
             }
+            if (target != null && !target.CanBeAimed) target = null;
             if (target != null) return;
 
-            float bestAngle = aimAssistAngle;
-            foreach (CombatTarget candidate in CombatTarget.Active)
+            float bestShare = 1f;
+            foreach (AimTarget candidate in AimTarget.Targets)
             {
-                if (candidate.Health.IsDead) continue;
+                if (!candidate.CanBeAimed) continue;
                 Vector3 toCandidate = candidate.AimPoint - ray.origin;
                 if (toCandidate.magnitude > aimRange) continue;
-                float angle = Vector3.Angle(ray.direction, toCandidate);
-                if (angle < bestAngle)
+                float limit = aimAssistAngle * candidate.AimAssistScale;
+                if (limit <= 0f) continue;
+                float share = Vector3.Angle(ray.direction, toCandidate) / limit;
+                if (share < bestShare)
                 {
-                    bestAngle = angle;
+                    bestShare = share;
                     target = candidate;
                 }
             }
@@ -301,7 +314,7 @@ namespace FrameBlast.Photography
         }
 
         /// <summary>モンスターの写真を撮った方向に合わせて、攻撃が飛んでくる位置を決める</summary>
-        Vector3 GetStrikeOrigin(CombatTarget target, Photo photo)
+        Vector3 GetStrikeOrigin(AimTarget target, Photo photo)
         {
             Transform t = target.transform;
             Vector3 side;

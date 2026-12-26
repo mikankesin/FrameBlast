@@ -20,6 +20,9 @@ namespace FrameBlast.Items
             public float updatedAt;
         }
 
+        [Tooltip("写りの良さによる、値段の倍率（いちばん悪いとき、いちばん良いとき）")]
+        [SerializeField] Vector2 qualityPriceRange = new Vector2(0.5f, 1.5f);
+
         [Header("続けて売ったとき")]
         [Tooltip("同じ被写体を 1 枚売るたびに下がる割合（0.1 = 1 割）")]
         [SerializeField, Range(0f, 1f)] float dropPerSale = 0.1f;
@@ -47,7 +50,7 @@ namespace FrameBlast.Items
         public int PriceOf(Photo photo)
         {
             if (!CanSell(photo)) return 0;
-            return Mathf.Max(1, Mathf.RoundToInt(photo.Subject.SellPrice * (0.5f + photo.Quality) * RateOf(photo.Subject)));
+            return Mathf.Max(1, Mathf.RoundToInt(photo.Subject.SellPrice * photo.QualityScale(qualityPriceRange) * RateOf(photo.Subject)));
         }
 
         /// <summary>続けて売ったせいで下がっている割合。下がっていなければ 1</summary>
