@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a137cf653fb8e7d4d8ba7bc709119eab, type: 3}
   m_Name: BirdsAndWind
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: f138a1ecbb6b45c4d93137048da78391, type: 3}
   bus: 2
-  volume: 1
+  volume: 0.8
   pitch: {x: 1, y: 1}
   minInterval: 0
   nearDistance: 4

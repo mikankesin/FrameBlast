@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ShotThunder
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: b5188b57c5c71e04884ea3a61717019b, type: 3}
+  - {fileID: 8300000, guid: 4f39a716cbbc90945adb8d9137d2959f, type: 3}
   bus: 0
-  volume: 0.31
-  pitch: {x: 1.4, y: 1.5}
+  volume: 0.43
+  pitch: {x: 1.25, y: 1.35}
   minInterval: 0.05
   nearDistance: 4
   farDistance: 35

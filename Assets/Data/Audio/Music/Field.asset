@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200e1c3bfbad6534abe4ac97e21db525, type: 3}
   m_Name: Field
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.MusicData
-  clip: {fileID: 8300000, guid: 378baff382d21084288f8f6e4a81861d, type: 3}
-  volume: 0.4
-  loopOverlap: 7
+  clip: {fileID: 8300000, guid: 4cc08b95b3e2d8c4399ed5dfbe2694ac, type: 3}
+  volume: 0.45
+  loopOverlap: 0
   resumes: 1

@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: HitFire
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: d1bfd4d366cf38b42b2d0460836148a7, type: 3}
-  - {fileID: 8300000, guid: 131560cfaa1a7f540a4fa7fea5077662, type: 3}
-  - {fileID: 8300000, guid: d780b09d9a012464fa516b22acaa7f6c, type: 3}
-  - {fileID: 8300000, guid: fce7877d855e2314da021f6bf36a79ce, type: 3}
-  - {fileID: 8300000, guid: 47b10f14adf04cf4f9fd538431cd8fd7, type: 3}
+  - {fileID: 8300000, guid: 5f7ca8246d5de2f40971f55f28376245, type: 3}
   bus: 0
-  volume: 0.41
-  pitch: {x: 0.75, y: 0.85}
+  volume: 0.52
+  pitch: {x: 0.95, y: 1.08}
   minInterval: 0.06
   nearDistance: 4
   farDistance: 45

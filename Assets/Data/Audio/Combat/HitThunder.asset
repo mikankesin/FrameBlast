@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: HitThunder
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: 69d27062b8408cb4db519780eac25d7f, type: 3}
-  - {fileID: 8300000, guid: ffd9f9174ebad0841832db9bf13562cf, type: 3}
-  - {fileID: 8300000, guid: a2402e6a4b351c540847b3ac93014cee, type: 3}
-  - {fileID: 8300000, guid: 8fdde5e80fc236b4daeb57de0a006648, type: 3}
-  - {fileID: 8300000, guid: f4f6e61624797604a8ceda65f11b24b3, type: 3}
+  - {fileID: 8300000, guid: 13339d8d35e86554898991351204296e, type: 3}
   bus: 0
-  volume: 0.55
-  pitch: {x: 1.25, y: 1.4}
+  volume: 0.5
+  pitch: {x: 0.95, y: 1.08}
   minInterval: 0.06
   nearDistance: 4
   farDistance: 45
