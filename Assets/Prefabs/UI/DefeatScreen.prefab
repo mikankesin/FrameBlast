@@ -269,6 +269,9 @@ MonoBehaviour:
   defeat: {fileID: 0}
   lostMoneyLabel: {fileID: 1430090823467809692}
   lostMoney: {fileID: 6652003431120907514}
+  returnLabel: {fileID: 6846151243423957569}
+  villageText: "\u6751\u306B\u623B\u308A\u307E\u3059"
+  checkpointText: "\u5C11\u3057\u524D\u306E\u5834\u6240\u306B\u623B\u308A\u307E\u3059"
 --- !u!1 &2320907474674398478
 GameObject:
   m_ObjectHideFlags: 0

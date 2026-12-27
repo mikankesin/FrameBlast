@@ -13,6 +13,8 @@ namespace FrameBlast.Enemies
         [SerializeField, Min(0.1f)] float acceleration = 14f;
         [Tooltip("押された勢いが弱まる速さ（m/秒²）")]
         [SerializeField, Min(0.1f)] float knockbackDamping = 12f;
+        [Tooltip("押される強さの倍率。重い敵は小さくする（0 なら押されない）")]
+        [SerializeField, Range(0f, 1f)] float pushScale = 1f;
         [Tooltip("重力の強さ（m/秒²）")]
         [SerializeField, Min(0f)] float gravity = 20f;
         [Tooltip("じゃまな物を調べる距離（m）")]
@@ -84,7 +86,7 @@ namespace FrameBlast.Enemies
         public void Push(Vector3 direction, float speed)
         {
             direction = Flat(direction);
-            if (direction.sqrMagnitude > 0.0001f) push = direction.normalized * speed;
+            if (direction.sqrMagnitude > 0.0001f) push = direction.normalized * (speed * pushScale);
         }
 
         /// <summary>offset の分だけ動かす（吹き飛ばし・吸い込み）。止まるまでに、ちょうどその距離を進む勢いで押す</summary>

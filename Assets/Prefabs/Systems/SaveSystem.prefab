@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Saving.GameSaver
   catalog: {fileID: 11400000, guid: 72627f8341270eb47af543ba54388b62, type: 2}
   player: {fileID: 0}
-  folderName: Save
+  dungeons: {fileID: 11400000, guid: 512a41dd1c61fae48a63158fe3081a76, type: 2}
   changeDelay: 4
   positionInterval: 30
   minMoveDistance: 3

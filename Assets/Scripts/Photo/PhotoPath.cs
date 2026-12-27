@@ -16,13 +16,17 @@ namespace FrameBlast.Photography
         readonly float duration;
         readonly float solidFrom;
         readonly bool hitsScenery;
+        readonly bool followsTurn;
+        readonly Quaternion startFacing;
         Vector3 end;
+        Quaternion turn = Quaternion.identity;
         float progress;
 
         /// <param name="control2FromEnd">終わりの場所から見た、2 つ目の曲げる点</param>
         /// <param name="solidFrom">道すじのどこから、物に当たるか（0〜1）</param>
         /// <param name="hitsScenery">岩や木にも当たるか</param>
-        public PhotoPath(AimTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, float duration, float solidFrom, bool hitsScenery)
+        /// <param name="followsTurn">飛んでいる間に相手が向きを変えたら、着く側も一緒に回すか（背中の写真が、必ず背中に当たるように）</param>
+        public PhotoPath(AimTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, float duration, float solidFrom, bool hitsScenery, bool followsTurn = false)
         {
             this.target = target;
             this.start = start;
@@ -32,6 +36,8 @@ namespace FrameBlast.Photography
             this.duration = duration;
             this.solidFrom = solidFrom;
             this.hitsScenery = hitsScenery;
+            this.followsTurn = followsTurn && target != null;
+            if (this.followsTurn) startFacing = Facing(target);
         }
 
         public bool IsSolid => Eased >= solidFrom;
@@ -43,9 +49,15 @@ namespace FrameBlast.Photography
         public Vector3 Advance(float deltaTime)
         {
             progress = Mathf.Min(1f, progress + deltaTime / duration);
-            if (target != null && target.CanBeAimed) end = target.AimPoint;
-            return Evaluate(start, control1, end + control2FromEnd, end, Eased);
+            if (target != null && target.CanBeAimed)
+            {
+                end = target.AimPoint;
+                if (followsTurn) turn = Facing(target) * Quaternion.Inverse(startFacing);
+            }
+            return Evaluate(start, control1, end + turn * control2FromEnd, end, Eased);
         }
+
+        static Quaternion Facing(AimTarget target) => Quaternion.Euler(0f, target.transform.eulerAngles.y, 0f);
 
         /// <summary>道すじの、およその長さ（m）</summary>
         public static float EstimateLength(Vector3 a, Vector3 b, Vector3 c, Vector3 d)

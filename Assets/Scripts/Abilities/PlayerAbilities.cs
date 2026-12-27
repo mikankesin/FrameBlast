@@ -8,7 +8,7 @@ namespace FrameBlast.Abilities
     [DisallowMultipleComponent]
     public class PlayerAbilities : MonoBehaviour
     {
-        [Tooltip("始めから持っている能力。仕掛けを試すシーンだけで使う（ふだんは空）")]
+        [Tooltip("このシーンの中だけで使える能力。手に入れたことにはならず、外には持ち出せない（ヌシの間や、仕掛けを試すシーンで使う）")]
         [SerializeField] List<CameraAbilityData> startingAbilities = new List<CameraAbilityData>();
 
         readonly List<CameraAbilityData> owned = new List<CameraAbilityData>();
@@ -19,13 +19,8 @@ namespace FrameBlast.Abilities
         /// <summary>新しく手に入れたとき（セーブから戻したときは呼ばない）</summary>
         public event Action<CameraAbilityData> Unlocked;
 
-        /// <summary>持っている能力（手に入れた順）</summary>
+        /// <summary>手に入れた能力（手に入れた順）。シーンの中だけで使えるものは入らない</summary>
         public IReadOnlyList<CameraAbilityData> Owned => owned;
-
-        void Awake()
-        {
-            foreach (CameraAbilityData ability in startingAbilities) Add(ability);
-        }
 
         void OnEnable()
         {
@@ -43,7 +38,8 @@ namespace FrameBlast.Abilities
             return required == null || (Current != null && Current.Has(required));
         }
 
-        public bool Has(CameraAbilityData ability) => owned.Contains(ability);
+        /// <summary>今使えるか。シーンの中だけで使えるものも含む</summary>
+        public bool Has(CameraAbilityData ability) => owned.Contains(ability) || startingAbilities.Contains(ability);
 
         /// <summary>能力を手に入れる。もう持っていれば何もしない</summary>
         public void Unlock(CameraAbilityData ability)
@@ -59,7 +55,7 @@ namespace FrameBlast.Abilities
 
         bool Add(CameraAbilityData ability)
         {
-            if (ability == null || Has(ability)) return false;
+            if (ability == null || owned.Contains(ability)) return false;
             owned.Add(ability);
             return true;
         }

@@ -38,7 +38,7 @@ namespace FrameBlast.Photography
             Vector3 swing = RightOf(toEnd) * (SideOf(index) * Mathf.Min(distance * throwSwing, maxThrowSwing));
             Vector3 control1 = start + toEnd * 0.3f + swing + Vector3.up * swing.magnitude * 0.25f;
             Vector3 control2 = -toEnd * 0.3f + swing * 0.6f;
-            return Create(target, start, control1, control2, end, index, 0f, true);
+            return Create(target, start, control1, control2, end, index, 0f, true, false);
         }
 
         /// <summary>手元から、相手の strikeOrigin の側へ回り込んで、そちらから当たる</summary>
@@ -61,14 +61,14 @@ namespace FrameBlast.Photography
 
             Vector3 control1 = start + toEnd * 0.25f + swing + Vector3.up * (strikeLift * (1f + index % 3 * 0.3f));
             Vector3 control2 = approach * 1.4f + swing * (0.6f * beyond);
-            return Create(target, start, control1, control2, end, index, strikeSolidFrom, false);
+            return Create(target, start, control1, control2, end, index, strikeSolidFrom, false, true);
         }
 
-        PhotoPath Create(AimTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, int index, float solidFrom, bool hitsScenery)
+        PhotoPath Create(AimTarget target, Vector3 start, Vector3 control1, Vector3 control2FromEnd, Vector3 end, int index, float solidFrom, bool hitsScenery, bool followsTurn)
         {
             float length = PhotoPath.EstimateLength(start, control1, end + control2FromEnd, end);
             float duration = Mathf.Clamp(length / speed, timeRange.x, timeRange.y) + index * stagger;
-            return new PhotoPath(target, start, control1, control2FromEnd, end, duration, solidFrom, hitsScenery);
+            return new PhotoPath(target, start, control1, control2FromEnd, end, duration, solidFrom, hitsScenery, followsTurn);
         }
 
         /// <summary>1 枚目は右手の側から。2 枚目からは左右交互</summary>

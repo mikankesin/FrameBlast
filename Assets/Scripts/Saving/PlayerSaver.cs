@@ -195,8 +195,14 @@ namespace FrameBlast.Saving
                 position.y = Mathf.Max(position.y, terrain.SampleHeight(position) + terrain.transform.position.y);
             }
 
-            movement.Teleport(position, data.yaw);
-            aim.SetThirdPersonYaw(data.yaw);
+            StandAt(position, data.yaw);
+        }
+
+        /// <summary>position に立たせて、次もここから始まるようにする</summary>
+        public void StandAt(Vector3 position, float yaw)
+        {
+            movement.Teleport(position, yaw);
+            aim.SetThirdPersonYaw(yaw);
             SafePosition = position;
             hasSafePosition = true;
         }

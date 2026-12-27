@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using FrameBlast.Dungeons;
 using FrameBlast.Photography;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,7 +13,9 @@ namespace FrameBlast.Saving
     /// 自動セーブ。始まったときに前回の続きを読み、遊んでいる間は次のときに残す。
     /// ・持ち物・装備・写真・スキルが変わって、少したったとき
     /// ・メニューを閉じたとき（SaveNow）
-    /// ・ある程度歩いたとき、タイトルに戻るとき、ゲームを終えるとき（Finish）
+    /// ・ある程度歩いたとき、タイトルに戻るとき、ゲームを終えるとき、ダンジョンに出入りするとき（Finish）
+    /// ダンジョンの中では、持ち物だけを読み書きする。場所とマップの様子は、入る前のワールドのまま残すので、
+    /// 途中でゲームを終えても、次はワールドの入口の前から始まる。
     /// </summary>
     // ほかの Start より先に続きを読む
     [DefaultExecutionOrder(-100)]
@@ -23,6 +26,8 @@ namespace FrameBlast.Saving
 
         [SerializeField] GameDataCatalog catalog;
         [SerializeField] PlayerSaver player;
+        [Tooltip("ダンジョンの一覧。今のシーンがここにあれば、持ち物だけを読み書きする")]
+        [SerializeField] DungeonList dungeons;
 
         [Header("自動セーブ")]
         [Tooltip("持ち物などが変わってから、セーブするまでの時間（秒）。その間の変化は 1 回にまとめる")]
@@ -45,8 +50,14 @@ namespace FrameBlast.Saving
         bool showNext;
         bool isSaving;
         bool canSave;
+        bool inDungeon;
+        /// <summary>ダンジョンの中で、変えずに残すワールドの場所とマップの様子</summary>
+        SaveData worldPlace;
 
-        /// <summary>前回の続きから始まったか</summary>
+        /// <summary>ゲームの途中でシーンを移っているだけか（ContinueQuietly）</summary>
+        static bool continuesQuietly;
+
+        /// <summary>前回の続きから始まったか。ダンジョンに出入りしただけのときは false</summary>
         public bool Continued { get; private set; }
 
         /// <summary>セーブを読めず、このままでは残せない状態か</summary>
@@ -60,7 +71,11 @@ namespace FrameBlast.Saving
         void Awake()
         {
             Current = this;
+            inDungeon = dungeons.Find(gameObject.scene.name) != null;
         }
+
+        /// <summary>次のシーンでは「前回の続きから」と知らせない。遊んでいる途中で、ダンジョンに出入りするときに呼ぶ</summary>
+        public static void ContinueQuietly() => continuesQuietly = true;
 
         void OnDestroy()
         {
@@ -84,6 +99,7 @@ namespace FrameBlast.Saving
                 IsBlocked = true;
                 Debug.LogException(exception, this);
             }
+            continuesQuietly = false;
             savedPosition = player.transform.position;
             nextPositionTime = Time.unscaledTime + positionInterval;
             player.Changed += OnPlayerChanged;
@@ -92,11 +108,13 @@ namespace FrameBlast.Saving
         void Load()
         {
             SaveData data = file.Read();
+            if (inDungeon) worldPlace = data ?? new SaveData { scene = dungeons.WorldScene };
             if (data == null) return;
-            player.Restore(data, catalog, images, data.scene == SceneManager.GetActiveScene().name);
-            if (data.scene == SceneManager.GetActiveScene().name) pickups.Restore(data);
+            bool samePlace = !inDungeon && data.scene == SceneManager.GetActiveScene().name;
+            player.Restore(data, catalog, images, samePlace);
+            if (samePlace) pickups.Restore(data);
             lastImages = ImagesIn(data);
-            Continued = true;
+            Continued = !inDungeon && !continuesQuietly;
         }
 
         void OnPlayerChanged()
@@ -115,7 +133,7 @@ namespace FrameBlast.Saving
         void Update()
         {
             if (!canSave || isSaving) return;
-            if (Time.unscaledTime >= nextPositionTime)
+            if (!inDungeon && Time.unscaledTime >= nextPositionTime)
             {
                 nextPositionTime = Time.unscaledTime + positionInterval;
                 if (Vector3.Distance(player.SafePosition, savedPosition) > minMoveDistance) saveTime = Time.unscaledTime;
@@ -192,7 +210,8 @@ namespace FrameBlast.Saving
         {
             SaveData data = new SaveData { savedAt = DateTime.Now.ToString("s"), scene = SceneManager.GetActiveScene().name };
             player.Capture(data);
-            pickups.Capture(data);
+            if (inDungeon) data.CopyPlaceFrom(worldPlace);
+            else pickups.Capture(data);
             return data;
         }
 
@@ -213,7 +232,7 @@ namespace FrameBlast.Saving
         void OnApplicationQuit() => Finish();
 
         /// <summary>
-        /// 最後のセーブをして、自動セーブを終える（タイトルに戻る・ゲームを終えるとき）。
+        /// 最後のセーブをして、自動セーブを終える（タイトルに戻る・ゲームを終える・ダンジョンに出入りするとき）。
         /// 裏で進める時間がないので、その場で全部書く。書けなければ false を返し、自動セーブを続ける。
         /// </summary>
         public bool Finish()
@@ -237,6 +256,8 @@ namespace FrameBlast.Saving
             {
                 Debug.LogException(exception, this);
                 saveTime = Time.unscaledTime + retryDelay;
+                showNext = true;
+                Failed?.Invoke();
                 return false;
             }
         }

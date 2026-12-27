@@ -20,6 +20,9 @@ namespace FrameBlast.Combat
         /// <summary>どれかの相手がダメージを受けたとき（画面に数字を出すのに使う）</summary>
         public static event Action<DamageReport> DamageTaken;
 
+        [Tooltip("頭の上に体力バーを出さないか（ボスは、画面の上に大きく出す）")]
+        [SerializeField] bool hidesHeadBar;
+
         [Header("開発用")]
         [Tooltip("当たった攻撃の中身をコンソールに出す")]
         [SerializeField] bool logHits = true;
@@ -39,6 +42,7 @@ namespace FrameBlast.Combat
 
         public Health Health => health;
         public ElementStatus Status => status;
+        public bool HidesHeadBar => hidesHeadBar;
 
         public override bool CanBeAimed => base.CanBeAimed && !health.IsDead;
 

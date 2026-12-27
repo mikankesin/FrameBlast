@@ -16,6 +16,7 @@ namespace FrameBlast.Enemies
     /// EnemyGuard が付いていれば、ひるんだあとに守ることがある。
     /// EnemyHitStop が付いていれば、強い一撃を受けたときに一瞬止まる。
     /// EnemyData の設定しだいで、仲間に知らせて群れで襲ったり、攻撃のあとにいったん離れたりする。
+    /// ボス（EnemyData の steadfast）はひるまず、構えを崩されたとき（Topple）だけ倒れる。
     /// EnemyAmbush が付いていれば、うろうろせずに物のふりをして待ちぶせする。体力が 0 になると倒れて消える。
     /// プレイヤーから遠く離れている間は、処理を軽くするために動きを止めて休む。
     /// </summary>
@@ -95,11 +96,13 @@ namespace FrameBlast.Enemies
                 {
                     case EnemyState.Wander:
                     case EnemyState.Disguise:
-                    case EnemyState.Notice:
                     case EnemyState.Return:
                     case EnemyState.Dead:
                     case EnemyState.Captured:
                         return false;
+                    case EnemyState.Notice:
+                        // ボスは、戦いの途中でもほえる
+                        return data.steadfast;
                     default:
                         return true;
                 }
@@ -107,6 +110,9 @@ namespace FrameBlast.Enemies
         }
 
         public EnemyData Data => data;
+
+        /// <summary>攻撃を始めてよいか。姿を消しているボスなどが、少しの間だけ止める</summary>
+        public bool CanAttack { get; set; } = true;
 
         /// <summary>体の範囲（ワールド）。倒れたあとや捕まったあとでも分かる</summary>
         public Bounds BodyBounds
@@ -193,7 +199,9 @@ namespace FrameBlast.Enemies
                 return;
             }
 
-            bool immobilized = status != null && status.IsImmobilized;
+            // 構えが崩れて倒れているボスは、凍っても倒れたままにする
+            bool toppled = data.steadfast && state == EnemyState.Down;
+            bool immobilized = status != null && status.IsImmobilized && !toppled;
             if (immobilized && state != EnemyState.Immobilized) EnterImmobilized();
             if (status != null) motor.SpeedScale = status.SpeedScale;
 
@@ -386,7 +394,7 @@ namespace FrameBlast.Enemies
         /// <summary>今の距離で使える攻撃から 1 つ選ぶ。なければ null</summary>
         EnemyAttack ChooseAttack(float distance)
         {
-            if (Time.time < nextAttackTime) return null;
+            if (!CanAttack || Time.time < nextAttackTime) return null;
 
             EnemyAttack chosen = null;
             int usable = 0;
@@ -471,7 +479,7 @@ namespace FrameBlast.Enemies
                 return;
             }
 
-            if (Time.time >= nextFlinchTime)
+            if (!data.steadfast && Time.time >= nextFlinchTime)
             {
                 CancelAttack();
                 nextFlinchTime = Time.time + data.flinchTime + data.flinchCooldown;
@@ -495,7 +503,7 @@ namespace FrameBlast.Enemies
         /// <summary>帯電して、一瞬ひるむ。攻撃の途中なら止まる</summary>
         void OnTwitched()
         {
-            bool canTwitch = IsFighting && state != EnemyState.Down && state != EnemyState.Immobilized && state != EnemyState.Guard && state != EnemyState.Flinch;
+            bool canTwitch = IsFighting && !data.steadfast && state != EnemyState.Down && state != EnemyState.Immobilized && state != EnemyState.Guard && state != EnemyState.Flinch;
             if (!canTwitch) return;
             CancelAttack();
             SetState(EnemyState.Flinch, status.Rules.TwitchDuration);
@@ -504,7 +512,7 @@ namespace FrameBlast.Enemies
 
         void OnCombo(IReadOnlyList<ComboKind> combos)
         {
-            if (health.IsDead || state == EnemyState.Immobilized) return;
+            if (health.IsDead || data.steadfast || state == EnemyState.Immobilized) return;
             foreach (ComboKind combo in combos)
             {
                 if (combo != ComboKind.Topple) continue;
@@ -513,6 +521,25 @@ namespace FrameBlast.Enemies
                 body.Play(EnemyAnimator.Down);
                 return;
             }
+        }
+
+        /// <summary>構えを崩して、time 秒だけ倒れさせる（ボス）</summary>
+        public void Topple(float time)
+        {
+            if (health.IsDead) return;
+            CancelAttack();
+            body.SetFrozen(false);
+            SetState(EnemyState.Down, time);
+            body.Play(EnemyAnimator.Down);
+        }
+
+        /// <summary>その場でほえる。終わると、また追ってくる（ボスの段階が進んだとき）</summary>
+        public void Roar(float time)
+        {
+            if (health.IsDead) return;
+            CancelAttack();
+            SetState(EnemyState.Notice, time);
+            body.Play(EnemyAnimator.Notice);
         }
 
         void EnterImmobilized()

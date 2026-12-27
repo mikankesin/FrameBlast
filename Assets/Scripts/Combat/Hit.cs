@@ -19,8 +19,10 @@ namespace FrameBlast.Combat
         public readonly float ComboMultiplier;
         /// <summary>当たった場所（ワールド座標）。弾が当たったときに入る</summary>
         public readonly Vector3 Point;
+        /// <summary>ボスの守りを割る攻撃か（写した岩を撃ち返したときなど）</summary>
+        public readonly bool BreaksArmor;
 
-        public Hit(float damage, Element element, float potency, Vector3 direction, GameObject source, float comboMultiplier = 1f, Vector3 point = default)
+        public Hit(float damage, Element element, float potency, Vector3 direction, GameObject source, float comboMultiplier = 1f, Vector3 point = default, bool breaksArmor = false)
         {
             Damage = damage;
             Element = element;
@@ -29,18 +31,19 @@ namespace FrameBlast.Combat
             Source = source;
             ComboMultiplier = Mathf.Max(1f, comboMultiplier);
             Point = point;
+            BreaksArmor = breaksArmor;
         }
 
         /// <summary>コンボの倍率をかける前のダメージ</summary>
         public float BaseDamage => Damage / ComboMultiplier;
 
         /// <summary>ダメージだけを変えたもの</summary>
-        public Hit WithDamage(float damage) => new Hit(damage, Element, Potency, Direction, Source, ComboMultiplier, Point);
+        public Hit WithDamage(float damage) => new Hit(damage, Element, Potency, Direction, Source, ComboMultiplier, Point, BreaksArmor);
 
         /// <summary>向きだけを変えたもの</summary>
-        public Hit WithDirection(Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, Point);
+        public Hit WithDirection(Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, Point, BreaksArmor);
 
         /// <summary>当たった場所と向きを入れたもの</summary>
-        public Hit At(Vector3 point, Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, point);
+        public Hit At(Vector3 point, Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, point, BreaksArmor);
     }
 }

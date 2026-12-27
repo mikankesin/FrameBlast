@@ -24,6 +24,8 @@ namespace FrameBlast.Photography
         [SerializeField, Min(0f)] float power = 10f;
         [Tooltip("攻撃の写真のとき、コピーして撃つ弾。空なら写真の弾で撃つ")]
         [SerializeField] Projectile copiedAttack;
+        [Tooltip("撃つと、ボスの守りを割るか（ボスが投げた岩など）")]
+        [SerializeField] bool breaksArmor;
 
         [Header("装備したとき（モンスターのみ）")]
         [Tooltip("写真を装備したときに上がる攻撃（0.2 = +20%）。写りの良さとフレームの還元率をかける")]
@@ -41,6 +43,7 @@ namespace FrameBlast.Photography
         public Element Element => element;
         public float Power => power;
         public Projectile CopiedAttack => copiedAttack;
+        public bool BreaksArmor => breaksArmor;
         public float EquipAttack => equipAttack;
         public float EquipSpeed => equipSpeed;
         public int SellPrice => sellPrice;

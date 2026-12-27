@@ -9,7 +9,7 @@ namespace FrameBlast.Player
 {
     /// <summary>
     /// 体力が 0 になったときの流れ。
-    /// 操作を止めて倒れる → 画面が暗くなる → 村に戻って体力が全部戻る → 明るくなって、また動ける。
+    /// 操作を止めて倒れる → 画面が暗くなる → 村（ダンジョンでは、最後に通った Checkpoint）に戻って体力が全部戻る → 明るくなって、また動ける。
     /// 持っているコインの一部を失う。写真やアイテムはなくならない。
     /// </summary>
     [DisallowMultipleComponent]
@@ -50,6 +50,9 @@ namespace FrameBlast.Player
         /// <summary>今回失ったコイン</summary>
         public int LostMoney { get; private set; }
 
+        /// <summary>始まりの場所ではなく、途中の場所（Checkpoint）に戻るか</summary>
+        public bool HasCheckpoint { get; private set; }
+
         void Awake()
         {
             health = GetComponent<Health>();
@@ -71,6 +74,14 @@ namespace FrameBlast.Player
         {
             health.Died -= OnDied;
             InProgress = false;
+        }
+
+        /// <summary>倒れたあとに戻る場所を変える（Checkpoint から呼ぶ）</summary>
+        public void SetRespawn(Vector3 position, float yaw)
+        {
+            respawnPosition = position;
+            respawnYaw = yaw;
+            HasCheckpoint = true;
         }
 
         void OnDied()

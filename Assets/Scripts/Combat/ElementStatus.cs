@@ -19,6 +19,8 @@ namespace FrameBlast.Combat
         const int ConditionCount = 8;
 
         [SerializeField] ElementRules rules;
+        [Tooltip("凍結・感電で動けない時間の倍率。ボスは短くする")]
+        [SerializeField, Range(0f, 1f)] float immobilizeScale = 1f;
 
         /// <summary>状態ごとの残り時間（ElementCondition のビットの順）</summary>
         readonly float[] remaining = new float[ConditionCount];
@@ -148,7 +150,11 @@ namespace FrameBlast.Combat
         {
             SetBase(Element.None, 0f);
             Clear(ElementCondition.Frozen);
-            foreach (ConditionGrant grant in reaction.Grants) Extend(grant.condition, grant.duration * scale);
+            foreach (ConditionGrant grant in reaction.Grants)
+            {
+                bool immobilizes = (grant.condition & ElementCondition.AnyImmobilizing) != 0;
+                Extend(grant.condition, grant.duration * scale * (immobilizes ? immobilizeScale : 1f));
+            }
         }
 
         void SetBase(Element element, float duration)

@@ -52,5 +52,15 @@ namespace FrameBlast.Saving
 
         [Header("マップ")]
         public List<PickupSave> takenPickups = new List<PickupSave>();
+
+        /// <summary>場所とマップの様子を other と同じにする。ダンジョンの中で、ワールドの分を変えずに残すときに使う</summary>
+        public void CopyPlaceFrom(SaveData other)
+        {
+            hasPosition = other.hasPosition;
+            scene = other.scene;
+            position = other.position;
+            yaw = other.yaw;
+            takenPickups = other.takenPickups;
+        }
     }
 }

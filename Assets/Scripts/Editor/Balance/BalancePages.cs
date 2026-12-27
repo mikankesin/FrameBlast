@@ -18,15 +18,16 @@ namespace FrameBlast.EditorTools
     static class BalancePages
     {
         const string DataFolder = "Assets/Data";
-        const string EnemyFolder = "Assets/Prefabs/Enemies";
+        static readonly string[] EnemyFolders = { "Assets/Prefabs/Enemies", "Assets/Prefabs/Bosses" };
         const string PlayerPrefab = "Assets/Prefabs/Player/PlayerRig.prefab";
         /// <summary>テスト用の被写体の、ファイル名の始まり</summary>
         const string TestPrefix = "Test";
 
-        /// <summary>近くの攻撃の名前（アニメーションの名前 → 日本語）</summary>
-        static readonly Dictionary<string, string> CloseAttackNames = new Dictionary<string, string>
+        /// <summary>弾・突進・雲のほかの、攻撃の名前（アニメーションの名前 → 日本語）</summary>
+        static readonly Dictionary<string, string> AttackNames = new Dictionary<string, string>
         {
             { "Lunge", "体当たり" }, { "Headbutt", "頭突き" }, { "Punch", "パンチ" }, { "Bite", "かみつき" }, { "Stretch", "体を伸ばす攻撃" },
+            { "Slam", "地面をたたく" }, { "Beam", "光の線" },
         };
 
         public static List<BalancePage> Create() => new List<BalancePage>
@@ -103,8 +104,7 @@ namespace FrameBlast.EditorTools
                 case EnemyShootAttack _: return ShotName(attack);
                 case EnemyDashAttack _: return "突進";
                 case EnemyCloudAttack _: return "雲";
-                case EnemyLungeAttack _ when CloseAttackNames.TryGetValue(attack.AnimationState, out string name): return name;
-                default: return attack.AnimationState;
+                default: return AttackNames.TryGetValue(attack.AnimationState, out string name) ? name : attack.AnimationState;
             }
         }
 
@@ -258,7 +258,7 @@ namespace FrameBlast.EditorTools
 
         static IEnumerable<GameObject> EnemyPrefabs()
         {
-            return AssetDatabase.FindAssets("t:Prefab", new[] { EnemyFolder })
+            return AssetDatabase.FindAssets("t:Prefab", EnemyFolders)
                 .Select(guid => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid)))
                 .Where(prefab => prefab.GetComponent<EnemyBrain>() != null)
                 .OrderBy(prefab => prefab.GetComponent<Health>().Max);

@@ -74,6 +74,12 @@ namespace FrameBlast.Items
             ItemData item = pickup.Item;
             int count = pickup.Count;
             pickup.Collect(transform);
+            Receive(item, count);
+        }
+
+        /// <summary>落ちているもの以外から手に入れて、持ち物に入れる（SupplyBox など）</summary>
+        public void Receive(ItemData item, int count)
+        {
             items.Add(item, count);
             Collected?.Invoke(item, count);
         }

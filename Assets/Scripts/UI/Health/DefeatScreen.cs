@@ -13,6 +13,11 @@ namespace FrameBlast.UI
         [SerializeField] TMP_Text lostMoneyLabel;
         [Tooltip("コインを失わなかったら隠すもの")]
         [SerializeField] GameObject lostMoney;
+        [Tooltip("どこに戻るかの説明")]
+        [SerializeField] TMP_Text returnLabel;
+        [SerializeField] string villageText = "村に戻ります";
+        [Tooltip("ダンジョンの途中の場所（Checkpoint）に戻るとき")]
+        [SerializeField] string checkpointText = "少し前の場所に戻ります";
 
         Canvas canvas;
         CanvasGroup group;
@@ -31,6 +36,7 @@ namespace FrameBlast.UI
             {
                 lostMoneyLabel.text = $"コインを {defeat.LostMoney:N0} 失いました";
                 lostMoney.SetActive(defeat.LostMoney > 0);
+                returnLabel.text = defeat.HasCheckpoint ? checkpointText : villageText;
             }
             canvas.enabled = visible;
             group.alpha = defeat.Darkness;

@@ -205,7 +205,7 @@ namespace FrameBlast.Photography
                         break;
 
                     case SubjectKind.Attack when photo.Subject.CopiedAttack != null:
-                        Launch(photo, photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject));
+                        Launch(photo, photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject, breaksArmor: photo.Subject.BreaksArmor));
                         break;
 
                     default:
