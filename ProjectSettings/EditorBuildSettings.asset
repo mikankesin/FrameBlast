@@ -15,23 +15,8 @@ EditorBuildSettings:
     path: Assets/Scenes/PlayerTest.unity
     guid: 8124e5870f4fd4c779e7a5f994e84ad1
   - enabled: 1
-    path: Assets/Scenes/Tutorial01.unity
-    guid: c7f92901359063144a940db4a0ae3da7
-  - enabled: 1
-    path: Assets/Scenes/Tutorial02.unity
-    guid: b8293e4798a96404a9b7a6cb9444886e
-  - enabled: 1
     path: Assets/Scenes/Dungeon02.unity
     guid: 57f46a1a8ff3ed941a10c834c3dd098c
-  - enabled: 1
-    path: Assets/Scenes/Tutorial03.unity
-    guid: 84126d8ffe556fe478018a041080d861
-  - enabled: 1
-    path: Assets/Scenes/Tutorial04.unity
-    guid: ade3275c3fe915d449b14a1fe9494e69
-  - enabled: 1
-    path: Assets/Scenes/Tutorial05.unity
-    guid: 71c66b68f22024c45b3ef26bb00c8d93
   - enabled: 1
     path: Assets/Scenes/Dungeon03.unity
     guid: 814be4fd9e8031b419bebe75734279f8
