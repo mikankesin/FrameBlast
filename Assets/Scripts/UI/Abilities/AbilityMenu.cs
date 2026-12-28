@@ -19,6 +19,8 @@ namespace FrameBlast.UI
         [SerializeField] TMP_Text summaryLabel;
         [SerializeField] TMP_Text descriptionLabel;
         [SerializeField] MenuButtonView okButton;
+        [Tooltip("モードとして選ぶ能力の、説明の最後に出す文。{0} はボタン、{1} はモードの名前")]
+        [SerializeField] string modeNote = "カメラを構えて {0} で「{1}」に切り替える。";
         [Tooltip("借りた能力の、説明の下に出す文")]
         [SerializeField, TextArea] string borrowedNote = "ヌシを倒すと、自分のものになる。\nその前にダンジョンを出ると、なくなってしまう。";
         [Tooltip("自分のものになったときに出す文")]
@@ -71,7 +73,9 @@ namespace FrameBlast.UI
             bool isKept = !shown.Add(ability);
             summaryLabel.text = isKept ? keptSummary : ability.Summary;
             string note = isKept ? keptNote : abilities.IsBorrowed(ability) ? borrowedNote : "";
-            descriptionLabel.text = note == "" ? ability.Description : $"{ability.Description}\n\n{note}";
+            string description = ability.Description;
+            if (ability.IsMode) description += "\n" + string.Format(modeNote, InputLabels.Of(abilities.GetComponent<PhotoModes>().SwitchAction), ability.ModeName);
+            descriptionLabel.text = note == "" ? description : $"{description}\n\n{note}";
             Open();
             sounds.Play(UiSound.Fuse);
             okButton.Select();

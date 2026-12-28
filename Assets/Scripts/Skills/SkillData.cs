@@ -14,11 +14,11 @@ namespace FrameBlast.Skills
         [SerializeField] string displayName;
         [Tooltip("スキルの画面に出す説明")]
         [SerializeField, TextArea] string description;
-        [Tooltip("捕まえると、この技になるモンスター")]
+        [Tooltip("図鑑の条件をそろえると、この技を覚えるモンスター")]
         [SerializeField] List<SubjectData> sources = new List<SubjectData>();
 
         [Header("強さ")]
-        [Tooltip("捕まえたモンスターの威力にかける倍率")]
+        [Tooltip("モンスターの写真の威力にかける倍率")]
         [SerializeField, Min(0f)] float powerScale = 1.2f;
         [Tooltip("使ってから、次に使えるようになるまでの時間（秒）")]
         [SerializeField, Min(0f)] float cooldown = 15f;

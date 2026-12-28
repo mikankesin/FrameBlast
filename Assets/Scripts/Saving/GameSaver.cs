@@ -167,14 +167,14 @@ namespace FrameBlast.Saving
             bool show = showNext;
             showNext = false;
             SaveData data = Capture();
-            List<Photo> photos = player.CollectPhotos();
+            List<PhotoPicture> pictures = player.CollectPictures();
 
             // 撮ったばかりの写真は、このフレームを描き終わるまで絵が入っていない
             yield return null;
-            foreach (Photo photo in photos)
+            foreach (PhotoPicture picture in pictures)
             {
                 // まとめて読み出すと画面が一瞬止まるので、1 フレームに 1 枚ずつにする
-                if (images.Store(photo)) yield return null;
+                if (images.Store(picture)) yield return null;
             }
 
             Exception error = null;
@@ -249,6 +249,12 @@ namespace FrameBlast.Saving
                 if (skill.first != null) ids.Add(skill.first.image);
                 if (skill.second != null) ids.Add(skill.second.image);
             }
+            foreach (MonsterSave monster in data.monsters)
+            {
+                foreach (PhotoSave photo in monster.photos) ids.Add(photo.image);
+                if (monster.element != null) ids.Add(monster.element.image);
+            }
+            foreach (TravelSave point in data.travelPoints) ids.Add(point.image);
             ids.Remove(null);
             return ids;
         }
@@ -269,7 +275,7 @@ namespace FrameBlast.Saving
                 if (writing != null) ((IAsyncResult)writing).AsyncWaitHandle.WaitOne();
                 images.WaitUntilFinished();
                 SaveData data = Capture();
-                foreach (Photo photo in player.CollectPhotos()) images.StoreNow(photo);
+                foreach (PhotoPicture picture in player.CollectPictures()) images.StoreNow(picture);
                 HashSet<string> keep = ImagesIn(data);
                 keep.UnionWith(lastImages);
                 Write(JsonUtility.ToJson(data, true), keep);

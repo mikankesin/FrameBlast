@@ -14,6 +14,10 @@ namespace FrameBlast.Saving
         public string direction;
         public string elevation;
         public string motion;
+        /// <summary>撮ったときのモードの能力。「ふつう」なら空</summary>
+        public string mode;
+        /// <summary>モードの能力が効く時間の倍率</summary>
+        public float abilityTimeScale = 1f;
         public string image;
 
         public PhotoSave() { }
@@ -28,7 +32,9 @@ namespace FrameBlast.Saving
             direction = photo.Direction.ToString();
             elevation = photo.Elevation.ToString();
             motion = photo.Motion.ToString();
-            image = photo.Image != null ? photo.ImageId : "";
+            mode = photo.Mode != null ? photo.Mode.Id : "";
+            abilityTimeScale = photo.AbilityTimeScale;
+            image = photo.Image != null ? photo.Picture.Id : "";
         }
 
         /// <summary>写真に戻す。空の枠や、もうない被写体なら null</summary>
@@ -38,8 +44,10 @@ namespace FrameBlast.Saving
             SubjectData data = catalog.FindSubject(subject);
             if (data == null) return null;
 
-            Photo photo = new Photo(data, quality, Parse<BodyPart>(part), Parse<ShotDirection>(direction), Parse<ShotElevation>(elevation), 0f, Parse<PhotoMotion>(motion));
-            images.LoadInto(photo, image);
+            Photo photo = new Photo(data, quality, Parse<BodyPart>(part), Parse<ShotDirection>(direction), Parse<ShotElevation>(elevation), 0f, Parse<PhotoMotion>(motion),
+                string.IsNullOrEmpty(mode) ? null : catalog.FindAbility(mode));
+            photo.AbilityTimeScale = abilityTimeScale;
+            photo.AttachPicture(images.Load(image));
             return photo;
         }
 

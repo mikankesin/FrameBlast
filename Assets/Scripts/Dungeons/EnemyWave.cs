@@ -12,7 +12,7 @@ namespace FrameBlast.Dungeons
 
         public EnemyBrain[] Enemies => enemies;
 
-        /// <summary>全部いなくなったか。倒しても、捕まえてもよい</summary>
-        public bool IsGone => Array.TrueForAll(enemies, enemy => enemy == null || enemy.State == EnemyState.Dead || enemy.State == EnemyState.Captured);
+        /// <summary>全部倒したか</summary>
+        public bool IsGone => Array.TrueForAll(enemies, enemy => enemy == null || enemy.State == EnemyState.Dead);
     }
 }

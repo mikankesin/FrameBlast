@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using FrameBlast.Combat;
 using FrameBlast.Effects;
 using FrameBlast.Enemies;
-using FrameBlast.Photography;
 using UnityEngine;
 
 namespace FrameBlast.Skills
@@ -36,7 +35,6 @@ namespace FrameBlast.Skills
 
         readonly List<Companion> companions = new List<Companion>();
         readonly HashSet<CombatTarget> struck = new HashSet<CombatTarget>();
-        IShotReceiver captureCamera;
         float age;
         bool isDismissed;
 
@@ -44,7 +42,6 @@ namespace FrameBlast.Skills
 
         protected override void OnPlay()
         {
-            captureCamera = Cast.Caster.GetComponent<IShotReceiver>();
             PlayGroundEffect(summonEffect, Cast.Caster.position);
             for (int i = 0; i < count; i++)
             {
@@ -71,14 +68,9 @@ namespace FrameBlast.Skills
                 if (companion != null) companion.Leave();
         }
 
-        /// <summary>
-        /// companion が次に戦う敵。戦っている敵を先に選び、いなければ近くの敵を選ぶ。いなければ null。
-        /// 使い捨てカメラを構えている間は、捕まえる相手を倒さないように待つ。
-        /// </summary>
+        /// <summary>companion が次に戦う敵。戦っている敵を先に選び、いなければ近くの敵を選ぶ。いなければ null</summary>
         public CombatTarget FindTarget(Companion companion)
         {
-            if (captureCamera != null && captureCamera.IsActive) return null;
-
             CombatTarget best = null;
             bool bestIsFighting = false;
             float bestScore = float.PositiveInfinity;

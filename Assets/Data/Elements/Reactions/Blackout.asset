@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554394e79ca20054db161594a76e28dd, type: 3}
+  m_Name: Blackout
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementReaction
+  first: 4
+  second: 6
+  third: 3
+  displayName: "\u30D6\u30E9\u30C3\u30AF\u30A2\u30A6\u30C8"
+  color: {r: 0.47843137, g: 0.34509805, b: 0.8784314, a: 1}
+  damageMultiplier: 3
+  grants:
+  - condition: 64
+    duration: 4
+  breaksGuard: 1
+  toppleTime: 0
+  etchesBase: 0
+  areaElement: 0
+  areaDamage: 0
+  areaDamageRatio: 0
+  burstRadius: 0
+  knockback: 0
+  pullRadius: 0
+  pullsFirst: 0
+  pullDelay: 0.3
+  pullKeepDistance: 1.2
+  spreadElement: 8
+  spreadRadius: 0
+  spreadsToOrigin: 1
+  chainCount: 0
+  chainRange: 6
+  chainStep: 0.07
+  chainStun: 0.8
+  chainArc: {fileID: 0}
+  effects:
+  - effect: {fileID: 931688955333366631, guid: a21cc8be1a0202c4d968d0b0a382970f, type: 3}
+    scale: 2
+    delay: 0
+    onGround: 0
+    facesUp: 0
+  - effect: {fileID: 7369911390222177245, guid: 163c730828dfe204881931901bd4e9f3, type: 3}
+    scale: 2.8
+    delay: 0
+    onGround: 0
+    facesUp: 1
+  - effect: {fileID: 9070325549542217326, guid: 44a112f9ccdf5fa4699ace6af238fc72, type: 3}
+    scale: 1.6
+    delay: 0
+    onGround: 0
+    facesUp: 0
+  sounds:
+  - {fileID: 11400000, guid: 41d7552821628eb4aa85e07c9185b846, type: 2}
+  - {fileID: 11400000, guid: 8a53c4842d60a68438225a27ea8a0555, type: 2}

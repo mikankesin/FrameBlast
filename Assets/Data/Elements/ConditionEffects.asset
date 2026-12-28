@@ -16,18 +16,48 @@ MonoBehaviour:
   - condition: 1
     effect: {fileID: 1499298446082204101, guid: 2a32b51204fa12c4d9f8a5ec10ba3cde, type: 3}
     atFeet: 0
+    atHead: 0
   - condition: 2
     effect: {fileID: 989861846789399919, guid: e479a97e2be6d1b429c1fd3392e1b7ec, type: 3}
     atFeet: 0
+    atHead: 0
   - condition: 36
     effect: {fileID: 7404611830774102750, guid: 0d2bf1ccf99506e4ea6125be46d628d4, type: 3}
     atFeet: 0
+    atHead: 0
   - condition: 8
     effect: {fileID: 1806508135325844274, guid: 70c9b4f2ab615d744b0fd18b1db7ae1d, type: 3}
     atFeet: 0
+    atHead: 0
   - condition: 16
     effect: {fileID: 600892105428840710, guid: de7a5a2da9f96e743a9ef176c0adeb59, type: 3}
     atFeet: 1
+    atHead: 0
   - condition: 64
     effect: {fileID: 8618340710298789273, guid: 650a0b32f34dab44f9c3f51af2b13eb4, type: 3}
     atFeet: 1
+    atHead: 0
+  - condition: 256
+    effect: {fileID: 1324627590306577243, guid: 371e61406c94b264d918790026fd894e, type: 3}
+    atFeet: 1
+    atHead: 0
+  - condition: 512
+    effect: {fileID: 2930444398035298910, guid: c906a86a5151a9f4382e2cc5eef93141, type: 3}
+    atFeet: 1
+    atHead: 0
+  - condition: 1024
+    effect: {fileID: 1500377692173281565, guid: aa023e5516f518e4b8a4f7ce8938dd37, type: 3}
+    atFeet: 0
+    atHead: 0
+  - condition: 2048
+    effect: {fileID: 7017642785509083810, guid: db82c4b53bb88284d89e5930ece1155e, type: 3}
+    atFeet: 1
+    atHead: 0
+  - condition: 4096
+    effect: {fileID: 9109774860479396846, guid: b7b3456c90b2c274198696c41eae4adc, type: 3}
+    atFeet: 0
+    atHead: 1
+  - condition: 8192
+    effect: {fileID: 8210344441264477437, guid: c23c3ec1c4d76c844aaafd4b6104958b, type: 3}
+    atFeet: 0
+    atHead: 0

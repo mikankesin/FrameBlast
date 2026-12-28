@@ -57,7 +57,7 @@ namespace FrameBlast.Combat
         public void Release(Hit payload, bool byEnemy)
         {
             // 押し出さないように、向きのない攻撃にする
-            hit = new Hit(payload.Damage * damageScale, payload.Element, payload.Potency, Vector3.zero, payload.Source);
+            hit = new Hit(payload.Damage * damageScale, payload.Element, payload.Potency, Vector3.zero, payload.Source, reactionScale: payload.ReactionScale);
             fromEnemy = byEnemy;
             released = true;
             // 出た瞬間には当てず、広がりはじめに逃げる間を残す

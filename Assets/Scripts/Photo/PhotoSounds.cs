@@ -1,3 +1,4 @@
+using FrameBlast.Abilities;
 using FrameBlast.Audio;
 using FrameBlast.Player;
 using UnityEngine;
@@ -6,7 +7,7 @@ namespace FrameBlast.Photography
 {
     /// <summary>カメラと写真の音（構える・シャッター・手札を選ぶ・印・撃つ）</summary>
     [RequireComponent(typeof(PlayerAim), typeof(PhotoCamera), typeof(PhotoLauncher))]
-    [RequireComponent(typeof(PhotoFocus))]
+    [RequireComponent(typeof(PhotoFocus), typeof(PhotoModes))]
     public class PhotoSounds : MonoBehaviour
     {
         [Header("カメラ")]
@@ -19,6 +20,8 @@ namespace FrameBlast.Photography
         [SerializeField] SoundData shutterMissed;
         [Tooltip("ピントの合う相手が替わった・写りがとても良くなった")]
         [SerializeField] SoundData focus;
+        [Tooltip("写真のモードを切り替えた")]
+        [SerializeField] SoundData switchMode;
 
         [Header("手札")]
         [SerializeField] PhotoAlbum album;
@@ -39,6 +42,7 @@ namespace FrameBlast.Photography
         PhotoCamera photoCamera;
         PhotoLauncher launcher;
         PhotoFocus photoFocus;
+        PhotoModes modes;
         bool wasAiming;
         int photoCount;
         int markCount;
@@ -49,6 +53,7 @@ namespace FrameBlast.Photography
             photoCamera = GetComponent<PhotoCamera>();
             launcher = GetComponent<PhotoLauncher>();
             photoFocus = GetComponent<PhotoFocus>();
+            modes = GetComponent<PhotoModes>();
         }
 
         void OnEnable()
@@ -56,6 +61,7 @@ namespace FrameBlast.Photography
             photoCamera.ShutterReleased += OnShutterReleased;
             photoFocus.SubjectChanged += OnFocused;
             photoFocus.ReachedHigh += OnFocused;
+            modes.Switched += OnModeSwitched;
             album.SelectionChanged += OnSelectionChanged;
             album.MarksChanged += OnMarksChanged;
             launcher.Fired += OnFired;
@@ -67,6 +73,7 @@ namespace FrameBlast.Photography
             photoCamera.ShutterReleased -= OnShutterReleased;
             photoFocus.SubjectChanged -= OnFocused;
             photoFocus.ReachedHigh -= OnFocused;
+            modes.Switched -= OnModeSwitched;
             album.SelectionChanged -= OnSelectionChanged;
             album.MarksChanged -= OnMarksChanged;
             launcher.Fired -= OnFired;
@@ -88,6 +95,8 @@ namespace FrameBlast.Photography
 
         /// <summary>続けて替わったときに鳴りすぎないようにする間隔は、音のデータ（minInterval）で決める</summary>
         void OnFocused() => SoundPlayer.Play(focus);
+
+        void OnModeSwitched() => SoundPlayer.Play(switchMode);
 
         /// <summary>写真が増えたり減ったりして、選ぶ写真が替わったときは鳴らさない（撮った音・撃った音が鳴る）</summary>
         void OnSelectionChanged(Photo photo)

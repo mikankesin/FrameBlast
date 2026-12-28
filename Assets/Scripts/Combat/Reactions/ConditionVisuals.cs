@@ -1,4 +1,5 @@
 using FrameBlast.Effects;
+using FrameBlast.Photography;
 using UnityEngine;
 
 namespace FrameBlast.Combat
@@ -45,7 +46,7 @@ namespace FrameBlast.Combat
 
         void OnConditionChanged(ElementCondition previous, ElementCondition next)
         {
-            // 倒れたあとや、捕まったあとは出さない
+            // 倒れたあとは出さない
             if (health.IsDead || !target.enabled) return;
             for (int i = 0; i < playing.Length; i++)
             {
@@ -59,7 +60,7 @@ namespace FrameBlast.Combat
             }
         }
 
-        /// <summary>出ているものを全部止める（倒れた・捕まった）</summary>
+        /// <summary>出ているものを全部止める（倒れたとき）</summary>
         public void StopAll()
         {
             foreach (LoopEffect effect in playing)
@@ -68,9 +69,25 @@ namespace FrameBlast.Combat
             }
         }
 
+        bool TryFindHead(out Transform head)
+        {
+            head = null;
+            foreach (PhotoSubjectPart part in GetComponentsInChildren<PhotoSubjectPart>(true))
+                if (part.Part == BodyPart.Head) head = part.transform;
+            return head != null;
+        }
+
         /// <summary>体の大きさに合わせて作る</summary>
         LoopEffect Create(ConditionEffect entry)
         {
+            if (entry.atHead && TryFindHead(out Transform head))
+            {
+                LoopEffect mark = Instantiate(entry.effect, head.position, transform.rotation, head);
+                Vector3 headScale = head.lossyScale;
+                mark.transform.localScale = new Vector3(1f / headScale.x, 1f / headScale.y, 1f / headScale.z);
+                return mark;
+            }
+
             Bounds bounds = body.bounds;
             Vector3 position = bounds.center;
             if (entry.atFeet) position.y = bounds.min.y;

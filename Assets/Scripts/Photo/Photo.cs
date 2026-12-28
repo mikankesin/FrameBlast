@@ -1,4 +1,4 @@
-using System;
+using FrameBlast.Abilities;
 using FrameBlast.Combat;
 using UnityEngine;
 
@@ -8,6 +8,7 @@ namespace FrameBlast.Photography
     /// 1 枚の写真。撮った瞬間に、何がどう写っていたかを記録する。
     /// ・共通：被写体・種類・属性・写りの良さ
     /// ・モンスターのときだけ：部位・撮った方向・撮った高さ
+    /// ・撮ったときのモード（PhotoModes）。能力は、そのモードで撮った写真にだけ乗る
     /// </summary>
     public class Photo
     {
@@ -21,6 +22,10 @@ namespace FrameBlast.Photography
         public float Quality { get; }
         /// <summary>写りの良さで決まる倍率。range は、いちばん悪いときと、いちばん良いときの倍率</summary>
         public float QualityScale(Vector2 range) => Mathf.Lerp(range.x, range.y, Quality);
+        /// <summary>モードの能力が効く時間にかける倍率。撮ったときの装備で決まる</summary>
+        public float AbilityTimeScale { get; set; } = 1f;
+        /// <summary>モードの能力が効く時間（秒）。range は、写りがいちばん悪いときと、いちばん良いときの時間</summary>
+        public float AbilityTime(Vector2 range) => QualityScale(range) * AbilityTimeScale;
         /// <summary>写っていた部位（モンスター以外は None）</summary>
         public BodyPart Part { get; }
         /// <summary>どちら側から撮ったか（モンスターのときに使う）</summary>
@@ -29,14 +34,18 @@ namespace FrameBlast.Photography
         public ShotElevation Elevation { get; }
         /// <summary>写っていた動き（動いているものを撮ったとき。止まっていれば None）</summary>
         public PhotoMotion Motion { get; }
+        /// <summary>撮ったときのモードの能力。「ふつう」なら null</summary>
+        public CameraAbilityData Mode { get; }
+        /// <summary>required の能力が乗っているか。required が null なら、いつでも true</summary>
+        public bool Carries(CameraAbilityData required) => required == null || Mode == required;
         /// <summary>撮った時刻（ゲーム開始からの秒）</summary>
         public float TakenAt { get; }
         /// <summary>写っている絵。手札からなくなると消える。なければ null</summary>
-        public RenderTexture Image { get; private set; }
-        /// <summary>絵を見分ける名前。セーブのファイル名になる</summary>
-        public string ImageId { get; private set; }
+        public RenderTexture Image => Picture?.Image;
+        /// <summary>絵と、それを見分ける名前。なければ null</summary>
+        public PhotoPicture Picture { get; private set; }
 
-        public Photo(SubjectData subject, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation, float takenAt, PhotoMotion motion = PhotoMotion.None)
+        public Photo(SubjectData subject, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation, float takenAt, PhotoMotion motion = PhotoMotion.None, CameraAbilityData mode = null)
         {
             Subject = subject;
             Quality = quality;
@@ -45,26 +54,27 @@ namespace FrameBlast.Photography
             Elevation = elevation;
             TakenAt = takenAt;
             Motion = motion;
+            Mode = mode;
         }
 
-        /// <summary>撮った絵を付ける。この写真が持ち主になる</summary>
-        public void AttachImage(RenderTexture image) => AttachImage(image, Guid.NewGuid().ToString("N"));
-
-        /// <summary>セーブしてあった絵を付ける。この写真が持ち主になる</summary>
-        public void AttachImage(RenderTexture image, string imageId)
+        /// <summary>絵を付ける。この写真が持ち主になる</summary>
+        public void AttachPicture(PhotoPicture picture)
         {
             ReleaseImage();
-            Image = image;
-            ImageId = imageId;
+            Picture = picture;
+        }
+
+        /// <summary>同じ内容で、別の絵を持つ写真（焼き増し）</summary>
+        public Photo Reprint(PhotoPicture picture)
+        {
+            return new Photo(Subject, Quality, Part, Direction, Elevation, TakenAt, Motion, Mode) { AbilityTimeScale = AbilityTimeScale, Picture = picture };
         }
 
         /// <summary>絵を消して、メモリーを空ける</summary>
         public void ReleaseImage()
         {
-            if (Image == null) return;
-            Image.Release();
-            UnityEngine.Object.Destroy(Image);
-            Image = null;
+            Picture?.Release();
+            Picture = null;
         }
     }
 }

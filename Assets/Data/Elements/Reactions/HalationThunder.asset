@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554394e79ca20054db161594a76e28dd, type: 3}
+  m_Name: HalationThunder
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementReaction
+  first: 7
+  second: 3
+  third: 0
+  displayName: "\u62E1\u6563\u30FB\u96F7"
+  color: {r: 1, g: 0.9411765, b: 0.5411765, a: 1}
+  damageMultiplier: 1.2
+  grants: []
+  breaksGuard: 0
+  toppleTime: 0
+  etchesBase: 0
+  areaElement: 7
+  areaDamage: 8
+  areaDamageRatio: 0.4
+  burstRadius: 4.5
+  knockback: 0
+  pullRadius: 0
+  pullsFirst: 0
+  pullDelay: 0.3
+  pullKeepDistance: 1.2
+  spreadElement: 3
+  spreadRadius: 5
+  spreadsToOrigin: 0
+  chainCount: 0
+  chainRange: 6
+  chainStep: 0.07
+  chainStun: 0.8
+  chainArc: {fileID: 0}
+  effects:
+  - effect: {fileID: 3693585665707862384, guid: c2cbb9ef48d53c04b96eeaa66c092cd2, type: 3}
+    scale: 2.2
+    delay: 0
+    onGround: 0
+    facesUp: 0
+  - effect: {fileID: 1041974545146624647, guid: fc04ad8de88b2ac4d9c047400b05d06c, type: 3}
+    scale: 1.4
+    delay: 0.05
+    onGround: 0
+    facesUp: 1
+  - effect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
+    scale: 0.5
+    delay: 0
+    onGround: 1
+    facesUp: 0
+  sounds:
+  - {fileID: 11400000, guid: 3b24ac726d77e2e45b93acab3cff21ae, type: 2}

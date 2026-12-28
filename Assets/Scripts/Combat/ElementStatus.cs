@@ -1,4 +1,5 @@
 using System;
+using FrameBlast.Photography;
 using UnityEngine;
 
 namespace FrameBlast.Combat
@@ -7,20 +8,21 @@ namespace FrameBlast.Combat
     /// 属性による状態と、属性どうしの反応。決まりの中身は ElementRules と ElementReaction にある。
     /// ・属性を受けると、その色の下地が付く。同じ属性をもう一度受けると、時間が延びる
     /// ・別の属性を受けると反応して、両方の色が消える。残るのは、反応でつく効果だけ
-    /// ・凍っている間は「氷」として反応する。ただし、また凍る反応は起きない
+    /// ・凍っている間は「氷」として、火と雷にだけ反応する。ほかの属性は付かない
+    /// ・影は、相手の色を消さずに焼き付ける（下地が長く続き、強くなる）
     /// ・反応は、カメラの能力（ElementRules の requiredAbility）を手に入れるまで起きない。別の属性を受けると、色が置き換わる
     /// 続く時間は、属性の効き目（写真の写りの良さ）で変わる。
     /// </summary>
     [RequireComponent(typeof(Health))]
-    public class ElementStatus : MonoBehaviour
+    public class ElementStatus : MonoBehaviour, IPhotoQualityBoost
     {
         /// <summary>燃えて減った体力を、まとめて知らせる間隔（秒）</summary>
         const float BurnReportInterval = 1f;
         /// <summary>状態の種類の数（ElementCondition のビットの数）</summary>
-        const int ConditionCount = 8;
+        const int ConditionCount = 14;
 
         [SerializeField] ElementRules rules;
-        [Tooltip("凍結・感電で動けない時間の倍率。ボスは短くする")]
+        [Tooltip("凍結・感電・白飛びの時間の倍率。ボスは短くする")]
         [SerializeField, Range(0f, 1f)] float immobilizeScale = 1f;
 
         /// <summary>状態ごとの残り時間（ElementCondition のビットの順）</summary>
@@ -50,14 +52,34 @@ namespace FrameBlast.Combat
         /// <summary>動けない状態か（凍結・感電）。敵の動きを止めるのに使う</summary>
         public bool IsImmobilized => Has(ElementCondition.AnyImmobilizing);
 
-        /// <summary>動く速さの倍率（足止めで 0、冷気で少し遅い）</summary>
+        /// <summary>目がくらんでいて、攻撃を始められないか</summary>
+        public bool IsDazzled => Has(ElementCondition.Dazzled);
+
+        /// <summary>動く速さの倍率（足止めで 0、冷気・絡みつき・重圧・影縫いで遅い）</summary>
         public float SpeedScale
         {
             get
             {
                 if (Has(ElementCondition.Snared)) return 0f;
-                return Has(ElementCondition.Chilled) ? rules.ChilledSpeedScale : 1f;
+                float scale = 1f;
+                if (Has(ElementCondition.Chilled)) scale = rules.ChilledSpeedScale;
+                else if (Has(ElementCondition.Tangled)) scale = rules.TangledSpeedScale;
+                else if (Has(ElementCondition.Heavy)) scale = rules.HeavySpeedScale;
+                else if (Has(ElementCondition.ShadowBound)) scale = rules.ShadowBoundSpeedScale;
+                return Mathf.Max(0f, 1f - (1f - scale) * BaseStrength);
             }
+        }
+
+        /// <summary>下地の強さの倍率（焼き付くと強くなる）</summary>
+        float BaseStrength => Has(ElementCondition.Etched) ? rules.EtchedStrength : 1f;
+
+        /// <summary>この相手を撮ったときの、写りの良さの倍率</summary>
+        public float PhotoQualityScale(BodyPart part)
+        {
+            float scale = Has(ElementCondition.ShadowBound) ? rules.ShadowBoundPhotoScale : 1f;
+            // 部位の印がない相手は、どこを撮っても弱点とみなす
+            if (Has(ElementCondition.Exposed) && (part == BodyPart.Head || part == BodyPart.None)) scale *= rules.ExposedPhotoScale;
+            return scale;
         }
 
         /// <summary>どれか 1 つでも、その状態か</summary>
@@ -85,7 +107,7 @@ namespace FrameBlast.Combat
         {
             if (health.IsDead) return;
             float before = health.Current;
-            health.TakeDamage(rules.BurnDamagePerSecond * Time.deltaTime);
+            health.TakeDamage(rules.BurnDamagePerSecond * BaseStrength * Time.deltaTime);
             burned += before - health.Current;
             burnTime += Time.deltaTime;
             if (burnTime >= BurnReportInterval || health.IsDead) ReportBurn();
@@ -102,7 +124,7 @@ namespace FrameBlast.Combat
 
         void Twitch()
         {
-            twitchTime += Time.deltaTime;
+            twitchTime += BaseStrength * Time.deltaTime;
             if (twitchTime < rules.TwitchInterval) return;
             twitchTime = 0f;
             Twitched?.Invoke();
@@ -111,13 +133,13 @@ namespace FrameBlast.Combat
         /// <summary>攻撃の属性を受けて状態を変え、倍率をかけたダメージを返す。反応が起きたら reaction に入る</summary>
         public float Apply(in Hit hit, out ElementReaction reaction)
         {
-            reaction = FindReaction(hit.Element);
+            reaction = hit.Blend != null ? hit.Blend.Take() : FindReaction(hit.Element);
             // この攻撃でつく効果は、この攻撃のダメージには影響しない
-            float damage = Amplify(hit, reaction != null ? reaction.DamageMultiplier : 1f);
+            float damage = Amplify(hit, reaction != null ? reaction.DamageMultiplier * hit.ReactionScale : 1f);
 
             float scale = rules.DurationScale(hit.Potency);
             if (reaction != null) React(reaction, scale);
-            else if (hit.Element != Element.None && hit.Element != InnateElement && !Has(ElementCondition.Frozen)) SetBase(hit.Element, rules.BaseDuration(hit.Element) * scale);
+            else if (hit.Blend == null) AddBase(hit.Element, scale);
             Refresh();
             return damage;
         }
@@ -129,6 +151,21 @@ namespace FrameBlast.Combat
             if (Has(ElementCondition.Frozen)) multiplier *= rules.FrozenDamageMultiplier;
             if (Has(ElementCondition.Weakened)) multiplier *= rules.WeakenedDamageMultiplier;
             return hit.BaseDamage * Mathf.Min(multiplier, rules.MaxDamageMultiplier);
+        }
+
+        /// <summary>反応でまわりに広がった色を付ける。もう色が付いていたら付けない（反応が止まらなくなるのを防ぐ）</summary>
+        public void Stain(Element element, float potency)
+        {
+            if (health.IsDead || baseElement != Element.None) return;
+            AddBase(element, rules.DurationScale(potency));
+            Refresh();
+        }
+
+        /// <summary>element の下地を付ける。生まれつきの属性と同じなら付かない。凍っている間も付かない</summary>
+        void AddBase(Element element, float scale)
+        {
+            if (element == Element.None || element == InnateElement || Has(ElementCondition.Frozen)) return;
+            SetBase(element, BaseTime(element, scale));
         }
 
         /// <summary>効果を付ける。もう付いていれば、長いほうの時間にする</summary>
@@ -145,16 +182,17 @@ namespace FrameBlast.Combat
         {
             if (element == Element.None || !rules.AllowsReactions) return null;
             bool frozen = Has(ElementCondition.Frozen);
+            // ほかの色を当て続けて、凍らせたまま何度も反応させるのを防ぐ
+            if (frozen && element != Element.Fire && element != Element.Thunder) return null;
             Element current = frozen ? Element.Ice : baseElement != Element.None ? baseElement : InnateElement;
             if (current == Element.None || current == element) return null;
-            ElementReaction found = rules.Find(current, element);
-            // 凍らせ続けて、ずっと動けなくするのを防ぐ
-            return frozen && found != null && found.Causes(ElementCondition.Frozen) ? null : found;
+            return rules.Find(current, element);
         }
 
         void React(ElementReaction reaction, float scale)
         {
-            SetBase(Element.None, 0f);
+            if (reaction.EtchesBase) Etch(reaction.PartnerOf(Element.Shadow), scale);
+            else SetBase(Element.None, 0f);
             Clear(ElementCondition.Frozen);
             foreach (ConditionGrant grant in reaction.Grants)
             {
@@ -163,11 +201,27 @@ namespace FrameBlast.Combat
             }
         }
 
+        /// <summary>element の下地を焼き付ける。生まれつきの属性なら、下地にはしない</summary>
+        void Etch(Element element, float scale)
+        {
+            if (element == InnateElement)
+            {
+                SetBase(Element.None, 0f);
+                return;
+            }
+            float duration = BaseTime(element, scale) * rules.EtchedDurationScale;
+            SetBase(element, duration);
+            Extend(ElementCondition.Etched, duration);
+        }
+
+        /// <summary>element の下地が続く時間（秒）。攻撃を止める白飛びは、ボスには短くする</summary>
+        float BaseTime(Element element, float scale) => rules.BaseDuration(element) * scale * (element == Element.Light ? immobilizeScale : 1f);
+
         void SetBase(Element element, float duration)
         {
             if (element != baseElement)
             {
-                Clear(ElementCondition.AnyBase);
+                Clear(ElementCondition.AnyBase | ElementCondition.Etched);
                 baseElement = element;
                 twitchTime = 0f;
             }

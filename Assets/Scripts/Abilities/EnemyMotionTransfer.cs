@@ -9,10 +9,9 @@ using UnityEngine;
 namespace FrameBlast.Abilities
 {
     /// <summary>
-    /// 【動きを移すフィルム】動きの写った写真が当たると、その動きが敵に移る。
+    /// 【動きを移すフィルム】「移す」モードで動きを写した写真が当たると、その動きが敵に移る。
     /// ・回る：こまのように回って、目を回して倒れる
     /// ・すべる：当たった向きにすべっていく。壁やほかの敵にぶつかるとダメージを受けて、長く倒れる
-    /// 能力を持っていなければ、何も起きない。
     /// </summary>
     [RequireComponent(typeof(EnemyBrain), typeof(CombatTarget), typeof(ModelSpin))]
     [RequireComponent(typeof(EnemyMotor), typeof(CharacterController))]
@@ -82,9 +81,9 @@ namespace FrameBlast.Abilities
 
         void OnPhotoReceived(Photo photo, Hit hit)
         {
-            if (active != PhotoMotion.None || Time.time < readyTime || !PlayerAbilities.Allows(requiredAbility) || !CanMove()) return;
-            if (photo.Motion == PhotoMotion.Spin) BeginSpin(photo.QualityScale(spinDownTime));
-            else if (photo.Motion == PhotoMotion.Slide) BeginSlide(hit.Direction, photo.QualityScale(crashDownTime));
+            if (active != PhotoMotion.None || Time.time < readyTime || !photo.Carries(requiredAbility) || !CanMove()) return;
+            if (photo.Motion == PhotoMotion.Spin) BeginSpin(photo.AbilityTime(spinDownTime));
+            else if (photo.Motion == PhotoMotion.Slide) BeginSlide(hit.Direction, photo.AbilityTime(crashDownTime));
         }
 
         /// <summary>止まっている・凍っている敵や、物のふりをしている敵には移らない</summary>

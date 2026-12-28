@@ -9,7 +9,5 @@ namespace FrameBlast.Photography
         ItemsOnly,
         /// <summary>何も写っていなかった</summary>
         Missed,
-        /// <summary>使い捨てカメラが受け取った</summary>
-        HandedOver,
     }
 }

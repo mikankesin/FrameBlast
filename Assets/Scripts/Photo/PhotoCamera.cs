@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Abilities;
 using FrameBlast.Equipment;
 using FrameBlast.Player;
 using UnityEngine;
@@ -11,8 +12,8 @@ namespace FrameBlast.Photography
     /// シャッター。構えている間に Shutter を押すと、画面に写っている被写体を調べて写真にする。
     /// ・写っている被写体のうち、いちばん狙えているもの（SubjectFraming.AimOffset）を主役にする
     /// ・モンスターなら、部位と撮った角度も記録する
+    /// ・今のモード（PhotoModes）を写真に記録し、写っていたもの全部に、写ったことを知らせる
     /// ・写真は PhotoAlbum に入れる。何も写っていなければ写真にならない
-    /// ・使い捨てカメラに持ち替えている間（IShotReceiver）は、シャッターをそちらに任せる
     /// </summary>
     [RequireComponent(typeof(PlayerAim))]
     public class PhotoCamera : MonoBehaviour
@@ -39,9 +40,10 @@ namespace FrameBlast.Photography
         [SerializeField] bool logShots = true;
 
         readonly List<SubjectFraming> visible = new List<SubjectFraming>();
+        readonly List<PhotoSubject> exposed = new List<PhotoSubject>();
         PlayerAim aim;
+        PhotoModes modes;
         PlayerStats stats;
-        IShotReceiver receiver;
         IShutterCatch shutterCatch;
         float lastShotTime = float.NegativeInfinity;
         float aimStartTime;
@@ -49,7 +51,7 @@ namespace FrameBlast.Photography
 
         /// <summary>今シーンで使っているカメラ。なければ null</summary>
         public static PhotoCamera Current { get; private set; }
-        /// <summary>ふつうの写真のシャッターを切ったとき。何も写っていなくても呼ぶ（構図を見る仕掛けに使う）</summary>
+        /// <summary>シャッターを切ったとき。何も写っていなくても呼ぶ（構図を見る仕掛けに使う）</summary>
         public static event Action<PhotoCamera> ShutterOpened;
 
         /// <summary>シャッターを切ったとき（写真になったかどうかにかかわらず）。演出・音に使う</summary>
@@ -75,9 +77,6 @@ namespace FrameBlast.Photography
         /// <summary>構え終わって、撮れる状態か（次に撮れるまでの待ち時間は含まない）</summary>
         public bool IsReady => aim.IsAiming && wasAiming && Time.time - aimStartTime >= readyDelay;
 
-        /// <summary>シャッターを、使い捨てカメラに任せているか</summary>
-        public bool IsHandedOver => receiver != null && receiver.IsActive;
-
         /// <summary>写す画面のカメラ</summary>
         public Camera ViewCamera => viewCamera != null ? viewCamera : Camera.main;
 
@@ -85,7 +84,7 @@ namespace FrameBlast.Photography
         {
             aim = GetComponent<PlayerAim>();
             stats = GetComponent<PlayerStats>();
-            receiver = GetComponent<IShotReceiver>();
+            modes = GetComponent<PhotoModes>();
             shutterCatch = GetComponent<IShutterCatch>();
         }
 
@@ -108,16 +107,11 @@ namespace FrameBlast.Photography
             if (shutterAction == null || !shutterAction.action.WasPressedThisFrame()) return;
             if (!CanShoot()) return;
 
-            if (IsHandedOver)
-            {
-                if (!receiver.TryShoot()) return;
-                lastShotTime = Time.time;
-                ShutterReleased?.Invoke(ShutterResult.HandedOver);
-                return;
-            }
-
             lastShotTime = Time.time;
             bool taken = TryPreview(out PhotoPreview preview);
+            // このあと探し直しても変わらないように、写っていたものを控えておく
+            exposed.Clear();
+            foreach (SubjectFraming framed in visible) exposed.Add(framed.Subject);
             bool caught = shutterCatch != null && shutterCatch.HasCatch;
             ShutterReleased?.Invoke(taken ? ShutterResult.Photo : caught ? ShutterResult.ItemsOnly : ShutterResult.Missed);
             ShutterOpened?.Invoke(this);
@@ -131,6 +125,7 @@ namespace FrameBlast.Photography
             if (album != null) album.Add(photo);
             PhotoTaken?.Invoke(photo);
             preview.Subject.NotifyTaken(photo);
+            foreach (PhotoSubject subject in exposed) if (subject != null) subject.NotifyExposed(photo);
             if (logShots) Debug.Log(Describe(photo));
         }
 
@@ -142,8 +137,8 @@ namespace FrameBlast.Photography
         /// <summary>装備による倍率</summary>
         float StatMultiplier(PlayerStat stat) => stats != null ? stats.Current.Multiplier(stat) : 1f;
 
-        /// <summary>今の画面の主役を探す。filter があれば、それに合うものだけから選ぶ。何も写っていなければ false</summary>
-        public bool TryFindMain(Predicate<PhotoSubject> filter, out SubjectFraming main)
+        /// <summary>今の画面の主役を探す。何も写っていなければ false</summary>
+        bool TryFindMain(out SubjectFraming main)
         {
             main = default;
             Camera cam = ViewCamera;
@@ -152,7 +147,6 @@ namespace FrameBlast.Photography
             visible.Clear();
             foreach (PhotoSubject subject in PhotoSubject.Active)
             {
-                if (filter != null && !filter(subject)) continue;
                 if (PhotoAnalyzer.TryMeasure(cam, subject, framing, out SubjectFraming measured)) visible.Add(measured);
             }
             if (visible.Count == 0) return false;
@@ -168,7 +162,7 @@ namespace FrameBlast.Photography
         /// <summary>今撮ったら、どんな写真になるかを調べる。何も写らなければ false</summary>
         public bool TryPreview(out PhotoPreview preview)
         {
-            bool found = TryFindMain(null, out SubjectFraming main);
+            bool found = TryFindMain(out SubjectFraming main);
             preview = found ? Examine(main) : default;
             return found;
         }
@@ -191,17 +185,16 @@ namespace FrameBlast.Photography
                 elevation = PhotoAnalyzer.GetElevation(bounds.center, cameraPosition, framing);
             }
 
-            float quality = Mathf.Clamp01(main.Quality * StatMultiplier(PlayerStat.PhotoQuality));
+            float quality = Mathf.Clamp01(main.Quality * StatMultiplier(PlayerStat.PhotoQuality) * target.QualityScale(part));
             return new PhotoPreview(main, quality, part, direction, elevation);
         }
 
-        /// <summary>main を主役にして、今の画面を写真にする</summary>
-        public Photo Take(SubjectFraming main) => Take(Examine(main));
-
+        /// <summary>preview の中身で、今の画面を写真にする</summary>
         Photo Take(PhotoPreview preview)
         {
-            Photo photo = preview.ToPhoto(Time.time);
-            if (imageRecorder != null) photo.AttachImage(imageRecorder.Record(ViewCamera));
+            Photo photo = preview.ToPhoto(Time.time, modes != null ? modes.Mode : null);
+            photo.AbilityTimeScale = StatMultiplier(PlayerStat.AbilityTime);
+            if (imageRecorder != null) photo.AttachPicture(new PhotoPicture(imageRecorder.Record(ViewCamera)));
             return photo;
         }
 
@@ -210,6 +203,7 @@ namespace FrameBlast.Photography
             string text = $"[Photo] {photo.Subject.DisplayName}（{photo.Kind}／属性 {photo.Element}）写り {photo.Quality:P0}";
             if (photo.Kind == SubjectKind.Monster)
                 text += $"／部位 {photo.Part}／方向 {photo.Direction}／高さ {photo.Elevation}";
+            if (photo.Mode != null) text += $"／モード {photo.Mode.ModeName}";
             if (photo.Motion != PhotoMotion.None) text += $"／動き {photo.Motion}";
             return text;
         }

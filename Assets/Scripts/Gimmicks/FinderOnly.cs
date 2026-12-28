@@ -8,7 +8,7 @@ namespace FrameBlast.Gimmicks
     /// <summary>
     /// 【7. 写真にだけ写る】ふだんは見えず、カメラを構えている間だけ見えるもの（見えない足場・足あと）。
     /// 撮ると「現像」されて、構えていなくても、しばらく見える。見えていないときも、足場には乗れる。
-    /// 必要な能力を持っていなければ、構えても見えない。
+    /// 必要な能力のモードにしていなければ、構えても見えない。主役でなくても、写っていれば現像される。
     /// </summary>
     [RequireComponent(typeof(PhotoSubject))]
     public class FinderOnly : MonoBehaviour
@@ -48,19 +48,20 @@ namespace FrameBlast.Gimmicks
             Show(0f);
         }
 
-        void OnEnable() => subject.Taken += OnTaken;
+        void OnEnable() => subject.Exposed += OnExposed;
 
-        void OnDisable() => subject.Taken -= OnTaken;
+        void OnDisable() => subject.Exposed -= OnExposed;
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
-            developedUntil = Mathf.Max(developedUntil, Time.time + photo.QualityScale(developedTimeRange));
+            if (!photo.Carries(requiredAbility)) return;
+            developedUntil = Mathf.Max(developedUntil, Time.time + photo.AbilityTime(developedTimeRange));
             SoundPlayer.PlayAt(developSound, transform.position);
         }
 
         void Update()
         {
-            bool isLooking = PhotoCamera.Current != null && PhotoCamera.Current.IsReady && PlayerAbilities.Allows(requiredAbility);
+            bool isLooking = PhotoCamera.Current != null && PhotoCamera.Current.IsReady && PhotoModes.IsUsing(requiredAbility);
             shown = Mathf.MoveTowards(shown, isLooking || IsDeveloped ? 1f : 0f, Time.deltaTime / fadeTime);
             boost = Mathf.MoveTowards(boost, IsDeveloped ? developedBoost : 1f, Time.deltaTime / fadeTime);
 

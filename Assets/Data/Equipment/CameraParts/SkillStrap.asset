@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5509620e5ca5d2049b22238e1514882c, type: 3}
+  m_Name: SkillStrap
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.CameraPartData
+  id: strap_skill
+  displayName: "\u661F\u98FE\u308A\u306E\u30B9\u30C8\u30E9\u30C3\u30D7"
+  description: "\u661F\u306E\u98FE\u308A\u304C\u4ED8\u3044\u305F\u30B9\u30C8\u30E9\u30C3\u30D7\u3002\u30B9\u30AD\u30EB\u3092\u3001\u65E9\u304F\u307E\u305F\u4F7F\u3048\u308B\u3088\u3046\u306B\u306A\u308B\u3002"
+  icon: {fileID: 21300000, guid: db0fe49a91629344991d39b33f37d468, type: 3}
+  rarity: 3
+  slot: 2
+  maxLevel: 3
+  effects:
+  - stat: 26
+    values:
+    - -0.15
+    - -0.25
+    - -0.35
+  - stat: 30
+    values:
+    - -0.1
+  upgrades:
+  - money: 100
+    costs:
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 4
+  - money: 300
+    costs:
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+      count: 2

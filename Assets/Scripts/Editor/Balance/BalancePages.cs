@@ -49,8 +49,6 @@ namespace FrameBlast.EditorTools
             BalanceColumn.Edit<EnemyData>("次のひるみ", "flinchCooldown"),
             BalanceColumn.Edit<EnemyData>("転倒の時間", "downTime"),
             BalanceColumn.Edit<EnemyData>("押される速さ", "knockback", 84f),
-            BalanceColumn.Edit<EnemyData>("捕獲できる体力", "captureRatio", 92f),
-            BalanceColumn.Edit<EnemyData>("捕獲（動けない時）", "captureHelplessRatio", 112f),
             BalanceColumn.Edit<MoneyDropper>("コイン", "amount", 110f));
 
         static List<BalanceRow> EnemyRows()
@@ -138,6 +136,7 @@ namespace FrameBlast.EditorTools
             BalanceColumn.Edit<ElementReaction>("爆発の広さ", "burstRadius"),
             BalanceColumn.Edit<ElementReaction>("吹き飛ばす", "knockback"),
             BalanceColumn.Edit<ElementReaction>("吸い込み", "pullRadius"),
+            BalanceColumn.Edit<ElementReaction>("色の広がり", "spreadRadius"),
             BalanceColumn.Edit<ElementReaction>("連鎖の数", "chainCount"),
             BalanceColumn.Edit<ElementReaction>("連鎖の距離", "chainRange"),
             BalanceColumn.Edit("凍結", row => GrantTime(row, ElementCondition.Frozen), 60f),
@@ -162,7 +161,7 @@ namespace FrameBlast.EditorTools
             return null;
         }
 
-        static BalancePage Skills() => new BalancePage("スキル", "威力は、捕まえたモンスターの写真の威力にかける。技の広さや速さは、行を選ぶと下に出る。", SkillRows,
+        static BalancePage Skills() => new BalancePage("スキル", "威力は、図鑑に貼ったモンスターの写真の威力にかける。技の広さや速さは、行を選ぶと下に出る。", SkillRows,
             BalanceColumn.Show("もとの敵", SkillSources, 130f),
             BalanceColumn.Edit<SkillData>("威力の倍率", "powerScale"),
             BalanceColumn.Edit<SkillData>("待ち時間", "cooldown"));
@@ -332,7 +331,7 @@ namespace FrameBlast.EditorTools
 
         static string ElementName(Element element) => element == Element.None ? "−" : BalanceValue.NameOf(element);
 
-        static string PairName(ElementReaction reaction) => $"{ElementName(reaction.First)} × {ElementName(reaction.Second)}";
+        static string PairName(ElementReaction reaction) => reaction.Third != Element.None ? "3 色" : $"{ElementName(reaction.First)} × {ElementName(reaction.Second)}";
 
         static string ItemKindName(ItemData item)
         {
@@ -340,7 +339,6 @@ namespace FrameBlast.EditorTools
             {
                 case MaterialItemData _: return "素材";
                 case HealingItemData _: return "回復";
-                case CaptureCameraData _: return "使い捨てカメラ";
                 case CameraPartData _: return "カメラの部品";
                 case FrameData _: return "フレーム";
                 default: return "";

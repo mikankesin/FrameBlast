@@ -26,6 +26,9 @@ namespace FrameBlast.Abilities
         /// <summary>借りていた能力が、自分のものになったとき</summary>
         public event Action<CameraAbilityData> Kept;
 
+        /// <summary>使える能力が増えたとき。セーブから戻したときも呼ぶ</summary>
+        public event Action Changed;
+
         /// <summary>手に入れた能力（手に入れた順）。シーンの中だけで使えるものは入らない</summary>
         public IReadOnlyList<CameraAbilityData> Owned => owned;
 
@@ -57,7 +60,9 @@ namespace FrameBlast.Abilities
         /// <summary>能力を手に入れる。もう持っていれば何もしない</summary>
         public void Unlock(CameraAbilityData ability)
         {
-            if (Add(ability)) Unlocked?.Invoke(ability);
+            if (!Add(ability)) return;
+            Changed?.Invoke();
+            Unlocked?.Invoke(ability);
         }
 
         /// <summary>ダンジョンの中だけで使えるように、能力を借りる。もう使えるなら何もしない</summary>
@@ -65,6 +70,7 @@ namespace FrameBlast.Abilities
         {
             if (ability == null || Has(ability)) return;
             borrowed.Add(ability);
+            Changed?.Invoke();
             Unlocked?.Invoke(ability);
         }
 
@@ -83,6 +89,21 @@ namespace FrameBlast.Abilities
         public void Restore(IEnumerable<CameraAbilityData> abilities)
         {
             foreach (CameraAbilityData ability in abilities) Add(ability);
+            Changed?.Invoke();
+        }
+
+        /// <summary>今使える能力のうち、写真のモードになるものを result に足す</summary>
+        public void CollectModes(List<CameraAbilityData> result)
+        {
+            CollectModes(owned, result);
+            CollectModes(borrowed, result);
+            CollectModes(startingAbilities, result);
+        }
+
+        static void CollectModes(List<CameraAbilityData> source, List<CameraAbilityData> result)
+        {
+            foreach (CameraAbilityData ability in source)
+                if (ability != null && ability.IsMode && !result.Contains(ability)) result.Add(ability);
         }
 
         bool Add(CameraAbilityData ability)

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FrameBlast.Abilities
 {
     /// <summary>
-    /// 【見通しのレンズ】姿を消しているものの、うっすらした姿。能力を持って構えている間だけ見える。
+    /// 【見通しのレンズ】姿を消しているものの、うっすらした姿。「見通す」モードで構えている間だけ見える。
     /// 本当の体とは別の Renderer を使う。いつ姿を消すかは、付けた側（EnemyVeil・EyeVeil）が IsHidden で決める。
     /// </summary>
     public class GhostView : MonoBehaviour
@@ -29,8 +29,8 @@ namespace FrameBlast.Abilities
         /// <summary>構えていなくても見せる濃さ（0〜1）。気配や、消える前の知らせに使う</summary>
         public float Hint { get; set; }
 
-        /// <summary>見えないものを写せるか（能力を持っているか）</summary>
-        public bool CanDevelop => PlayerAbilities.Allows(requiredAbility);
+        /// <summary>この写真に写ったら、姿を現すか（「見通す」モードで撮ったか）</summary>
+        public bool Develops(Photo photo) => photo.Carries(requiredAbility);
 
         void Awake()
         {
@@ -47,7 +47,7 @@ namespace FrameBlast.Abilities
         void LateUpdate()
         {
             PhotoCamera camera = PhotoCamera.Current;
-            bool isLooking = IsHidden && camera != null && camera.IsReady && CanDevelop;
+            bool isLooking = IsHidden && camera != null && camera.IsReady && PhotoModes.IsUsing(requiredAbility);
             // 姿を現したら、すぐに消す（写真に、本当の体だけが写るように）
             seen = IsHidden ? Mathf.MoveTowards(seen, isLooking ? 1f : 0f, Time.deltaTime / fadeTime) : 0f;
             Draw(Mathf.Max(seen, Hint));

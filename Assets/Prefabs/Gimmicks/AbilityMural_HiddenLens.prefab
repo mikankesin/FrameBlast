@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4482439393522820161
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1014942481446836111, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 05ad02a838001044c85a5ce91db34467, type: 2}
+    - target: {fileID: 1354212983929914237, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: ability
+      value: 
+      objectReference: {fileID: 11400000, guid: 90d4daa012bb70b438669a929f31723f, type: 2}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622213353723091632, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5695752996388156345, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: 15e068c546b4ea14c9795fe47dbc350c, type: 2}
+    - target: {fileID: 6185855185573446287, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}
+      propertyPath: m_Name
+      value: AbilityMural_HiddenLens
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 55a95a466fe44e940ab14b4d29e37612, type: 3}

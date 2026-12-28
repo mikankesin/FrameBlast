@@ -8,8 +8,8 @@ using UnityEngine;
 namespace FrameBlast.Abilities
 {
     /// <summary>
-    /// 【見通しのレンズ】ふだんは姿の見えない敵。能力を持って構えると、うっすら見える（GhostView）。
-    /// 撮ると「現像」されて、ひるんで姿を現す。しばらくすると、また消える。
+    /// 【見通しのレンズ】ふだんは姿の見えない敵。「見通す」モードで構えると、うっすら見える（GhostView）。
+    /// その写真に写ると「現像」されて、ひるんで姿を現す。しばらくすると、また消える。
     /// 見えない間は、攻撃がほとんど効かない。攻撃を始めるときだけ、一瞬気配が見える。
     /// </summary>
     [RequireComponent(typeof(EnemyBrain), typeof(CombatTarget), typeof(PhotoSubject))]
@@ -58,14 +58,16 @@ namespace FrameBlast.Abilities
 
         void OnEnable()
         {
-            subject.Taken += OnTaken;
+            subject.Exposed += OnExposed;
             brain.StateChanged += OnStateChanged;
+            if (target.Status != null) target.Status.ConditionChanged += OnConditionChanged;
         }
 
         void OnDisable()
         {
-            subject.Taken -= OnTaken;
+            subject.Exposed -= OnExposed;
             brain.StateChanged -= OnStateChanged;
+            if (target.Status != null) target.Status.ConditionChanged -= OnConditionChanged;
         }
 
         void Update()
@@ -100,11 +102,11 @@ namespace FrameBlast.Abilities
             }
         }
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
-            if (!ghost.CanDevelop) return;
+            if (!ghost.Develops(photo)) return;
             bool wasHidden = IsHidden;
-            Reveal(photo.QualityScale(revealedTime));
+            Reveal(photo.AbilityTime(revealedTime));
             if (wasHidden) brain.Stagger(staggerTime);
         }
 
@@ -119,10 +121,15 @@ namespace FrameBlast.Abilities
                 case EnemyState.Down:
                 case EnemyState.Immobilized:
                 case EnemyState.Dead:
-                case EnemyState.Captured:
                     Reveal(revealedTime.x);
                     break;
             }
+        }
+
+        /// <summary>光を浴びたら、姿が出る</summary>
+        void OnConditionChanged(ElementCondition previous, ElementCondition next)
+        {
+            if ((next & ~previous & ElementCondition.Dazzled) != 0) Reveal(revealedTime.x);
         }
 
         void Reveal(float time)

@@ -25,10 +25,8 @@ namespace FrameBlast.Enemies
     [RequireComponent(typeof(EnemyAnimator))]
     public class EnemyBrain : MonoBehaviour, IPhotoMotion
     {
-        /// <summary>倒れたあと・捕まったあとに、縮んで消えるまでの時間（秒）</summary>
+        /// <summary>倒れたあとに、縮んで消えるまでの時間（秒）</summary>
         public const float ShrinkTime = 0.4f;
-        /// <summary>捕まってから、縮み始めるまでの時間（秒）。写真の絵は撮ったフレームの終わりにできるので、それまでは縮めない</summary>
-        public const float CaptureHoldTime = 0.35f;
         const float ArriveDistance = 0.6f;
         const float WanderTimeout = 8f;
         /// <summary>プレイヤーがこれより離れたら休む（m）。どの敵の気づく距離・追うのをやめる距離よりも遠くする</summary>
@@ -77,7 +75,6 @@ namespace FrameBlast.Enemies
         float nextFlinchTime;
         float nextAttackTime;
         Vector3 fullScale;
-        Vector3 capturedPosition;
         bool isAsleep;
         bool isStopped;
         float sleepableTime;
@@ -100,7 +97,6 @@ namespace FrameBlast.Enemies
                     case EnemyState.Disguise:
                     case EnemyState.Return:
                     case EnemyState.Dead:
-                    case EnemyState.Captured:
                         return false;
                     case EnemyState.Notice:
                         // ボスは、戦いの途中でもほえる
@@ -145,7 +141,7 @@ namespace FrameBlast.Enemies
             }
         }
 
-        /// <summary>体の範囲（ワールド）。倒れたあとや捕まったあとでも分かる</summary>
+        /// <summary>体の範囲（ワールド）。倒れたあとでも分かる</summary>
         public Bounds BodyBounds
         {
             get
@@ -154,15 +150,6 @@ namespace FrameBlast.Enemies
                 return new Bounds(transform.TransformPoint(controller.center), Vector3.Scale(size, transform.lossyScale));
             }
         }
-
-        /// <summary>動けないか（凍結・感電・転倒・写真で止まっている）。その間は、捕まえやすくなる</summary>
-        bool IsHelpless => isStopped || state == EnemyState.Down || state == EnemyState.Immobilized;
-
-        /// <summary>体力の割合がこれ以下なら捕まえられる（0〜1）</summary>
-        public float CaptureRatio => IsHelpless ? Mathf.Max(data.captureRatio, data.captureHelplessRatio) : data.captureRatio;
-
-        /// <summary>今、使い捨てカメラで捕まえられるか</summary>
-        public bool CanBeCaptured => state != EnemyState.Dead && state != EnemyState.Captured && health.Ratio <= CaptureRatio;
 
         void Awake()
         {
@@ -225,7 +212,7 @@ namespace FrameBlast.Enemies
             if (isAsleep || (hitStop != null && hitStop.IsActive)) return;
 
             stateTime += Time.deltaTime;
-            if (state == EnemyState.Dead || state == EnemyState.Captured)
+            if (state == EnemyState.Dead)
             {
                 UpdateVanish();
                 return;
@@ -432,7 +419,7 @@ namespace FrameBlast.Enemies
         /// <summary>今の距離で使える攻撃から 1 つ選ぶ。なければ null</summary>
         EnemyAttack ChooseAttack(float distance)
         {
-            if (!CanAttack || Time.time < nextAttackTime) return null;
+            if (!CanAttack || Time.time < nextAttackTime || (status != null && status.IsDazzled)) return null;
 
             EnemyAttack chosen = null;
             int usable = 0;
@@ -533,7 +520,13 @@ namespace FrameBlast.Enemies
 
         void OnReacted(ElementReaction reaction)
         {
-            if (health.IsDead || state != EnemyState.Guard || !reaction.BreaksGuard) return;
+            if (health.IsDead) return;
+            if (reaction.ToppleTime > 0f && !data.steadfast && state != EnemyState.Immobilized)
+            {
+                Topple(reaction.ToppleTime);
+                return;
+            }
+            if (state != EnemyState.Guard || !reaction.BreaksGuard) return;
             SetState(EnemyState.Flinch, data.flinchTime);
             body.Play(EnemyAnimator.Flinch);
         }
@@ -548,7 +541,7 @@ namespace FrameBlast.Enemies
         /// <summary>攻撃の途中でも、time 秒だけひるませる（帯電・隠れているところを撮られたとき）</summary>
         public void Stagger(float time)
         {
-            if (health.IsDead || state == EnemyState.Captured) return;
+            if (health.IsDead) return;
             CancelAttack();
             SetState(EnemyState.Flinch, time);
             body.Play(EnemyAnimator.Flinch);
@@ -612,26 +605,7 @@ namespace FrameBlast.Enemies
             body.SetFrozen(false);
             body.Play(EnemyAnimator.Die);
 
-            Withdraw();
-        }
-
-        /// <summary>捕まえて、連れていく。倒したことにはならないので、コインも素材も落とさない</summary>
-        public void Capture()
-        {
-            CancelAttack();
-            motor.Stop();
-            // 燃えていても、消えるまでの間に倒れないようにする
-            if (status != null) status.enabled = false;
-            if (TryGetComponent(out ConditionVisuals visuals)) visuals.StopAll();
-            SetState(EnemyState.Captured, CaptureHoldTime);
-            capturedPosition = transform.position;
-            body.SetFrozen(true);
-            Withdraw();
-        }
-
-        /// <summary>狙えない・撮れない・ぶつからないようにする（倒れた・捕まった）</summary>
-        void Withdraw()
-        {
+            // 狙えない・撮れない・ぶつからないようにする
             combat.enabled = false;
             if (subject != null) subject.enabled = false;
             controller.enabled = false;
@@ -647,17 +621,7 @@ namespace FrameBlast.Enemies
                 Destroy(gameObject);
                 return;
             }
-            if (state == EnemyState.Captured) ShrinkToCenter(t);
-            else transform.localScale = fullScale * (1f - t);
-        }
-
-        /// <summary>体の真ん中に向けて、細くなりながら吸い込まれるように縮む</summary>
-        void ShrinkToCenter(float t)
-        {
-            float height = 1f - t * t * t;
-            float width = 1f - t * t * 0.6f - t * 0.4f;
-            transform.localScale = Vector3.Scale(fullScale, new Vector3(width, height, width));
-            transform.position = capturedPosition + Vector3.up * (controller.center.y * fullScale.y * (1f - height));
+            transform.localScale = fullScale * (1f - t);
         }
 
         void SetState(EnemyState next, float duration)

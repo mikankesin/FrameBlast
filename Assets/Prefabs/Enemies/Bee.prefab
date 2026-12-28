@@ -198,6 +198,7 @@ GameObject:
   - component: {fileID: 1112456124029482602}
   - component: {fileID: 2151119476148142092}
   - component: {fileID: 6079436490169680923}
+  - component: {fileID: 6656245590698472888}
   m_Layer: 6
   m_Name: Bee
   m_TagString: Untagged
@@ -561,6 +562,22 @@ MonoBehaviour:
   transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
   crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
   crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &6656245590698472888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051796590853134781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ebc19d69adbb7458d1cf8ddf63617a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyHover
+  model: {fileID: 1523321131062051739}
+  height: 0.45
+  fallTime: 0.18
+  riseTime: 0.7
 --- !u!1 &6541847995315888797
 GameObject:
   m_ObjectHideFlags: 0

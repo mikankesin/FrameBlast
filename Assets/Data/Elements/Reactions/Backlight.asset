@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554394e79ca20054db161594a76e28dd, type: 3}
+  m_Name: Backlight
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementReaction
+  first: 7
+  second: 8
+  third: 0
+  displayName: "\u9006\u5149\u30D0\u30FC\u30B9\u30C8"
+  color: {r: 1, g: 0.9411765, b: 0.7529412, a: 1}
+  damageMultiplier: 2
+  grants:
+  - condition: 4096
+    duration: 8
+  breaksGuard: 0
+  toppleTime: 0
+  etchesBase: 0
+  areaElement: 0
+  areaDamage: 0
+  areaDamageRatio: 0
+  burstRadius: 0
+  knockback: 0
+  pullRadius: 0
+  pullsFirst: 0
+  pullDelay: 0.3
+  pullKeepDistance: 1.2
+  spreadElement: 0
+  spreadRadius: 0
+  spreadsToOrigin: 0
+  chainCount: 0
+  chainRange: 6
+  chainStep: 0.07
+  chainStun: 0.8
+  chainArc: {fileID: 0}
+  effects:
+  - effect: {fileID: 7369911390222177245, guid: 163c730828dfe204881931901bd4e9f3, type: 3}
+    scale: 2
+    delay: 0
+    onGround: 0
+    facesUp: 1
+  - effect: {fileID: 3693585665707862384, guid: c2cbb9ef48d53c04b96eeaa66c092cd2, type: 3}
+    scale: 2
+    delay: 0.08
+    onGround: 0
+    facesUp: 0
+  sounds:
+  - {fileID: 11400000, guid: 41d7552821628eb4aa85e07c9185b846, type: 2}
+  - {fileID: 11400000, guid: 3b24ac726d77e2e45b93acab3cff21ae, type: 2}

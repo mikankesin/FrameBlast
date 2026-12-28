@@ -38,6 +38,10 @@ namespace FrameBlast.Equipment
                 case Element.Fire: bonus += Get(PlayerStat.FireAttack); break;
                 case Element.Thunder: bonus += Get(PlayerStat.ThunderAttack); break;
                 case Element.Ice: bonus += Get(PlayerStat.IceAttack); break;
+                case Element.Leaf: bonus += Get(PlayerStat.LeafAttack); break;
+                case Element.Gravity: bonus += Get(PlayerStat.GravityAttack); break;
+                case Element.Light: bonus += Get(PlayerStat.LightAttack); break;
+                case Element.Shadow: bonus += Get(PlayerStat.ShadowAttack); break;
             }
             return Mathf.Max(MinMultiplier, 1f + bonus);
         }

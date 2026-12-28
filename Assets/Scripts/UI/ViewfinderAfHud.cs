@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DG.Tweening;
+using FrameBlast.Bestiary;
 using FrameBlast.Combat;
 using FrameBlast.Photography;
 using TMPro;
@@ -12,6 +13,7 @@ namespace FrameBlast.UI
     /// ファインダーの AF 枠。今撮ったら主役になる相手を、四隅の枠で囲む。
     /// ・枠の色で、写りの良さを見せる
     /// ・枠のそばに、名前・部位・向き・写りの良さを 1 行で出す
+    /// ・図鑑のまだ埋まっていない条件に合うなら、それも出す
     /// ・印を付けた写真と合わせてコンボになるなら、先に知らせる
     /// 何が写るかは PhotoFocus が間をあけて調べ、枠の位置だけ毎フレーム追う。画面いっぱいの RectTransform に付ける。
     /// </summary>
@@ -22,6 +24,7 @@ namespace FrameBlast.UI
         [SerializeField] PhotoCamera photoCamera;
         [SerializeField] PhotoAlbum album;
         [SerializeField] PhotoLauncher launcher;
+        [SerializeField] MonsterLog book;
 
         [Header("枠")]
         [SerializeField] CanvasGroup group;
@@ -48,6 +51,9 @@ namespace FrameBlast.UI
         [SerializeField] TMP_Text tagLabel;
         [Tooltip("これより下には、説明を出さない（手札と重なるため。画面の割合）")]
         [SerializeField, Range(0f, 0.5f)] float tagBottom = 0.24f;
+
+        [Tooltip("図鑑の条件に合うときに、説明の後ろに足す言葉")]
+        [SerializeField] string bookMark = "　<color=#F1D58B>◆図鑑</color>";
 
         [Header("コンボの予告")]
         [SerializeField] RectTransform combo;
@@ -85,7 +91,7 @@ namespace FrameBlast.UI
 
         void OnRefreshed()
         {
-            tagLabel.text = PhotoLabels.FocusTag(focus.Preview);
+            tagLabel.text = PhotoLabels.FocusTag(focus.Preview) + (book.WouldFill(focus.Preview) ? bookMark : "");
             string names = FindNewCombos();
             combo.gameObject.SetActive(names != null);
             if (names != null) comboLabel.text = names;
@@ -96,15 +102,18 @@ namespace FrameBlast.UI
         {
             IReadOnlyList<Photo> marked = album.Marked;
             if (marked.Count == 0 || marked.Count >= album.MarkLimit) return null;
-            if (focus.Preview.Subject.Data.Kind != SubjectKind.Monster) return null;
 
             candidate.Clear();
             candidate.AddRange(marked);
             launcher.PreviewCombos(candidate, before);
+            ElementReaction blendBefore = launcher.PreviewBlend(candidate);
             candidate.Add(focus.Preview.ToPhoto(0f));
             launcher.PreviewCombos(candidate, after);
             after.RemoveAll(before.Contains);
-            return after.Count > 0 ? string.Join("＋", after.ConvertAll(PhotoLabels.ComboName)) + "！" : null;
+            List<string> names = after.ConvertAll(PhotoLabels.ComboName);
+            ElementReaction blend = launcher.PreviewBlend(candidate);
+            if (blend != null && blend != blendBefore) names.Add(blend.DisplayName);
+            return names.Count > 0 ? string.Join("＋", names) + "！" : null;
         }
 
         void LateUpdate()

@@ -27,7 +27,5 @@ namespace FrameBlast.Enemies
         Disguise,
         /// <summary>倒れた</summary>
         Dead,
-        /// <summary>使い捨てカメラで捕まった</summary>
-        Captured,
     }
 }

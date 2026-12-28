@@ -7,7 +7,7 @@ namespace FrameBlast.Player
     /// <summary>穴に落ちたときの流れ。画面が暗くなる → 落ちる前の足場に戻って少し体力が減る → 明るくなる。これだけでは倒れない</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim), typeof(Health))]
-    public class PlayerFall : MonoBehaviour
+    public class PlayerFall : MonoBehaviour, IScreenDarkness
     {
         [Tooltip("減る体力。残りが少ないときは 1 だけ残す")]
         [SerializeField, Min(0f)] float damage = 10f;

@@ -475,7 +475,7 @@ MonoBehaviour:
   projectile: {fileID: 8813551554705417258, guid: 238e6d30154aff94f8383f8de04c60af, type: 3}
   muzzle: {fileID: 5470025083205302772}
   fireTime: 0.55
-  element: 0
+  element: 5
   shotCount: 1
   shotInterval: 0.3
   fanCount: 3

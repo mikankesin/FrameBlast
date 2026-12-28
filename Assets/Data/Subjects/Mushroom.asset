@@ -15,9 +15,10 @@ MonoBehaviour:
   id: mushroom
   displayName: "\u30AD\u30CE\u30B3"
   kind: 0
-  element: 2
+  element: 5
   power: 11
   copiedAttack: {fileID: 0}
+  breaksArmor: 0
   equipAttack: 0.15
   equipSpeed: 0.12
   sellPrice: 8

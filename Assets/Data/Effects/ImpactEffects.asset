@@ -17,5 +17,9 @@ MonoBehaviour:
   fire: {fileID: 1250574160612235516, guid: 76683e90b5e711840ad0d065996b1cca, type: 3}
   thunder: {fileID: 1041974545146624647, guid: fc04ad8de88b2ac4d9c047400b05d06c, type: 3}
   ice: {fileID: 1568944287031073121, guid: c6bef9e091c179343a5fd143867a1698, type: 3}
+  leaf: {fileID: 5689147975649066506, guid: 8ab285156bbba004fa00edf4d535c472, type: 3}
+  gravity: {fileID: 9070325549542217326, guid: 44a112f9ccdf5fa4699ace6af238fc72, type: 3}
+  light: {fileID: 3693585665707862384, guid: c2cbb9ef48d53c04b96eeaa66c092cd2, type: 3}
+  shadow: {fileID: 7369911390222177245, guid: 163c730828dfe204881931901bd4e9f3, type: 3}
   wall: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
   wallElementScale: 0.6

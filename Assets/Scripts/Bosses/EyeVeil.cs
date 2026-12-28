@@ -11,7 +11,7 @@ using UnityEngine;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【見つめる瞳】姿を消す。消えている間は、見通しのレンズで構えたときだけ、うっすら見える（GhostView）。
+    /// 【見つめる瞳】姿を消す。消えている間は、「見通す」モードで構えたときだけ、うっすら見える（GhostView）。
     /// 消えたまま光の玉を撃ってくる。写真に撮ると姿が現れて、しばらく動けなくなる。
     /// 段階が進むと、消えるたびにまぼろし（EyeDecoy）が混じる。
     /// </summary>
@@ -81,13 +81,13 @@ namespace FrameBlast.Bosses
 
         void OnEnable()
         {
-            subject.Taken += OnTaken;
+            subject.Exposed += OnExposed;
             if (phases != null) phases.Advanced += OnAdvanced;
         }
 
         void OnDisable()
         {
-            subject.Taken -= OnTaken;
+            subject.Exposed -= OnExposed;
             if (phases != null) phases.Advanced -= OnAdvanced;
             if (IsHidden) SetHidden(false);
         }
@@ -117,9 +117,9 @@ namespace FrameBlast.Bosses
             if (Time.time >= changeTime) SetHidden(true);
         }
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
-            if (!IsHidden || !ghost.CanDevelop) return;
+            if (!IsHidden || !ghost.Develops(photo)) return;
             SetHidden(false);
             armor.Expose(exposedTime);
         }

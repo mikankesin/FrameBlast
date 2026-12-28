@@ -1,8 +1,7 @@
 using UnityEngine;
 using FrameBlast.Abilities;
-using FrameBlast.Capturing;
+using FrameBlast.Bestiary;
 using FrameBlast.Combat;
-using FrameBlast.Facilities;
 using FrameBlast.Items;
 using FrameBlast.Photography;
 using FrameBlast.Player;
@@ -24,7 +23,7 @@ namespace FrameBlast.Guides
         readonly PhotoAlbum album;
         readonly PhotoLauncher launcher;
         readonly ItemCollector collector;
-        readonly CaptureCamera captureCamera;
+        readonly MonsterLog book;
         readonly PlayerSkills skills;
         readonly PlayerAbilities abilities;
 
@@ -41,7 +40,7 @@ namespace FrameBlast.Guides
             album = player.GetComponent<PhotoAlbum>();
             launcher = player.GetComponent<PhotoLauncher>();
             collector = player.GetComponent<ItemCollector>();
-            captureCamera = player.GetComponent<CaptureCamera>();
+            book = player.GetComponent<MonsterLog>();
             skills = player.GetComponent<PlayerSkills>();
             abilities = player.GetComponent<PlayerAbilities>();
         }
@@ -54,8 +53,8 @@ namespace FrameBlast.Guides
             album.SelectionChanged += OnSelectionChanged;
             launcher.Fired += OnFired;
             collector.Collected += OnCollected;
-            captureCamera.Switched += OnSwitched;
-            captureCamera.Captured += OnCaptured;
+            book.Opened += OnBookOpened;
+            book.Shot += OnBookShot;
             skills.Used += OnSkillUsed;
             abilities.Unlocked += OnUnlocked;
             CombatTarget.DamageTaken += OnDamageTaken;
@@ -69,8 +68,8 @@ namespace FrameBlast.Guides
             album.SelectionChanged -= OnSelectionChanged;
             launcher.Fired -= OnFired;
             collector.Collected -= OnCollected;
-            captureCamera.Switched -= OnSwitched;
-            captureCamera.Captured -= OnCaptured;
+            book.Opened -= OnBookOpened;
+            book.Shot -= OnBookShot;
             skills.Used -= OnSkillUsed;
             abilities.Unlocked -= OnUnlocked;
             CombatTarget.DamageTaken -= OnDamageTaken;
@@ -80,8 +79,8 @@ namespace FrameBlast.Guides
         public void Begin(GuideLine next)
         {
             line = next;
-            // 前に来たときに手に入れていて、開ける宝箱がもうないなら、済んだことにする
-            isDone = next.Goal == GuideGoal.UnlockAbility && !HasClosedChest();
+            // 前に来たときに手に入れていて、能力の眠る壁画がもうないなら、済んだことにする
+            isDone = next.Goal == GuideGoal.UnlockAbility && !HasSleepingMural();
             progress = 0f;
             photoCount = album.Photos.Count;
         }
@@ -102,11 +101,11 @@ namespace FrameBlast.Guides
             return isDone;
         }
 
-        static bool HasClosedChest()
+        static bool HasSleepingMural()
         {
-            foreach (Facility facility in Facility.Active)
+            foreach (AbilityMural mural in Object.FindObjectsByType<AbilityMural>(FindObjectsSortMode.None))
             {
-                if (facility is AbilityChest) return true;
+                if (mural.IsAsleep) return true;
             }
             return false;
         }
@@ -147,12 +146,9 @@ namespace FrameBlast.Guides
 
         void OnCollected(ItemData item, int count) => Reach(GuideGoal.PickUp);
 
-        void OnSwitched(bool active)
-        {
-            if (active) Reach(GuideGoal.SwitchCamera);
-        }
+        void OnBookOpened() => Reach(GuideGoal.OpenBook);
 
-        void OnCaptured(Photo photo) => Reach(GuideGoal.Capture);
+        void OnBookShot(MonsterRecord record, int goal) => Reach(GuideGoal.FillBook);
 
         void OnSkillUsed() => Reach(GuideGoal.UseSkill);
 

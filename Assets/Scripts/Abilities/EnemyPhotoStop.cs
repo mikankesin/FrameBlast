@@ -7,9 +7,9 @@ using UnityEngine;
 namespace FrameBlast.Abilities
 {
     /// <summary>
-    /// 【止めるシャッター】敵を撮ると、写真のように、その場でしばらく止まる。攻撃の瞬間を撮ると長く止まる。
+    /// 【止めるシャッター】「止める」モードの写真に写ると、写真のように、その場でしばらく止まる。攻撃の瞬間を撮ると長く止まる。
+    /// 主役でなくても、写っていれば止まる。
     /// 止まったあとの少しの間は、撮っても止まらない（続けて撮って、ずっと止めておけないように）。
-    /// 能力を持っていなければ、何も起きない。
     /// </summary>
     [RequireComponent(typeof(EnemyBrain), typeof(PhotoSubject))]
     public class EnemyPhotoStop : MonoBehaviour
@@ -58,21 +58,21 @@ namespace FrameBlast.Abilities
 
         void OnEnable()
         {
-            subject.Taken += OnTaken;
+            subject.Exposed += OnExposed;
             brain.StateChanged += OnStateChanged;
         }
 
         void OnDisable()
         {
-            subject.Taken -= OnTaken;
+            subject.Exposed -= OnExposed;
             brain.StateChanged -= OnStateChanged;
             if (IsActive) End();
         }
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
-            if (!PlayerAbilities.Allows(requiredAbility) || IsActive || Time.time < readyTime || !CanStop()) return;
-            Begin(photo.QualityScale(brain.State == EnemyState.Attack ? attackTime : calmTime));
+            if (!photo.Carries(requiredAbility) || IsActive || Time.time < readyTime || !CanStop()) return;
+            Begin(photo.AbilityTime(brain.State == EnemyState.Attack ? attackTime : calmTime));
         }
 
         /// <summary>眠っているヌシや、物のふりをしている間は止めない（正体が分かってしまう）。倒れた・凍ったは、もう止まっている</summary>
@@ -85,7 +85,6 @@ namespace FrameBlast.Abilities
                 case EnemyState.Down:
                 case EnemyState.Immobilized:
                 case EnemyState.Dead:
-                case EnemyState.Captured:
                     return false;
                 default:
                     return true;

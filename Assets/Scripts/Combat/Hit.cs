@@ -21,8 +21,12 @@ namespace FrameBlast.Combat
         public readonly Vector3 Point;
         /// <summary>ボスの守りを割る攻撃か（写した岩を撃ち返したときなど）</summary>
         public readonly bool BreaksArmor;
+        /// <summary>この攻撃で反応が起きたとき、反応のダメージにかける倍率</summary>
+        public readonly float ReactionScale;
+        /// <summary>3 色をまとめて撃った技の弾なら、その技。そうでなければ null</summary>
+        public readonly ElementBlend Blend;
 
-        public Hit(float damage, Element element, float potency, Vector3 direction, GameObject source, float comboMultiplier = 1f, Vector3 point = default, bool breaksArmor = false)
+        public Hit(float damage, Element element, float potency, Vector3 direction, GameObject source, float comboMultiplier = 1f, Vector3 point = default, bool breaksArmor = false, float reactionScale = 1f, ElementBlend blend = null)
         {
             Damage = damage;
             Element = element;
@@ -32,18 +36,20 @@ namespace FrameBlast.Combat
             ComboMultiplier = Mathf.Max(1f, comboMultiplier);
             Point = point;
             BreaksArmor = breaksArmor;
+            ReactionScale = reactionScale;
+            Blend = blend;
         }
 
         /// <summary>コンボの倍率をかける前のダメージ</summary>
         public float BaseDamage => Damage / ComboMultiplier;
 
         /// <summary>ダメージだけを変えたもの</summary>
-        public Hit WithDamage(float damage) => new Hit(damage, Element, Potency, Direction, Source, ComboMultiplier, Point, BreaksArmor);
+        public Hit WithDamage(float damage) => new Hit(damage, Element, Potency, Direction, Source, ComboMultiplier, Point, BreaksArmor, ReactionScale, Blend);
 
         /// <summary>向きだけを変えたもの</summary>
-        public Hit WithDirection(Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, Point, BreaksArmor);
+        public Hit WithDirection(Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, Point, BreaksArmor, ReactionScale, Blend);
 
         /// <summary>当たった場所と向きを入れたもの</summary>
-        public Hit At(Vector3 point, Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, point, BreaksArmor);
+        public Hit At(Vector3 point, Vector3 direction) => new Hit(Damage, Element, Potency, direction, Source, ComboMultiplier, point, BreaksArmor, ReactionScale, Blend);
     }
 }

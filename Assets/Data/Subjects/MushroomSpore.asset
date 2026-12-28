@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: MushroomSpore
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: mushroom_spore
-  displayName: "\u30AD\u30CE\u30B3\u306E\u706B\u306E\u80DE\u5B50"
+  displayName: "\u30AD\u30CE\u30B3\u306E\u80DE\u5B50"
   kind: 1
-  element: 2
+  element: 5
   power: 12
   copiedAttack: {fileID: 8398615970051246525, guid: c69ea4862dd934449843dabb89fd5668, type: 3}
+  breaksArmor: 0
   equipAttack: 0
   equipSpeed: 0
   sellPrice: 16

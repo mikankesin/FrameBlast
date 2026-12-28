@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
-    /// <summary>スキルの絵。捕まえたときの写真を大きく、属性を変えた写真があれば、角に小さく重ねて出す</summary>
+    /// <summary>スキルの絵。モンスターの写真を大きく、属性を変えた写真があれば、角に小さく重ねて出す</summary>
     public class SkillPictureView : MonoBehaviour
     {
         [SerializeField] RawImage first;
@@ -14,7 +14,7 @@ namespace FrameBlast.UI
 
         public void Show(PhotoSkill skill)
         {
-            PhotoPictureFitter.Show(first, skill.CapturePhoto.Image);
+            PhotoPictureFitter.Show(first, skill.SourcePhoto.Image);
             secondFrame.SetActive(skill.ElementPhoto != null);
             if (skill.ElementPhoto != null) PhotoPictureFitter.Show(second, skill.ElementPhoto.Image);
         }

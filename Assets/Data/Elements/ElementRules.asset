@@ -16,11 +16,22 @@ MonoBehaviour:
   burningDuration: 5
   chargedDuration: 8
   chilledDuration: 8
+  tangledDuration: 7
+  heavyDuration: 7
+  dazzledDuration: 4
+  shadowBoundDuration: 6
   minPotencyScale: 0.4
   burnDamagePerSecond: 4
   twitchInterval: 3
   twitchDuration: 0.35
   chilledSpeedScale: 0.7
+  tangledSpeedScale: 0.5
+  heavySpeedScale: 0.6
+  shadowBoundSpeedScale: 0.35
+  shadowBoundPhotoScale: 1.25
+  exposedPhotoScale: 1.6
+  etchedDurationScale: 2
+  etchedStrength: 1.6
   frozenDamageMultiplier: 1.5
   weakenedDamageMultiplier: 1.3
   maxDamageMultiplier: 5
@@ -32,6 +43,30 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 754038e95b91f294cb76626751460da3, type: 2}
   - {fileID: 11400000, guid: 36e16850fe4eb2445bb739991efea48f, type: 2}
   - {fileID: 11400000, guid: 70720c884ad8b5a4d859cca874dd8992, type: 2}
+  - {fileID: 11400000, guid: 377a3c3a015249f42a9659fed01e1f60, type: 2}
+  - {fileID: 11400000, guid: 9b022bea1ff90a94586ea18ed39c531f, type: 2}
+  - {fileID: 11400000, guid: cfffc0bc408a0714ea83fe686a6ab94b, type: 2}
+  - {fileID: 11400000, guid: 76f2b8dd6d6887c49a4153641ab7c503, type: 2}
+  - {fileID: 11400000, guid: 464872bbbda46c145a8feb5d299f68ce, type: 2}
+  - {fileID: 11400000, guid: be38e9f46aab9a84197594a9456081a1, type: 2}
+  - {fileID: 11400000, guid: fec33e692c9d7eb4d9e0119ff6e50438, type: 2}
+  - {fileID: 11400000, guid: f4594b3693ec4634cbc41d6410f502d1, type: 2}
+  - {fileID: 11400000, guid: 839172f5e076c2e44bb8ba0b21b329e2, type: 2}
+  - {fileID: 11400000, guid: f561cb6e18ede1e4f82a2e36a177f1ac, type: 2}
+  - {fileID: 11400000, guid: 962329fd6d42a0d46be7d89a2897a787, type: 2}
+  - {fileID: 11400000, guid: e726d818e7ae17941bbde46cedc45fa6, type: 2}
+  - {fileID: 11400000, guid: 8b48c783c75e9bb4c94a2c02e761b8e0, type: 2}
+  - {fileID: 11400000, guid: 746031715daf95544bd36569c5e27731, type: 2}
+  - {fileID: 11400000, guid: 6fb515181f0702a46babef7f1a5f453b, type: 2}
+  - {fileID: 11400000, guid: f58b74422582247479f586f0633b4b66, type: 2}
+  - {fileID: 11400000, guid: 7533c3747c10d21449c5446035e5752e, type: 2}
+  - {fileID: 11400000, guid: 85b50c60f4bbd55488c4e68505078d38, type: 2}
+  - {fileID: 11400000, guid: cd05e62b434fe9a4281eba3e528b6b1e, type: 2}
+  - {fileID: 11400000, guid: 4349d4745d5330c4180d10c52207448c, type: 2}
+  - {fileID: 11400000, guid: a034a0dd0f1d905468bacc2ce66620de, type: 2}
+  - {fileID: 11400000, guid: 1c98c09764e95034da8f647fa4e95d71, type: 2}
+  whiteBurst: {fileID: 11400000, guid: 0ef13f6d80655f44b998b8fcd40452b1, type: 2}
+  blackout: {fileID: 11400000, guid: 8fe1d90a7e7cbdf43b305bafec97afbe, type: 2}
   mixTime: 0.18
   mixEffect: {fileID: 6879337585978467222, guid: 465f0f8d88129894a948b0a00957a15b, type: 3}
   bornEffect: {fileID: 4872809764073917762, guid: 50ad9d19fe3db1245b5e020d53a18d7e, type: 3}

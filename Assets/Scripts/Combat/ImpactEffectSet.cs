@@ -16,6 +16,10 @@ namespace FrameBlast.Combat
         [SerializeField] OneShotEffect fire;
         [SerializeField] OneShotEffect thunder;
         [SerializeField] OneShotEffect ice;
+        [SerializeField] OneShotEffect leaf;
+        [SerializeField] OneShotEffect gravity;
+        [SerializeField] OneShotEffect light;
+        [SerializeField] OneShotEffect shadow;
 
         [Header("地面や壁に当たった")]
         [Tooltip("飛び散る石や土ぼこり。面から外に向けて出す")]
@@ -52,6 +56,10 @@ namespace FrameBlast.Combat
                 case Element.Fire: return fire;
                 case Element.Thunder: return thunder;
                 case Element.Ice: return ice;
+                case Element.Leaf: return leaf;
+                case Element.Gravity: return gravity;
+                case Element.Light: return light;
+                case Element.Shadow: return shadow;
                 default: return none;
             }
         }

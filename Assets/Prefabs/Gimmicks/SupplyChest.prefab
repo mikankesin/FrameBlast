@@ -66,10 +66,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Items.SupplyBox
   displayName: "\u88DC\u5145\u306E\u7BB1"
-  actionText: "\u4F7F\u3044\u6368\u3066\u30AB\u30E1\u30E9\u3092\u53D6\u308B"
+  actionText: "\u56DE\u5FA9\u85AC\u3092\u53D6\u308B"
   usePoint: {fileID: 0}
   reach: 2.4
-  item: {fileID: 11400000, guid: a24dde2355868384e9924c23ed21e2d7, type: 2}
+  item: {fileID: 11400000, guid: 68c4994197c3d6e41a8203300cfd3a7a, type: 2}
   fillCount: 3
   takeSound: {fileID: 11400000, guid: 559c78bd99fb3eb4eac1f4be83ad6bbb, type: 2}
   fullSound: {fileID: 11400000, guid: eb0ca3db7cef27c4b90fc19083cc962f, type: 2}

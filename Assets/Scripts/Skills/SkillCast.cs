@@ -14,6 +14,8 @@ namespace FrameBlast.Skills
         public Element Element { get; }
         /// <summary>属性の効き目（0〜1）</summary>
         public float Potency { get; }
+        /// <summary>反応のダメージにかける倍率</summary>
+        public float ReactionScale { get; }
         /// <summary>使ったプレイヤー</summary>
         public Transform Caster { get; }
         /// <summary>技が出る位置</summary>
@@ -21,11 +23,12 @@ namespace FrameBlast.Skills
 
         readonly Func<Vector3> aim;
 
-        public SkillCast(float damage, Element element, float potency, Transform caster, Transform muzzle, Func<Vector3> aim)
+        public SkillCast(float damage, Element element, float potency, float reactionScale, Transform caster, Transform muzzle, Func<Vector3> aim)
         {
             Damage = damage;
             Element = element;
             Potency = potency;
+            ReactionScale = reactionScale;
             Caster = caster;
             Muzzle = muzzle;
             this.aim = aim;
@@ -35,7 +38,7 @@ namespace FrameBlast.Skills
         public Vector3 AimPoint => aim();
 
         /// <summary>direction の向きに当てる攻撃。scale は威力にかける割合</summary>
-        public Hit CreateHit(Vector3 direction, float scale = 1f) => new Hit(Damage * scale, Element, Potency, direction, Caster.gameObject);
+        public Hit CreateHit(Vector3 direction, float scale = 1f) => new Hit(Damage * scale, Element, Potency, direction, Caster.gameObject, reactionScale: ReactionScale);
 
         /// <summary>技をさえぎる物か（地面や壁。敵・プレイヤー・弾は通す）</summary>
         public bool IsObstacle(Collider other)

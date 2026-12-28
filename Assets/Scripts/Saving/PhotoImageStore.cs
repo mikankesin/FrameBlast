@@ -29,16 +29,16 @@ namespace FrameBlast.Saving
             Directory.CreateDirectory(folder);
         }
 
-        /// <summary>photo の絵を、裏でファイルにする。もうしてあれば何もせずに false</summary>
-        public bool Store(Photo photo)
+        /// <summary>絵を、裏でファイルにする。もうしてあれば何もせずに false</summary>
+        public bool Store(PhotoPicture picture)
         {
-            if (photo.Image == null || !stored.Add(photo.ImageId)) return false;
+            if (picture == null || picture.Image == null || !stored.Add(picture.Id)) return false;
 
-            string id = photo.ImageId;
-            int width = photo.Image.width;
-            int height = photo.Image.height;
+            string id = picture.Id;
+            int width = picture.Image.width;
+            int height = picture.Image.height;
             readbacks++;
-            AsyncGPUReadback.Request(photo.Image, 0, TextureFormat.RGBA32, request =>
+            AsyncGPUReadback.Request(picture.Image, 0, TextureFormat.RGBA32, request =>
             {
                 readbacks--;
                 if (request.hasError)
@@ -53,12 +53,12 @@ namespace FrameBlast.Saving
             return true;
         }
 
-        /// <summary>photo の絵を、その場でファイルにする（ゲームを終えるとき）</summary>
-        public void StoreNow(Photo photo)
+        /// <summary>絵を、その場でファイルにする（ゲームを終えるとき）</summary>
+        public void StoreNow(PhotoPicture picture)
         {
-            if (photo.Image == null || stored.Contains(photo.ImageId)) return;
+            if (picture == null || picture.Image == null || stored.Contains(picture.Id)) return;
 
-            RenderTexture image = photo.Image;
+            RenderTexture image = picture.Image;
             RenderTexture previous = RenderTexture.active;
             Texture2D copy = new Texture2D(image.width, image.height, TextureFormat.RGBA32, false);
             RenderTexture.active = image;
@@ -67,8 +67,8 @@ namespace FrameBlast.Saving
             byte[] jpg = copy.EncodeToJPG(JpgQuality);
             UnityEngine.Object.Destroy(copy);
 
-            File.WriteAllBytes(PathOf(photo.ImageId), jpg);
-            stored.Add(photo.ImageId);
+            File.WriteAllBytes(PathOf(picture.Id), jpg);
+            stored.Add(picture.Id);
         }
 
         /// <summary>裏で進めている分が終わったか。書けなかった絵があれば例外を出す（次の Store でやり直せる）</summary>
@@ -97,21 +97,23 @@ namespace FrameBlast.Saving
             IsFinished();
         }
 
-        /// <summary>残しておいた絵を photo に付ける。ファイルがなければ、絵のない写真のままにする</summary>
-        public void LoadInto(Photo photo, string id)
+        /// <summary>残しておいた絵を読む。ファイルがなければ null</summary>
+        public PhotoPicture Load(string id)
         {
-            if (string.IsNullOrEmpty(id) || !File.Exists(PathOf(id))) return;
+            if (string.IsNullOrEmpty(id) || !File.Exists(PathOf(id))) return null;
 
+            PhotoPicture picture = null;
             Texture2D loaded = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             if (loaded.LoadImage(File.ReadAllBytes(PathOf(id))))
             {
                 RenderTexture image = PhotoImageRecorder.CreateImage(loaded.width, loaded.height);
                 Graphics.Blit(loaded, image);
                 image.GenerateMips();
-                photo.AttachImage(image, id);
+                picture = new PhotoPicture(image, id);
                 stored.Add(id);
             }
             UnityEngine.Object.Destroy(loaded);
+            return picture;
         }
 
         /// <summary>keep にない絵のファイルを消す。別のスレッドから呼んでもよい</summary>

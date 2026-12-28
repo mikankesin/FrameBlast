@@ -19,12 +19,20 @@ namespace FrameBlast.UI
                 case PlayerStat.FireAttack: return "火の威力";
                 case PlayerStat.ThunderAttack: return "雷の威力";
                 case PlayerStat.IceAttack: return "氷の威力";
+                case PlayerStat.LeafAttack: return "草の威力";
+                case PlayerStat.GravityAttack: return "重力の威力";
+                case PlayerStat.LightAttack: return "光の威力";
+                case PlayerStat.ShadowAttack: return "影の威力";
+                case PlayerStat.ReactionDamage: return "反応の威力";
                 case PlayerStat.PhotoQuality: return "写り";
                 case PlayerStat.FieldOfView: return "視野";
                 case PlayerStat.ShutterInterval: return "撮る間隔";
                 case PlayerStat.AimSpeed: return "構え中の速さ";
                 case PlayerStat.HandCapacity: return "手札";
+                case PlayerStat.AbilityTime: return "能力の時間";
+                case PlayerStat.SkillCooldown: return "スキルの待ち";
                 case PlayerStat.DodgeDistance: return "回避の距離";
+                case PlayerStat.Regeneration: return "自然回復";
                 default: return "無敵時間";
             }
         }
@@ -37,8 +45,8 @@ namespace FrameBlast.UI
             return (number >= 0 ? "+" : "") + number + (isCount ? "枚" : "%");
         }
 
-        /// <summary>上がると損をする能力か（撮る間隔）</summary>
-        public static bool LowerIsBetter(PlayerStat stat) => stat == PlayerStat.ShutterInterval;
+        /// <summary>上がると損をする能力か（撮る間隔・スキルの待ち時間）</summary>
+        public static bool LowerIsBetter(PlayerStat stat) => stat == PlayerStat.ShutterInterval || stat == PlayerStat.SkillCooldown;
 
         public static string SlotName(CameraPartSlot slot)
         {
@@ -85,7 +93,6 @@ namespace FrameBlast.UI
             {
                 case CameraPartData part: return EffectLines(part, 1, 1);
                 case HealingItemData healing: return $"体力を {healing.HealAmount:0} 回復";
-                case CaptureCameraData _: return "弱らせたモンスターを捕まえて、スキルを覚える\n1 つで 1 回だけ撮れる";
                 case FrameData frame: return $"還元率 {frame.Rate * 100f:0}%";
                 default: return "";
             }
@@ -99,7 +106,6 @@ namespace FrameBlast.UI
                 case CameraPartData part: return SlotName(part.Slot);
                 case FrameData _: return "フレーム";
                 case HealingItemData _: return "回復アイテム";
-                case CaptureCameraData _: return "捕獲の道具";
                 default: return "素材";
             }
         }

@@ -35,7 +35,13 @@ namespace FrameBlast.Saving
         [Header("写真とスキル")]
         public List<PhotoSave> hand = new List<PhotoSave>();
         public int selectedPhoto;
-        /// <summary>持っているスキル。今は 1 つまで（2 つ持てたころのセーブでは 2 つ）</summary>
+        /// <summary>モンスター図鑑（撮ったことのあるモンスターだけ）</summary>
+        public List<MonsterSave> monsters = new List<MonsterSave>();
+        /// <summary>使うスキルのモンスター。なければ空</summary>
+        public string skillMonster = "";
+        /// <summary>スキルを次に使えるまでの残り時間（秒）</summary>
+        public float skillCooldown;
+        /// <summary>図鑑がなかったころのスキル。読むだけで、もう書かない</summary>
         public List<SkillSave> skills = new List<SkillSave>();
         /// <summary>最近売った写真（続けて売ったときの値下がり）</summary>
         public List<SoldPhotoSave> soldPhotos = new List<SoldPhotoSave>();
@@ -43,6 +49,8 @@ namespace FrameBlast.Saving
         [Header("カメラの能力")]
         /// <summary>手に入れた能力（手に入れた順）</summary>
         public List<string> abilities = new List<string>();
+        /// <summary>選んでいた写真のモード。「ふつう」なら空</summary>
+        public string photoMode = "";
 
         [Header("場所")]
         public bool hasPosition;
@@ -56,6 +64,8 @@ namespace FrameBlast.Saving
         public List<string> solvedGimmicks = new List<string>();
         /// <summary>クリアしたダンジョンの、シーンの名前</summary>
         public List<string> clearedDungeons = new List<string>();
+        /// <summary>写真に収めた目印（地図から移動できる）</summary>
+        public List<TravelSave> travelPoints = new List<TravelSave>();
 
         /// <summary>場所とマップの様子を other と同じにする。ダンジョンの中で、ワールドの分を変えずに残すときに使う</summary>
         public void CopyPlaceFrom(SaveData other)
@@ -66,6 +76,7 @@ namespace FrameBlast.Saving
             yaw = other.yaw;
             takenPickups = other.takenPickups;
             solvedGimmicks = other.solvedGimmicks;
+            travelPoints = other.travelPoints;
         }
     }
 }

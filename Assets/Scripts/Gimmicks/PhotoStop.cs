@@ -7,7 +7,7 @@ namespace FrameBlast.Gimmicks
 {
     /// <summary>
     /// 【2. 撮ると止まる】動くものを撮ると、写真のように、しばらく止まる。止まるのはこれだけで、まわりの時間は止めない。
-    /// 必要な能力を持っていなければ、撮っても止まらず、印も光らない。
+    /// 必要な能力のモードで撮った写真に、写っていれば止まる（主役でなくてもよい）。能力を持っていなければ、印も光らない。
     /// 撮った写真には動きが残るので、止まった仕掛け（MotionSwitch）に撃って移せる。
     /// </summary>
     [RequireComponent(typeof(PhotoSubject))]
@@ -31,14 +31,14 @@ namespace FrameBlast.Gimmicks
             subject = GetComponent<PhotoSubject>();
         }
 
-        void OnEnable() => subject.Taken += OnTaken;
+        void OnEnable() => subject.Exposed += OnExposed;
 
-        void OnDisable() => subject.Taken -= OnTaken;
+        void OnDisable() => subject.Exposed -= OnExposed;
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
-            if (!motion.IsPowered || !PlayerAbilities.Allows(requiredAbility)) return;
-            motion.PauseFor(photo.QualityScale(stopTimeRange));
+            if (!motion.IsPowered || !photo.Carries(requiredAbility)) return;
+            motion.PauseFor(photo.AbilityTime(stopTimeRange));
             isStopped = true;
             if (glow != null) glow.SetLevel(1f);
             SoundPlayer.PlayAt(stopSound, transform.position);

@@ -18,6 +18,10 @@ namespace FrameBlast.UI
                 case Element.Fire: return "炎の";
                 case Element.Thunder: return "雷の";
                 case Element.Ice: return "氷の";
+                case Element.Leaf: return "草の";
+                case Element.Gravity: return "重力の";
+                case Element.Light: return "光の";
+                case Element.Shadow: return "影の";
                 default: return "";
             }
         }
@@ -28,8 +32,8 @@ namespace FrameBlast.UI
             return skill.Element == Element.None ? "属性なし" : $"{ElementPrefix(skill.Element).TrimEnd('の')}　効き目 {skill.Potency * 100f:0}%";
         }
 
-        /// <summary>例：「威力 36　待ち時間 14 秒」</summary>
-        public static string Detail(PhotoSkill skill) => $"威力 {Mathf.RoundToInt(skill.Power)}　待ち時間 {skill.Data.Cooldown:0} 秒";
+        /// <summary>例：「威力 36　待ち時間 14 秒」。cooldown は、装備を合わせた待ち時間（秒）</summary>
+        public static string Detail(PhotoSkill skill, float cooldown) => $"威力 {Mathf.RoundToInt(skill.Power)}　待ち時間 {cooldown:0} 秒";
 
         /// <summary>合成の画面に出す、今のスキルと合成した後のスキル。next が null なら、今のスキルだけ</summary>
         public static string SynthesisLines(PhotoSkill current, PhotoSkill next)
@@ -43,7 +47,7 @@ namespace FrameBlast.UI
         {
             switch (result)
             {
-                case SynthesisResult.NeedSkill: return "先に、モンスターを捕まえてスキルを覚えてください";
+                case SynthesisResult.NeedSkill: return "先に、モンスター図鑑の条件をそろえて、スキルを覚えてください";
                 case SynthesisResult.NeedPhoto: return "写真を選んでください";
                 case SynthesisResult.NoChange: return "同じ属性なら、もっとよく写った写真が必要です";
                 default: return "";

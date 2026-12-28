@@ -1,3 +1,5 @@
+using FrameBlast.Abilities;
+
 namespace FrameBlast.Photography
 {
     /// <summary>
@@ -26,7 +28,7 @@ namespace FrameBlast.Photography
             Elevation = elevation;
         }
 
-        /// <summary>この内容の写真を作る。絵は付いていない</summary>
-        public Photo ToPhoto(float takenAt) => new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt, Subject.Motion);
+        /// <summary>この内容の写真を作る。絵は付いていない。mode は撮ったときのモード（「ふつう」なら null）</summary>
+        public Photo ToPhoto(float takenAt, CameraAbilityData mode = null) => new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt, Subject.Motion, mode);
     }
 }

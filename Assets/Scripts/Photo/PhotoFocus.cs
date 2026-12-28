@@ -52,13 +52,13 @@ namespace FrameBlast.Photography
 
         void LateUpdate()
         {
-            // 使い捨てカメラのときは、捕まえられるかの表示（CaptureHudView）に任せる。メニューを開いている間は調べない
-            if (!photoCamera.IsReady || photoCamera.IsHandedOver)
+            if (!photoCamera.IsReady)
             {
                 subject = null;
                 nextTime = 0f;
                 return;
             }
+            // メニューを開いている間は調べない
             if (Time.timeScale == 0f || Time.unscaledTime < nextTime) return;
             nextTime = Time.unscaledTime + interval;
             Refresh();

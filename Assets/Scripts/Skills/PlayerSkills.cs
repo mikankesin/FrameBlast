@@ -8,8 +8,8 @@ using UnityEngine.InputSystem;
 namespace FrameBlast.Skills
 {
     /// <summary>
-    /// 捕まえたモンスターから覚えたスキルを持ち、使う。持てるのは 1 つで、何度でも使えるが、使ったあとは待ち時間がある。
-    /// 新しく覚えると、前のスキルと入れ替わる。手札の写真を合成すると、属性が変わる。
+    /// 図鑑（MonsterLog）で覚えたスキルのうち、選んだ 1 つを使う。何度でも使えるが、使ったあとは待ち時間がある。
+    /// 手札の写真を合成すると、属性が変わる。
     /// </summary>
     [RequireComponent(typeof(PhotoAlbum), typeof(PhotoLauncher), typeof(PlayerMovement))]
     public class PlayerSkills : MonoBehaviour
@@ -32,16 +32,20 @@ namespace FrameBlast.Skills
 
         /// <summary>スキルが入れ替わったとき・使ったとき</summary>
         public event Action Changed;
+        /// <summary>合成で変わったとき（前のスキル、新しいスキル）</summary>
+        public event Action<PhotoSkill, PhotoSkill> Synthesized;
         /// <summary>スキルを使ったとき</summary>
         public event Action Used;
 
         public SkillRecipeBook Recipes => recipes;
-        /// <summary>今持っているスキル。なければ null</summary>
+        /// <summary>今使っているスキル。なければ null</summary>
         public PhotoSkill Current { get; private set; }
         /// <summary>使った技が続いている残り時間（秒）。仲間がいる間など。続いていなければ 0</summary>
         public float ActiveLeft => Current != null ? Mathf.Max(0f, activeEndTime - Time.time) : 0f;
+        /// <summary>装備を合わせた、今のスキルの待ち時間（秒）</summary>
+        public float Cooldown => Current != null ? CooldownOf(Current) : 0f;
         /// <summary>待ち時間の残り（秒）。使えるなら 0。技が続いている間は減らない</summary>
-        public float CooldownLeft => Current != null ? Mathf.Clamp(readyTime - Time.time, 0f, Current.Data.Cooldown) : 0f;
+        public float CooldownLeft => Current != null ? Mathf.Clamp(readyTime - Time.time, 0f, Cooldown) : 0f;
         /// <summary>使うボタンの名前（画面の表示用）</summary>
         public string ButtonName => skillAction.action.GetBindingDisplayString(0);
 
@@ -59,13 +63,18 @@ namespace FrameBlast.Skills
             skillAction.action.Enable();
         }
 
-        void OnDestroy()
+        /// <summary>使うスキルを替える。待ち時間は引き継ぐので、替えながら続けて使うことはできない</summary>
+        public void Equip(PhotoSkill skill)
         {
-            Current?.ReleaseImages();
+            if (skill != Current) Replace(skill, Mathf.Min(CooldownLeft, CooldownOf(skill)));
         }
 
-        /// <summary>捕まえた写真からスキルを覚えて、今のスキルと入れ替える。写真の持ち主になる</summary>
-        public void Learn(Photo capture) => Exchange(recipes.Learn(capture));
+        /// <summary>同じ技のまま、写真が良くなって強くなった分に差し替える。使っている技や待ち時間は、そのまま続く</summary>
+        public void Improve(PhotoSkill skill)
+        {
+            Current = skill;
+            Changed?.Invoke();
+        }
 
         /// <summary>手札の photo を合成して、今のスキルの属性を変える</summary>
         public SynthesisResult Synthesize(Photo photo)
@@ -75,14 +84,13 @@ namespace FrameBlast.Skills
             PhotoSkill skill = recipes.ChangeElement(Current, photo);
             if (skill == null) return SynthesisResult.NoChange;
 
-            // 絵はスキルの表示に使うので、消さずに受け取る
+            // 絵はスキルの表示に使うので、消さずに図鑑へ渡す
             album.Take(photo);
-            Exchange(skill);
+            PhotoSkill previous = Current;
+            Improve(skill);
+            Synthesized?.Invoke(previous, skill);
             return SynthesisResult.Ok;
         }
-
-        /// <summary>入れ替えて続けて使うのを防ぐため、待ち時間は引き継ぐ</summary>
-        void Exchange(PhotoSkill next) => Replace(next, Mathf.Min(CooldownLeft, next.Data.Cooldown));
 
         /// <summary>セーブしてあったスキルに戻す</summary>
         public void Restore(PhotoSkill skill, float cooldownLeft) => Replace(skill, cooldownLeft);
@@ -102,25 +110,25 @@ namespace FrameBlast.Skills
             float damage = Current.Power * (stats != null ? stats.Current.AttackMultiplier(Current.Element) : 1f);
             movement.Face(launcher.GetAimPoint() - transform.position);
             effect = Instantiate(Current.Data.Effect, launcher.MuzzlePosition, transform.rotation);
-            effect.Play(new SkillCast(damage, Current.Element, Current.Potency, transform, launcher.Muzzle, launcher.GetAimPoint));
+            effect.Play(new SkillCast(damage, Current.Element, Current.Potency, stats != null ? stats.Current.Multiplier(PlayerStat.ReactionDamage) : 1f, transform, launcher.Muzzle, launcher.GetAimPoint));
             activeEndTime = Time.time + effect.ActiveTime;
-            readyTime = activeEndTime + Current.Data.Cooldown;
+            readyTime = activeEndTime + Cooldown;
 
             Used?.Invoke();
             Changed?.Invoke();
             return true;
         }
 
+        /// <summary>装備を合わせた、skill の待ち時間（秒）</summary>
+        public float CooldownOf(PhotoSkill skill) => skill.Data.Cooldown * (stats != null ? stats.Current.Multiplier(PlayerStat.SkillCooldown) : 1f);
+
         void Replace(PhotoSkill next, float cooldownLeft)
         {
             if (effect != null) effect.Dismiss();
             activeEndTime = float.NegativeInfinity;
-            PhotoSkill previous = Current;
             Current = next;
             readyTime = Time.time + cooldownLeft;
             Changed?.Invoke();
-            // 表示の更新が終わってから、絵を消す
-            previous?.ReleaseImages(next);
         }
     }
 }

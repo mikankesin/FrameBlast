@@ -91,7 +91,7 @@ namespace FrameBlast.Bosses
             Brain.StateChanged += OnStateChanged;
             Target.Reacted += OnReacted;
             Target.PhotoReceived += OnPhotoReceived;
-            subject.Taken += OnTaken;
+            subject.Exposed += OnExposed;
             photoStop.Stopped += OnStopped;
         }
 
@@ -102,7 +102,7 @@ namespace FrameBlast.Bosses
             Brain.StateChanged -= OnStateChanged;
             Target.Reacted -= OnReacted;
             Target.PhotoReceived -= OnPhotoReceived;
-            subject.Taken -= OnTaken;
+            subject.Exposed -= OnExposed;
             photoStop.Stopped -= OnStopped;
             if (IsHidden) SetHidden(false);
         }
@@ -172,14 +172,14 @@ namespace FrameBlast.Bosses
 
         void OnReacted(ElementReaction reaction) => BreakIf(FrameSeal.Color);
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
-            if (IsHidden && ghost.CanDevelop) BreakIf(FrameSeal.Veil);
+            if (IsHidden && ghost.Develops(photo)) BreakIf(FrameSeal.Veil);
         }
 
         void OnPhotoReceived(Photo photo, Hit hit)
         {
-            if (photo.Motion == PhotoMotion.Spin && PlayerAbilities.Allows(motionAbility)) BreakIf(FrameSeal.Motion);
+            if (photo.Motion == PhotoMotion.Spin && photo.Carries(motionAbility)) BreakIf(FrameSeal.Motion);
         }
 
         void OnStopped(float time)

@@ -7,6 +7,7 @@ namespace FrameBlast.Gimmicks
 {
     /// <summary>
     /// 【4. 動きを移す】動きの写った写真を当てると入るスイッチ。止まっていた仕掛けが、写真と同じ動きを始める。
+    /// 必要な能力があれば、そのモードで撮った写真でないと入らない。
     /// 例：回っている水車を撮って、止まった歯車に撃つと、歯車が回り出して橋が上がる。
     /// </summary>
     [RequireComponent(typeof(GimmickTarget))]
@@ -33,7 +34,7 @@ namespace FrameBlast.Gimmicks
 
         void OnPhotoReceived(Photo photo, Hit hit)
         {
-            if (photo.Motion == needed && needed != PhotoMotion.None && PlayerAbilities.Allows(requiredAbility)) TurnOn();
+            if (photo.Motion == needed && needed != PhotoMotion.None && photo.Carries(requiredAbility)) TurnOn();
             else if (!IsOn) Refuse();
         }
 

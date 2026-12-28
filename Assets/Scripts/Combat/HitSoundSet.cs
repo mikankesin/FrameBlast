@@ -13,6 +13,10 @@ namespace FrameBlast.Combat
         [SerializeField] SoundData fire;
         [SerializeField] SoundData thunder;
         [SerializeField] SoundData ice;
+        [SerializeField] SoundData leaf;
+        [SerializeField] SoundData gravity;
+        [SerializeField] SoundData light;
+        [SerializeField] SoundData shadow;
 
         [Header("状態が変わった")]
         [Tooltip("凍結が、時間がたって解けた。反応が起きたときの音は、反応のデータ（ElementReaction）にある")]
@@ -33,6 +37,10 @@ namespace FrameBlast.Combat
                 case Element.Fire: return fire;
                 case Element.Thunder: return thunder;
                 case Element.Ice: return ice;
+                case Element.Leaf: return leaf;
+                case Element.Gravity: return gravity;
+                case Element.Light: return light;
+                case Element.Shadow: return shadow;
                 default: return none;
             }
         }

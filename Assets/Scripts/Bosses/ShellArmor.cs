@@ -8,7 +8,7 @@ using UnityEngine;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【回る大甲羅】甲羅に弱点はない。動きの写った写真を当てると、動きが移って構えが崩れる。
+    /// 【回る大甲羅】甲羅に弱点はない。「移す」モードで動きを写した写真を当てると、動きが移って構えが崩れる。
     /// 回って走り回っているところへ「回る」写真を当てると、回りすぎて一度で崩れ、長く倒れる。
     /// </summary>
     [RequireComponent(typeof(ModelSpin))]
@@ -53,7 +53,7 @@ namespace FrameBlast.Bosses
 
         void OnPhotoReceived(Photo photo, Hit hit)
         {
-            if (photo.Motion == PhotoMotion.None || IsDown || Time.time < readyTime || !PlayerAbilities.Allows(requiredAbility)) return;
+            if (photo.Motion == PhotoMotion.None || IsDown || Time.time < readyTime || !photo.Carries(requiredAbility)) return;
             readyTime = Time.time + interval;
             EffectPlayer.PlayAt(transferEffect, Brain.BodyBounds.center, Quaternion.identity);
 

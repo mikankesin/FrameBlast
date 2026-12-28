@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554394e79ca20054db161594a76e28dd, type: 3}
+  m_Name: Crush
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementReaction
+  first: 5
+  second: 6
+  third: 0
+  displayName: "\u5727\u58CA\u30D0\u30FC\u30B9\u30C8"
+  color: {r: 0.84705883, g: 1, b: 0.4392157, a: 1}
+  damageMultiplier: 2
+  grants: []
+  breaksGuard: 1
+  toppleTime: 3
+  etchesBase: 0
+  areaElement: 0
+  areaDamage: 0
+  areaDamageRatio: 0
+  burstRadius: 0
+  knockback: 0
+  pullRadius: 0
+  pullsFirst: 0
+  pullDelay: 0.3
+  pullKeepDistance: 1.2
+  spreadElement: 0
+  spreadRadius: 0
+  spreadsToOrigin: 0
+  chainCount: 0
+  chainRange: 6
+  chainStep: 0.07
+  chainStun: 0.8
+  chainArc: {fileID: 0}
+  effects:
+  - effect: {fileID: 9070325549542217326, guid: 44a112f9ccdf5fa4699ace6af238fc72, type: 3}
+    scale: 2.4
+    delay: 0
+    onGround: 0
+    facesUp: 0
+  - effect: {fileID: 5689147975649066506, guid: 8ab285156bbba004fa00edf4d535c472, type: 3}
+    scale: 1.6
+    delay: 0.08
+    onGround: 0
+    facesUp: 1
+  - effect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
+    scale: 0.55
+    delay: 0.08
+    onGround: 1
+    facesUp: 0
+  sounds:
+  - {fileID: 11400000, guid: a2e418b8cc45ae749bb5f70589c04176, type: 2}
+  - {fileID: 11400000, guid: 8a53c4842d60a68438225a27ea8a0555, type: 2}

@@ -15,9 +15,10 @@ MonoBehaviour:
   id: cactus_needle
   displayName: "\u30B5\u30DC\u30C6\u30F3\u306E\u91DD"
   kind: 1
-  element: 0
+  element: 5
   power: 11
   copiedAttack: {fileID: 7365764029996938802, guid: 1d55fd7866745ef4a938eb3d840c2a63, type: 3}
+  breaksArmor: 0
   equipAttack: 0
   equipSpeed: 0
   sellPrice: 20

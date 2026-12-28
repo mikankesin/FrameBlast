@@ -98,9 +98,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2525672600d5d448b68d8d7bf5a915a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Gimmicks.PhotoStop
+  requiredAbility: {fileID: 11400000, guid: d64e605b847218449bc6763658c1b4b1, type: 2}
   motion: {fileID: 2390640552683527940}
   stopTimeRange: {x: 3, y: 7}
-  glow: {fileID: 8600192396028029657}
+  glow: {fileID: 0}
   stopSound: {fileID: 11400000, guid: caf9ebd5dd310ab4d91b5e795fdd8122, type: 2}
   resumeSound: {fileID: 0}
 --- !u!1 &2407637774311717587

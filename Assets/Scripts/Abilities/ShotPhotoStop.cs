@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace FrameBlast.Abilities
 {
-    /// <summary>【止めるシャッター】飛んでいる弾を撮ると、空中でしばらく止まる。止まっている間は当たらず、過ぎると続きから飛ぶ。弾（Projectile）か、その子の PhotoSubject と同じところに付ける</summary>
+    /// <summary>【止めるシャッター】飛んでいる弾が「止める」モードの写真に写ると、空中でしばらく止まる。止まっている間は当たらず、過ぎると続きから飛ぶ。弾（Projectile）か、その子の PhotoSubject と同じところに付ける</summary>
     [RequireComponent(typeof(PhotoSubject))]
     public class ShotPhotoStop : MonoBehaviour
     {
@@ -31,18 +31,18 @@ namespace FrameBlast.Abilities
             tumbles = shot.GetComponentsInChildren<Tumble>();
         }
 
-        void OnEnable() => subject.Taken += OnTaken;
+        void OnEnable() => subject.Exposed += OnExposed;
 
         void OnDisable()
         {
-            subject.Taken -= OnTaken;
+            subject.Exposed -= OnExposed;
             if (shownFrame != null) shownFrame.Hide();
         }
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
-            if (isStopped || !PlayerAbilities.Allows(requiredAbility)) return;
-            float time = photo.QualityScale(stopTime);
+            if (isStopped || !photo.Carries(requiredAbility)) return;
+            float time = photo.AbilityTime(stopTime);
             shot.PauseFor(time);
             SetStopped(true);
             if (subject.TryGetWorldBounds(out Bounds bounds))

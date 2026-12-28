@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5509620e5ca5d2049b22238e1514882c, type: 3}
+  m_Name: ClockLens
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.CameraPartData
+  id: lens_clock
+  displayName: "\u6642\u8A08\u3058\u304B\u3051\u306E\u30EC\u30F3\u30BA"
+  description: "\u4E2D\u3067\u6B6F\u8ECA\u304C\u56DE\u3063\u3066\u3044\u308B\u3001\u53E4\u3044\u30EC\u30F3\u30BA\u3002\u30E2\u30FC\u30C9\u306E\u80FD\u529B\u304C\u9577\u304F\u7D9A\u304F\u304C\u3001\u6B21\u306B\u64AE\u308C\u308B\u307E\u3067\u304C\u5C11\u3057\u9045\u3044\u3002"
+  icon: {fileID: 21300000, guid: 6c97976e2037b0447986970cd1a18e46, type: 3}
+  rarity: 3
+  slot: 0
+  maxLevel: 3
+  effects:
+  - stat: 25
+    values:
+    - 0.3
+    - 0.5
+    - 0.8
+  - stat: 22
+    values:
+    - 0.2
+  upgrades:
+  - money: 100
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 4
+  - money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 57cea3af303fdd94da5d0c339b4a52de, type: 2}
+      count: 2

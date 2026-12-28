@@ -15,9 +15,10 @@ MonoBehaviour:
   id: cactus
   displayName: "\u30B5\u30DC\u30C6\u30F3"
   kind: 0
-  element: 0
+  element: 5
   power: 12
   copiedAttack: {fileID: 0}
+  breaksArmor: 0
   equipAttack: 0.24
   equipSpeed: 0.04
   sellPrice: 10

@@ -9,7 +9,7 @@ using UnityEngine;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【見つめる瞳】姿を消したときに混じる、まぼろし。ファインダーにだけ写り、撮ると消える。
+    /// 【見つめる瞳】姿を消したときに混じる、まぼろし。「見通す」モードのファインダーにだけ写り、撮ると消える。
     /// 本物はいつもこちらを見ているが、まぼろしは目をそらしている。
     /// </summary>
     [RequireComponent(typeof(PhotoSubject), typeof(GhostView))]
@@ -24,6 +24,7 @@ namespace FrameBlast.Bosses
         [SerializeField] SoundData popSound;
 
         PhotoSubject subject;
+        GhostView ghost;
         float awayAngle;
 
         /// <summary>撮られて消えたとき</summary>
@@ -32,14 +33,15 @@ namespace FrameBlast.Bosses
         void Awake()
         {
             subject = GetComponent<PhotoSubject>();
-            GetComponent<GhostView>().IsHidden = true;
+            ghost = GetComponent<GhostView>();
+            ghost.IsHidden = true;
             awayAngle = UnityEngine.Random.Range(lookAway.x, lookAway.y) * (UnityEngine.Random.value < 0.5f ? -1f : 1f);
             transform.rotation = AwayRotation();
         }
 
-        void OnEnable() => subject.Taken += OnTaken;
+        void OnEnable() => subject.Exposed += OnExposed;
 
-        void OnDisable() => subject.Taken -= OnTaken;
+        void OnDisable() => subject.Exposed -= OnExposed;
 
         void Start() => animator.Play(animationState, 0, UnityEngine.Random.value);
 
@@ -54,8 +56,9 @@ namespace FrameBlast.Bosses
             return to.sqrMagnitude < 0.01f ? transform.rotation : Quaternion.LookRotation(to) * Quaternion.Euler(0f, awayAngle, 0f);
         }
 
-        void OnTaken(Photo photo)
+        void OnExposed(Photo photo)
         {
+            if (!ghost.Develops(photo)) return;
             EffectPlayer.PlayAt(popEffect, transform.position + Vector3.up * 2f, Quaternion.identity);
             SoundPlayer.PlayAt(popSound, transform.position);
             Popped?.Invoke(this);

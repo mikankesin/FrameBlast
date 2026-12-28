@@ -59,10 +59,16 @@ namespace FrameBlast.Photography
             (ElementCondition.Shocked, "感電"),
             (ElementCondition.Snared, "足止め"),
             (ElementCondition.Weakened, "防御ダウン"),
+            (ElementCondition.Exposed, "弱点"),
+            (ElementCondition.Etched, "焼き付き"),
             (ElementCondition.Soaked, "水びたし"),
             (ElementCondition.Burning, "燃焼"),
             (ElementCondition.Charged, "帯電"),
             (ElementCondition.Chilled, "冷気"),
+            (ElementCondition.Tangled, "絡みつき"),
+            (ElementCondition.Heavy, "重圧"),
+            (ElementCondition.Dazzled, "白飛び"),
+            (ElementCondition.ShadowBound, "影縫い"),
         };
 
         /// <summary>今の状態の名前。重なっていれば「感電・水びたし」のようにつなげる</summary>

@@ -103,12 +103,15 @@ namespace FrameBlast.UI
             if (comboLabel == null) return;
 
             float multiplier = launcher != null ? launcher.PreviewCombos(album.Marked, combos) : 1f;
-            bool show = launcher != null && combos.Count > 0;
+            ElementReaction blend = launcher != null ? launcher.PreviewBlend(album.Marked) : null;
+            bool show = combos.Count > 0 || blend != null;
             comboLabel.gameObject.SetActive(show);
             if (!show) return;
 
             List<string> names = combos.ConvertAll(PhotoLabels.ComboName);
-            comboLabel.text = $"{string.Join("＋", names)}　×{multiplier:0.##}";
+            if (blend != null) names.Add(blend.DisplayName);
+            string text = string.Join("＋", names);
+            comboLabel.text = combos.Count > 0 ? $"{text}　×{multiplier:0.##}" : text;
         }
     }
 }

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554394e79ca20054db161594a76e28dd, type: 3}
+  m_Name: EtchFire
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementReaction
+  first: 8
+  second: 2
+  third: 0
+  displayName: "\u713C\u304D\u4ED8\u3051\u30FB\u706B"
+  color: {r: 0.84705883, g: 0.3764706, b: 0.23529412, a: 1}
+  damageMultiplier: 1.3
+  grants: []
+  breaksGuard: 0
+  toppleTime: 0
+  etchesBase: 1
+  areaElement: 0
+  areaDamage: 0
+  areaDamageRatio: 0
+  burstRadius: 0
+  knockback: 0
+  pullRadius: 0
+  pullsFirst: 0
+  pullDelay: 0.3
+  pullKeepDistance: 1.2
+  spreadElement: 0
+  spreadRadius: 0
+  spreadsToOrigin: 0
+  chainCount: 0
+  chainRange: 6
+  chainStep: 0.07
+  chainStun: 0.8
+  chainArc: {fileID: 0}
+  effects:
+  - effect: {fileID: 7369911390222177245, guid: 163c730828dfe204881931901bd4e9f3, type: 3}
+    scale: 1.7
+    delay: 0
+    onGround: 0
+    facesUp: 1
+  - effect: {fileID: 1250574160612235516, guid: 76683e90b5e711840ad0d065996b1cca, type: 3}
+    scale: 1.2
+    delay: 0.08
+    onGround: 0
+    facesUp: 1
+  sounds:
+  - {fileID: 11400000, guid: 41d7552821628eb4aa85e07c9185b846, type: 2}

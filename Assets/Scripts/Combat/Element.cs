@@ -15,5 +15,14 @@ namespace FrameBlast.Combat
         [InspectorName("雷")] Thunder,
         /// <summary>氷（凍る・足場を作る）</summary>
         [InspectorName("氷")] Ice,
+        // 番号で保存しているので、足すときは最後に足す（並べ替えない）
+        /// <summary>草（絡みつく）</summary>
+        [InspectorName("草")] Leaf,
+        /// <summary>重力（重くなる・引き寄せる）</summary>
+        [InspectorName("重力")] Gravity,
+        /// <summary>光（目がくらむ・隠れたものを照らす）</summary>
+        [InspectorName("光")] Light,
+        /// <summary>影（影を縫いとめる・ほかの色を焼き付ける）</summary>
+        [InspectorName("影")] Shadow,
     }
 }

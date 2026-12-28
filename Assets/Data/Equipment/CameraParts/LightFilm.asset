@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5509620e5ca5d2049b22238e1514882c, type: 3}
+  m_Name: LightFilm
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.CameraPartData
+  id: film_light
+  displayName: "\u5149\u306E\u30D5\u30A3\u30EB\u30E0"
+  description: "\u307E\u3076\u3057\u3044\u3082\u306E\u3067\u3082\u767D\u304F\u3064\u3076\u308C\u306A\u3044\u3001\u91D1\u8272\u306E\u30D5\u30A3\u30EB\u30E0\u3002\u5149\u306E\u5199\u771F\u306E\u529B\u3092\u5F15\u304D\u51FA\u3059\u3002"
+  icon: {fileID: 21300000, guid: faf3f5b0aef2b934a989d2f46325ce39, type: 3}
+  rarity: 3
+  slot: 1
+  maxLevel: 3
+  effects:
+  - stat: 17
+    values:
+    - 0.3
+    - 0.4
+    - 0.5
+  - stat: 0
+    values:
+    - -0.1
+  upgrades:
+  - money: 100
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 4
+  - money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2

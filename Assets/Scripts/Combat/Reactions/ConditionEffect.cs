@@ -14,5 +14,7 @@ namespace FrameBlast.Combat
         public LoopEffect effect;
         [Tooltip("足元に出すか。そうでなければ、体の中心に出す")]
         public bool atFeet;
+        [Tooltip("頭に付けるか（弱点の光）。頭の印がない相手は、体の中心に出す")]
+        public bool atHead;
     }
 }

@@ -14,6 +14,7 @@ namespace FrameBlast.UI
     public class GuideView : MonoBehaviour
     {
         const string PlayerMap = "Player";
+        const string MenuMap = "UI";
 
         [SerializeField] GuideRunner runner;
         [Tooltip("ボタンの名前を調べる操作の一覧（InputSystem_Actions）")]
@@ -114,7 +115,7 @@ namespace FrameBlast.UI
 
         void AddKey(string actionName)
         {
-            InputAction action = actions.FindActionMap(PlayerMap, true).FindAction(actionName);
+            InputAction action = actions.FindActionMap(PlayerMap, true).FindAction(actionName) ?? actions.FindActionMap(MenuMap, true).FindAction(actionName);
             if (action == null)
             {
                 Debug.LogWarning($"[Guide] 操作「{actionName}」がありません", this);

@@ -1,5 +1,6 @@
 using FrameBlast.Combat;
 using FrameBlast.Enemies;
+using FrameBlast.Equipment;
 using UnityEngine;
 
 namespace FrameBlast.Player
@@ -16,12 +17,14 @@ namespace FrameBlast.Player
 
         Health health;
         PlayerHitReceiver hits;
+        PlayerStats stats;
         float lastHitTime = float.NegativeInfinity;
 
         void Awake()
         {
             health = GetComponent<Health>();
             hits = GetComponent<PlayerHitReceiver>();
+            stats = GetComponent<PlayerStats>();
         }
 
         void OnEnable() => hits.HitTaken += OnHitTaken;
@@ -32,7 +35,8 @@ namespace FrameBlast.Player
         void Update()
         {
             if (health.IsFull || health.IsDead || Time.time - lastHitTime < delay || EnemyBrain.AnyFighting) return;
-            health.Heal(healPerSecond * Time.deltaTime);
+            float speed = stats != null ? stats.Current.Multiplier(PlayerStat.Regeneration) : 1f;
+            health.Heal(healPerSecond * speed * Time.deltaTime);
         }
     }
 }

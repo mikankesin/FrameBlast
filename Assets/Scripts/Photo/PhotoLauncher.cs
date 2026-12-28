@@ -70,6 +70,8 @@ namespace FrameBlast.Photography
 
         [Header("コンボ")]
         [SerializeField] PhotoComboRules comboRules = new PhotoComboRules();
+        [Tooltip("属性の決まり。3 色をまとめて撃ったときの技を決める")]
+        [SerializeField] ElementRules elementRules;
 
         [Header("開発用")]
         [SerializeField] bool logShots = true;
@@ -79,6 +81,7 @@ namespace FrameBlast.Photography
         float lastFireTime = float.NegativeInfinity;
         readonly List<Photo> volley = new List<Photo>();
         readonly List<ComboKind> combos = new List<ComboKind>();
+        readonly HashSet<Element> elements = new HashSet<Element>();
         /// <summary>紙になって飛んでいった写真。絵は、飛んでいる紙が持っている</summary>
         readonly HashSet<Photo> flying = new HashSet<Photo>();
 
@@ -91,6 +94,14 @@ namespace FrameBlast.Photography
 
         /// <summary>photos をまとめて撃ったらできるコンボを result に入れ、ダメージ倍率を返す（UI の予告用）</summary>
         public float PreviewCombos(IReadOnlyList<Photo> photos, List<ComboKind> result) => comboRules.Evaluate(photos, result);
+
+        /// <summary>photos をまとめて撃ったら出る、3 色の技。色がそろっていなければ null</summary>
+        public ElementReaction PreviewBlend(IReadOnlyList<Photo> photos)
+        {
+            elements.Clear();
+            foreach (Photo photo in photos) elements.Add(photo.Element);
+            return elementRules != null ? elementRules.FindBlend(elements) : null;
+        }
 
         /// <summary>弾が出る位置</summary>
         public Transform Muzzle => muzzle != null ? muzzle : transform;
@@ -187,6 +198,9 @@ namespace FrameBlast.Photography
             float comboMultiplier = comboRules.Evaluate(photos, combos);
             Action<CombatTarget> onStrike = combos.Count > 0 && target is CombatTarget enemy ? ComboOnFirstStrike(enemy) : null;
             Vector3 origin = MuzzlePosition;
+            ElementReaction blended = PreviewBlend(photos);
+            ElementBlend blend = blended != null ? new ElementBlend(blended) : null;
+            float reactionScale = stats != null ? stats.Current.Multiplier(PlayerStat.ReactionDamage) : 1f;
 
             for (int i = 0; i < photos.Count; i++)
             {
@@ -201,16 +215,16 @@ namespace FrameBlast.Photography
                 {
                     case SubjectKind.Monster:
                         Vector3 strikeOrigin = GetStrikeOrigin(target, photo) + spread;
-                        LaunchPhoto(photo, i, flight.CreateStrike(hand, strikeOrigin, target, i), hand, target.AimPoint - hand, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject, comboMultiplier), onStrike);
+                        LaunchPhoto(photo, i, flight.CreateStrike(hand, strikeOrigin, target, i), hand, target.AimPoint - hand, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject, comboMultiplier, reactionScale: reactionScale, blend: blend), onStrike);
                         break;
 
                     case SubjectKind.Attack when photo.Subject.CopiedAttack != null:
-                        Launch(photo, photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject, breaksArmor: photo.Subject.BreaksArmor));
+                        Launch(photo, photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject, breaksArmor: photo.Subject.BreaksArmor, reactionScale: reactionScale, blend: blend));
                         break;
 
                     default:
                         float scale = photo.Kind == SubjectKind.Environment ? environmentDamageScale : 1f;
-                        LaunchPhoto(photo, i, flight.CreateThrow(hand, aimPoint, target, i), hand, aimPoint - hand, target, new Hit(damage * scale, photo.Element, photo.Quality, Vector3.zero, gameObject), null);
+                        LaunchPhoto(photo, i, flight.CreateThrow(hand, aimPoint, target, i), hand, aimPoint - hand, target, new Hit(damage * scale, photo.Element, photo.Quality, Vector3.zero, gameObject, reactionScale: reactionScale, blend: blend), null);
                         break;
                 }
 

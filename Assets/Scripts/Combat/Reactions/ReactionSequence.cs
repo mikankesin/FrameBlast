@@ -7,7 +7,7 @@ using UnityEngine;
 namespace FrameBlast.Combat
 {
     /// <summary>
-    /// 反応 1 回分の流れ。2 色が混ざる → 新しい色が弾けて、爆発や連鎖が起きる → 吸い込む。終わると自分で消える。
+    /// 反応 1 回分の流れ。色が混ざる → 新しい色が弾けて、爆発・連鎖・吸い込みが起きる → まわりに色が付く。終わると自分で消える。
     /// 相手が途中で倒れても、その場所で最後まで続く。
     /// </summary>
     public class ReactionSequence : MonoBehaviour
@@ -53,14 +53,21 @@ namespace FrameBlast.Combat
             foreach (SoundData sound in reaction.Sounds) SoundPlayer.PlayAt(sound, center);
             foreach (ReactionEffect effect in reaction.Effects) StartCoroutine(PlayEffect(effect));
 
+            if (reaction.PullsFirst && reaction.PullRadius > 0f)
+            {
+                Pull();
+                yield return new WaitForSeconds(reaction.PullDelay);
+                UpdateCenter();
+            }
             if (reaction.BurstRadius > 0f) Burst();
             if (reaction.ChainCount > 0) yield return Chain();
-            if (reaction.PullRadius > 0f)
+            if (!reaction.PullsFirst && reaction.PullRadius > 0f)
             {
                 yield return new WaitForSeconds(reaction.PullDelay);
                 UpdateCenter();
                 Pull();
             }
+            if (reaction.SpreadElement != Element.None) Spread();
 
             // 遅れて出すエフェクトが終わるのを待つ
             float longest = 0f;
@@ -69,14 +76,17 @@ namespace FrameBlast.Combat
             Destroy(gameObject);
         }
 
-        /// <summary>2 色の光を、カメラから見て左右から混ぜる</summary>
+        /// <summary>2 色の光を、カメラから見て左右から混ぜる。3 色の技なら、3 方向から混ぜる</summary>
         void PlayMix()
         {
             Camera cam = Camera.main;
             Quaternion facing = cam != null ? cam.transform.rotation : Quaternion.identity;
             Vector3 point = FrontPoint;
             EffectPlayer.PlayAt(rules.MixEffect, point, facing, 1f, ElementColors.For(reaction.First));
-            EffectPlayer.PlayAt(rules.MixEffect, point, facing * Quaternion.Euler(0f, 0f, 180f), 1f, ElementColors.For(reaction.Second));
+            bool isBlend = reaction.Third != Element.None;
+            float angle = isBlend ? 120f : 180f;
+            EffectPlayer.PlayAt(rules.MixEffect, point, facing * Quaternion.Euler(0f, 0f, angle), 1f, ElementColors.For(reaction.Second));
+            if (isBlend) EffectPlayer.PlayAt(rules.MixEffect, point, facing * Quaternion.Euler(0f, 0f, angle * 2f), 1f, ElementColors.For(reaction.Third));
         }
 
         /// <summary>体の表面の、カメラに向いているところ</summary>
@@ -148,6 +158,18 @@ namespace FrameBlast.Combat
             }
         }
 
+        /// <summary>まわりの敵に色を付ける</summary>
+        void Spread()
+        {
+            FindTargets(center, reaction.SpreadRadius);
+            foreach (CombatTarget target in found)
+            {
+                if (target == origin || target.Status == null) continue;
+                target.Status.Stain(reaction.SpreadElement, trigger.Potency);
+            }
+            if (reaction.SpreadsToOrigin && origin != null && origin.Status != null) origin.Status.Stain(reaction.SpreadElement, trigger.Potency);
+        }
+
         IEnumerator Chain()
         {
             HashSet<CombatTarget> struck = new HashSet<CombatTarget> { origin };
@@ -168,7 +190,7 @@ namespace FrameBlast.Combat
 
         void Strike(CombatTarget target, Vector3 direction)
         {
-            float damage = reaction.AreaDamage(trigger, rules.DurationScale(trigger.Potency));
+            float damage = reaction.AreaDamage(trigger, rules.DurationScale(trigger.Potency)) * trigger.ReactionScale;
             target.ReceiveReactionHit(new Hit(damage, reaction.AreaElement, trigger.Potency, direction, trigger.Source), reaction);
         }
 

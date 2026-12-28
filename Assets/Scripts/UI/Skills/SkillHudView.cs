@@ -72,7 +72,7 @@ namespace FrameBlast.UI
             if (waiting.activeSelf != isWaiting) waiting.SetActive(isWaiting);
             if (!isWaiting) return;
 
-            shade.fillAmount = isActive ? 1f : left / skills.Current.Data.Cooldown;
+            shade.fillAmount = isActive ? 1f : left / skills.Cooldown;
             secondsLabel.color = isActive ? activeColor : waitingColor;
             int seconds = Mathf.CeilToInt(left);
             if (seconds == shownSeconds) return;

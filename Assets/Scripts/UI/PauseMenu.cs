@@ -29,12 +29,21 @@ namespace FrameBlast.UI
         [Header("メニュー")]
         [SerializeField] CanvasGroup buttons;
         [SerializeField] MenuButtonView resumeButton;
+        [SerializeField] MenuButtonView mapButton;
+        [SerializeField] MenuButtonView bookButton;
         [SerializeField] MenuButtonView settingsButton;
         [SerializeField] MenuButtonView titleButton;
         [SerializeField] MenuButtonView quitButton;
         [SerializeField] TMP_Text noteLabel;
         [SerializeField] Color noteColor = new Color(0.72f, 0.69f, 0.64f);
         [SerializeField] Color warningColor = new Color(1f, 0.6f, 0.5f);
+
+        [Header("地図")]
+        [Tooltip("今のシーンに地図があるときだけ、地図のボタンを出す")]
+        [SerializeField] TravelMenu travelMenu;
+
+        [Header("図鑑")]
+        [SerializeField] MonsterBookMenu bookMenu;
 
         [Header("設定")]
         [SerializeField] SettingsScreen settings;
@@ -60,6 +69,8 @@ namespace FrameBlast.UI
         {
             base.Awake();
             resumeButton.Clicked += Close;
+            mapButton.Clicked += OpenMap;
+            bookButton.Clicked += OpenBook;
             settingsButton.Clicked += settings.Open;
             settings.Closed += settingsButton.Select;
             inDungeon = dungeons.Find(gameObject.scene.name) != null;
@@ -99,11 +110,24 @@ namespace FrameBlast.UI
         void OpenMenu()
         {
             waiting = null;
+            mapButton.gameObject.SetActive(travelMenu.HasMap);
             GameSaver saver = GameSaver.Current;
             bool blocked = saver != null && saver.IsBlocked;
             ShowNote(saver == null ? NoSaverNote : blocked ? BlockedNote : inDungeon ? InDungeonNote : SavedNote, blocked);
             Open();
             resumeButton.Select();
+        }
+
+        void OpenMap()
+        {
+            Close();
+            travelMenu.OpenAfterClose();
+        }
+
+        void OpenBook()
+        {
+            Close();
+            bookMenu.OpenAfterClose();
         }
 
         /// <summary>セーブしてから go に進む。セーブできなければ知らせて、もう一度選ばれたら進む</summary>
