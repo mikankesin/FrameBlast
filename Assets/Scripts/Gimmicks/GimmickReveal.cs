@@ -27,15 +27,13 @@ namespace FrameBlast.Gimmicks
 
         void OnDestroy() => content.DOKill();
 
-        protected override void Apply(bool active)
+        protected override void Apply(bool active, bool instantly)
         {
             content.DOKill();
-            if (!active)
-            {
-                content.gameObject.SetActive(false);
-                return;
-            }
-            content.gameObject.SetActive(true);
+            content.gameObject.SetActive(active);
+            content.localScale = fullScale;
+            if (!active || instantly) return;
+
             content.localScale = fullScale * 0.2f;
             content.DOScale(fullScale, growTime).SetEase(Ease.OutBack);
             EffectPlayer.PlayAt(effect, content.position + Vector3.up * 0.5f, Quaternion.identity, effectScale);

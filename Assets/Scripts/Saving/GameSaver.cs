@@ -11,7 +11,7 @@ namespace FrameBlast.Saving
 {
     /// <summary>
     /// 自動セーブ。始まったときに前回の続きを読み、遊んでいる間は次のときに残す。
-    /// ・持ち物・装備・写真・スキルが変わって、少したったとき
+    /// ・持ち物・装備・写真・スキルが変わったり、マップの仕掛けを解いたりして、少したったとき
     /// ・メニューを閉じたとき（SaveNow）
     /// ・ある程度歩いたとき、タイトルに戻るとき、ゲームを終えるとき、ダンジョンに出入りするとき（Finish）
     /// ダンジョンの中では、持ち物だけを読み書きする。場所とマップの様子は、入る前のワールドのまま残すので、
@@ -42,8 +42,11 @@ namespace FrameBlast.Saving
         SaveFile file;
         PhotoImageStore images;
         PickupSaver pickups;
+        GimmickSaver gimmicks;
         Task writing;
         HashSet<string> lastImages = new HashSet<string>();
+        /// <summary>クリアしたダンジョンの、シーンの名前</summary>
+        readonly List<string> clearedDungeons = new List<string>();
         Vector3 savedPosition;
         float nextPositionTime;
         float saveTime = float.PositiveInfinity;
@@ -90,6 +93,7 @@ namespace FrameBlast.Saving
                 file = new SaveFile(SaveFolder.Root);
                 images = new PhotoImageStore(SaveFolder.Photos);
                 pickups = new PickupSaver();
+                gimmicks = new GimmickSaver();
                 Load();
                 canSave = true;
             }
@@ -103,6 +107,7 @@ namespace FrameBlast.Saving
             savedPosition = player.transform.position;
             nextPositionTime = Time.unscaledTime + positionInterval;
             player.Changed += OnPlayerChanged;
+            if (!inDungeon && gimmicks != null) gimmicks.Changed += OnPlayerChanged;
         }
 
         void Load()
@@ -110,11 +115,25 @@ namespace FrameBlast.Saving
             SaveData data = file.Read();
             if (inDungeon) worldPlace = data ?? new SaveData { scene = dungeons.WorldScene };
             if (data == null) return;
+            clearedDungeons.AddRange(data.clearedDungeons);
             bool samePlace = !inDungeon && data.scene == SceneManager.GetActiveScene().name;
             player.Restore(data, catalog, images, samePlace);
-            if (samePlace) pickups.Restore(data);
+            if (samePlace)
+            {
+                pickups.Restore(data);
+                gimmicks.Restore(data);
+            }
             lastImages = ImagesIn(data);
             Continued = !inDungeon && !continuesQuietly;
+        }
+
+        /// <summary>今いるダンジョンを、クリアしたことにする</summary>
+        public void MarkCleared()
+        {
+            string scene = gameObject.scene.name;
+            if (!inDungeon || clearedDungeons.Contains(scene)) return;
+            clearedDungeons.Add(scene);
+            OnPlayerChanged();
         }
 
         void OnPlayerChanged()
@@ -210,8 +229,13 @@ namespace FrameBlast.Saving
         {
             SaveData data = new SaveData { savedAt = DateTime.Now.ToString("s"), scene = SceneManager.GetActiveScene().name };
             player.Capture(data);
+            data.clearedDungeons.AddRange(clearedDungeons);
             if (inDungeon) data.CopyPlaceFrom(worldPlace);
-            else pickups.Capture(data);
+            else
+            {
+                pickups.Capture(data);
+                gimmicks.Capture(data);
+            }
             return data;
         }
 

@@ -849,6 +849,7 @@ GameObject:
   - component: {fileID: 6931468247476113330}
   - component: {fileID: 8834686627890864569}
   - component: {fileID: 7035908066555812226}
+  - component: {fileID: 1619517520949813913}
   m_Layer: 0
   m_Name: Golem
   m_TagString: Untagged
@@ -912,7 +913,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa53841f0ae12f47b7fa9d182bde587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.Health
-  maxHealth: 420
+  maxHealth: 560
 --- !u!114 &8759867678161083286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1162,7 +1163,7 @@ MonoBehaviour:
   animationState: Charge
   duration: 2.6
   trackTime: 0.9
-  cooldown: {x: 10, y: 14}
+  cooldown: {x: 8, y: 11}
   range: {x: 6, y: 26}
   sound: {fileID: 11400000, guid: 4026722ec91fcb541907b75286424dd6, type: 2}
   soundTime: 0.05
@@ -1242,7 +1243,6 @@ MonoBehaviour:
     enables:
     - {fileID: 7757107386535209668}
     - {fileID: 4719459807854942942}
-    - {fileID: 2294272651962877606}
     disables:
     - {fileID: 364457062700130784}
     - {fileID: 1053870198601948177}
@@ -1321,6 +1321,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySounds
   sounds: {fileID: 11400000, guid: a36201e0a4ea5604caa948f1de457f60, type: 2}
+--- !u!114 &1619517520949813913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4082976992848624605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f767fc9d9eec1b64ab011b5555a22aef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Abilities.EnemyPhotoStop
+  requiredAbility: {fileID: 11400000, guid: d64e605b847218449bc6763658c1b4b1, type: 2}
+  calmTime: {x: 0.8, y: 1.4}
+  attackTime: {x: 3.2, y: 5}
+  cooldown: 4
+  frame: {fileID: 8571922144358161837, guid: c010107c457f90648a58c2c8fddab4f1, type: 3}
+  frameScale: 1.3
+  bodies:
+  - {fileID: 8729074502106602498}
+  - {fileID: 2337425055955372926}
+  - {fileID: 804527125127160217}
+  - {fileID: 1898735050187067591}
+  - {fileID: 6540429306296893210}
+  - {fileID: 8977956924570449443}
+  - {fileID: 5781210905401850543}
+  - {fileID: 5966133091481987995}
+  stoppedTint: {r: 0.5, g: 0.62, b: 0.8, a: 1}
+  stopSound: {fileID: 11400000, guid: caf9ebd5dd310ab4d91b5e795fdd8122, type: 2}
+  resumeSound: {fileID: 0}
 --- !u!1 &4248899797527530653
 GameObject:
   m_ObjectHideFlags: 0
@@ -2428,6 +2458,11 @@ PrefabInstance:
 --- !u!95 &5941133601160403935 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 95380085654935804, guid: 6bbfea6690ef7724ba495c866081f855, type: 3}
+  m_PrefabInstance: {fileID: 5990348422171214627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &5966133091481987995 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 137931848350886072, guid: 6bbfea6690ef7724ba495c866081f855, type: 3}
   m_PrefabInstance: {fileID: 5990348422171214627}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5993799350035815531 stripped

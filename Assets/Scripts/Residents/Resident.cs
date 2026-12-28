@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Generic;
+using FrameBlast.Facilities;
+using FrameBlast.Gimmicks;
+using FrameBlast.Items;
+using FrameBlast.Photography;
+using UnityEngine;
+
+namespace FrameBlast.Residents
+{
+    /// <summary>
+    /// 町や村の住人。近づいて話しかけると、会話の画面（TalkMenu）が開く。
+    /// 忘れている記憶につながる写真を頼み、手札から渡すと、元気になってお礼をくれる。
+    /// </summary>
+    [RequireComponent(typeof(RequestSwitch))]
+    public class Resident : Facility
+    {
+        /// <summary>話しかけられたとき</summary>
+        public static event Action<Resident> Talked;
+
+        [Header("住人")]
+        [SerializeField] ResidentData data;
+        [Tooltip("最後のヌシを倒していたら入るスイッチ。空なら、台詞は変わらない")]
+        [SerializeField] GimmickSwitch endingSwitch;
+
+        RequestSwitch request;
+        bool hasTalked;
+
+        public ResidentData Data => data;
+        /// <summary>頼みごとが済んでいるか</summary>
+        public bool IsDone => request.IsOn;
+        /// <summary>写真を待っているか</summary>
+        public bool IsWaiting => data.Wish.Exists && !IsDone;
+        /// <summary>最後のヌシを倒して、時間が戻ったあとか</summary>
+        public bool IsAfterEnding => endingSwitch != null && endingSwitch.IsOn;
+
+        /// <summary>写真を受け取って、元気になったとき</summary>
+        public event Action Cheered;
+
+        void Awake()
+        {
+            request = GetComponent<RequestSwitch>();
+        }
+
+        public override void Use() => Talked?.Invoke(this);
+
+        /// <summary>今話すこと。呼ぶと、話したことになる</summary>
+        public IReadOnlyList<string> Talk()
+        {
+            bool isFirst = !hasTalked;
+            hasTalked = true;
+            if (IsWaiting) return isFirst || data.Waiting.Count == 0 ? data.Greeting : data.Waiting;
+            if (IsAfterEnding && data.Ending.Count > 0) return data.Ending;
+            return (isFirst && !IsDone) || data.After.Count == 0 ? data.Greeting : data.After;
+        }
+
+        /// <summary>写真を渡す。受け取ったら、写真は手札からなくなり、お礼を items に入れる</summary>
+        public bool TryGive(Photo photo, PhotoAlbum album, PlayerItems items)
+        {
+            if (!IsWaiting || !data.Wish.Matches(photo) || !album.Remove(photo)) return false;
+            items.Wallet.Add(data.RewardMoney);
+            foreach (ResidentReward reward in data.Rewards) items.Add(reward.Item, reward.Count);
+            request.Complete();
+            Cheered?.Invoke();
+            return true;
+        }
+    }
+}

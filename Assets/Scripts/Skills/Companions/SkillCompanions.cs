@@ -99,7 +99,7 @@ namespace FrameBlast.Skills
         bool CanFight(CombatTarget target, out bool isFighting)
         {
             isFighting = false;
-            if (target.Health.IsDead) return false;
+            if (target.Health.IsDead || target.IsConcealed) return false;
             if (target.TryGetComponent(out EnemyBrain enemy))
             {
                 // 宝箱のふりをしているミミックの正体を、仲間がばらさないようにする

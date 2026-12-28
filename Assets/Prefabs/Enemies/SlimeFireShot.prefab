@@ -83,6 +83,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2049281990585694473, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7578352828976349918}
+    - targetCorrespondingSourceObject: {fileID: 2049281990585694473, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1936976822466483030}
   m_SourcePrefab: {fileID: 100100000, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}
 --- !u!1 &41427565596355087 stripped
 GameObject:
@@ -102,6 +105,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.PhotoSubject
   data: {fileID: 11400000, guid: c70067d5c5d8e7f4b99f3d59063a85be, type: 2}
+--- !u!114 &1936976822466483030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41427565596355087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f457accdec88ff34b9d58b3b156dbd09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Abilities.ShotPhotoStop
+  requiredAbility: {fileID: 11400000, guid: d64e605b847218449bc6763658c1b4b1, type: 2}
+  stopTime: {x: 2, y: 4}
+  frame: {fileID: 8571922144358161837, guid: c010107c457f90648a58c2c8fddab4f1, type: 3}
+  stopSound: {fileID: 11400000, guid: caf9ebd5dd310ab4d91b5e795fdd8122, type: 2}
 --- !u!4 &6567563613536948371 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5172104300265341845, guid: 6db198fecb3aafb409f8f41e71f2e455, type: 3}

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -14,12 +16,17 @@ namespace FrameBlast.Dungeons
         /// <summary>プレイヤーが入口に触ったとき</summary>
         public static event Action<DungeonGate> Touched;
 
-        [Tooltip("この入口から行けるダンジョン")]
+        [Tooltip("ダンジョンの一覧")]
         [SerializeField] DungeonList dungeons;
+        [Tooltip("この入口から行けるダンジョンの、シーンの名前。空なら、一覧の全部")]
+        [SerializeField] string[] scenes = new string[0];
         [Tooltip("ダンジョンから戻ったときに立つ場所と向き。光の外に置く")]
         [SerializeField] Transform returnPoint;
 
-        public DungeonList Dungeons => dungeons;
+        /// <summary>この入口から行けるダンジョン（一覧の順）</summary>
+        public IReadOnlyList<DungeonStage> Stages => scenes.Length == 0
+            ? dungeons.Stages
+            : dungeons.Stages.Where(stage => Array.IndexOf(scenes, stage.Scene) >= 0).ToArray();
         public Vector3 ReturnPosition => returnPoint.position;
         public float ReturnYaw => returnPoint.eulerAngles.y;
 

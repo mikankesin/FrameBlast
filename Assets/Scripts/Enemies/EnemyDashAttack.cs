@@ -1,4 +1,5 @@
 using FrameBlast.Combat;
+using FrameBlast.Photography;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -26,6 +27,9 @@ namespace FrameBlast.Enemies
         {
             motor = GetComponent<EnemyMotor>();
         }
+
+        /// <summary>突進している間に撮ると、「すべる」動きが写る</summary>
+        public override PhotoMotion Motion => Elapsed >= dashWindow.x && Elapsed <= dashWindow.y ? PhotoMotion.Slide : PhotoMotion.None;
 
         protected override void OnBegin()
         {

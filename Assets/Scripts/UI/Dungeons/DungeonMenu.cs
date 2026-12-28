@@ -13,10 +13,15 @@ namespace FrameBlast.UI
     /// </summary>
     public class DungeonMenu : GameMenu
     {
+        const string ManyTitle = "ダンジョンを選ぶ";
+        const string SingleTitle = "ダンジョンに入る";
         const string FailedNote = "セーブできませんでした。もう一度選ぶと、セーブしないで入ります";
 
         /// <summary>最後に入ったダンジョン。戻ってきて開いたとき、そこから選べるようにする</summary>
         static string lastScene;
+
+        [Tooltip("画面の題。行き先が 1 つだけの入口では、言葉が変わる")]
+        [SerializeField] TMP_Text menuTitle;
 
         [Header("一覧")]
         [SerializeField] CanvasGroup listGroup;
@@ -38,7 +43,6 @@ namespace FrameBlast.UI
         [SerializeField] LoadingScreen loadingScreenPrefab;
 
         readonly List<DungeonRowView> rows = new List<DungeonRowView>();
-        DungeonList shown;
         DungeonGate gate;
         /// <summary>セーブできなくて、もう一度選ぶのを待っている行き先</summary>
         DungeonStage waiting;
@@ -58,26 +62,28 @@ namespace FrameBlast.UI
 
         void OnTouched(DungeonGate touched)
         {
-            if (!CanOpen || touched.Dungeons.Stages.Count == 0) return;
+            if (!CanOpen) return;
+            IReadOnlyList<DungeonStage> stages = touched.Stages;
+            if (stages.Count == 0) return;
+            bool isSameGate = gate == touched;
             gate = touched;
             waiting = null;
             noteLabel.text = "";
             // 先に出しておかないと、行の準備（Awake）が動かない
             Open();
-            Build(touched.Dungeons);
+            if (!isSameGate) Build(stages);
             DungeonRowView first = rows.Find(row => row.Stage.Scene == lastScene);
             if (first == null) first = rows[0];
             ShowDetail(first);
             first.Select();
         }
 
-        void Build(DungeonList dungeons)
+        void Build(IReadOnlyList<DungeonStage> stages)
         {
-            if (shown == dungeons) return;
-            shown = dungeons;
+            menuTitle.text = stages.Count == 1 ? SingleTitle : ManyTitle;
             foreach (Transform child in list) Destroy(child.gameObject);
             rows.Clear();
-            foreach (DungeonStage stage in dungeons.Stages)
+            foreach (DungeonStage stage in stages)
             {
                 if (stage.StartsGroup && rows.Count > 0) AddSpace();
                 DungeonRowView row = Instantiate(rowPrefab, list);

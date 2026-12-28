@@ -6,7 +6,10 @@ using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
-    /// <summary>カメラの新しい能力を手に入れたときに開く画面。何ができるようになったかを、写真と文で伝える</summary>
+    /// <summary>
+    /// カメラの新しい能力を手に入れたときに開く画面。何ができるようになったかを、写真と文で伝える。
+    /// 借りた能力が、クリアして自分のものになったときにも開く。
+    /// </summary>
     public class AbilityMenu : GameMenu
     {
         [Header("能力")]
@@ -16,9 +19,17 @@ namespace FrameBlast.UI
         [SerializeField] TMP_Text summaryLabel;
         [SerializeField] TMP_Text descriptionLabel;
         [SerializeField] MenuButtonView okButton;
+        [Tooltip("借りた能力の、説明の下に出す文")]
+        [SerializeField, TextArea] string borrowedNote = "ヌシを倒すと、自分のものになる。\nその前にダンジョンを出ると、なくなってしまう。";
+        [Tooltip("自分のものになったときに出す文")]
+        [SerializeField, TextArea] string keptNote = "これからは、どこでも使える。";
+        [Tooltip("自分のものになったときの、見出し")]
+        [SerializeField] string keptSummary = "自分のものになった！";
 
         /// <summary>手に入れて、まだ見せていない能力</summary>
         readonly Queue<CameraAbilityData> waiting = new Queue<CameraAbilityData>();
+        /// <summary>借りたときに見せた能力。もう一度出すのは、自分のものになったとき</summary>
+        readonly HashSet<CameraAbilityData> shown = new HashSet<CameraAbilityData>();
 
         protected override void Awake()
         {
@@ -30,11 +41,14 @@ namespace FrameBlast.UI
         {
             base.OnEnable();
             abilities.Unlocked += waiting.Enqueue;
+            abilities.Kept += waiting.Enqueue;
         }
 
         protected override void OnDisable()
         {
             abilities.Unlocked -= waiting.Enqueue;
+            abilities.Kept -= waiting.Enqueue;
+            shown.Clear();
             base.OnDisable();
         }
 
@@ -54,8 +68,10 @@ namespace FrameBlast.UI
             picture.sprite = ability.Picture;
             picture.enabled = ability.Picture != null;
             nameLabel.text = ability.DisplayName;
-            summaryLabel.text = ability.Summary;
-            descriptionLabel.text = ability.Description;
+            bool isKept = !shown.Add(ability);
+            summaryLabel.text = isKept ? keptSummary : ability.Summary;
+            string note = isKept ? keptNote : abilities.IsBorrowed(ability) ? borrowedNote : "";
+            descriptionLabel.text = note == "" ? ability.Description : $"{ability.Description}\n\n{note}";
             Open();
             sounds.Play(UiSound.Fuse);
             okButton.Select();

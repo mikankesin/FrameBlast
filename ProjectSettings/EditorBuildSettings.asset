@@ -39,11 +39,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Dungeon01.unity
     guid: 5ce446f8078535c4d81da6e0a13866ec
   - enabled: 1
-    path: Assets/Scenes/Boss01.unity
-    guid: f4da8fb8ad2086c49b84ed387ee2bb93
+    path: Assets/Scenes/Dungeon04.unity
+    guid: caf39ae1dc4251448b8c1c605e0899d0
   - enabled: 1
-    path: Assets/Scenes/Boss02.unity
-    guid: 139de1fa9f6c06747927db9c37b792da
+    path: Assets/Scenes/LastFrame.unity
+    guid: 189835c48252fb548b35c4122d2982bb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   m_UseUCBPForAssetBundles: 0

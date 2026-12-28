@@ -896,6 +896,7 @@ MonoBehaviour:
   hud: {fileID: 0}
   closeButton: {fileID: 0}
   sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
+  menuTitle: {fileID: 8881520175448047469}
   listGroup: {fileID: 1927979723313826288}
   list: {fileID: 7404117179381107565}
   rowPrefab: {fileID: 4752924105262317941, guid: 06386f89de324844e90bce723b60cffc, type: 3}

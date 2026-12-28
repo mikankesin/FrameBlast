@@ -52,6 +52,10 @@ namespace FrameBlast.Saving
 
         [Header("マップ")]
         public List<PickupSave> takenPickups = new List<PickupSave>();
+        /// <summary>解いた仕掛け（GimmickSaver.KeyOf）</summary>
+        public List<string> solvedGimmicks = new List<string>();
+        /// <summary>クリアしたダンジョンの、シーンの名前</summary>
+        public List<string> clearedDungeons = new List<string>();
 
         /// <summary>場所とマップの様子を other と同じにする。ダンジョンの中で、ワールドの分を変えずに残すときに使う</summary>
         public void CopyPlaceFrom(SaveData other)
@@ -61,6 +65,7 @@ namespace FrameBlast.Saving
             position = other.position;
             yaw = other.yaw;
             takenPickups = other.takenPickups;
+            solvedGimmicks = other.solvedGimmicks;
         }
     }
 }

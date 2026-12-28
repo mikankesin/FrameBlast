@@ -23,6 +23,12 @@ MonoBehaviour:
     sound: {fileID: 11400000, guid: 570a63ef453b0014e8c359dfd8d2efea, type: 2}
   - layer: {fileID: 8574412962073106934, guid: e8261bd907e92d14f84990dc66b78e12, type: 2}
     sound: {fileID: 11400000, guid: a40460a9d476fe4468df31c2c9a8934f, type: 2}
+  - layer: {fileID: 8574412962073106934, guid: 0d76aee410408644097ee0d06a7cbd23, type: 2}
+    sound: {fileID: 11400000, guid: b8920f93d9bff264eb9d0a47c38b40cc, type: 2}
+  - layer: {fileID: 8574412962073106934, guid: 55e9255e67f583142958182b40226139, type: 2}
+    sound: {fileID: 11400000, guid: a40460a9d476fe4468df31c2c9a8934f, type: 2}
+  - layer: {fileID: 8574412962073106934, guid: cf5c1b1cc2e0cd941abb0beb68859bbf, type: 2}
+    sound: {fileID: 11400000, guid: 570a63ef453b0014e8c359dfd8d2efea, type: 2}
   otherTerrain: {fileID: 11400000, guid: b8920f93d9bff264eb9d0a47c38b40cc, type: 2}
   objectSounds:
   - nameContains: Rock

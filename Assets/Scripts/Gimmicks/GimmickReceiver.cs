@@ -11,6 +11,8 @@ namespace FrameBlast.Gimmicks
         [SerializeField] bool staysActive = true;
 
         public bool IsActive { get; private set; }
+        /// <summary>一度動いたら、戻らないか</summary>
+        public bool StaysActive => staysActive;
 
         protected virtual void OnEnable()
         {
@@ -27,7 +29,15 @@ namespace FrameBlast.Gimmicks
             bool all = AreAllOn();
             if (all == IsActive || (IsActive && staysActive)) return;
             IsActive = all;
-            Apply(all);
+            Apply(all, false);
+        }
+
+        /// <summary>セーブから、もう動いたあとの状態に戻す。wasActive が false でも、スイッチが全部入っていれば動いたことにする</summary>
+        public void Restore(bool wasActive)
+        {
+            if (IsActive || (!wasActive && !AreAllOn())) return;
+            IsActive = true;
+            Apply(true, true);
         }
 
         bool AreAllOn()
@@ -42,7 +52,7 @@ namespace FrameBlast.Gimmicks
             return any;
         }
 
-        /// <summary>動かす・元に戻す</summary>
-        protected abstract void Apply(bool active);
+        /// <summary>動かす・元に戻す。instantly なら、動きや音を出さずに、すぐにその状態にする（セーブから戻すとき）</summary>
+        protected abstract void Apply(bool active, bool instantly);
     }
 }

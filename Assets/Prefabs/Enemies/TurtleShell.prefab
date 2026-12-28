@@ -27,6 +27,9 @@ GameObject:
   - component: {fileID: 4522116261872522818}
   - component: {fileID: 5312428404198676011}
   - component: {fileID: 3232854178828215621}
+  - component: {fileID: 4374776078361422343}
+  - component: {fileID: 2203895862669658186}
+  - component: {fileID: 6052756293634397133}
   m_Layer: 6
   m_Name: TurtleShell
   m_TagString: Untagged
@@ -102,6 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ElementStatus
   rules: {fileID: 11400000, guid: 96813a0e0afa3cd4f9850fec6b92e7ff, type: 2}
+  immobilizeScale: 1
 --- !u!114 &1221120623158261682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,6 +119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.CombatTarget
   aimPoint: {fileID: 8148941963774834984}
+  hidesHeadBar: 0
   logHits: 1
 --- !u!114 &1898939412167876252
 MonoBehaviour:
@@ -130,6 +135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyMotor
   acceleration: 14
   knockbackDamping: 12
+  pushScale: 1
   gravity: 20
   avoidDistance: 1.5
   obstacleMask:
@@ -349,6 +355,72 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.ConditionVisuals
   effects: {fileID: 11400000, guid: 07195ba295386af44b971cd70b4af75d, type: 2}
+--- !u!114 &4374776078361422343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f767fc9d9eec1b64ab011b5555a22aef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Abilities.EnemyPhotoStop
+  requiredAbility: {fileID: 11400000, guid: d64e605b847218449bc6763658c1b4b1, type: 2}
+  calmTime: {x: 1.2, y: 2.2}
+  attackTime: {x: 2.4, y: 4}
+  cooldown: 3
+  frame: {fileID: 8571922144358161837, guid: c010107c457f90648a58c2c8fddab4f1, type: 3}
+  frameScale: 1
+  bodies:
+  - {fileID: 4378994992584581339}
+  stoppedTint: {r: 0.5, g: 0.62, b: 0.8, a: 1}
+  stopSound: {fileID: 11400000, guid: caf9ebd5dd310ab4d91b5e795fdd8122, type: 2}
+  resumeSound: {fileID: 0}
+--- !u!114 &2203895862669658186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f7ecda6a00b52e4ab1307e4768d66a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.ModelSpin
+  acceleration: 1400
+  returnSpeed: 420
+--- !u!114 &6052756293634397133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5feef9342b663d24283202f5e3fbd62f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Abilities.EnemyMotionTransfer
+  requiredAbility: {fileID: 11400000, guid: bb5f87f9a3908ed4cb17a10f04112ba3, type: 2}
+  cooldown: 2
+  spinDownTime: {x: 3.5, y: 5.5}
+  spinSpeed: 1400
+  slideSpeed: 14
+  slideDistance: 9
+  slideDownTime: 2
+  crashDownTime: {x: 3.5, y: 5}
+  crashDamage: 20
+  crashStaggerTime: 1
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  transferEffect: {fileID: 430580060025735065, guid: 1b60b24ca1b61db43897e28d2436e77a, type: 3}
+  transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
+  crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
+  crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
 --- !u!1 &5829426406025017963
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,6 +841,11 @@ PrefabInstance:
 --- !u!95 &4357106045071090277 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 95706204029656638, guid: e2aafa8770d34a9591b41bedf4e318ba, type: 3}
+  m_PrefabInstance: {fileID: 4405515037869243483}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4378994992584581339 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 137034519132871808, guid: e2aafa8770d34a9591b41bedf4e318ba, type: 3}
   m_PrefabInstance: {fileID: 4405515037869243483}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &4408163179679470853 stripped

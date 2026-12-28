@@ -1,3 +1,4 @@
+using FrameBlast.Abilities;
 using FrameBlast.Effects;
 using UnityEngine;
 
@@ -38,6 +39,8 @@ namespace FrameBlast.Combat
         [SerializeField, Min(1f)] float maxDamageMultiplier = 5f;
 
         [Header("反応")]
+        [Tooltip("反応を起こすのに必要なカメラの能力。空なら、いつでも起きる")]
+        [SerializeField] CameraAbilityData requiredAbility;
         [SerializeField] ElementReaction[] reactions = new ElementReaction[0];
         [Tooltip("2 色が混ざり始めてから、反応が起きるまでの時間（秒）")]
         [SerializeField, Min(0f)] float mixTime = 0.18f;
@@ -46,6 +49,8 @@ namespace FrameBlast.Combat
         [Tooltip("混ざって生まれた色が弾ける光")]
         [SerializeField] OneShotEffect bornEffect;
 
+        /// <summary>今、属性どうしの反応が起きるか</summary>
+        public bool AllowsReactions => PlayerAbilities.Allows(requiredAbility);
         public float BurnDamagePerSecond => burnDamagePerSecond;
         public float TwitchInterval => twitchInterval;
         public float TwitchDuration => twitchDuration;

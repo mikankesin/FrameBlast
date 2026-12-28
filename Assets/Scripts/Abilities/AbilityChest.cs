@@ -15,6 +15,8 @@ namespace FrameBlast.Abilities
     {
         [Header("宝箱")]
         [SerializeField] CameraAbilityData ability;
+        [Tooltip("ダンジョンをクリアするまでは、借りるだけにするか。クリアは DungeonClear が知らせる")]
+        [SerializeField] bool keepsAfterClear;
         [Tooltip("ふた。ちょうつがいの位置を中心に回す")]
         [SerializeField] Transform lid;
         [Tooltip("開いたときの、ふたの角度")]
@@ -53,6 +55,14 @@ namespace FrameBlast.Abilities
             StartCoroutine(Open());
         }
 
+        void GiveAbility()
+        {
+            PlayerAbilities player = PlayerAbilities.Current;
+            if (player == null) return;
+            if (keepsAfterClear) player.Borrow(ability);
+            else player.Unlock(ability);
+        }
+
         IEnumerator Open()
         {
             SoundPlayer.PlayAt(openSound, transform.position);
@@ -60,7 +70,7 @@ namespace FrameBlast.Abilities
             glow.DOIntensity(glowIntensity, openTime);
             EffectPlayer.PlayAt(effect, glow.transform.position, Quaternion.identity, 1f);
             yield return new WaitForSeconds(unlockDelay);
-            if (PlayerAbilities.Current != null) PlayerAbilities.Current.Unlock(ability);
+            GiveAbility();
             glow.DOIntensity(0f, openTime);
         }
     }

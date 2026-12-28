@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Photography;
 using UnityEngine;
 
 namespace FrameBlast.Combat
@@ -10,7 +11,7 @@ namespace FrameBlast.Combat
     /// コライダーはこのオブジェクトか、その子に付ける。
     /// </summary>
     [RequireComponent(typeof(Health))]
-    public class CombatTarget : AimTarget, IHittable
+    public class CombatTarget : AimTarget, IHittable, IPhotoReceiver
     {
         static readonly List<CombatTarget> active = new List<CombatTarget>();
 
@@ -40,11 +41,17 @@ namespace FrameBlast.Combat
         /// <summary>動かされたとき（動かす向きと距離、m）</summary>
         public event Action<Vector3> Shoved;
 
+        /// <summary>写真が当たったとき。HitReceived のあとに知らせる</summary>
+        public event Action<Photo, Hit> PhotoReceived;
+
         public Health Health => health;
         public ElementStatus Status => status;
         public bool HidesHeadBar => hidesHeadBar;
 
-        public override bool CanBeAimed => base.CanBeAimed && !health.IsDead;
+        /// <summary>姿が見えないか。その間は、狙いの補助が効かず、体力バーも出ず、仲間も気づかない</summary>
+        public bool IsConcealed { get; set; }
+
+        public override bool CanBeAimed => base.CanBeAimed && !health.IsDead && !IsConcealed;
 
         protected override void Awake()
         {
@@ -97,6 +104,11 @@ namespace FrameBlast.Combat
         }
 
         void OnBurned(float amount) => DamageTaken?.Invoke(new DamageReport(this, amount, Element.Fire, 1f, true));
+
+        public void ReceivePhoto(Photo photo, Hit hit)
+        {
+            if (enabled && !health.IsDead) PhotoReceived?.Invoke(photo, hit);
+        }
 
         /// <summary>offset の分だけ動かす（吹き飛ばし・吸い込み）</summary>
         public void Shove(Vector3 offset) => Shoved?.Invoke(offset);

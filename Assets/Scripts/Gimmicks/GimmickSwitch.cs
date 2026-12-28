@@ -27,7 +27,7 @@ namespace FrameBlast.Gimmicks
 
         public bool IsOn { get; private set; }
         /// <summary>一度入ったら、ずっと入ったままか</summary>
-        protected bool StaysOn => duration <= 0f;
+        public bool StaysOn => duration <= 0f;
         protected GimmickGlow Glow => glow;
 
         protected virtual void Update()
@@ -48,6 +48,15 @@ namespace FrameBlast.Gimmicks
             SoundPlayer.PlayAt(onSound, transform.position);
             OnSwitched();
             Changed?.Invoke(this);
+        }
+
+        /// <summary>セーブから、もう入っている状態に戻す。音は出さず、Changed も呼ばない（動く側は、動く側で戻す）</summary>
+        public void RestoreOn()
+        {
+            if (IsOn || !StaysOn) return;
+            IsOn = true;
+            if (glow != null) glow.SetLevel(1f);
+            OnSwitched();
         }
 
         protected void TurnOff()

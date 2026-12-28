@@ -7,7 +7,7 @@ namespace FrameBlast.Gimmicks
     [RequireComponent(typeof(EnemySpawner))]
     public class SpawnerStop : GimmickReceiver
     {
-        protected override void Apply(bool active)
+        protected override void Apply(bool active, bool instantly)
         {
             EnemySpawner spawner = GetComponent<EnemySpawner>();
             spawner.enabled = !active;

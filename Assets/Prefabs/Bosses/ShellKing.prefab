@@ -1,0 +1,352 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8057855888280463157
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 433861464165804037, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: amount.x
+      value: 240
+      objectReference: {fileID: 0}
+    - target: {fileID: 433861464165804037, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: amount.y
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 1221120623158261682, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: hidesHeadBar
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302189210882625054, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_Name
+      value: ShellKing
+      objectReference: {fileID: 0}
+    - target: {fileID: 1898939412167876252, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: pushScale
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2308866086403089117, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3355892451502810056, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: b3cf4f0fbdc8ab84d9d1842e5a9fc4d2, type: 2}
+    - target: {fileID: 4374776078361422343, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: cooldown
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4374776078361422343, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: calmTime.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4374776078361422343, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: calmTime.y
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4374776078361422343, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: attackTime.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4374776078361422343, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: attackTime.y
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4378994992584581339, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f16095f3787fd054681041f2240df346, type: 2}
+    - target: {fileID: 4701197969366753205, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: immobilizeScale
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825423796712421924, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: damage
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825423796712421924, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: range.y
+      value: 5.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825423796712421924, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: duration
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825423796712421924, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: hitRadius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825423796712421924, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: trackTime
+      value: 0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825423796712421924, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: cooldown.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4825423796712421924, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: cooldown.y
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5892799548979579733, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: 75b1c40de946e224b9d252f777b26be7, type: 2}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: damage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: range.x
+      value: 4.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: range.y
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: duration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: hitRadius
+      value: 2.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: trackTime
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: cooldown.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6099511043630642440, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: cooldown.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6642054793935984310, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: maxHealth
+      value: 420
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 6052756293634397133, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+    - {fileID: 5312428404198676011, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+    - {fileID: 2775469708554909231, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1302189210882625054, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1555470511202988081}
+    - targetCorrespondingSourceObject: {fileID: 1302189210882625054, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 121904063369504402}
+    - targetCorrespondingSourceObject: {fileID: 1302189210882625054, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3297730301335060813}
+    - targetCorrespondingSourceObject: {fileID: 1302189210882625054, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2422517170995205215}
+    - targetCorrespondingSourceObject: {fileID: 1302189210882625054, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2136104292269607257}
+  m_SourcePrefab: {fileID: 100100000, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+--- !u!1 &9061540472970701099 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1302189210882625054, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+  m_PrefabInstance: {fileID: 8057855888280463157}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1555470511202988081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5903830866ff3b747a68a78107b2a1c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpinAttack
+  animationState: Guard
+  duration: 4.6
+  trackTime: 1.2
+  cooldown: {x: 5, y: 7}
+  range: {x: 0, y: 40}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 0.72
+  damage: 18
+  runWindow: {x: 1.2, y: 4}
+  runSpeed: 9
+  steerSpeed: 35
+  spinSpeed: 900
+  hitRadius: 2.5
+  hitInterval: 1
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  bounceEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
+  bounceSound: {fileID: 11400000, guid: d1cad03f9743d1242924bc4bcea496bd, type: 2}
+--- !u!114 &121904063369504402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5903830866ff3b747a68a78107b2a1c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpinAttack
+  animationState: Guard
+  duration: 6
+  trackTime: 1
+  cooldown: {x: 5, y: 7}
+  range: {x: 0, y: 40}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 0.6
+  damage: 18
+  runWindow: {x: 1, y: 5.4}
+  runSpeed: 12
+  steerSpeed: 50
+  spinSpeed: 900
+  hitRadius: 2.5
+  hitInterval: 1
+  wallMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  bounceEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
+  bounceSound: {fileID: 11400000, guid: d1cad03f9743d1242924bc4bcea496bd, type: 2}
+--- !u!114 &3297730301335060813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3807141b79c2d1b48bd3d44b2d602002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
+  animationState: Lunge
+  duration: 2
+  trackTime: 0.3
+  cooldown: {x: 6, y: 9}
+  range: {x: 0, y: 13}
+  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+  soundTime: 0.5
+  damage: 20
+  impactTime: 0.5
+  impactOffset: {x: 0, y: 0, z: 1.4}
+  impactRadius: 2.6
+  impactEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
+  effectScale: 1.6
+  wave: {fileID: 1446355808488755738, guid: 612cecbeda1661a4999699bb18cd1031, type: 3}
+  waveCount: 2
+  waveInterval: 0.8
+  waveDamage: 12
+--- !u!114 &2422517170995205215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b2f28400c6695441bfc6b6ec0dd5ea5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.ShellArmor
+  armoredScale: 0.12
+  weakScale: 1
+  blockEffect: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
+  blockSound: {fileID: 11400000, guid: d1cad03f9743d1242924bc4bcea496bd, type: 2}
+  postureMax: 100
+  breakShare: 0.6
+  toppleShare: 0.35
+  recovery: 3
+  recoveryDelay: 4
+  downTime: 5.5
+  breakEffect: {fileID: 8875513301718763359, guid: 3ae6dee7b0c61774d96440ca3aff304c, type: 3}
+  breakSound: {fileID: 11400000, guid: 05ae4c1c34b7a4c498bb13f003ffebc3, type: 2}
+  requiredAbility: {fileID: 11400000, guid: bb5f87f9a3908ed4cb17a10f04112ba3, type: 2}
+  spinShare: 0.6
+  slideShare: 0.4
+  overspinTime: 8
+  interval: 1.2
+  flingSpeed: 1500
+  transferEffect: {fileID: 430580060025735065, guid: 1b60b24ca1b61db43897e28d2436e77a, type: 3}
+--- !u!114 &2136104292269607257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e92c29b547244e9c92052a6f94976, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.BossPhases
+  phases:
+  - healthRatio: 0.5
+    roarTime: 1.8
+    enables:
+    - {fileID: 121904063369504402}
+    - {fileID: 3297730301335060813}
+    disables:
+    - {fileID: 1555470511202988081}

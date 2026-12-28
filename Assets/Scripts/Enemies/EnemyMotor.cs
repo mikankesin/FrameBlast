@@ -41,6 +41,9 @@ namespace FrameBlast.Enemies
         /// <summary>その場で止めておくか（強い一撃を受けたとき）。戻すと、続きから動く</summary>
         public bool IsHeld { get; set; }
 
+        /// <summary>写真に撮られて止まっているか。IsHeld とは別に数える。戻すと、止まる前の勢いのまま動く</summary>
+        public bool IsStopped { get; set; }
+
         void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -98,7 +101,7 @@ namespace FrameBlast.Enemies
 
         void LateUpdate()
         {
-            if (!controller.enabled || IsHeld) return;
+            if (!controller.enabled || IsHeld || IsStopped) return;
 
             float dt = Time.deltaTime;
             velocity = Vector3.MoveTowards(velocity, desiredVelocity, acceleration * dt);

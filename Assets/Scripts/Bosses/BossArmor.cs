@@ -19,6 +19,8 @@ namespace FrameBlast.Bosses
         [Header("守り")]
         [Tooltip("弱点ではないところに当たったときの、ダメージの倍率")]
         [SerializeField, Range(0f, 1f)] float armoredScale = 0.2f;
+        [Tooltip("弱点に当たったときの、ダメージの倍率。構えの減り方は変わらない。倒れている間は、いつも全部通る")]
+        [SerializeField, Range(0f, 1f)] float weakScale = 1f;
         [Tooltip("弾いたときに出すエフェクト")]
         [SerializeField] OneShotEffect blockEffect;
         [SerializeField] SoundData blockSound;
@@ -40,11 +42,12 @@ namespace FrameBlast.Bosses
         [SerializeField] OneShotEffect breakEffect;
         [SerializeField] SoundData breakSound;
 
-        CombatTarget target;
         float damageTaken;
         float recoverTime;
+        CombatTarget target;
 
         protected EnemyBrain Brain { get; private set; }
+        protected CombatTarget Target => target;
 
         /// <summary>構えの残り（1 で満タン、0 で崩れる）</summary>
         public float PostureRatio => IsDown ? 0f : 1f - Mathf.Clamp01(damageTaken / postureMax);
@@ -91,7 +94,7 @@ namespace FrameBlast.Bosses
             if (IsWeakTo(hit))
             {
                 Weaken(hit.Damage);
-                return hit;
+                return hit.WithDamage(hit.Damage * weakScale);
             }
             Vector3 point = hit.Point != Vector3.zero ? hit.Point : target.AimPoint;
             Vector3 back = hit.Direction.sqrMagnitude > 0.01f ? -hit.Direction : transform.forward;
@@ -124,6 +127,14 @@ namespace FrameBlast.Bosses
         {
             if (IsDown || target.Health.IsDead || damageTaken < postureMax) return;
             Break(downTime);
+        }
+
+        /// <summary>構えを、share の割合だけ減らす。なくなれば倒れる（弱点に当てる以外の崩し方）</summary>
+        protected void HitPosture(float share)
+        {
+            if (IsDown || target.Health.IsDead) return;
+            Weaken(postureMax * share);
+            TryBreak();
         }
 
         /// <summary>構えを崩して、time 秒だけ倒れさせる</summary>

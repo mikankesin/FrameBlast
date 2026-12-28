@@ -32,8 +32,8 @@ namespace FrameBlast.Bosses
         void Update()
         {
             if (next >= phases.Length || health.IsDead || health.Ratio > phases[next].healthRatio) return;
-            // 倒れている間は、起き上がるまで待つ（せっかくのすきを、途中で終わらせない）
-            if (brain.State == EnemyState.Down || brain.State == EnemyState.Immobilized) return;
+            // 倒れている間や止まっている間は、終わるまで待つ（せっかくのすきを、途中で終わらせない）
+            if (brain.IsStopped || brain.State == EnemyState.Down || brain.State == EnemyState.Immobilized) return;
 
             BossPhase phase = phases[next];
             next++;

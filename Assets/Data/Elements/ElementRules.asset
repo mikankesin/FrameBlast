@@ -19,10 +19,12 @@ MonoBehaviour:
   minPotencyScale: 0.4
   burnDamagePerSecond: 4
   twitchInterval: 3
+  twitchDuration: 0.35
   chilledSpeedScale: 0.7
   frozenDamageMultiplier: 1.5
   weakenedDamageMultiplier: 1.3
   maxDamageMultiplier: 5
+  requiredAbility: {fileID: 11400000, guid: 0a77531f432a4c14498cb998bfee134b, type: 2}
   reactions:
   - {fileID: 11400000, guid: ec199004098566e4b9c2581635de4d00, type: 2}
   - {fileID: 11400000, guid: 124cff6150068ed4a99cac4a1c5547ec, type: 2}

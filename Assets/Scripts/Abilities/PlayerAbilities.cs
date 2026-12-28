@@ -4,7 +4,11 @@ using UnityEngine;
 
 namespace FrameBlast.Abilities
 {
-    /// <summary>プレイヤーが手に入れた、カメラの能力。最初は何もなく、ダンジョンの宝箱などで 1 つずつ増える</summary>
+    /// <summary>
+    /// プレイヤーが手に入れた、カメラの能力。最初は何もなく、ダンジョンの宝箱などで 1 つずつ増える。
+    /// ダンジョンの宝箱で取った能力は「借りている」だけで、クリアすると自分のものになる（KeepBorrowed）。
+    /// クリアしないでダンジョンを出ると、セーブに残らないので、なくなる。
+    /// </summary>
     [DisallowMultipleComponent]
     public class PlayerAbilities : MonoBehaviour
     {
@@ -12,12 +16,15 @@ namespace FrameBlast.Abilities
         [SerializeField] List<CameraAbilityData> startingAbilities = new List<CameraAbilityData>();
 
         readonly List<CameraAbilityData> owned = new List<CameraAbilityData>();
+        readonly List<CameraAbilityData> borrowed = new List<CameraAbilityData>();
 
         /// <summary>今シーンにいるプレイヤーの能力。いなければ null</summary>
         public static PlayerAbilities Current { get; private set; }
 
-        /// <summary>新しく手に入れたとき（セーブから戻したときは呼ばない）</summary>
+        /// <summary>新しく手に入れたとき。借りたときも呼ぶ（セーブから戻したときは呼ばない）</summary>
         public event Action<CameraAbilityData> Unlocked;
+        /// <summary>借りていた能力が、自分のものになったとき</summary>
+        public event Action<CameraAbilityData> Kept;
 
         /// <summary>手に入れた能力（手に入れた順）。シーンの中だけで使えるものは入らない</summary>
         public IReadOnlyList<CameraAbilityData> Owned => owned;
@@ -38,13 +45,38 @@ namespace FrameBlast.Abilities
             return required == null || (Current != null && Current.Has(required));
         }
 
-        /// <summary>今使えるか。シーンの中だけで使えるものも含む</summary>
-        public bool Has(CameraAbilityData ability) => owned.Contains(ability) || startingAbilities.Contains(ability);
+        /// <summary>今使えるか。シーンの中だけで使えるものや、借りているものも含む</summary>
+        public bool Has(CameraAbilityData ability) => owned.Contains(ability) || borrowed.Contains(ability) || startingAbilities.Contains(ability);
+
+        /// <summary>借りているだけで、まだ自分のものになっていないか</summary>
+        public bool IsBorrowed(CameraAbilityData ability) => borrowed.Contains(ability);
+
+        /// <summary>まだ自分のものになっていない、借りている能力があるか</summary>
+        public bool HasBorrowed => borrowed.Count > 0;
 
         /// <summary>能力を手に入れる。もう持っていれば何もしない</summary>
         public void Unlock(CameraAbilityData ability)
         {
             if (Add(ability)) Unlocked?.Invoke(ability);
+        }
+
+        /// <summary>ダンジョンの中だけで使えるように、能力を借りる。もう使えるなら何もしない</summary>
+        public void Borrow(CameraAbilityData ability)
+        {
+            if (ability == null || Has(ability)) return;
+            borrowed.Add(ability);
+            Unlocked?.Invoke(ability);
+        }
+
+        /// <summary>借りている能力を、全部自分のものにする（ダンジョンをクリアしたとき）</summary>
+        public void KeepBorrowed()
+        {
+            List<CameraAbilityData> earned = new List<CameraAbilityData>(borrowed);
+            borrowed.Clear();
+            foreach (CameraAbilityData ability in earned)
+            {
+                if (Add(ability)) Kept?.Invoke(ability);
+            }
         }
 
         /// <summary>セーブから戻す</summary>

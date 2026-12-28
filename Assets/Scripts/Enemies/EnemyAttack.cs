@@ -1,4 +1,5 @@
 using FrameBlast.Audio;
+using FrameBlast.Photography;
 using FrameBlast.Player;
 using UnityEngine;
 
@@ -43,8 +44,14 @@ namespace FrameBlast.Enemies
         /// <summary>始まってからの時間（秒）</summary>
         protected float Elapsed { get; private set; }
 
+        /// <summary>今、写真に写る動き（突進・回転）</summary>
+        public virtual PhotoMotion Motion => PhotoMotion.None;
+
+        /// <summary>今だけ使わせないか（姿を消しているヌシなど）</summary>
+        public bool IsSuppressed { get; set; }
+
         /// <summary>この距離で、今使えるか</summary>
-        public bool CanUse(float distance) => Time.time >= readyTime && distance >= range.x && distance <= range.y;
+        public bool CanUse(float distance) => !IsSuppressed && Time.time >= readyTime && distance >= range.x && distance <= range.y;
 
         public void Begin()
         {

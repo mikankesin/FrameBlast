@@ -54,7 +54,8 @@ namespace FrameBlast.Saving
             album.PhotoAdded += OnPhotoChanged;
             album.PhotoRemoved += OnPhotoChanged;
             skills.Changed += OnChanged;
-            abilities.Unlocked += OnAbilityUnlocked;
+            abilities.Unlocked += OnAbilityChanged;
+            abilities.Kept += OnAbilityChanged;
         }
 
         void OnDestroy()
@@ -66,13 +67,14 @@ namespace FrameBlast.Saving
             album.PhotoAdded -= OnPhotoChanged;
             album.PhotoRemoved -= OnPhotoChanged;
             skills.Changed -= OnChanged;
-            abilities.Unlocked -= OnAbilityUnlocked;
+            abilities.Unlocked -= OnAbilityChanged;
+            abilities.Kept -= OnAbilityChanged;
         }
 
         void OnChanged() => Changed?.Invoke();
         void OnMoneyChanged(int _) => Changed?.Invoke();
         void OnPhotoChanged(Photo _) => Changed?.Invoke();
-        void OnAbilityUnlocked(CameraAbilityData _) => Changed?.Invoke();
+        void OnAbilityChanged(CameraAbilityData _) => Changed?.Invoke();
 
         void Update()
         {

@@ -8,6 +8,7 @@ namespace FrameBlast.Combat
     /// ・属性を受けると、その色の下地が付く。同じ属性をもう一度受けると、時間が延びる
     /// ・別の属性を受けると反応して、両方の色が消える。残るのは、反応でつく効果だけ
     /// ・凍っている間は「氷」として反応する。ただし、また凍る反応は起きない
+    /// ・反応は、カメラの能力（ElementRules の requiredAbility）を手に入れるまで起きない。別の属性を受けると、色が置き換わる
     /// 続く時間は、属性の効き目（写真の写りの良さ）で変わる。
     /// </summary>
     [RequireComponent(typeof(Health))]
@@ -42,6 +43,8 @@ namespace FrameBlast.Combat
         public ElementRules Rules => rules;
         /// <summary>今の状態。重なっていることがある</summary>
         public ElementCondition Conditions => conditions;
+        /// <summary>生まれつきまとっている属性（属性の殻・属性を変えるヌシ）。同じ属性は効かず、ほかの属性はいつでも反応する</summary>
+        public Element InnateElement { get; set; }
         /// <summary>前の状態が、時間がたって自然に終わったか（攻撃で変わったのなら false）</summary>
         public bool TimedOut { get; private set; }
         /// <summary>動けない状態か（凍結・感電）。敵の動きを止めるのに使う</summary>
@@ -114,7 +117,7 @@ namespace FrameBlast.Combat
 
             float scale = rules.DurationScale(hit.Potency);
             if (reaction != null) React(reaction, scale);
-            else if (hit.Element != Element.None && !Has(ElementCondition.Frozen)) SetBase(hit.Element, rules.BaseDuration(hit.Element) * scale);
+            else if (hit.Element != Element.None && hit.Element != InnateElement && !Has(ElementCondition.Frozen)) SetBase(hit.Element, rules.BaseDuration(hit.Element) * scale);
             Refresh();
             return damage;
         }
@@ -135,11 +138,14 @@ namespace FrameBlast.Combat
             Refresh();
         }
 
+        /// <summary>今 element を受けたら、反応が起きるか</summary>
+        public bool WouldReact(Element element) => FindReaction(element) != null;
+
         ElementReaction FindReaction(Element element)
         {
-            if (element == Element.None) return null;
+            if (element == Element.None || !rules.AllowsReactions) return null;
             bool frozen = Has(ElementCondition.Frozen);
-            Element current = frozen ? Element.Ice : baseElement;
+            Element current = frozen ? Element.Ice : baseElement != Element.None ? baseElement : InnateElement;
             if (current == Element.None || current == element) return null;
             ElementReaction found = rules.Find(current, element);
             // 凍らせ続けて、ずっと動けなくするのを防ぐ

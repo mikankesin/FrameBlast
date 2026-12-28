@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9929512a3278665499fe94ef72219453, type: 3}
+  m_Name: TownShopkeeper
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Residents.ResidentData
+  displayName: "\u753A\u306E\u5E97\u4E3B"
+  greeting:
+  - "\u3046\u3061\u306E\u540D\u7269\u3001\u306F\u3061\u307F\u3064\u306E\u304A\u8336\u3060\u3063\u305F\u3068\u601D\u3046\u3093\u3067\u3059\u3002\n\u30CF\u30C1\u306E\u5199\u771F\u3092\u898B\u308C\u3070\u601D\u3044\u51FA\u305B\u305D\u3046\u3067\u3002"
+  waiting:
+  - "\u30CF\u30C1\u306F\u7D20\u65E9\u3044\u306E\u3067\u6C17\u3092\u3064\u3051\u3066\u304F\u3060\u3055\u3044\u306D\u3002"
+  thanks:
+  - "\u305D\u3046\u305D\u3046\u3001\u3053\u308C\u3067\u3059\u3002\u3042\u308A\u304C\u3068\u3046\u3054\u3056\u3044\u307E\u3059\u3002"
+  after:
+  - "\u304A\u8336\u3001\u307E\u305F\u51FA\u305B\u308B\u3088\u3046\u306B\u306A\u308A\u307E\u3057\u305F\u3002"
+  ending:
+  - "\u304A\u304B\u3052\u3055\u307E\u3067\u3001\u304A\u8336\u304C\u3088\u304F\u58F2\u308C\u3066\u307E\u3059\u3002"
+  wish:
+    subjects:
+    - {fileID: 11400000, guid: 643e6416f2f8aec4d9e41737b44f3089, type: 2}
+    motion: 0
+    minQuality: 0
+    label: "\u30CF\u30C1\u306E\u5199\u771F"
+  rewardMoney: 250
+  rewards:
+  - item: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+    count: 4
+  - item: {fileID: 11400000, guid: 68c4994197c3d6e41a8203300cfd3a7a, type: 2}
+    count: 2

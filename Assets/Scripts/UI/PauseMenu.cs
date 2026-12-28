@@ -1,4 +1,5 @@
 using System;
+using FrameBlast.Abilities;
 using FrameBlast.Core;
 using FrameBlast.Dungeons;
 using FrameBlast.Saving;
@@ -16,6 +17,7 @@ namespace FrameBlast.UI
     {
         const string SavedNote = "タイトルに戻るとき、ゲームを終わるときは、ここまでをセーブします";
         const string DungeonNote = "持っているものはセーブされます。\nダンジョンの続きは残らず、次は始めからになります";
+        const string BorrowedNote = "ダンジョンの続きは残らず、次は始めからになります。\nここで手に入れた能力も、ヌシを倒すまでは残りません";
         const string NoSaverNote = "ここではセーブされません";
         const string BlockedNote = "前のセーブを開けなかったので、今回の分は残りません";
         const string FailedNote = "セーブできませんでした。もう一度選ぶと、セーブしないで進みます";
@@ -50,6 +52,9 @@ namespace FrameBlast.UI
         Action waiting;
         bool leaving;
         bool inDungeon;
+
+        /// <summary>まだ自分のものになっていない能力があれば、なくなることを知らせる</summary>
+        string InDungeonNote => PlayerAbilities.Current != null && PlayerAbilities.Current.HasBorrowed ? BorrowedNote : DungeonNote;
 
         protected override void Awake()
         {
@@ -96,7 +101,7 @@ namespace FrameBlast.UI
             waiting = null;
             GameSaver saver = GameSaver.Current;
             bool blocked = saver != null && saver.IsBlocked;
-            ShowNote(saver == null ? NoSaverNote : blocked ? BlockedNote : inDungeon ? DungeonNote : SavedNote, blocked);
+            ShowNote(saver == null ? NoSaverNote : blocked ? BlockedNote : inDungeon ? InDungeonNote : SavedNote, blocked);
             Open();
             resumeButton.Select();
         }

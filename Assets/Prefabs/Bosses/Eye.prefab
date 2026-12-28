@@ -1855,6 +1855,7 @@ GameObject:
   - component: {fileID: 1785050257951937727}
   - component: {fileID: 5651222657987895538}
   - component: {fileID: 5934849819112972463}
+  - component: {fileID: 8582767513586103587}
   m_Layer: 0
   m_Name: Eye
   m_TagString: Untagged
@@ -2248,9 +2249,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EyeArmor
   armoredScale: 0.15
+  weakScale: 0.4
   blockEffect: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
   blockSound: {fileID: 11400000, guid: d1cad03f9743d1242924bc4bcea496bd, type: 2}
-  postureMax: 90
+  postureMax: 220
   breakShare: 0.6
   toppleShare: 0.35
   recovery: 3
@@ -2265,23 +2267,27 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6907083973025856452}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 12e3122fbc6f76743af1b0a3f9ef491a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EyeVeil
   bodies:
   - {fileID: 7922491242093003380}
-  ghosts:
-  - {fileID: 1995233679874747299}
   attachments:
   - {fileID: 148507811216913506}
-  ghostColor: {r: 0.7, g: 0.9, b: 1, a: 0.4}
-  ghostEmission: {r: 0.5, g: 1.2, b: 1.6, a: 1}
-  fadeTime: 0.25
-  visibleTime: {x: 9, y: 13}
-  hiddenTime: 9
-  exposedTime: 4
+  firstDelay: 6
+  visibleTime: {x: 6, y: 9}
+  hiddenTime: 18
+  exposedTime: 4.5
+  decoyPrefab: {fileID: 764015047293934422, guid: 4c3fe5d35489f934d8c7339fa5f10ab8, type: 3}
+  decoyCount: 2
+  decoyDistance: {x: 8, y: 14}
+  decoySpacing: 6
+  decoyRadius: 1.8
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   vanishEffect: {fileID: 8480587594101169646, guid: ed16f7a8f10294b4dba2be55c16413ba, type: 3}
   vanishSound: {fileID: 11400000, guid: 9c4130cb2d87f4f48b534921e861d06b, type: 2}
   appearSound: {fileID: 11400000, guid: 99c6369b378a415428c43e5a8564777e, type: 2}
@@ -2301,7 +2307,6 @@ MonoBehaviour:
   - healthRatio: 0.55
     roarTime: 2
     enables:
-    - {fileID: 4862929796629152288}
     - {fileID: 5988731979798917300}
     - {fileID: 7655834728606436092}
     - {fileID: 3663699028132857367}
@@ -2384,6 +2389,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySounds
   sounds: {fileID: 11400000, guid: 195b680d3cdbdcd4c90f9fdbe65c99c1, type: 2}
+--- !u!114 &8582767513586103587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6907083973025856452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f23836f0569354cac944b52df688b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Abilities.GhostView
+  requiredAbility: {fileID: 11400000, guid: 90d4daa012bb70b438669a929f31723f, type: 2}
+  ghosts:
+  - {fileID: 1995233679874747299}
+  color: {r: 0.7, g: 0.9, b: 1, a: 0.4}
+  emission: {r: 0.5, g: 1.2, b: 1.6, a: 1}
+  fadeTime: 0.25
 --- !u!1 &6970461592121226905
 GameObject:
   m_ObjectHideFlags: 0

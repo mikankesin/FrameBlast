@@ -51,6 +51,7 @@ namespace FrameBlast.Combat
         Transform owner;
         bool firedByTarget;
         float age;
+        float pauseLeft;
         bool launched;
         IProjectilePath path;
 
@@ -74,9 +75,20 @@ namespace FrameBlast.Combat
             SoundPlayer.PlayAt(launchSound, transform.position);
         }
 
+        /// <summary>空中で止まっている、残りの時間（秒）</summary>
+        public float PauseLeft => pauseLeft;
+
+        /// <summary>time 秒だけ、空中で止める。その間は当たらない。過ぎると、続きから飛ぶ</summary>
+        public void PauseFor(float time) => pauseLeft = Mathf.Max(pauseLeft, time);
+
         void Update()
         {
             if (!launched) return;
+            if (pauseLeft > 0f)
+            {
+                pauseLeft -= Time.deltaTime;
+                return;
+            }
 
             age += Time.deltaTime;
             if (age >= lifetime)

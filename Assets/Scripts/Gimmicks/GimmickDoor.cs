@@ -27,10 +27,16 @@ namespace FrameBlast.Gimmicks
 
         void OnDestroy() => panel.DOKill();
 
-        protected override void Apply(bool active)
+        protected override void Apply(bool active, bool instantly)
         {
             panel.DOKill();
-            panel.DOLocalMove(active ? closedPosition + openOffset : closedPosition, openTime)
+            Vector3 goal = active ? closedPosition + openOffset : closedPosition;
+            if (instantly)
+            {
+                panel.localPosition = goal;
+                return;
+            }
+            panel.DOLocalMove(goal, openTime)
                 .SetDelay(active ? delay : 0f)
                 .SetEase(Ease.InOutCubic)
                 .OnStart(() => SoundPlayer.PlayAt(moveSound, panel.position));

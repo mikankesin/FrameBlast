@@ -1,0 +1,73 @@
+using FrameBlast.Audio;
+using FrameBlast.Combat;
+using FrameBlast.Effects;
+using FrameBlast.Photography;
+using UnityEngine;
+
+namespace FrameBlast.Abilities
+{
+    /// <summary>【止めるシャッター】飛んでいる弾を撮ると、空中でしばらく止まる。止まっている間は当たらず、過ぎると続きから飛ぶ。弾（Projectile）か、その子の PhotoSubject と同じところに付ける</summary>
+    [RequireComponent(typeof(PhotoSubject))]
+    public class ShotPhotoStop : MonoBehaviour
+    {
+        [SerializeField] CameraAbilityData requiredAbility;
+        [Tooltip("止まる時間（秒）。写りの悪い写真のときと、良い写真のとき")]
+        [SerializeField] Vector2 stopTime = new Vector2(2f, 4f);
+        [SerializeField] StopFrameEffect frame;
+        [SerializeField] SoundData stopSound;
+
+        Projectile shot;
+        PhotoSubject subject;
+        ParticleSystem[] particles;
+        Tumble[] tumbles;
+        StopFrameEffect shownFrame;
+        bool isStopped;
+
+        void Awake()
+        {
+            shot = GetComponentInParent<Projectile>();
+            subject = GetComponent<PhotoSubject>();
+            particles = shot.GetComponentsInChildren<ParticleSystem>();
+            tumbles = shot.GetComponentsInChildren<Tumble>();
+        }
+
+        void OnEnable() => subject.Taken += OnTaken;
+
+        void OnDisable()
+        {
+            subject.Taken -= OnTaken;
+            if (shownFrame != null) shownFrame.Hide();
+        }
+
+        void OnTaken(Photo photo)
+        {
+            if (isStopped || !PlayerAbilities.Allows(requiredAbility)) return;
+            float time = photo.QualityScale(stopTime);
+            shot.PauseFor(time);
+            SetStopped(true);
+            if (subject.TryGetWorldBounds(out Bounds bounds))
+            {
+                shownFrame = Instantiate(frame);
+                shownFrame.Show(bounds, time);
+            }
+            SoundPlayer.PlayAt(stopSound, transform.position);
+        }
+
+        void Update()
+        {
+            if (isStopped && shot.PauseLeft <= 0f) SetStopped(false);
+        }
+
+        void SetStopped(bool stopped)
+        {
+            isStopped = stopped;
+            foreach (Tumble tumble in tumbles) tumble.enabled = !stopped;
+            foreach (ParticleSystem particle in particles)
+            {
+                if (particle == null) continue;
+                if (stopped) particle.Pause(false);
+                else particle.Play(false);
+            }
+        }
+    }
+}

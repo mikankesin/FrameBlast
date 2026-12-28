@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9929512a3278665499fe94ef72219453, type: 3}
+  m_Name: VillageGrandpa
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Residents.ResidentData
+  displayName: "\u304A\u3058\u3044\u3055\u3093"
+  greeting:
+  - "\u6614\u3001\u6771\u306E\u6E56\u3067\u3088\u304F\u91E3\u308A\u3092\u3057\u305F\u3093\u3058\u3083\u3002\n\u5199\u771F\u3092\u64AE\u3063\u3066\u304D\u3066\u304F\u308C\u3093\u304B\u3002"
+  waiting:
+  - "\u5DDD\u3058\u3083\u306A\u304F\u3066\u6E56\u3058\u3083\u305E\u3002\u6751\u304B\u3089\u305A\u3063\u3068\u6771\u3058\u3083\u3002"
+  thanks:
+  - "\u304A\u304A\u3001\u3053\u3053\u3058\u3083\u3053\u3053\u3058\u3083\u3002\u3042\u308A\u304C\u3068\u3046\u306A\u3002"
+  after:
+  - "\u8FD1\u304F\u306E\u6C60\u3067\u91E3\u308A\u3092\u59CB\u3081\u305F\u305E\u3002"
+  ending:
+  - "\u4ECA\u671D\u306F\u4E00\u5339\u91E3\u308C\u305F\u308F\u3044\u3002"
+  wish:
+    subjects:
+    - {fileID: 11400000, guid: 29af8c2cf863509449437f3bd694261f, type: 2}
+    motion: 0
+    minQuality: 0
+    label: "\u6E56\u306E\u5199\u771F"
+  rewardMoney: 200
+  rewards:
+  - item: {fileID: 11400000, guid: 57cea3af303fdd94da5d0c339b4a52de, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 68c4994197c3d6e41a8203300cfd3a7a, type: 2}
+    count: 2

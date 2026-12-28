@@ -17,12 +17,13 @@ namespace FrameBlast.Enemies
     /// EnemyHitStop が付いていれば、強い一撃を受けたときに一瞬止まる。
     /// EnemyData の設定しだいで、仲間に知らせて群れで襲ったり、攻撃のあとにいったん離れたりする。
     /// ボス（EnemyData の steadfast）はひるまず、構えを崩されたとき（Topple）だけ倒れる。
+    /// 写真に撮られて止まっている間（IsStopped）は、攻撃の途中でもそのまま固まり、終わると続きから動く。
     /// EnemyAmbush が付いていれば、うろうろせずに物のふりをして待ちぶせする。体力が 0 になると倒れて消える。
     /// プレイヤーから遠く離れている間は、処理を軽くするために動きを止めて休む。
     /// </summary>
     [RequireComponent(typeof(CombatTarget), typeof(EnemyMotor), typeof(EnemySenses))]
     [RequireComponent(typeof(EnemyAnimator))]
-    public class EnemyBrain : MonoBehaviour
+    public class EnemyBrain : MonoBehaviour, IPhotoMotion
     {
         /// <summary>倒れたあと・捕まったあとに、縮んで消えるまでの時間（秒）</summary>
         public const float ShrinkTime = 0.4f;
@@ -78,6 +79,7 @@ namespace FrameBlast.Enemies
         Vector3 fullScale;
         Vector3 capturedPosition;
         bool isAsleep;
+        bool isStopped;
         float sleepableTime;
 
         /// <summary>状態が変わったとき（演出・音に使う）</summary>
@@ -111,8 +113,37 @@ namespace FrameBlast.Enemies
 
         public EnemyData Data => data;
 
+        /// <summary>写真から移された動き。その間に撮ると、また写真に写る</summary>
+        public PhotoMotion CarriedMotion { get; set; }
+
+        /// <summary>今、写真に写る動き（攻撃の突進・回転か、写真から移された動き）</summary>
+        public PhotoMotion CurrentMotion
+        {
+            get
+            {
+                if (isStopped) return PhotoMotion.None;
+                if (state == EnemyState.Attack && currentAttack != null) return currentAttack.Motion;
+                return CarriedMotion;
+            }
+        }
+
         /// <summary>攻撃を始めてよいか。姿を消しているボスなどが、少しの間だけ止める</summary>
         public bool CanAttack { get; set; } = true;
+
+        /// <summary>
+        /// 写真に撮られて、その場で止まっているか。状態も攻撃もそこで止まり、戻すと続きから動く。
+        /// 止めておく時間は、付けた側（EnemyPhotoStop）が決める。
+        /// </summary>
+        public bool IsStopped
+        {
+            get => isStopped;
+            set
+            {
+                isStopped = value;
+                motor.IsStopped = value;
+                body.SetStopped(value);
+            }
+        }
 
         /// <summary>体の範囲（ワールド）。倒れたあとや捕まったあとでも分かる</summary>
         public Bounds BodyBounds
@@ -124,8 +155,8 @@ namespace FrameBlast.Enemies
             }
         }
 
-        /// <summary>動けないか（凍結・感電・転倒）。その間は、捕まえやすくなる</summary>
-        bool IsHelpless => state == EnemyState.Down || state == EnemyState.Immobilized;
+        /// <summary>動けないか（凍結・感電・転倒・写真で止まっている）。その間は、捕まえやすくなる</summary>
+        bool IsHelpless => isStopped || state == EnemyState.Down || state == EnemyState.Immobilized;
 
         /// <summary>体力の割合がこれ以下なら捕まえられる（0〜1）</summary>
         public float CaptureRatio => IsHelpless ? Mathf.Max(data.captureRatio, data.captureHelplessRatio) : data.captureRatio;
@@ -189,6 +220,7 @@ namespace FrameBlast.Enemies
 
         void Update()
         {
+            if (isStopped) return;
             UpdateSleep();
             if (isAsleep || (hitStop != null && hitStop.IsActive)) return;
 
@@ -315,6 +347,12 @@ namespace FrameBlast.Enemies
             StartNotice();
             AlertGroup();
             return true;
+        }
+
+        /// <summary>すぐに気づかせる（戦いの途中で出てくる敵）</summary>
+        public void Alert()
+        {
+            if (state == EnemyState.Wander) StartNotice();
         }
 
         void StartNotice()
@@ -503,10 +541,16 @@ namespace FrameBlast.Enemies
         /// <summary>帯電して、一瞬ひるむ。攻撃の途中なら止まる</summary>
         void OnTwitched()
         {
-            bool canTwitch = IsFighting && !data.steadfast && state != EnemyState.Down && state != EnemyState.Immobilized && state != EnemyState.Guard && state != EnemyState.Flinch;
-            if (!canTwitch) return;
+            bool canTwitch = IsFighting && !isStopped && !data.steadfast && state != EnemyState.Down && state != EnemyState.Immobilized && state != EnemyState.Guard && state != EnemyState.Flinch;
+            if (canTwitch) Stagger(status.Rules.TwitchDuration);
+        }
+
+        /// <summary>攻撃の途中でも、time 秒だけひるませる（帯電・隠れているところを撮られたとき）</summary>
+        public void Stagger(float time)
+        {
+            if (health.IsDead || state == EnemyState.Captured) return;
             CancelAttack();
-            SetState(EnemyState.Flinch, status.Rules.TwitchDuration);
+            SetState(EnemyState.Flinch, time);
             body.Play(EnemyAnimator.Flinch);
         }
 

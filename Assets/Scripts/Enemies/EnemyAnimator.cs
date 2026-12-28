@@ -23,6 +23,7 @@ namespace FrameBlast.Enemies
 
         bool isFrozen;
         bool isHeld;
+        bool isStopped;
 
         /// <summary>動く見た目（モデル）</summary>
         public Transform Model => animator.transform;
@@ -58,9 +59,16 @@ namespace FrameBlast.Enemies
             UpdateSpeed();
         }
 
+        /// <summary>写真に撮られて、今の姿勢のまま止まる。凍結や一瞬の止まりとは別に数える</summary>
+        public void SetStopped(bool stopped)
+        {
+            isStopped = stopped;
+            UpdateSpeed();
+        }
+
         void UpdateSpeed()
         {
-            animator.speed = isFrozen || isHeld ? 0f : 1f;
+            animator.speed = isFrozen || isHeld || isStopped ? 0f : 1f;
         }
     }
 }

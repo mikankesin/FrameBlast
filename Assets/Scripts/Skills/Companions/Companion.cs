@@ -110,7 +110,7 @@ namespace FrameBlast.Skills
             EffectPlayer.PlayAt(effect, transform.position, Quaternion.identity, scale, ElementColors.For(Cast.Element));
         }
 
-        static bool IsValid(CombatTarget target) => target != null && target.isActiveAndEnabled && !target.Health.IsDead;
+        static bool IsValid(CombatTarget target) => target != null && target.isActiveAndEnabled && !target.Health.IsDead && !target.IsConcealed;
 
         protected void PlayAttackSound() => SoundPlayer.PlayAt(attackSound, transform.position);
 

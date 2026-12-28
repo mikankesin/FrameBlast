@@ -1,0 +1,39 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace FrameBlast.Residents
+{
+    /// <summary>住人 1 人の、話すことと頼みごと。1 つの要素が、画面 1 回分の台詞になる</summary>
+    [CreateAssetMenu(fileName = "Resident", menuName = "FrameBlast/住人")]
+    public class ResidentData : ScriptableObject
+    {
+        [SerializeField] string displayName;
+
+        [Header("台詞")]
+        [Tooltip("初めて話したとき。頼みごとがあれば、ここで頼む")]
+        [SerializeField, TextArea(2, 3)] string[] greeting = new string[0];
+        [Tooltip("頼んだあと、まだ済んでいないとき")]
+        [SerializeField, TextArea(2, 3)] string[] waiting = new string[0];
+        [Tooltip("写真を受け取ったとき")]
+        [SerializeField, TextArea(2, 3)] string[] thanks = new string[0];
+        [Tooltip("頼みごとが済んだあと。頼みごとがなければ、2 回目から")]
+        [SerializeField, TextArea(2, 3)] string[] after = new string[0];
+        [Tooltip("最後のヌシを倒して、時間が戻ったあと")]
+        [SerializeField, TextArea(2, 3)] string[] ending = new string[0];
+
+        [Header("頼みごと")]
+        [SerializeField] PhotoWish wish = new PhotoWish();
+        [SerializeField, Min(0)] int rewardMoney;
+        [SerializeField] ResidentReward[] rewards = new ResidentReward[0];
+
+        public string DisplayName => displayName;
+        public IReadOnlyList<string> Greeting => greeting;
+        public IReadOnlyList<string> Waiting => waiting;
+        public IReadOnlyList<string> Thanks => thanks;
+        public IReadOnlyList<string> After => after;
+        public IReadOnlyList<string> Ending => ending;
+        public PhotoWish Wish => wish;
+        public int RewardMoney => rewardMoney;
+        public IReadOnlyList<ResidentReward> Rewards => rewards;
+    }
+}
