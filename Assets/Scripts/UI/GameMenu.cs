@@ -1,6 +1,7 @@
 using FrameBlast.Core;
 using FrameBlast.Player;
 using FrameBlast.Saving;
+using FrameBlast.Story;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -35,8 +36,8 @@ namespace FrameBlast.UI
 
         public bool IsOpen => current == this;
 
-        /// <summary>今開けるか。閉じたのと同じフレームには開かない（閉じるボタンで、別のメニューが開かないように）。倒れている間も開かない</summary>
-        protected static bool CanOpen => current == null && closedFrame != Time.frameCount && !PlayerDefeat.InProgress;
+        /// <summary>今開けるか。閉じたのと同じフレームには開かない（閉じるボタンで、別のメニューが開かないように）。倒れている間・物語の場面の間も開かない</summary>
+        protected static bool CanOpen => current == null && closedFrame != Time.frameCount && !PlayerDefeat.InProgress && !Cutscene.InProgress;
 
         protected bool CancelPressed => cancelAction.action.WasPressedThisFrame();
 

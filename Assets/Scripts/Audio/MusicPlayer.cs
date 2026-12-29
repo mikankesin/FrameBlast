@@ -49,6 +49,16 @@ namespace FrameBlast.Audio
             instance.Change(music, fadeTime);
         }
 
+        /// <summary>流れている曲を、小さくしながら止める</summary>
+        public static void Stop(float fadeTime = 2f)
+        {
+            if (instance == null || instance.current == null) return;
+            instance.Remember(instance.current);
+            instance.fadeTime = Mathf.Max(0.01f, fadeTime);
+            foreach (Track track in instance.tracks) track.FadeTarget = 0f;
+            instance.current = null;
+        }
+
         void Awake()
         {
             for (int i = 0; i < TrackCount; i++)

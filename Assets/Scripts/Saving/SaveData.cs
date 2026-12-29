@@ -58,6 +58,9 @@ namespace FrameBlast.Saving
         public Vector3 position;
         public float yaw;
 
+        /// <summary>村に着くまでの操作の案内の途中か。案内がなかったころのセーブでは false のままで、案内は出ない</summary>
+        public bool hinting;
+
         [Header("マップ")]
         public List<PickupSave> takenPickups = new List<PickupSave>();
         /// <summary>解いた仕掛け（GimmickSaver.KeyOf）</summary>
@@ -74,6 +77,7 @@ namespace FrameBlast.Saving
             scene = other.scene;
             position = other.position;
             yaw = other.yaw;
+            hinting = other.hinting;
             takenPickups = other.takenPickups;
             solvedGimmicks = other.solvedGimmicks;
             travelPoints = other.travelPoints;

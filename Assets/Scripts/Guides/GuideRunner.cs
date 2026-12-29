@@ -13,6 +13,9 @@ namespace FrameBlast.Guides
         [Tooltip("できてから、次の行に変わるまでの時間（秒）")]
         [SerializeField, Min(0f)] float doneTime = 1.1f;
 
+        [Tooltip("その行が出る前に、もうやっていたことは言わない")]
+        [SerializeField] bool skipsKnown;
+
         GuideGoalWatcher watcher;
         PlayerHitReceiver player;
         GuideZone zone;
@@ -24,6 +27,9 @@ namespace FrameBlast.Guides
         /// <summary>今の行をやり終えたとき</summary>
         public event Action LineDone;
 
+        /// <summary>今の行の場所。出すものがなければ null</summary>
+        public GuideZone Zone => line != null ? zone : null;
+
         /// <summary>やり終えて、次の行を待っているところか</summary>
         bool IsDone { get; set; }
 
@@ -32,6 +38,9 @@ namespace FrameBlast.Guides
             if (watcher != null) watcher.StopListening();
             watcher = null;
             player = null;
+            // また出したときに、今の行から見張り直す
+            line = null;
+            IsDone = false;
         }
 
         void Update()
@@ -40,7 +49,7 @@ namespace FrameBlast.Guides
             {
                 if (PlayerHitReceiver.Current == null) return;
                 player = PlayerHitReceiver.Current;
-                watcher = new GuideGoalWatcher(player.gameObject);
+                watcher = new GuideGoalWatcher(player.gameObject, skipsKnown);
                 watcher.Listen();
             }
             if (IsDone)
@@ -48,6 +57,14 @@ namespace FrameBlast.Guides
                 if (Time.time < doneUntil) return;
                 IsDone = false;
                 zone.Advance();
+            }
+            // やった勢いで場所の外に出ても（後ろへよけるなど）、できたことにする
+            else if (line != null && watcher.Check(Time.deltaTime))
+            {
+                IsDone = true;
+                doneUntil = Time.time + doneTime;
+                LineDone?.Invoke();
+                return;
             }
 
             zone = FindZone(player.transform.position);
@@ -67,10 +84,6 @@ namespace FrameBlast.Guides
                 }
                 LineChanged?.Invoke(line);
             }
-            if (line == null || !watcher.Check(Time.deltaTime)) return;
-            IsDone = true;
-            doneUntil = Time.time + doneTime;
-            LineDone?.Invoke();
         }
 
         /// <summary>point を含む、まだ出す行の残っている場所。重なっていれば、今の場所を優先する</summary>

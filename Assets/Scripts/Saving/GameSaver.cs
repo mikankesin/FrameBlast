@@ -63,6 +63,15 @@ namespace FrameBlast.Saving
         /// <summary>前回の続きから始まったか。ダンジョンに出入りしただけのときは false</summary>
         public bool Continued { get; private set; }
 
+        /// <summary>前のセーブがなく、ワールドの始めから始まったか</summary>
+        public bool IsNewGame { get; private set; }
+
+        /// <summary>村に着くまでの操作の案内（WayHints）の途中か</summary>
+        public bool IsHinting { get; private set; }
+
+        /// <summary>セーブを止めているか（Hold）</summary>
+        bool isHeld;
+
         /// <summary>セーブを読めず、このままでは残せない状態か</summary>
         public bool IsBlocked { get; private set; }
 
@@ -114,6 +123,8 @@ namespace FrameBlast.Saving
         {
             SaveData data = file.Read();
             if (inDungeon) worldPlace = data ?? new SaveData { scene = dungeons.WorldScene };
+            IsNewGame = data == null && !inDungeon;
+            IsHinting = IsNewGame || (data != null && !inDungeon && data.hinting);
             if (data == null) return;
             clearedDungeons.AddRange(data.clearedDungeons);
             bool samePlace = !inDungeon && data.scene == SceneManager.GetActiveScene().name;
@@ -136,6 +147,14 @@ namespace FrameBlast.Saving
             OnPlayerChanged();
         }
 
+        /// <summary>操作の案内を終えたことにする。もう出さない</summary>
+        public void FinishHints()
+        {
+            if (!IsHinting) return;
+            IsHinting = false;
+            OnPlayerChanged();
+        }
+
         void OnPlayerChanged()
         {
             saveTime = Mathf.Min(saveTime, Time.unscaledTime + changeDelay);
@@ -149,9 +168,19 @@ namespace FrameBlast.Saving
             showNext = true;
         }
 
+        /// <summary>Release を呼ぶまで、セーブしない。始まりの場面の途中で終えたら、次も始めからになるようにする</summary>
+        public void Hold() => isHeld = true;
+
+        /// <summary>またセーブするようにして、すぐに 1 度残す</summary>
+        public void Release()
+        {
+            isHeld = false;
+            saveTime = Time.unscaledTime;
+        }
+
         void Update()
         {
-            if (!canSave || isSaving) return;
+            if (!canSave || isSaving || isHeld) return;
             if (!inDungeon && Time.unscaledTime >= nextPositionTime)
             {
                 nextPositionTime = Time.unscaledTime + positionInterval;
@@ -230,6 +259,7 @@ namespace FrameBlast.Saving
             SaveData data = new SaveData { savedAt = DateTime.Now.ToString("s"), scene = SceneManager.GetActiveScene().name };
             player.Capture(data);
             data.clearedDungeons.AddRange(clearedDungeons);
+            data.hinting = IsHinting;
             if (inDungeon) data.CopyPlaceFrom(worldPlace);
             else
             {
@@ -267,7 +297,7 @@ namespace FrameBlast.Saving
         /// </summary>
         public bool Finish()
         {
-            if (!canSave) return true;
+            if (!canSave || isHeld) return true;
             StopAllCoroutines();
             isSaving = false;
             try

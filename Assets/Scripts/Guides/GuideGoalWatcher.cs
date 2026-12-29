@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using FrameBlast.Abilities;
 using FrameBlast.Bestiary;
@@ -27,13 +28,18 @@ namespace FrameBlast.Guides
         readonly PlayerSkills skills;
         readonly PlayerAbilities abilities;
 
+        /// <summary>前にやったことの一覧。覚えておかないときは null</summary>
+        readonly HashSet<GuideGoal> reached;
+
         GuideLine line;
         bool isDone;
         float progress;
         int photoCount;
 
-        public GuideGoalWatcher(GameObject player)
+        /// <param name="remembers">その行が出る前にやったことも、済んだことにするか</param>
+        public GuideGoalWatcher(GameObject player, bool remembers)
         {
+            if (remembers) reached = new HashSet<GuideGoal>();
             movement = player.GetComponent<PlayerMovement>();
             aim = player.GetComponent<PlayerAim>();
             photoCamera = player.GetComponent<PhotoCamera>();
@@ -80,7 +86,7 @@ namespace FrameBlast.Guides
         {
             line = next;
             // 前に来たときに手に入れていて、能力の眠る壁画がもうないなら、済んだことにする
-            isDone = next.Goal == GuideGoal.UnlockAbility && !HasSleepingMural();
+            isDone = (reached != null && reached.Contains(next.Goal)) || (next.Goal == GuideGoal.UnlockAbility && !HasSleepingMural());
             progress = 0f;
             photoCount = album.Photos.Count;
         }
@@ -118,6 +124,7 @@ namespace FrameBlast.Guides
 
         void Reach(GuideGoal goal)
         {
+            reached?.Add(goal);
             if (line != null && line.Goal == goal) isDone = true;
         }
 

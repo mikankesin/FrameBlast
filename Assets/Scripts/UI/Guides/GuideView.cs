@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,9 +12,6 @@ namespace FrameBlast.UI
     /// </summary>
     public class GuideView : MonoBehaviour
     {
-        const string PlayerMap = "Player";
-        const string MenuMap = "UI";
-
         [SerializeField] GuideRunner runner;
         [Tooltip("ボタンの名前を調べる操作の一覧（InputSystem_Actions）")]
         [SerializeField] InputActionAsset actions;
@@ -36,13 +32,14 @@ namespace FrameBlast.UI
         [SerializeField, Min(0.01f)] float fadeTime = 0.2f;
         [SerializeField] UiSoundSet sounds;
 
-        readonly List<GameObject> pieces = new List<GameObject>();
+        GuideTextBuilder text;
         GuideLine shown;
         GuideLine wanted;
 
         void Awake()
         {
             group.alpha = 0f;
+            text = new GuideTextBuilder(actions, content, textPrefab, keyPrefab);
         }
 
         void OnEnable()
@@ -80,56 +77,14 @@ namespace FrameBlast.UI
         void Show(GuideLine line)
         {
             shown = line;
-            foreach (GameObject piece in pieces) Destroy(piece);
-            pieces.Clear();
             doneMark.enabled = false;
             accent.color = waitingColor;
-            if (line != null) Build(line.Text);
-        }
-
-        /// <summary>text を、文とボタンに分けて並べる</summary>
-        void Build(string text)
-        {
-            int at = 0;
-            while (at < text.Length)
+            if (line == null)
             {
-                int open = text.IndexOf('{', at);
-                int close = open >= 0 ? text.IndexOf('}', open) : -1;
-                if (close < 0)
-                {
-                    AddText(text.Substring(at));
-                    return;
-                }
-                if (open > at) AddText(text.Substring(at, open - at));
-                AddKey(text.Substring(open + 1, close - open - 1));
-                at = close + 1;
-            }
-        }
-
-        void AddText(string text)
-        {
-            TMP_Text piece = Instantiate(textPrefab, content);
-            piece.text = text;
-            Place(piece.gameObject);
-        }
-
-        void AddKey(string actionName)
-        {
-            InputAction action = actions.FindActionMap(PlayerMap, true).FindAction(actionName) ?? actions.FindActionMap(MenuMap, true).FindAction(actionName);
-            if (action == null)
-            {
-                Debug.LogWarning($"[Guide] 操作「{actionName}」がありません", this);
-                AddText(actionName);
+                text.Clear();
                 return;
             }
-            GuideKeyView piece = Instantiate(keyPrefab, content);
-            piece.Show(InputLabels.Of(action));
-            Place(piece.gameObject);
-        }
-
-        void Place(GameObject piece)
-        {
-            pieces.Add(piece);
+            text.Build(line.Text);
             // やり終えた印は、いつも右の端に置く
             doneMark.transform.SetAsLastSibling();
         }
