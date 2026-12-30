@@ -47,6 +47,8 @@ namespace FrameBlast.Saving
         HashSet<string> lastImages = new HashSet<string>();
         /// <summary>クリアしたダンジョンの、シーンの名前</summary>
         readonly List<string> clearedDungeons = new List<string>();
+        /// <summary>見終わった物語の場面</summary>
+        readonly List<string> seenMovies = new List<string>();
         Vector3 savedPosition;
         float nextPositionTime;
         float saveTime = float.PositiveInfinity;
@@ -127,6 +129,7 @@ namespace FrameBlast.Saving
             IsHinting = IsNewGame || (data != null && !inDungeon && data.hinting);
             if (data == null) return;
             clearedDungeons.AddRange(data.clearedDungeons);
+            seenMovies.AddRange(data.seenMovies);
             bool samePlace = !inDungeon && data.scene == SceneManager.GetActiveScene().name;
             player.Restore(data, catalog, images, samePlace);
             if (samePlace)
@@ -144,6 +147,23 @@ namespace FrameBlast.Saving
             string scene = gameObject.scene.name;
             if (!inDungeon || clearedDungeons.Contains(scene)) return;
             clearedDungeons.Add(scene);
+            OnPlayerChanged();
+        }
+
+        /// <summary>どれか 1 つでも、ダンジョンをクリアしたか</summary>
+        public bool HasClearedAny => clearedDungeons.Count > 0;
+
+        /// <summary>scene のダンジョンを、クリアしているか</summary>
+        public bool HasCleared(string scene) => clearedDungeons.Contains(scene);
+
+        /// <summary>物語の場面 id を、もう見たか</summary>
+        public bool HasSeen(string id) => seenMovies.Contains(id);
+
+        /// <summary>物語の場面 id を、見たことにする。もう出さない</summary>
+        public void MarkSeen(string id)
+        {
+            if (seenMovies.Contains(id)) return;
+            seenMovies.Add(id);
             OnPlayerChanged();
         }
 
@@ -259,6 +279,7 @@ namespace FrameBlast.Saving
             SaveData data = new SaveData { savedAt = DateTime.Now.ToString("s"), scene = SceneManager.GetActiveScene().name };
             player.Capture(data);
             data.clearedDungeons.AddRange(clearedDungeons);
+            data.seenMovies.AddRange(seenMovies);
             data.hinting = IsHinting;
             if (inDungeon) data.CopyPlaceFrom(worldPlace);
             else

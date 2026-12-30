@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using FrameBlast.Abilities;
+using FrameBlast.Decorations;
 using FrameBlast.Items;
 using FrameBlast.Photography;
 using FrameBlast.Skills;
@@ -18,6 +19,11 @@ namespace FrameBlast.Saving
         [SerializeField] List<SubjectData> subjects = new List<SubjectData>();
         [SerializeField] List<SkillData> skills = new List<SkillData>();
         [SerializeField] List<CameraAbilityData> abilities = new List<CameraAbilityData>();
+
+        [Tooltip("写真のデコに使うものの一覧")]
+        [SerializeField] DecoSet decorations;
+
+        public DecoSet Decorations => decorations;
 
         /// <summary>id のアイテム。種類が違う・見つからないときは null</summary>
         public T FindItem<T>(string id) where T : ItemData => Check(items.Find(i => i != null && i.Id == id) as T, id);

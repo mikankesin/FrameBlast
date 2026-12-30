@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Decorations;
 using UnityEngine;
 
 namespace FrameBlast.Saving
@@ -46,11 +47,20 @@ namespace FrameBlast.Saving
         /// <summary>最近売った写真（続けて売ったときの値下がり）</summary>
         public List<SoldPhotoSave> soldPhotos = new List<SoldPhotoSave>();
 
+        /// <summary>自分で作って残したフレーム</summary>
+        public List<DecoFrame> myFrames = new List<DecoFrame>();
+
         [Header("カメラの能力")]
         /// <summary>手に入れた能力（手に入れた順）</summary>
         public List<string> abilities = new List<string>();
         /// <summary>選んでいた写真のモード。「ふつう」なら空</summary>
         public string photoMode = "";
+
+        [Header("クエスト")]
+        /// <summary>始まったクエスト</summary>
+        public List<QuestSave> quests = new List<QuestSave>();
+        /// <summary>目印を出すように選んだクエスト。選んでいなければ空</summary>
+        public string trackedQuest = "";
 
         [Header("場所")]
         public bool hasPosition;
@@ -67,6 +77,8 @@ namespace FrameBlast.Saving
         public List<string> solvedGimmicks = new List<string>();
         /// <summary>クリアしたダンジョンの、シーンの名前</summary>
         public List<string> clearedDungeons = new List<string>();
+        /// <summary>見終わった物語の場面（GameSaver.MarkSeen）</summary>
+        public List<string> seenMovies = new List<string>();
         /// <summary>写真に収めた目印（地図から移動できる）</summary>
         public List<TravelSave> travelPoints = new List<TravelSave>();
 

@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using FrameBlast.Abilities;
 using FrameBlast.Bestiary;
 using FrameBlast.Combat;
+using FrameBlast.Decorations;
 using FrameBlast.Equipment;
 using FrameBlast.Items;
 using FrameBlast.Photography;
 using FrameBlast.Player;
+using FrameBlast.Quests;
 using FrameBlast.Skills;
 using FrameBlast.Travel;
 using UnityEngine;
@@ -18,7 +20,8 @@ namespace FrameBlast.Saving
     [RequireComponent(typeof(PlayerItems), typeof(PhotoAlbum), typeof(PlayerSkills))]
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim), typeof(Health))]
     [RequireComponent(typeof(PhotoSeller), typeof(PlayerAbilities), typeof(PhotoModes))]
-    [RequireComponent(typeof(TravelLog), typeof(MonsterLog))]
+    [RequireComponent(typeof(TravelLog), typeof(MonsterLog), typeof(QuestLog))]
+    [RequireComponent(typeof(MyFrames))]
     public class PlayerSaver : MonoBehaviour
     {
         PlayerItems items;
@@ -32,6 +35,8 @@ namespace FrameBlast.Saving
         Health health;
         TravelLog travel;
         MonsterLog book;
+        QuestLog quests;
+        MyFrames frames;
         bool hasSafePosition;
 
         /// <summary>残したいものが変わったとき</summary>
@@ -53,6 +58,8 @@ namespace FrameBlast.Saving
             health = GetComponent<Health>();
             travel = GetComponent<TravelLog>();
             book = GetComponent<MonsterLog>();
+            quests = GetComponent<QuestLog>();
+            frames = GetComponent<MyFrames>();
         }
 
         void Start()
@@ -62,12 +69,15 @@ namespace FrameBlast.Saving
             items.Equipment.Changed += OnChanged;
             album.PhotoAdded += OnPhotoChanged;
             album.PhotoRemoved += OnPhotoChanged;
+            album.PhotoDecorated += OnPhotoChanged;
             skills.Changed += OnChanged;
             abilities.Unlocked += OnAbilityChanged;
             abilities.Kept += OnAbilityChanged;
             travel.Found += OnTravelFound;
             book.Shot += OnBookChanged;
             book.Met += OnMonsterMet;
+            quests.Changed += OnChanged;
+            frames.Changed += OnChanged;
         }
 
         void OnDestroy()
@@ -78,12 +88,15 @@ namespace FrameBlast.Saving
             items.Equipment.Changed -= OnChanged;
             album.PhotoAdded -= OnPhotoChanged;
             album.PhotoRemoved -= OnPhotoChanged;
+            album.PhotoDecorated -= OnPhotoChanged;
             skills.Changed -= OnChanged;
             abilities.Unlocked -= OnAbilityChanged;
             abilities.Kept -= OnAbilityChanged;
             travel.Found -= OnTravelFound;
             book.Shot -= OnBookChanged;
             book.Met -= OnMonsterMet;
+            quests.Changed -= OnChanged;
+            frames.Changed -= OnChanged;
         }
 
         void OnChanged() => Changed?.Invoke();
@@ -158,6 +171,9 @@ namespace FrameBlast.Saving
             }
 
             foreach (TravelRecord record in travel.Records) data.travelPoints.Add(new TravelSave(record));
+            data.quests.AddRange(quests.Capture());
+            data.trackedQuest = quests.ChosenId;
+            foreach (DecoFrame frame in frames.All) data.myFrames.Add(frame.Clone());
 
             // 倒れている間に終えたら、次は村から始める（場所を残さなければ、シーンに置いてある場所になる）
             data.hasPosition = hasSafePosition && !health.IsDead;
@@ -182,6 +198,8 @@ namespace FrameBlast.Saving
                 if (subject != null) seller.SetSoldCount(subject, sold.count);
             }
             travel.Restore(data.travelPoints.ConvertAll(point => point.ToRecord(images)));
+            quests.Restore(data.quests, data.trackedQuest);
+            frames.Restore(data.myFrames);
             if (samePlace && data.hasPosition) RestorePosition(data);
         }
 
