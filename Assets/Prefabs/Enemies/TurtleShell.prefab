@@ -30,6 +30,7 @@ GameObject:
   - component: {fileID: 4374776078361422343}
   - component: {fileID: 2203895862669658186}
   - component: {fileID: 6052756293634397133}
+  - component: {fileID: 2330703818165955425}
   m_Layer: 6
   m_Name: TurtleShell
   m_TagString: Untagged
@@ -198,6 +199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Lunge
+  animationSpeed: 1
   duration: 0.83
   trackTime: 0.18
   cooldown: {x: 3, y: 4.5}
@@ -221,6 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: b545cf4a633fc5a4d93a9334579376f4, type: 2}
+  usualMotion: 0
 --- !u!114 &4825423796712421924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,6 +237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Bite
+  animationSpeed: 1
   duration: 0.83
   trackTime: 0.2
   cooldown: {x: 1.5, y: 2.5}
@@ -421,6 +425,36 @@ MonoBehaviour:
   transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
   crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
   crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &2330703818165955425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0676d2eab4bcfb14198d28d13203f409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyArcSweepAttack
+  animationState: Bite
+  animationSpeed: 0.6
+  duration: 1.4
+  trackTime: 0.2625
+  cooldown: {x: 5, y: 7}
+  range: {x: 0, y: 3.6}
+  sound: {fileID: 11400000, guid: 73fae5edbed917e49b296ccb342328a3, type: 2}
+  soundTime: 0.67
+  damage: 12
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  strikeTime: 0.75
+  angle: 200
+  reach: {x: 1, y: 3.4}
+  burstCount: 4
+  strikeSound: {fileID: 0}
 --- !u!1 &5829426406025017963
 GameObject:
   m_ObjectHideFlags: 0

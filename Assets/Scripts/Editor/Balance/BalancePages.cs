@@ -66,6 +66,7 @@ namespace FrameBlast.EditorTools
             BalanceColumn.Edit<EnemyAttack>("次までの時間", "cooldown", 116f),
             BalanceColumn.Edit<EnemyAttack>("かかる時間", "duration"),
             BalanceColumn.Edit<EnemyAttack>("向き続ける", "trackTime"),
+            BalanceColumn.Edit<EnemyAttack>("動きの速さ", "animationSpeed"),
             BalanceColumn.Edit<EnemyAttack>("突進の速さ", "dashSpeed"),
             BalanceColumn.Edit<EnemyAttack>("続けて撃つ", "shotCount"),
             BalanceColumn.Edit<EnemyAttack>("横に並べる", "fanCount"));
@@ -102,6 +103,12 @@ namespace FrameBlast.EditorTools
                 case EnemyShootAttack _: return ShotName(attack);
                 case EnemyDashAttack _: return "突進";
                 case EnemyCloudAttack _: return "雲";
+                case EnemyRainAttack _: return "時間差の雨";
+                case EnemyArcSweepAttack _: return "なぎ払い";
+                case EnemyLineTrailAttack _: return "柱の列";
+                case EnemyVortexAttack _: return "吸い込み渦";
+                case EnemyBoomerangAttack _: return "ブーメラン";
+                case EnemyFrameZoneAttack _: return "写真の枠";
                 default: return AttackNames.TryGetValue(attack.AnimationState, out string name) ? name : attack.AnimationState;
             }
         }

@@ -30,6 +30,7 @@ GameObject:
   - component: {fileID: 1039049096893918020}
   - component: {fileID: 2861143211856392506}
   - component: {fileID: 8708634246596459342}
+  - component: {fileID: 3689293900336272532}
   m_Layer: 6
   m_Name: Mimic
   m_TagString: Untagged
@@ -198,6 +199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: f0ee9d2067ac1704eaabfd5fd3a10b07, type: 2}
+  usualMotion: 0
 --- !u!114 &1287585346332227950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,6 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Bite
+  animationSpeed: 1
   duration: 0.94
   trackTime: 0.3
   cooldown: {x: 1.5, y: 2.4}
@@ -250,6 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Stretch
+  animationSpeed: 1
   duration: 1.05
   trackTime: 0.24
   cooldown: {x: 2.5, y: 3.8}
@@ -432,6 +436,42 @@ MonoBehaviour:
   transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
   crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
   crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &3689293900336272532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688182316336113004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb024773163337438827677c10c94d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyVortexAttack
+  animationState: Stretch
+  animationSpeed: 0.28
+  duration: 2.7
+  trackTime: 0.5
+  cooldown: {x: 9, y: 12}
+  range: {x: 2, y: 8}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 14
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  pullWindow: {x: 0.5, y: 2}
+  pullSpeed: 3.2
+  pullRadius: 8
+  center: {x: 0, y: 0, z: 0}
+  view: {fileID: 8393757620283466500, guid: 3c963da71dfeab6488f3d127727e376b, type: 3}
+  burstDelay: 0.3
+  burstRadius: 2.6
+  burstSize: 1.1
+  burstSound: {fileID: 11400000, guid: 566562aade873e0419e7b85df857a7af, type: 2}
+  stopRatio: 0.2
+  stoppedTime: 3
 --- !u!1 &2278985805011207860
 GameObject:
   m_ObjectHideFlags: 0

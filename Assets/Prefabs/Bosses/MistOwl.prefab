@@ -1808,8 +1808,6 @@ GameObject:
   - component: {fileID: 5988731979798917300}
   - component: {fileID: 1408907217743356468}
   - component: {fileID: 7655834728606436092}
-  - component: {fileID: 7590774491493684274}
-  - component: {fileID: 3663699028132857367}
   - component: {fileID: 613802818142723343}
   - component: {fileID: 5421021303995206761}
   - component: {fileID: 6165347541012936439}
@@ -1821,6 +1819,10 @@ GameObject:
   - component: {fileID: 5651222657987895538}
   - component: {fileID: 5934849819112972463}
   - component: {fileID: 8582767513586103587}
+  - component: {fileID: 6559652358478830916}
+  - component: {fileID: 135060007517428421}
+  - component: {fileID: 7273177792556527694}
+  - component: {fileID: 2744137020959404577}
   m_Layer: 0
   m_Name: MistOwl
   m_TagString: Untagged
@@ -1994,6 +1996,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Lens_Shot
+  animationSpeed: 1
   duration: 2
   trackTime: 1.35
   cooldown: {x: 3, y: 4.5}
@@ -2024,6 +2027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Lens_Shot
+  animationSpeed: 1
   duration: 2
   trackTime: 1.35
   cooldown: {x: 4, y: 6}
@@ -2054,6 +2058,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyBeamAttack
   animationState: Lens_Beam
+  animationSpeed: 1
   duration: 4
   trackTime: 3.3
   cooldown: {x: 9, y: 12}
@@ -2089,6 +2094,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyBeamAttack
   animationState: Lens_Beam
+  animationSpeed: 1
   duration: 4
   trackTime: 3.3
   cooldown: {x: 9, y: 12}
@@ -2111,64 +2117,6 @@ MonoBehaviour:
     m_Bits: 4294967295
   color: {r: 0.35, g: 1.15, b: 1.45, a: 1}
   chargeEffect: {fileID: 2662777755488234299}
---- !u!114 &7590774491493684274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6907083973025856452}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3807141b79c2d1b48bd3d44b2d602002, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
-  animationState: Wing_Shockwave
-  duration: 2.5
-  trackTime: 0.5
-  cooldown: {x: 5, y: 7}
-  range: {x: 0, y: 7.5}
-  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
-  soundTime: 1.13
-  damage: 22
-  impactTime: 1.13
-  impactOffset: {x: 0, y: 0, z: 1.2}
-  impactRadius: 3
-  impactEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
-  effectScale: 1.6
-  wave: {fileID: 1446355808488755738, guid: 612cecbeda1661a4999699bb18cd1031, type: 3}
-  waveCount: 1
-  waveInterval: 0.8
-  waveDamage: 14
---- !u!114 &3663699028132857367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6907083973025856452}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3807141b79c2d1b48bd3d44b2d602002, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
-  animationState: Wing_Shockwave
-  duration: 2.5
-  trackTime: 0.5
-  cooldown: {x: 5, y: 7}
-  range: {x: 0, y: 7.5}
-  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
-  soundTime: 1.13
-  damage: 22
-  impactTime: 1.13
-  impactOffset: {x: 0, y: 0, z: 1.2}
-  impactRadius: 3
-  impactEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
-  effectScale: 1.6
-  wave: {fileID: 1446355808488755738, guid: 612cecbeda1661a4999699bb18cd1031, type: 3}
-  waveCount: 2
-  waveInterval: 0.8
-  waveDamage: 14
 --- !u!114 &613802818142723343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2272,11 +2220,13 @@ MonoBehaviour:
     enables:
     - {fileID: 5988731979798917300}
     - {fileID: 7655834728606436092}
-    - {fileID: 3663699028132857367}
+    - {fileID: 135060007517428421}
+    - {fileID: 2744137020959404577}
     disables:
     - {fileID: 3604267739258894196}
     - {fileID: 1408907217743356468}
-    - {fileID: 7590774491493684274}
+    - {fileID: 6559652358478830916}
+    - {fileID: 7273177792556527694}
 --- !u!114 &8181666790867336650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2370,6 +2320,140 @@ MonoBehaviour:
   color: {r: 0.7, g: 0.9, b: 1, a: 0.4}
   emission: {r: 0.5, g: 1.2, b: 1.6, a: 1}
   fadeTime: 0.25
+--- !u!114 &6559652358478830916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6907083973025856452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a798680a59b1d48b52a58579e72398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBoomerangAttack
+  animationState: Wing_Shockwave
+  animationSpeed: 1
+  duration: 2.5
+  trackTime: 1.1
+  cooldown: {x: 5, y: 7}
+  range: {x: 5, y: 40}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 1
+  damage: 14
+  projectile: {fileID: 5221192136050124318, guid: dbe7e34ec1c79334f9592058450c11f1, type: 3}
+  muzzle: {fileID: 50833481992460531}
+  fireTime: 1.13
+  count: 2
+  interval: 0.55
+  bothSides: 0
+  speed: 14
+  overshoot: {x: 7, y: 6}
+  element: 7
+  chargeEffect: {fileID: 0}
+--- !u!114 &135060007517428421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6907083973025856452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a798680a59b1d48b52a58579e72398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBoomerangAttack
+  animationState: Wing_Shockwave
+  animationSpeed: 1
+  duration: 2.6
+  trackTime: 1.1
+  cooldown: {x: 5, y: 7}
+  range: {x: 5, y: 40}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 1
+  damage: 14
+  projectile: {fileID: 5221192136050124318, guid: dbe7e34ec1c79334f9592058450c11f1, type: 3}
+  muzzle: {fileID: 50833481992460531}
+  fireTime: 1.13
+  count: 2
+  interval: 0.7
+  bothSides: 1
+  speed: 15
+  overshoot: {x: 7, y: 7}
+  element: 7
+  chargeEffect: {fileID: 0}
+--- !u!114 &7273177792556527694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6907083973025856452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d1edc9276bcdf49bcc1edf7d806c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyFrameZoneAttack
+  animationState: Lens_Shot
+  animationSpeed: 1
+  duration: 2.3
+  trackTime: 1.3
+  cooldown: {x: 7, y: 9}
+  range: {x: 0, y: 40}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 18
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 7
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  zone: {fileID: 1456748344945897264, guid: a9b55fc6030582c4794e9bee3eb73919, type: 3}
+  startTime: 0.6
+  count: 2
+  interval: 0.7
+  warnTime: 1.5
+  sizes: {x: 4, y: 5.5}
+  aspect: 1.4
+  spread: 4
+  safeInside: 0
+  dangerRadius: 16
+  safeDistance: {x: 4, y: 6.5}
+--- !u!114 &2744137020959404577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6907083973025856452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d1edc9276bcdf49bcc1edf7d806c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyFrameZoneAttack
+  animationState: Lens_Shot
+  animationSpeed: 1
+  duration: 2.8
+  trackTime: 1.3
+  cooldown: {x: 7, y: 9}
+  range: {x: 0, y: 40}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 18
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 7
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  zone: {fileID: 1456748344945897264, guid: a9b55fc6030582c4794e9bee3eb73919, type: 3}
+  startTime: 0.6
+  count: 5
+  interval: 0.4
+  warnTime: 1.4
+  sizes: {x: 4, y: 6}
+  aspect: 1.4
+  spread: 7
+  safeInside: 0
+  dangerRadius: 16
+  safeDistance: {x: 4, y: 6.5}
 --- !u!1 &6970461592121226905
 GameObject:
   m_ObjectHideFlags: 0

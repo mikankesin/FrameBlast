@@ -232,6 +232,10 @@ GameObject:
   - component: {fileID: 3297730301335060813}
   - component: {fileID: 2422517170995205215}
   - component: {fileID: 2136104292269607257}
+  - component: {fileID: 2200240291087293151}
+  - component: {fileID: 263856796880725275}
+  - component: {fileID: 99689447587077527}
+  - component: {fileID: 8641002051675930446}
   m_Layer: 6
   m_Name: WaterwheelTurtle
   m_TagString: Untagged
@@ -400,6 +404,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Shell_Ram
+  animationSpeed: 1
   duration: 1
   trackTime: 0.2
   cooldown: {x: 4, y: 6}
@@ -437,6 +442,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Bite
+  animationSpeed: 1
   duration: 0.95
   trackTime: 0.22
   cooldown: {x: 2, y: 3.2}
@@ -572,6 +578,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpinAttack
   animationState: Spin_Start
+  animationSpeed: 1
   duration: 4.6
   trackTime: 1.2
   cooldown: {x: 5, y: 7}
@@ -603,6 +610,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpinAttack
   animationState: Spin_Start
+  animationSpeed: 1
   duration: 6
   trackTime: 1
   cooldown: {x: 5, y: 7}
@@ -634,6 +642,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
   animationState: Stomp_Wave
+  animationSpeed: 1
   duration: 2
   trackTime: 0.3
   cooldown: {x: 6, y: 9}
@@ -699,8 +708,144 @@ MonoBehaviour:
     enables:
     - {fileID: 121904063369504402}
     - {fileID: 3297730301335060813}
+    - {fileID: 263856796880725275}
+    - {fileID: 8641002051675930446}
     disables:
     - {fileID: 1555470511202988081}
+    - {fileID: 2200240291087293151}
+    - {fileID: 99689447587077527}
+--- !u!114 &2200240291087293151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a798680a59b1d48b52a58579e72398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBoomerangAttack
+  animationState: Stomp_Wave
+  animationSpeed: 0.8
+  duration: 2.4
+  trackTime: 0.9
+  cooldown: {x: 7, y: 9}
+  range: {x: 6, y: 40}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 0.8
+  damage: 18
+  projectile: {fileID: 6497068343310878780, guid: 4b5a0a7f257cc77458ae816db1e22b52, type: 3}
+  muzzle: {fileID: 4371059750748765311}
+  fireTime: 1
+  count: 1
+  interval: 0.3
+  bothSides: 0
+  speed: 13
+  overshoot: {x: 8, y: 8}
+  element: 0
+  chargeEffect: {fileID: 0}
+--- !u!114 &263856796880725275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a798680a59b1d48b52a58579e72398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBoomerangAttack
+  animationState: Stomp_Wave
+  animationSpeed: 0.8
+  duration: 2.6
+  trackTime: 0.9
+  cooldown: {x: 7, y: 9}
+  range: {x: 6, y: 40}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 0.8
+  damage: 18
+  projectile: {fileID: 6497068343310878780, guid: 4b5a0a7f257cc77458ae816db1e22b52, type: 3}
+  muzzle: {fileID: 4371059750748765311}
+  fireTime: 1
+  count: 1
+  interval: 0.3
+  bothSides: 1
+  speed: 14
+  overshoot: {x: 8, y: 9}
+  element: 0
+  chargeEffect: {fileID: 0}
+--- !u!114 &99689447587077527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1c463ff28fbbc46b6f23bf7488d328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLineTrailAttack
+  animationState: Stomp_Wave
+  animationSpeed: 0.75
+  duration: 2.7
+  trackTime: 0.6
+  cooldown: {x: 6, y: 9}
+  range: {x: 3, y: 24}
+  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+  soundTime: 1.05
+  damage: 18
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 1
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  pillars:
+  - {fileID: 935402188448003799, guid: 5d2cc46db78b9224ca5b8797aab60619, type: 3}
+  lines: 1
+  lineAngle: 32
+  count: 10
+  spacing: 2
+  firstDistance: 4.6
+  startTime: 1.07
+  stepTime: 0.09
+  scales: {x: 1, y: 1.5}
+--- !u!114 &8641002051675930446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9061540472970701099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1c463ff28fbbc46b6f23bf7488d328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLineTrailAttack
+  animationState: Stomp_Wave
+  animationSpeed: 0.75
+  duration: 2.7
+  trackTime: 0.6
+  cooldown: {x: 6, y: 9}
+  range: {x: 3, y: 24}
+  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+  soundTime: 1.05
+  damage: 18
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 1
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  pillars:
+  - {fileID: 935402188448003799, guid: 5d2cc46db78b9224ca5b8797aab60619, type: 3}
+  lines: 3
+  lineAngle: 26
+  count: 10
+  spacing: 2
+  firstDistance: 4.6
+  startTime: 1.07
+  stepTime: 0.09
+  scales: {x: 1, y: 1.5}
 --- !u!1001 &7304380148007440
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -912,6 +1057,11 @@ Transform:
 --- !u!4 &4002808897741170383 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4005149463925777631, guid: f77b3b70995382e4cb99402ff1c4cce0, type: 3}
+  m_PrefabInstance: {fileID: 7304380148007440}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4371059750748765311 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4850116331470193041, guid: f77b3b70995382e4cb99402ff1c4cce0, type: 3}
   m_PrefabInstance: {fileID: 7304380148007440}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &5869147862184918913 stripped

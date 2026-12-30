@@ -185,6 +185,7 @@ GameObject:
   - component: {fileID: 7485924198531114000}
   - component: {fileID: 5702468428780699167}
   - component: {fileID: 3529194655236175673}
+  - component: {fileID: 2236480290910323588}
   m_Layer: 6
   m_Name: Chameleon
   m_TagString: Untagged
@@ -354,6 +355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1
   trackTime: 0.28
   cooldown: {x: 2, y: 3}
@@ -377,6 +379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Attack_02
+  animationSpeed: 1
   duration: 1
   trackTime: 0.33
   cooldown: {x: 2.5, y: 4}
@@ -608,6 +611,36 @@ MonoBehaviour:
   blockEffect: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
   blockSound: {fileID: 11400000, guid: d1cad03f9743d1242924bc4bcea496bd, type: 2}
   breakSound: {fileID: 11400000, guid: 05ae4c1c34b7a4c498bb13f003ffebc3, type: 2}
+--- !u!114 &2236480290910323588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1742773416051777649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0676d2eab4bcfb14198d28d13203f409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyArcSweepAttack
+  animationState: Attack_01
+  animationSpeed: 0.6
+  duration: 1.6
+  trackTime: 0.2975
+  cooldown: {x: 4, y: 6}
+  range: {x: 0, y: 4.4}
+  sound: {fileID: 11400000, guid: 73fae5edbed917e49b296ccb342328a3, type: 2}
+  soundTime: 0.77000004
+  damage: 11
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  strikeTime: 0.85
+  angle: 160
+  reach: {x: 1.1, y: 4.2}
+  burstCount: 4
+  strikeSound: {fileID: 0}
 --- !u!1 &2408517837138205647
 GameObject:
   m_ObjectHideFlags: 0

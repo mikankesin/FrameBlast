@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f3671dd3cf8b42ba4d8d58a44b715, type: 3}
+  m_Name: BoomerangFeather
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
+  id: boomerang_feather
+  displayName: "\u5149\u306E\u7FBD\u6839"
+  kind: 1
+  element: 7
+  power: 18
+  copiedAttack: {fileID: 5221192136050124318, guid: dbe7e34ec1c79334f9592058450c11f1, type: 3}
+  breaksArmor: 0
+  equipAttack: 0
+  equipSpeed: 0
+  sellPrice: 22

@@ -24,6 +24,7 @@ namespace FrameBlast.Enemies
         bool isFrozen;
         bool isHeld;
         bool isStopped;
+        float playSpeed = 1f;
 
         /// <summary>動く見た目（モデル）</summary>
         public Transform Model => animator.transform;
@@ -33,8 +34,11 @@ namespace FrameBlast.Enemies
             animator.SetFloat(SpeedId, motor.Speed, 0.1f, Time.deltaTime);
         }
 
-        public void Play(string state)
+        /// <summary>state の動きに切り替える。speed は、その動きだけの速さの倍率（大ぶりの攻撃を、ゆっくり振りかぶるなど）</summary>
+        public void Play(string state, float speed = 1f)
         {
+            playSpeed = speed;
+            UpdateSpeed();
             animator.CrossFadeInFixedTime(state, blendTime, 0, 0f);
         }
 
@@ -68,7 +72,7 @@ namespace FrameBlast.Enemies
 
         void UpdateSpeed()
         {
-            animator.speed = isFrozen || isHeld || isStopped ? 0f : 1f;
+            animator.speed = isFrozen || isHeld || isStopped ? 0f : playSpeed;
         }
     }
 }

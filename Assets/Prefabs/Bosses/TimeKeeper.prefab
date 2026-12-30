@@ -443,11 +443,9 @@ GameObject:
   - component: {fileID: 1670624789043291107}
   - component: {fileID: 4527890990020135682}
   - component: {fileID: 8365106714233281894}
-  - component: {fileID: 1053870198601948177}
   - component: {fileID: 7601946944225303836}
   - component: {fileID: 364457062700130784}
   - component: {fileID: 7757107386535209668}
-  - component: {fileID: 4719459807854942942}
   - component: {fileID: 2294272651962877606}
   - component: {fileID: 8138302156490047963}
   - component: {fileID: 8086791961912883174}
@@ -459,6 +457,10 @@ GameObject:
   - component: {fileID: 7035908066555812226}
   - component: {fileID: 1619517520949813913}
   - component: {fileID: 5215099123650741640}
+  - component: {fileID: 8594687322372409314}
+  - component: {fileID: 3124671063997035214}
+  - component: {fileID: 5605327503171465574}
+  - component: {fileID: 3973066707863438710}
   m_Layer: 0
   m_Name: TimeKeeper
   m_TagString: Untagged
@@ -614,35 +616,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.PhotoSubject
   data: {fileID: 11400000, guid: 9e164ef0d1f12ff409b4accf0982c91b, type: 2}
---- !u!114 &1053870198601948177
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4082976992848624605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3807141b79c2d1b48bd3d44b2d602002, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
-  animationState: Attack_ShutterSwing
-  duration: 2.67
-  trackTime: 0.7
-  cooldown: {x: 5, y: 7}
-  range: {x: 0, y: 8}
-  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
-  soundTime: 1.85
-  damage: 24
-  impactTime: 1.85
-  impactOffset: {x: 0, y: 0, z: 4.2}
-  impactRadius: 2.6
-  impactEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
-  effectScale: 1.6
-  wave: {fileID: 1446355808488755738, guid: 612cecbeda1661a4999699bb18cd1031, type: 3}
-  waveCount: 1
-  waveInterval: 0.7
-  waveDamage: 14
 --- !u!114 &7601946944225303836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,6 +629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_Punch
+  animationSpeed: 1
   duration: 2
   trackTime: 0.45
   cooldown: {x: 2.5, y: 4}
@@ -679,6 +653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Attack_NeedleShot
+  animationSpeed: 1
   duration: 2.5
   trackTime: 1
   cooldown: {x: 5, y: 7}
@@ -709,6 +684,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Attack_NeedleShot
+  animationSpeed: 1
   duration: 2.5
   trackTime: 1
   cooldown: {x: 6, y: 9}
@@ -726,35 +702,6 @@ MonoBehaviour:
   fanStep: 16
   chargeEffect: {fileID: 0}
   muzzleEffect: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
---- !u!114 &4719459807854942942
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4082976992848624605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3807141b79c2d1b48bd3d44b2d602002, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
-  animationState: Attack_ShutterSwing
-  duration: 3
-  trackTime: 0.7
-  cooldown: {x: 6, y: 8}
-  range: {x: 0, y: 11}
-  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
-  soundTime: 1.85
-  damage: 24
-  impactTime: 1.85
-  impactOffset: {x: 0, y: 0, z: 4.2}
-  impactRadius: 2.6
-  impactEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
-  effectScale: 1.6
-  wave: {fileID: 1446355808488755738, guid: 612cecbeda1661a4999699bb18cd1031, type: 3}
-  waveCount: 2
-  waveInterval: 0.85
-  waveDamage: 14
 --- !u!114 &2294272651962877606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -768,6 +715,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyDashAttack
   animationState: Attack_Dash
+  animationSpeed: 1
   duration: 2.6
   trackTime: 0.9
   cooldown: {x: 8, y: 11}
@@ -826,10 +774,12 @@ MonoBehaviour:
     roarTime: 2.4
     enables:
     - {fileID: 7757107386535209668}
-    - {fileID: 4719459807854942942}
+    - {fileID: 3124671063997035214}
+    - {fileID: 3973066707863438710}
     disables:
     - {fileID: 364457062700130784}
-    - {fileID: 1053870198601948177}
+    - {fileID: 8594687322372409314}
+    - {fileID: 5605327503171465574}
 --- !u!114 &1881185325596465014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -956,6 +906,136 @@ MonoBehaviour:
   blade: {fileID: 6088452327169232014}
   openAngle: 24
   frontAngle: 55
+--- !u!114 &8594687322372409314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4082976992848624605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0676d2eab4bcfb14198d28d13203f409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyArcSweepAttack
+  animationState: Attack_ShutterSwing
+  animationSpeed: 1
+  duration: 2.67
+  trackTime: 0.7
+  cooldown: {x: 4.5, y: 6.5}
+  range: {x: 0, y: 9.5}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 1.5
+  damage: 24
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1.6
+  strikeTime: 1.85
+  angle: 180
+  reach: {x: 2.6, y: 9}
+  burstCount: 7
+  strikeSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &3124671063997035214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4082976992848624605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0676d2eab4bcfb14198d28d13203f409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyArcSweepAttack
+  animationState: Attack_ShutterSwing
+  animationSpeed: 1
+  duration: 2.67
+  trackTime: 0.7
+  cooldown: {x: 5, y: 7}
+  range: {x: 0, y: 11.5}
+  sound: {fileID: 11400000, guid: 15330d8675bcf24469aa743abd7bdc29, type: 2}
+  soundTime: 1.5
+  damage: 24
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1.6
+  strikeTime: 1.85
+  angle: 250
+  reach: {x: 2.6, y: 11}
+  burstCount: 9
+  strikeSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &5605327503171465574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4082976992848624605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b54915b2b2411c042966b049a8966929, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyRainAttack
+  animationState: Attack_NeedleShot
+  animationSpeed: 1
+  duration: 3
+  trackTime: 1
+  cooldown: {x: 8, y: 11}
+  range: {x: 3, y: 40}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 14
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.9
+  drop: {fileID: 5927311765053803453, guid: 484ff01f499207e4a96bfa8bb2fb1ac1, type: 3}
+  elementDrops: []
+  startTime: 0.9
+  count: 7
+  interval: 0.28
+  warnTime: 1.25
+  spread: 5.5
+  aimEvery: 3
+  height: 12
+  hitRadius: 1.6
+--- !u!114 &3973066707863438710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4082976992848624605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b54915b2b2411c042966b049a8966929, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyRainAttack
+  animationState: Attack_NeedleShot
+  animationSpeed: 1
+  duration: 3.4
+  trackTime: 1
+  cooldown: {x: 8, y: 11}
+  range: {x: 3, y: 40}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 14
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.9
+  drop: {fileID: 5927311765053803453, guid: 484ff01f499207e4a96bfa8bb2fb1ac1, type: 3}
+  elementDrops: []
+  startTime: 0.8
+  count: 13
+  interval: 0.19
+  warnTime: 1.15
+  spread: 7.5
+  aimEvery: 3
+  height: 12
+  hitRadius: 1.6
 --- !u!1 &7160140015947179700
 GameObject:
   m_ObjectHideFlags: 0

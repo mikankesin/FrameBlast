@@ -276,6 +276,7 @@ GameObject:
   - component: {fileID: 3025830501458129672}
   - component: {fileID: 2009095268861256337}
   - component: {fileID: 5386091914417673747}
+  - component: {fileID: 709951545463497269}
   m_Layer: 6
   m_Name: StarFish
   m_TagString: Untagged
@@ -444,6 +445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: 05fa447224878114da2dab9c11855ecd, type: 2}
+  usualMotion: 0
 --- !u!114 &1229366825369487292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -457,6 +459,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyDashAttack
   animationState: Dive
+  animationSpeed: 1
   duration: 1.18
   trackTime: 0.38
   cooldown: {x: 2.5, y: 4}
@@ -481,6 +484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Spit
+  animationSpeed: 1
   duration: 0.8
   trackTime: 0.35
   cooldown: {x: 2.4, y: 3.8}
@@ -658,6 +662,37 @@ MonoBehaviour:
   transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
   crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
   crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &709951545463497269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5918594253367541433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a798680a59b1d48b52a58579e72398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBoomerangAttack
+  animationState: Spit
+  animationSpeed: 0.7
+  duration: 1.35
+  trackTime: 0.54
+  cooldown: {x: 5, y: 7}
+  range: {x: 4, y: 13}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 8
+  projectile: {fileID: 2594910522476121210, guid: 1f79648bed331b74b90d5281f5b3d600, type: 3}
+  muzzle: {fileID: 541712083707034990}
+  fireTime: 0.6
+  count: 1
+  interval: 0.3
+  bothSides: 0
+  speed: 12
+  overshoot: {x: 5, y: 4}
+  element: 4
+  chargeEffect: {fileID: 0}
 --- !u!1 &6382491644304061707
 GameObject:
   m_ObjectHideFlags: 0

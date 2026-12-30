@@ -245,6 +245,7 @@ GameObject:
   - component: {fileID: 9151704300862469367}
   - component: {fileID: 4216946800548349746}
   - component: {fileID: 5570218108763511404}
+  - component: {fileID: 876016698411044153}
   m_Layer: 6
   m_Name: Cactus
   m_TagString: Untagged
@@ -413,6 +414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: fbaeaaf98cf760c4c8128c7205902dd4, type: 2}
+  usualMotion: 0
 --- !u!114 &921778929495930889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -442,6 +444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Punch
+  animationSpeed: 1
   duration: 0.67
   trackTime: 0.2
   cooldown: {x: 1.6, y: 2.6}
@@ -465,6 +468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Needles
+  animationSpeed: 1
   duration: 0.98
   trackTime: 0.4
   cooldown: {x: 2.4, y: 3.8}
@@ -642,6 +646,41 @@ MonoBehaviour:
   transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
   crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
   crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &876016698411044153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5977486044871929841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1c463ff28fbbc46b6f23bf7488d328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLineTrailAttack
+  animationState: Punch
+  animationSpeed: 0.45
+  duration: 1.6
+  trackTime: 0.315
+  cooldown: {x: 5, y: 7}
+  range: {x: 3, y: 9.5}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 9
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 5
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  pillars:
+  - {fileID: 3444349806538800855, guid: bc002ef002913ab49a6aa997fbadf1fa, type: 3}
+  lines: 1
+  lineAngle: 32
+  count: 6
+  spacing: 1.35
+  firstDistance: 1.7
+  startTime: 0.7
+  stepTime: 0.09
+  scales: {x: 0.65, y: 1}
 --- !u!1 &6250658639862546590
 GameObject:
   m_ObjectHideFlags: 0

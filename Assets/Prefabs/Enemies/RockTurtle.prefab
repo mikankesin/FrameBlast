@@ -78,6 +78,7 @@ GameObject:
   - component: {fileID: 8285657746945520041}
   - component: {fileID: 8671538696945270740}
   - component: {fileID: 5844974024267062427}
+  - component: {fileID: 7247818401825451457}
   m_Layer: 6
   m_Name: RockTurtle
   m_TagString: Untagged
@@ -246,6 +247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_02
+  animationSpeed: 1
   duration: 1
   trackTime: 0.18
   cooldown: {x: 3, y: 4.5}
@@ -283,6 +285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1
   trackTime: 0.2
   cooldown: {x: 1.5, y: 2.5}
@@ -503,6 +506,41 @@ MonoBehaviour:
   disguisedDamageScale: 0.1
   spottedEffect: {fileID: 0}
   spottedSound: {fileID: 0}
+--- !u!114 &7247818401825451457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302189210882625054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1c463ff28fbbc46b6f23bf7488d328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLineTrailAttack
+  animationState: Attack_02
+  animationSpeed: 0.6
+  duration: 1.9
+  trackTime: 0.3825
+  cooldown: {x: 5, y: 7}
+  range: {x: 2.5, y: 10}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 12
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  pillars:
+  - {fileID: 8217165225163976585, guid: f21999f05d016e542b4bd57228238423, type: 3}
+  lines: 1
+  lineAngle: 32
+  count: 6
+  spacing: 1.35
+  firstDistance: 1.7
+  startTime: 0.85
+  stepTime: 0.09
+  scales: {x: 0.65, y: 1}
 --- !u!1 &5787091653258788215
 GameObject:
   m_ObjectHideFlags: 0

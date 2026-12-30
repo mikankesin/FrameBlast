@@ -620,6 +620,7 @@ GameObject:
   - component: {fileID: 4825380705081034489}
   - component: {fileID: 3598112749141098626}
   - component: {fileID: 7113686314530472743}
+  - component: {fileID: 7744907050789107942}
   m_Layer: 6
   m_Name: IceCrab
   m_TagString: Untagged
@@ -803,6 +804,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Attack_02
+  animationSpeed: 1
   duration: 1
   trackTime: 0.35
   cooldown: {x: 2.4, y: 3.8}
@@ -1036,6 +1038,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1
   trackTime: 0.2
   cooldown: {x: 1.5, y: 2.5}
@@ -1046,6 +1049,41 @@ MonoBehaviour:
   hitWindow: {x: 0.45, y: 0.62}
   hitOffset: {x: 0, y: 0.6, z: 1.2}
   hitRadius: 0.85
+--- !u!114 &7744907050789107942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746982796825078632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1c463ff28fbbc46b6f23bf7488d328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLineTrailAttack
+  animationState: Attack_02
+  animationSpeed: 0.6
+  duration: 1.9
+  trackTime: 0.3825
+  cooldown: {x: 5, y: 7}
+  range: {x: 2.5, y: 10}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 10
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 4
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  pillars:
+  - {fileID: 9062970241224764295, guid: dcc77a1a989455946b69670d7c04fd94, type: 3}
+  lines: 1
+  lineAngle: 32
+  count: 6
+  spacing: 1.35
+  firstDistance: 1.7
+  startTime: 0.85
+  stepTime: 0.09
+  scales: {x: 0.65, y: 1}
 --- !u!1 &5787331651291588162
 GameObject:
   m_ObjectHideFlags: 0

@@ -819,6 +819,7 @@ GameObject:
   - component: {fileID: 9091090557929445948}
   - component: {fileID: 6683966335444092391}
   - component: {fileID: 5233436839927936444}
+  - component: {fileID: 8647427135785822040}
   m_Layer: 6
   m_Name: SparkJelly
   m_TagString: Untagged
@@ -988,6 +989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1
   trackTime: 0.3
   cooldown: {x: 2, y: 3}
@@ -1011,6 +1013,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Attack_02
+  animationSpeed: 1
   duration: 1
   trackTime: 0.4
   cooldown: {x: 2, y: 3}
@@ -1261,6 +1264,42 @@ MonoBehaviour:
   blockEffect: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
   blockSound: {fileID: 11400000, guid: d1cad03f9743d1242924bc4bcea496bd, type: 2}
   breakSound: {fileID: 11400000, guid: 05ae4c1c34b7a4c498bb13f003ffebc3, type: 2}
+--- !u!114 &8647427135785822040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6345961154457160043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb024773163337438827677c10c94d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyVortexAttack
+  animationState: Attack_01
+  animationSpeed: 0.35
+  duration: 2.9
+  trackTime: 0.5
+  cooldown: {x: 9, y: 12}
+  range: {x: 0, y: 8}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 12
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 3
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  pullWindow: {x: 0.6, y: 2.1}
+  pullSpeed: 3
+  pullRadius: 8.5
+  center: {x: 0, y: 0, z: 0}
+  view: {fileID: 8393757620283466500, guid: 3c963da71dfeab6488f3d127727e376b, type: 3}
+  burstDelay: 0.35
+  burstRadius: 2.8
+  burstSize: 1.2
+  burstSound: {fileID: 11400000, guid: bc33cb67ffb3b9f49aadb7cfde7b7781, type: 2}
+  stopRatio: 0.2
+  stoppedTime: 3
 --- !u!1 &6461405817472735217
 GameObject:
   m_ObjectHideFlags: 0

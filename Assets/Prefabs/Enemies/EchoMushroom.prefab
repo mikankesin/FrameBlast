@@ -163,6 +163,7 @@ GameObject:
   - component: {fileID: 8416540493436425675}
   - component: {fileID: 6260179278536321432}
   - component: {fileID: 2259040627012167973}
+  - component: {fileID: 5827160036424493972}
   m_Layer: 6
   m_Name: EchoMushroom
   m_TagString: Untagged
@@ -346,6 +347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1
   trackTime: 0.22
   cooldown: {x: 1.8, y: 2.8}
@@ -369,6 +371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyCloudAttack
   animationState: Spore_Pulse
+  animationSpeed: 1
   duration: 1
   trackTime: 0.5
   cooldown: {x: 5, y: 7}
@@ -582,6 +585,41 @@ MonoBehaviour:
   changeEffect: {fileID: 8480587594101169646, guid: ed16f7a8f10294b4dba2be55c16413ba, type: 3}
   revealSound: {fileID: 11400000, guid: dc93e2be982fc674c8e1a031eb735453, type: 2}
   vanishSound: {fileID: 11400000, guid: 9e46f8b1394da1d48a235b98bece4d4e, type: 2}
+--- !u!114 &5827160036424493972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144622043389093720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b54915b2b2411c042966b049a8966929, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyRainAttack
+  animationState: Spore_Pulse
+  animationSpeed: 0.55
+  duration: 1.8
+  trackTime: 0.6
+  cooldown: {x: 8, y: 11}
+  range: {x: 3, y: 10}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 5
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 5
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  drop: {fileID: 8398615970051246525, guid: c69ea4862dd934449843dabb89fd5668, type: 3}
+  elementDrops: []
+  startTime: 0.8
+  count: 3
+  interval: 0.35
+  warnTime: 1.2
+  spread: 3
+  aimEvery: 3
+  height: 7
+  hitRadius: 1.1
 --- !u!1 &2375287305096708455
 GameObject:
   m_ObjectHideFlags: 0

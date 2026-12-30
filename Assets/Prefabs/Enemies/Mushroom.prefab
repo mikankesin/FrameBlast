@@ -183,6 +183,7 @@ GameObject:
   - component: {fileID: 6825078701884776883}
   - component: {fileID: 7011635200271302892}
   - component: {fileID: 4200178192405913671}
+  - component: {fileID: 8487527378630487240}
   m_Layer: 6
   m_Name: Mushroom
   m_TagString: Untagged
@@ -352,6 +353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: 5864f268f2107b842b37ac5eb8d75329, type: 2}
+  usualMotion: 0
 --- !u!114 &6092501189815245949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -365,6 +367,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Headbutt
+  animationSpeed: 1
   duration: 0.83
   trackTime: 0.22
   cooldown: {x: 1.8, y: 2.8}
@@ -388,6 +391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyCloudAttack
   animationState: Spore
+  animationSpeed: 1
   duration: 1.04
   trackTime: 0.5
   cooldown: {x: 5, y: 7}
@@ -560,6 +564,41 @@ MonoBehaviour:
   transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
   crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
   crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &8487527378630487240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000117765428974292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b54915b2b2411c042966b049a8966929, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyRainAttack
+  animationState: Spore
+  animationSpeed: 0.55
+  duration: 1.8
+  trackTime: 0.6
+  cooldown: {x: 8, y: 11}
+  range: {x: 3, y: 10}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 5
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 5
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  drop: {fileID: 8398615970051246525, guid: c69ea4862dd934449843dabb89fd5668, type: 3}
+  elementDrops: []
+  startTime: 0.8
+  count: 3
+  interval: 0.35
+  warnTime: 1.2
+  spread: 3
+  aimEvery: 3
+  height: 7
+  hitRadius: 1.1
 --- !u!1 &7958210235796206827
 GameObject:
   m_ObjectHideFlags: 0

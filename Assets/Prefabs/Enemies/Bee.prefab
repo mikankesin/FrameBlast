@@ -123,6 +123,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.PhotoSubjectPart
   part: 2
   radius: 0.25
+--- !u!1 &5805090365173282936
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5286798806709810732}
+  m_Layer: 0
+  m_Name: ThrowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5286798806709810732
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5805090365173282936}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.95, z: 0.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7986111828858769618}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6050647259023058535
 GameObject:
   m_ObjectHideFlags: 0
@@ -199,6 +230,7 @@ GameObject:
   - component: {fileID: 2151119476148142092}
   - component: {fileID: 6079436490169680923}
   - component: {fileID: 6656245590698472888}
+  - component: {fileID: 2133757407619968552}
   m_Layer: 6
   m_Name: Bee
   m_TagString: Untagged
@@ -221,6 +253,7 @@ Transform:
   m_Children:
   - {fileID: 1523321131062051739}
   - {fileID: 40860413940808128}
+  - {fileID: 5286798806709810732}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &6234868631481986528
@@ -367,6 +400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBrain
   data: {fileID: 11400000, guid: 658b630e30e1b0c4796da04663b435ad, type: 2}
+  usualMotion: 0
 --- !u!114 &2844867565587652415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380,6 +414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyDashAttack
   animationState: Sting
+  animationSpeed: 1
   duration: 0.76
   trackTime: 0.28
   cooldown: {x: 1, y: 2.2}
@@ -578,6 +613,37 @@ MonoBehaviour:
   height: 0.45
   fallTime: 0.18
   riseTime: 0.7
+--- !u!114 &2133757407619968552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6051796590853134781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a798680a59b1d48b52a58579e72398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBoomerangAttack
+  animationState: Sting
+  animationSpeed: 0.6
+  duration: 1.2
+  trackTime: 0.40499997
+  cooldown: {x: 5, y: 7}
+  range: {x: 4, y: 13}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 5
+  projectile: {fileID: 4548738771452796331, guid: 7707fb174f9f6c54ca8487a911842547, type: 3}
+  muzzle: {fileID: 5286798806709810732}
+  fireTime: 0.45
+  count: 1
+  interval: 0.3
+  bothSides: 0
+  speed: 12
+  overshoot: {x: 5, y: 4}
+  element: 0
+  chargeEffect: {fileID: 0}
 --- !u!1 &6541847995315888797
 GameObject:
   m_ObjectHideFlags: 0

@@ -2495,8 +2495,6 @@ GameObject:
   - component: {fileID: 7874667320852807877}
   - component: {fileID: 4229976875015577781}
   - component: {fileID: 6740964214801849696}
-  - component: {fileID: 6870320567939511665}
-  - component: {fileID: 5266195849011266598}
   - component: {fileID: 4391125424918454301}
   - component: {fileID: 8019991933304197328}
   - component: {fileID: 5845081113121855483}
@@ -2512,6 +2510,10 @@ GameObject:
   - component: {fileID: 4324829412750370183}
   - component: {fileID: 6583286013838957136}
   - component: {fileID: 5054201709742053590}
+  - component: {fileID: 8625815177751336556}
+  - component: {fileID: 2129959810047066368}
+  - component: {fileID: 6356153920283790540}
+  - component: {fileID: 597355913049100993}
   m_Layer: 0
   m_Name: MemoryKeeper
   m_TagString: Untagged
@@ -2687,6 +2689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Memory_Color
+  animationSpeed: 1
   duration: 2
   trackTime: 1.35
   cooldown: {x: 3, y: 4.5}
@@ -2717,6 +2720,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Memory_Color
+  animationSpeed: 1
   duration: 2
   trackTime: 1.35
   cooldown: {x: 4, y: 6}
@@ -2747,6 +2751,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyBeamAttack
   animationState: Memory_Time
+  animationSpeed: 1
   duration: 4
   trackTime: 3.3
   cooldown: {x: 9, y: 12}
@@ -2782,6 +2787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyBeamAttack
   animationState: Memory_Time
+  animationSpeed: 1
   duration: 4
   trackTime: 3.3
   cooldown: {x: 9, y: 12}
@@ -2804,64 +2810,6 @@ MonoBehaviour:
     m_Bits: 4294967295
   color: {r: 0.35, g: 1.15, b: 1.45, a: 1}
   chargeEffect: {fileID: 6533786614119272546}
---- !u!114 &6870320567939511665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6861640855843724635}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3807141b79c2d1b48bd3d44b2d602002, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
-  animationState: Memory_Motion
-  duration: 2.5
-  trackTime: 0.5
-  cooldown: {x: 5, y: 7}
-  range: {x: 0, y: 7.5}
-  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
-  soundTime: 1.13
-  damage: 22
-  impactTime: 1.13
-  impactOffset: {x: 0, y: 0, z: 1.2}
-  impactRadius: 3
-  impactEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
-  effectScale: 1.6
-  wave: {fileID: 1446355808488755738, guid: 612cecbeda1661a4999699bb18cd1031, type: 3}
-  waveCount: 1
-  waveInterval: 0.8
-  waveDamage: 14
---- !u!114 &5266195849011266598
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6861640855843724635}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3807141b79c2d1b48bd3d44b2d602002, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
-  animationState: Memory_Motion
-  duration: 2.5
-  trackTime: 0.5
-  cooldown: {x: 5, y: 7}
-  range: {x: 0, y: 7.5}
-  sound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
-  soundTime: 1.13
-  damage: 22
-  impactTime: 1.13
-  impactOffset: {x: 0, y: 0, z: 1.2}
-  impactRadius: 3
-  impactEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
-  effectScale: 1.6
-  wave: {fileID: 1446355808488755738, guid: 612cecbeda1661a4999699bb18cd1031, type: 3}
-  waveCount: 2
-  waveInterval: 0.8
-  waveDamage: 14
 --- !u!114 &4391125424918454301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2910,11 +2858,12 @@ MonoBehaviour:
     enables:
     - {fileID: 7874667320852807877}
     - {fileID: 6740964214801849696}
-    - {fileID: 5266195849011266598}
+    - {fileID: 2129959810047066368}
+    - {fileID: 6356153920283790540}
     disables:
     - {fileID: 9179267694292644654}
     - {fileID: 4229976875015577781}
-    - {fileID: 6870320567939511665}
+    - {fileID: 8625815177751336556}
 --- !u!114 &5502913773598151008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3182,6 +3131,150 @@ MonoBehaviour:
   calmSpeed: 24
   fastSpeed: 260
   acceleration: 220
+--- !u!114 &8625815177751336556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861640855843724635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d1edc9276bcdf49bcc1edf7d806c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyFrameZoneAttack
+  animationState: Memory_Color
+  animationSpeed: 1
+  duration: 2.6
+  trackTime: 1.3
+  cooldown: {x: 6, y: 8}
+  range: {x: 0, y: 40}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 18
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  zone: {fileID: 1456748344945897264, guid: a9b55fc6030582c4794e9bee3eb73919, type: 3}
+  startTime: 0.6
+  count: 3
+  interval: 0.55
+  warnTime: 1.5
+  sizes: {x: 3, y: 6.5}
+  aspect: 1.4
+  spread: 5
+  safeInside: 0
+  dangerRadius: 16
+  safeDistance: {x: 4, y: 6.5}
+--- !u!114 &2129959810047066368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861640855843724635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d1edc9276bcdf49bcc1edf7d806c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyFrameZoneAttack
+  animationState: Memory_Color
+  animationSpeed: 1
+  duration: 3
+  trackTime: 1.3
+  cooldown: {x: 6, y: 8}
+  range: {x: 0, y: 40}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 18
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  zone: {fileID: 1456748344945897264, guid: a9b55fc6030582c4794e9bee3eb73919, type: 3}
+  startTime: 0.6
+  count: 6
+  interval: 0.36
+  warnTime: 1.4
+  sizes: {x: 3, y: 7}
+  aspect: 1.4
+  spread: 8
+  safeInside: 0
+  dangerRadius: 16
+  safeDistance: {x: 4, y: 6.5}
+--- !u!114 &6356153920283790540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861640855843724635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d1edc9276bcdf49bcc1edf7d806c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyFrameZoneAttack
+  animationState: Memory_Motion
+  animationSpeed: 0.7
+  duration: 3.6
+  trackTime: 0.5
+  cooldown: {x: 14, y: 18}
+  range: {x: 0, y: 16}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 26
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1.6
+  zone: {fileID: 1456748344945897264, guid: a9b55fc6030582c4794e9bee3eb73919, type: 3}
+  startTime: 0.5
+  count: 1
+  interval: 0.45
+  warnTime: 2.7
+  sizes: {x: 4.5, y: 4.5}
+  aspect: 1.4
+  spread: 4
+  safeInside: 1
+  dangerRadius: 18
+  safeDistance: {x: 4.5, y: 7.5}
+--- !u!114 &597355913049100993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861640855843724635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb024773163337438827677c10c94d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyVortexAttack
+  animationState: Memory_Motion
+  animationSpeed: 0.65
+  duration: 3.9
+  trackTime: 0.5
+  cooldown: {x: 11, y: 14}
+  range: {x: 0, y: 14}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 24
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 1
+  pullWindow: {x: 0.7, y: 2.9}
+  pullSpeed: 3.6
+  pullRadius: 14
+  center: {x: 0, y: 0, z: 0}
+  view: {fileID: 8393757620283466500, guid: 3c963da71dfeab6488f3d127727e376b, type: 3}
+  burstDelay: 0.4
+  burstRadius: 5.5
+  burstSize: 3
+  burstSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+  stopRatio: 0.05
+  stoppedTime: 5
 --- !u!1 &7112629621790215261
 GameObject:
   m_ObjectHideFlags: 0

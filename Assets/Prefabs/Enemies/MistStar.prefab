@@ -337,6 +337,7 @@ GameObject:
   - component: {fileID: 7583291451871729431}
   - component: {fileID: 103783613922784879}
   - component: {fileID: 8077991893524286570}
+  - component: {fileID: 5394896329275466449}
   m_Layer: 6
   m_Name: MistStar
   m_TagString: Untagged
@@ -519,6 +520,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyDashAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1.1
   trackTime: 0.38
   cooldown: {x: 2.5, y: 4}
@@ -543,6 +545,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Attack_02
+  animationSpeed: 1
   duration: 1
   trackTime: 0.35
   cooldown: {x: 2.4, y: 3.8}
@@ -761,6 +764,37 @@ MonoBehaviour:
   changeEffect: {fileID: 8480587594101169646, guid: ed16f7a8f10294b4dba2be55c16413ba, type: 3}
   revealSound: {fileID: 11400000, guid: dc93e2be982fc674c8e1a031eb735453, type: 2}
   vanishSound: {fileID: 11400000, guid: 9e46f8b1394da1d48a235b98bece4d4e, type: 2}
+--- !u!114 &5394896329275466449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8187948156555231165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a798680a59b1d48b52a58579e72398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyBoomerangAttack
+  animationState: Attack_02
+  animationSpeed: 0.7
+  duration: 1.45
+  trackTime: 0.63
+  cooldown: {x: 5, y: 7}
+  range: {x: 4, y: 13}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 8
+  projectile: {fileID: 2594910522476121210, guid: 1f79648bed331b74b90d5281f5b3d600, type: 3}
+  muzzle: {fileID: 2596027423293111402}
+  fireTime: 0.7
+  count: 1
+  interval: 0.3
+  bothSides: 0
+  speed: 12
+  overshoot: {x: 5, y: 4}
+  element: 4
+  chargeEffect: {fileID: 0}
 --- !u!1 &8867965070971139087
 GameObject:
   m_ObjectHideFlags: 0

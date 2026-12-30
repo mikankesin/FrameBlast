@@ -338,6 +338,7 @@ GameObject:
   - component: {fileID: 134430484119752536}
   - component: {fileID: 3276406546689860573}
   - component: {fileID: 3943234904927797727}
+  - component: {fileID: 4053945204267681865}
   m_Layer: 6
   m_Name: BrazierSlime
   m_TagString: Untagged
@@ -507,6 +508,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLungeAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1
   trackTime: 0.2
   cooldown: {x: 1.5, y: 2.5}
@@ -530,6 +532,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
   animationState: Attack_02
+  animationSpeed: 1
   duration: 1
   trackTime: 0.35
   cooldown: {x: 3, y: 5}
@@ -761,6 +764,41 @@ MonoBehaviour:
   blockEffect: {fileID: 8225412379716165301, guid: f96c042a77041334594b798700f7ff7e, type: 3}
   blockSound: {fileID: 11400000, guid: d1cad03f9743d1242924bc4bcea496bd, type: 2}
   breakSound: {fileID: 11400000, guid: 05ae4c1c34b7a4c498bb13f003ffebc3, type: 2}
+--- !u!114 &4053945204267681865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3585800583629071468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1c463ff28fbbc46b6f23bf7488d328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLineTrailAttack
+  animationState: Attack_02
+  animationSpeed: 0.6
+  duration: 1.9
+  trackTime: 0.3825
+  cooldown: {x: 5, y: 7}
+  range: {x: 3, y: 10}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 9
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 2
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  pillars:
+  - {fileID: 3058538040478099154, guid: 051e8880249be4c449c82953f40cd1ed, type: 3}
+  lines: 1
+  lineAngle: 32
+  count: 6
+  spacing: 1.35
+  firstDistance: 1.7
+  startTime: 0.85
+  stepTime: 0.09
+  scales: {x: 0.65, y: 1}
 --- !u!1 &3592167805212157183
 GameObject:
   m_ObjectHideFlags: 0

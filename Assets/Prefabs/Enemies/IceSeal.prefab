@@ -74,6 +74,7 @@ GameObject:
   - component: {fileID: 1938258690980645150}
   - component: {fileID: 6338366754389810474}
   - component: {fileID: 4399249209690269006}
+  - component: {fileID: 3978897092449396744}
   m_Layer: 6
   m_Name: IceSeal
   m_TagString: Untagged
@@ -256,6 +257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyDashAttack
   animationState: Attack_01
+  animationSpeed: 1
   duration: 1.3
   trackTime: 0.3
   cooldown: {x: 1.5, y: 2.8}
@@ -424,6 +426,41 @@ MonoBehaviour:
   transferSound: {fileID: 11400000, guid: ed24f675533468741bbad94a203b1435, type: 2}
   crashEffect: {fileID: 4087439178890819801, guid: a8cba9bf849009143bff30dc8f7a632e, type: 3}
   crashSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &3978897092449396744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784644690233585922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1c463ff28fbbc46b6f23bf7488d328, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyLineTrailAttack
+  animationState: Attack_02
+  animationSpeed: 0.6
+  duration: 1.9
+  trackTime: 0.3825
+  cooldown: {x: 5, y: 7}
+  range: {x: 4, y: 11}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 9
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 4
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.6
+  pillars:
+  - {fileID: 9062970241224764295, guid: dcc77a1a989455946b69670d7c04fd94, type: 3}
+  lines: 1
+  lineAngle: 32
+  count: 7
+  spacing: 1.35
+  firstDistance: 1.7
+  startTime: 0.85
+  stepTime: 0.09
+  scales: {x: 0.65, y: 1}
 --- !u!1 &2692875800608668505
 GameObject:
   m_ObjectHideFlags: 0

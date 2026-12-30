@@ -23,7 +23,7 @@ namespace FrameBlast.Enemies
     /// </summary>
     [RequireComponent(typeof(CombatTarget), typeof(EnemyMotor), typeof(EnemySenses))]
     [RequireComponent(typeof(EnemyAnimator))]
-    public class EnemyBrain : MonoBehaviour, IPhotoMotion
+    public class EnemyBrain : MonoBehaviour, IPhotoMotion, IAttackMoment
     {
         /// <summary>倒れたあとに、縮んで消えるまでの時間（秒）</summary>
         public const float ShrinkTime = 0.4f;
@@ -126,6 +126,12 @@ namespace FrameBlast.Enemies
                 return CarriedMotion;
             }
         }
+
+        /// <summary>攻撃している瞬間か。撮って止めている間も、攻撃の途中なら true</summary>
+        public bool IsAttacking => state == EnemyState.Attack && currentAttack != null;
+
+        /// <summary>ひるませられる状態か。気づいていない・倒れている・守っている・もうひるんでいる間は false</summary>
+        public bool CanBeStaggered => !isStopped && (state == EnemyState.Notice || state == EnemyState.Chase || state == EnemyState.Attack || state == EnemyState.Retreat);
 
         /// <summary>攻撃を始めてよいか。姿を消しているボスなどが、少しの間だけ止める</summary>
         public bool CanAttack { get; set; } = true;
@@ -406,7 +412,7 @@ namespace FrameBlast.Enemies
             {
                 currentAttack = attack;
                 SetState(EnemyState.Attack, attack.Duration);
-                body.Play(attack.AnimationState);
+                body.Play(attack.AnimationState, attack.AnimationSpeed);
                 attack.Begin();
                 return;
             }

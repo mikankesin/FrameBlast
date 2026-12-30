@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2330703818165955425, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3355892451502810056, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
       propertyPath: data
       value: 
@@ -221,6 +225,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpinAttack
   animationState: Guard
+  animationSpeed: 1
   duration: 4.6
   trackTime: 1.2
   cooldown: {x: 5, y: 7}
@@ -252,6 +257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySpinAttack
   animationState: Guard
+  animationSpeed: 1
   duration: 6
   trackTime: 1
   cooldown: {x: 5, y: 7}
@@ -283,6 +289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.EnemyShockwaveAttack
   animationState: Lunge
+  animationSpeed: 1
   duration: 2
   trackTime: 0.3
   cooldown: {x: 6, y: 9}

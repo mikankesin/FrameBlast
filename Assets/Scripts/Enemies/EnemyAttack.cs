@@ -13,6 +13,8 @@ namespace FrameBlast.Enemies
     {
         [Tooltip("Animator Controller の状態の名前")]
         [SerializeField] string animationState = "Attack";
+        [Tooltip("動きの速さの倍率。遅くすると、振りかぶりが長くなって、よけやすくなる")]
+        [SerializeField, Range(0.3f, 2f)] float animationSpeed = 1f;
         [Tooltip("攻撃が終わるまでの時間（秒）")]
         [SerializeField, Min(0.05f)] float duration = 0.9f;
         [Tooltip("始まってからこの時間（秒）までは、相手の方を向き続ける。過ぎたら向きを変えないので、横によければ当たらない")]
@@ -38,6 +40,7 @@ namespace FrameBlast.Enemies
         bool hasSounded;
 
         public string AnimationState => animationState;
+        public float AnimationSpeed => animationSpeed;
         public float Duration => duration;
         public float TrackTime => trackTime;
 
