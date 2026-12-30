@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd5a975077bd4c48b5cd207ce6da6be, type: 3}
+  m_Name: Req_TownCrafter
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Quests.QuestData
+  id: req_town_crafter
+  kind: 1
+  title: "\u6C37\u306E\u7D50\u6676"
+  summary: "\u753A\u306E\u7D30\u5DE5\u5E2B\u304C\u3001\u30AC\u30E9\u30B9\u7D30\u5DE5\u306E\u898B\u672C\u3092\u63A2\u3057\u3066\u3044\u308B\u3002"
+  giver: {fileID: 11400000, guid: 7712b19b293a5d5478d81610e83b59cb, type: 2}
+  steps:
+  - text: "\u6C37\u306E\u7D50\u6676\u3092\u64AE\u308B"
+    hint: 
+    goal: 5
+    place: ice
+    ability: {fileID: 0}
+    key: 
+  - text: "\u7D30\u5DE5\u5E2B\u306B\u5199\u771F\u3092\u6E21\u3059"
+    hint: 
+    goal: 6
+    place: TownCrafter
+    ability: {fileID: 0}
+    key: 

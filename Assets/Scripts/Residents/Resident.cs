@@ -17,6 +17,8 @@ namespace FrameBlast.Residents
     {
         /// <summary>話しかけられたとき</summary>
         public static event Action<Resident> Talked;
+        /// <summary>頼みごとの写真を渡したとき</summary>
+        public static event Action<Resident> Helped;
 
         [Header("住人")]
         [SerializeField] ResidentData data;
@@ -62,6 +64,7 @@ namespace FrameBlast.Residents
             foreach (ResidentReward reward in data.Rewards) items.Add(reward.Item, reward.Count);
             request.Complete();
             Cheered?.Invoke();
+            Helped?.Invoke(this);
             return true;
         }
     }

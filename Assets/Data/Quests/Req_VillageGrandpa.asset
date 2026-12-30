@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd5a975077bd4c48b5cd207ce6da6be, type: 3}
+  m_Name: Req_VillageGrandpa
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Quests.QuestData
+  id: req_village_grandpa
+  kind: 1
+  title: "\u6771\u306E\u6E56"
+  summary: "\u304A\u3058\u3044\u3055\u3093\u306F\u6614\u3001\u6771\u306E\u6E56\u3067\u3088\u304F\u91E3\u308A\u3092\u3057\u305F\u3002"
+  giver: {fileID: 11400000, guid: f93faaaa49917424bbc9c1233016740b, type: 2}
+  steps:
+  - text: "\u6771\u306E\u6E56\u3092\u64AE\u308B"
+    hint: 
+    goal: 5
+    place: lake
+    ability: {fileID: 0}
+    key: 
+  - text: "\u304A\u3058\u3044\u3055\u3093\u306B\u5199\u771F\u3092\u6E21\u3059"
+    hint: 
+    goal: 6
+    place: VillageGrandpa
+    ability: {fileID: 0}
+    key: 

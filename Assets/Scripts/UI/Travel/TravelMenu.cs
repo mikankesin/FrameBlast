@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using FrameBlast.Quests;
 using FrameBlast.Travel;
 using TMPro;
 using UnityEngine;
@@ -30,6 +31,8 @@ namespace FrameBlast.UI
         [SerializeField] TravelPinView pinPrefab;
         [Tooltip("今いる場所と向きの印")]
         [SerializeField] RectTransform playerMark;
+        [Tooltip("今のクエストの行き先の印")]
+        [SerializeField] RectTransform questMark;
 
         [Header("選んでいる目印")]
         [SerializeField] RawImage picture;
@@ -43,6 +46,7 @@ namespace FrameBlast.UI
 
         [Header("移動する")]
         [SerializeField] TravelLog log;
+        [SerializeField] QuestLog quests;
         [SerializeField] PlayerTravel player;
 
         readonly List<TravelPinView> pins = new List<TravelPinView>();
@@ -98,7 +102,12 @@ namespace FrameBlast.UI
             playerMark.anchoredPosition = ToMap(player.transform.position);
             playerMark.localRotation = Quaternion.Euler(0f, 0f, -player.transform.eulerAngles.y);
             playerMark.SetAsLastSibling();
+            QuestPlace place = quests.FindTarget();
+            questMark.gameObject.SetActive(place != null);
+            if (place != null) questMark.anchoredPosition = ToMap(place.transform.position);
+            questMark.SetAsLastSibling();
             FindNearest().Select();
+            log.NotifyMapOpened();
         }
 
         void Build()

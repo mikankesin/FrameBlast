@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd5a975077bd4c48b5cd207ce6da6be, type: 3}
+  m_Name: Req_VillageCrafter
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Quests.QuestData
+  id: req_village_crafter
+  kind: 1
+  title: "\u56DE\u3063\u3066\u3044\u308B\u8ECA\u8F2A"
+  summary: "\u8077\u4EBA\u306F\u3001\u6614\u3001\u4F55\u304B\u56DE\u308B\u3082\u306E\u3092\u4F5C\u3063\u3066\u3044\u305F\u6C17\u304C\u3059\u308B\u3002"
+  giver: {fileID: 11400000, guid: 791495749a4385f4b930c324bcfc822a, type: 2}
+  steps:
+  - text: "\u56DE\u3063\u3066\u3044\u308B\u8ECA\u8F2A\u3092\u64AE\u308B"
+    hint: 
+    goal: 5
+    place: wheel
+    ability: {fileID: 0}
+    key: 
+  - text: "\u8077\u4EBA\u306B\u5199\u771F\u3092\u6E21\u3059"
+    hint: 
+    goal: 6
+    place: VillageCrafter
+    ability: {fileID: 0}
+    key: 

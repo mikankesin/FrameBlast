@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using FrameBlast.Bestiary;
+using FrameBlast.Quests;
+using FrameBlast.Story;
 using FrameBlast.Travel;
 using TMPro;
 using UnityEngine;
@@ -7,13 +9,14 @@ using UnityEngine;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 写真で新しく記録が増えたことを、画面の上のほうに短く知らせる（地図の目印・モンスター図鑑）。
+    /// 新しく記録が増えたことを、画面の上のほうに短く知らせる（地図の目印・モンスター図鑑・クエスト）。
     /// 続けて増えたときは、順番に 1 つずつ出す。
     /// </summary>
     public class RecordNoticeView : MonoBehaviour
     {
         [SerializeField] TravelLog travel;
         [SerializeField] MonsterLog book;
+        [SerializeField] QuestLog quests;
 
         [Header("表示")]
         [SerializeField] CanvasGroup group;
@@ -39,6 +42,8 @@ namespace FrameBlast.UI
             book.Met += OnMet;
             book.Filled += OnFilled;
             book.Learned += OnLearned;
+            quests.Started += OnQuestStarted;
+            quests.Finished += OnQuestFinished;
         }
 
         void OnDisable()
@@ -47,6 +52,8 @@ namespace FrameBlast.UI
             book.Met -= OnMet;
             book.Filled -= OnFilled;
             book.Learned -= OnLearned;
+            quests.Started -= OnQuestStarted;
+            quests.Finished -= OnQuestFinished;
         }
 
         void OnFound(TravelPoint point) => waiting.Enqueue(("地図から移動できるようになった", point.DisplayName));
@@ -58,8 +65,14 @@ namespace FrameBlast.UI
 
         void OnLearned(MonsterRecord record) => waiting.Enqueue(("図鑑の条件がそろって、スキルを覚えた", SkillLabels.Name(record.Skill)));
 
+        void OnQuestStarted(QuestRecord record) => waiting.Enqueue(("新しいクエスト", record.Data.Title));
+
+        void OnQuestFinished(QuestRecord record) => waiting.Enqueue(("クエストを達成した", record.Data.Title));
+
         void Update()
         {
+            // 物語の場面の間は画面に出ないので、終わるまで待つ
+            if (Cutscene.InProgress) return;
             timeLeft -= Time.deltaTime;
             if (timeLeft <= 0f && group.alpha <= 0f && waiting.Count > 0)
             {

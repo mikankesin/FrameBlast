@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd5a975077bd4c48b5cd207ce6da6be, type: 3}
+  m_Name: Main3_Lens
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Quests.QuestData
+  id: main_lens
+  kind: 0
+  title: "\u4E8C\u3064\u3081\u306E\u58C1\u753B"
+  summary: "\u5357\u6771\u306E\u6E13\u8C37\u306E\u5965\u306B\u3001\u3082\u3046 1
+    \u3064\u907A\u8DE1\u304C\u3042\u308B\u3002\n\u5165\u53E3\u306F\u3001\u6C37\u3067\u3075\u3055\u304C\u308C\u3066\u3044\u308B\u3002"
+  giver: {fileID: 0}
+  steps:
+  - text: "\u5357\u6771\u306E\u6E13\u8C37\u306E\u907A\u8DE1\u3078\u884C\u304F"
+    hint: "\u6E56\u306E\u307B\u3046\u304B\u3089\u3001\u8C37\u5E95\u3092\u901A\u3063\u3066\u884C\u3051\u308B\u3002"
+    goal: 0
+    place: site2
+    ability: {fileID: 0}
+    key: 
+  - text: "\u907A\u8DE1\u306B\u5165\u3063\u3066\u3001\u58C1\u753B\u3092\u64AE\u308B"
+    hint: "\u5165\u53E3\u306E\u6C37\u306F\u3001\u706B\u306E\u5199\u771F\u3092\u5F53\u3066\u308B\u3068\u7815\u3051\u308B\u3002"
+    goal: 2
+    place: site2
+    ability: {fileID: 11400000, guid: 90d4daa012bb70b438669a929f31723f, type: 2}
+    key: 
+  - text: "\u5965\u306B\u3044\u308B\u30CC\u30B7\u3092\u5012\u3059"
+    hint: "\u59FF\u304C\u898B\u3048\u306A\u3044\u3068\u304D\u306F\u300C\u898B\u901A\u3059\u300D\u3067\u69CB\u3048\u308B\u3002"
+    goal: 3
+    place: site2
+    ability: {fileID: 0}
+    key: Dungeon02

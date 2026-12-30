@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd5a975077bd4c48b5cd207ce6da6be, type: 3}
+  m_Name: Req_VillageGirl
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Quests.QuestData
+  id: req_village_girl
+  kind: 1
+  title: "\u30B9\u30E9\u30A4\u30E0\u306E\u5199\u771F"
+  summary: "\u5973\u306E\u5B50\u304C\u3001\u30B9\u30E9\u30A4\u30E0\u306E\u5199\u771F\u3092\u307B\u3057\u304C\u3063\u3066\u3044\u308B\u3002\n\u9854\u304C\u308F\u304B\u308B\u3088\u3046\u306B\u3001\u5927\u304D\u304F\u64AE\u308B\u3002"
+  giver: {fileID: 11400000, guid: 7e619d1f8111c8441b693313edca4b8b, type: 2}
+  steps:
+  - text: "\u30B9\u30E9\u30A4\u30E0\u3092\u5927\u304D\u304F\u64AE\u308B"
+    hint: "\u8FD1\u304F\u306E\u91CE\u539F\u306B\u3044\u308B\u3002\u8FD1\u3065\u3044\u3066\u64AE\u308B\u3068\u3001\u5927\u304D\u304F\u5199\u308B\u3002"
+    goal: 5
+    place: slime
+    ability: {fileID: 0}
+    key: 
+  - text: "\u5973\u306E\u5B50\u306B\u5199\u771F\u3092\u6E21\u3059"
+    hint: 
+    goal: 6
+    place: VillageGirl
+    ability: {fileID: 0}
+    key: 

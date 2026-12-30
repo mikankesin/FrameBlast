@@ -11,7 +11,7 @@ namespace FrameBlast.UI
     [DefaultExecutionOrder(1100)]
     public class WayMarkView : MonoBehaviour
     {
-        [Tooltip("行き先")]
+        [Tooltip("行き先。途中で変えるときは SetTarget を呼ぶ")]
         [SerializeField] Transform target;
         [SerializeField] RectTransform pin;
         [SerializeField] CanvasGroup group;
@@ -19,8 +19,11 @@ namespace FrameBlast.UI
         [Tooltip("画面の端から空ける幅と高さ（1920×1080 の画面で）")]
         [SerializeField] Vector2 margin = new Vector2(90f, 110f);
         [SerializeField, Min(0.01f)] float fadeTime = 0.3f;
+        [Tooltip("行き先にこれより近づいたら隠す（m）")]
+        [SerializeField, Min(0f)] float hideDistance;
 
         Canvas canvas;
+        float height;
         PlayerAim aim;
         int shownDistance = -1;
 
@@ -30,6 +33,13 @@ namespace FrameBlast.UI
             group.alpha = 0f;
         }
 
+        /// <summary>行き先を変える。null なら、目印を隠す。height は、目印を行き先より高く出す分（m）</summary>
+        public void SetTarget(Transform newTarget, float newHeight)
+        {
+            target = newTarget;
+            height = newHeight;
+        }
+
         void LateUpdate()
         {
             PlayerHitReceiver player = PlayerHitReceiver.Current;
@@ -37,13 +47,14 @@ namespace FrameBlast.UI
             if (player == null || cam == null) return;
             if (aim == null) aim = player.GetComponent<PlayerAim>();
 
-            bool visible = Time.timeScale > 0f && !aim.IsAiming;
+            float length = target != null ? Vector3.Distance(player.transform.position, target.position) : 0f;
+            bool visible = target != null && length >= hideDistance && Time.timeScale > 0f && !aim.IsAiming;
             group.alpha = Mathf.MoveTowards(group.alpha, visible ? 1f : 0f, Time.unscaledDeltaTime / fadeTime);
             if (!visible) return;
 
-            ScreenPin.Place(cam, target.position, margin * canvas.scaleFactor, out Vector2 screen);
+            ScreenPin.Place(cam, target.position + Vector3.up * height, margin * canvas.scaleFactor, out Vector2 screen);
             pin.position = screen;
-            int distance = Mathf.RoundToInt(Vector3.Distance(player.transform.position, target.position));
+            int distance = Mathf.RoundToInt(length);
             if (distance == shownDistance) return;
             shownDistance = distance;
             distanceLabel.text = $"{distance} m";

@@ -30,6 +30,7 @@ namespace FrameBlast.UI
         [SerializeField] CanvasGroup buttons;
         [SerializeField] MenuButtonView resumeButton;
         [SerializeField] MenuButtonView mapButton;
+        [SerializeField] MenuButtonView questButton;
         [SerializeField] MenuButtonView bookButton;
         [SerializeField] MenuButtonView settingsButton;
         [SerializeField] MenuButtonView titleButton;
@@ -41,6 +42,9 @@ namespace FrameBlast.UI
         [Header("地図")]
         [Tooltip("今のシーンに地図があるときだけ、地図のボタンを出す")]
         [SerializeField] TravelMenu travelMenu;
+
+        [Header("クエスト")]
+        [SerializeField] QuestMenu questMenu;
 
         [Header("図鑑")]
         [SerializeField] MonsterBookMenu bookMenu;
@@ -70,6 +74,7 @@ namespace FrameBlast.UI
             base.Awake();
             resumeButton.Clicked += Close;
             mapButton.Clicked += OpenMap;
+            questButton.Clicked += OpenQuests;
             bookButton.Clicked += OpenBook;
             settingsButton.Clicked += settings.Open;
             settings.Closed += settingsButton.Select;
@@ -122,6 +127,12 @@ namespace FrameBlast.UI
         {
             Close();
             travelMenu.OpenAfterClose();
+        }
+
+        void OpenQuests()
+        {
+            Close();
+            questMenu.OpenAfterClose();
         }
 
         void OpenBook()

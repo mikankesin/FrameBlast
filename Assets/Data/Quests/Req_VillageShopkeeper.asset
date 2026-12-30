@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd5a975077bd4c48b5cd207ce6da6be, type: 3}
+  m_Name: Req_VillageShopkeeper
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Quests.QuestData
+  id: req_village_shop
+  kind: 1
+  title: "\u753A\u306E\u5674\u6C34"
+  summary: "\u5E97\u4E3B\u306F\u3001\u753A\u306E\u5674\u6C34\u306E\u5F62\u3092\u5FD8\u308C\u3066\u3057\u307E\u3063\u305F\u3002"
+  giver: {fileID: 11400000, guid: 71b816465811ebd44bc7416a99177867, type: 2}
+  steps:
+  - text: "\u753A\u306E\u5674\u6C34\u3092\u64AE\u308B"
+    hint: "\u6751\u304B\u3089\u6771\u306E\u3001\u8A18\u61B6\u306E\u753A\u306E\u771F\u3093\u4E2D\u306B\u3042\u308B\u3002"
+    goal: 5
+    place: fountain
+    ability: {fileID: 0}
+    key: 
+  - text: "\u5E97\u4E3B\u306B\u5199\u771F\u3092\u6E21\u3059"
+    hint: 
+    goal: 6
+    place: VillageShopkeeper
+    ability: {fileID: 0}
+    key: 

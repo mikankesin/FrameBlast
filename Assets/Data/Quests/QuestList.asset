@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35c848fd0cbf0594ba33cd5cd2b82dc2, type: 3}
+  m_Name: QuestList
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Quests.QuestList
+  quests:
+  - {fileID: 11400000, guid: efbad91877c21d84dac2e15fff302cb8, type: 2}
+  - {fileID: 11400000, guid: c8f3b4d5e50405f43887781964e9b7b2, type: 2}
+  - {fileID: 11400000, guid: c715c02ac21cece469c4eb35005252bc, type: 2}
+  - {fileID: 11400000, guid: 49ca9db2a965fac448550c895af5831d, type: 2}
+  - {fileID: 11400000, guid: e23242e99ebcd884b8390e73ed6c5953, type: 2}
+  - {fileID: 11400000, guid: 814dff1cbedb2824c9c272a2922428f6, type: 2}
+  - {fileID: 11400000, guid: 21ac2392db4e7e54aad38cc48362764e, type: 2}
+  - {fileID: 11400000, guid: 7d519bb6b52db364389af2160f1eca1b, type: 2}
+  - {fileID: 11400000, guid: b55ace678633b6a4c83a64b51e858764, type: 2}
+  - {fileID: 11400000, guid: fa98eef966d73ce4e9edf808e0ed9ff2, type: 2}
+  - {fileID: 11400000, guid: e3281334bc87c3d45b4d428dc58c7f41, type: 2}
+  - {fileID: 11400000, guid: ef48f3bc4054020479f99b7b94bf15c1, type: 2}
+  - {fileID: 11400000, guid: bb4535d311d4fe4489ab9beba28259ca, type: 2}
+  - {fileID: 11400000, guid: 99a3203e427559845b216e0e7954c299, type: 2}
