@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d39c77931c8bfcf4a936924c1aed015f, type: 3}
+  m_Name: DevelopTrapSkill
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.CameraSkills.CameraSkillPartData
+  id: skill_trap
+  displayName: "\u73FE\u50CF\u30C8\u30E9\u30C3\u30D7"
+  description: "1\u679A\u3067\u6483\u3063\u305F\u5199\u771F\u304C\u3001\u5730\u9762\u306B\u67A0\u3092\u6B8B\u3059\u3002\u4E2D\u306B\u3044\u308B\u6575\u306F\u3001\u30C0\u30E1\u30FC\u30B8\u3092\u53D7\u3051\u7D9A\u3051\u308B\u3002"
+  icon: {fileID: 21300000, guid: f1dd7f3076223fb4da42bcdb93c52d95, type: 3}
+  rarity: 2
+  slot: 3
+  maxLevel: 3
+  effects: []
+  upgrades:
+  - money: 150
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 5
+  - money: 350
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 8
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2
+  skill: {fileID: 7167796953425581238, guid: 30fcf3129c683114cb26c99fe83989f2, type: 3}
+  strengthLabel: "1\u56DE\u306E\u5A01\u529B"
+  strengthFormat: '{0:0%}'
+  strengths:
+  - 0.12
+  - 0.16
+  - 0.2

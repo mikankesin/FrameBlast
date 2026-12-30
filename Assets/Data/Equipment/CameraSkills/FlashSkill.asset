@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d39c77931c8bfcf4a936924c1aed015f, type: 3}
+  m_Name: FlashSkill
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.CameraSkills.CameraSkillPartData
+  id: skill_flash
+  displayName: "\u30D5\u30E9\u30C3\u30B7\u30E5"
+  description: "\u3088\u304F\u5199\u3063\u305F\u5199\u771F\u3092\u64AE\u308B\u3068\u3001\u524D\u306B\u3044\u308B\u6575\u304C\u3072\u308B\u3080\u3002\u540C\u3058\u6575\u306B\u306F\u3001\u3057\u3070\u3089\u304F\u52B9\u304B\u306A\u3044\u3002"
+  icon: {fileID: 21300000, guid: 10536f288eb5828479b1ef6cd22e1d42, type: 3}
+  rarity: 2
+  slot: 3
+  maxLevel: 3
+  effects: []
+  upgrades:
+  - money: 150
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 5
+  - money: 350
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 8
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2
+  skill: {fileID: 4816213041443152095, guid: 39b487eab8fb14a4789e664192050fcf, type: 3}
+  strengthLabel: "\u3072\u308B\u3080\u6642\u9593"
+  strengthFormat: "{0:0.0}\u79D2"
+  strengths:
+  - 0.6
+  - 0.9
+  - 1.2

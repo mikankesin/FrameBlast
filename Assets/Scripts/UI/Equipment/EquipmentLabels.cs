@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using FrameBlast.CameraSkills;
 using FrameBlast.Equipment;
 using FrameBlast.Items;
 using UnityEngine;
@@ -54,6 +55,7 @@ namespace FrameBlast.UI
             {
                 case CameraPartSlot.Lens: return "レンズ";
                 case CameraPartSlot.Film: return "フィルム";
+                case CameraPartSlot.Skill: return "カメラスキル";
                 default: return "ストラップ";
             }
         }
@@ -62,6 +64,7 @@ namespace FrameBlast.UI
         public static string Effects(CameraPartData part, int level)
         {
             List<string> texts = new List<string>();
+            if (part is CameraSkillPartData skill) texts.Add($"<nobr>{skill.StrengthLabel} {skill.StrengthText(level)}</nobr>");
             foreach (PartEffect effect in part.Effects)
                 texts.Add($"<nobr>{StatName(effect.Stat)} {Value(effect.Stat, effect.ValueAt(level))}</nobr>");
             return string.Join("　", texts);
@@ -71,6 +74,7 @@ namespace FrameBlast.UI
         public static string EffectLines(CameraPartData part, int level, int nextLevel)
         {
             StringBuilder text = new StringBuilder();
+            if (part is CameraSkillPartData skill) AppendLine(text, skill.StrengthLabel, skill.StrengthText(level), skill.StrengthText(nextLevel));
             foreach (PartEffect effect in part.Effects)
                 AppendLine(text, StatName(effect.Stat), Value(effect.Stat, effect.ValueAt(level)), Value(effect.Stat, effect.ValueAt(nextLevel)));
             return text.ToString();

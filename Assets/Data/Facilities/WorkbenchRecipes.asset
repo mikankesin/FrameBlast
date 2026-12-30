@@ -149,6 +149,86 @@ MonoBehaviour:
       count: 6
     - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
       count: 2
+  - item: {fileID: 11400000, guid: 4f17f082479cff84db264d51dc9914ee, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: cefd9bac6bdd34b439598f54c972a22d, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 57cea3af303fdd94da5d0c339b4a52de, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: 7cda06f54a5857749a72a9c07c9c9318, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 7a8b22e51c19ba34684ffb0582b52c44, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 57cea3af303fdd94da5d0c339b4a52de, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: 39b8399adc2acb94f97436aee0e0e2b7, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: 56529128869a1454890f83862ee3a1af, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: 34974331835d7f741b75be749c6c2b12, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: 3d6c8512baa47c147b5096a5fdb8988d, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: a9cde61ae8a0a2a4c944ccf3d7d2c584, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: a77545b5b43d2c34ea6f9a7c68f9b750, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: e37d6635e44d39948aa30e9649cbcb4f, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 8911f4636467edd41b4047b790ccd92b, type: 2}
+      count: 2
+  - item: {fileID: 11400000, guid: 820af021935c14f438448d53f0a8f89f, type: 2}
+    count: 1
+    money: 300
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 6
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2
   - item: {fileID: 11400000, guid: 074110ce27d74534da384c2111880c1a, type: 2}
     count: 1
     money: 60

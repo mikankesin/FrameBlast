@@ -6,7 +6,7 @@ using UnityEngine;
 namespace FrameBlast.Equipment
 {
     /// <summary>
-    /// カメラの部品（レンズ・フィルム・ストラップ）。
+    /// カメラの部品（レンズ・フィルム・ストラップ・カメラスキル）。
     /// 上がる能力と下がる能力を組み合わせて、遊び方に合わせて選べるようにする。
     /// </summary>
     [CreateAssetMenu(fileName = "CameraPart", menuName = "FrameBlast/カメラの部品")]

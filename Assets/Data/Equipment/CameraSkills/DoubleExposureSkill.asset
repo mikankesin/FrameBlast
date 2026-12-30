@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d39c77931c8bfcf4a936924c1aed015f, type: 3}
+  m_Name: DoubleExposureSkill
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.CameraSkills.CameraSkillPartData
+  id: skill_double
+  displayName: "\u4E8C\u91CD\u9732\u5149"
+  description: "\u7D9A\u3051\u3066\u64AE\u3063\u305F2\u679A\u76EE\u306B\u30011\u679A\u76EE\u304C\u91CD\u306A\u308B\u3002\u5C5E\u6027\u304C\u9055\u3048\u3070\u30011\u679A\u3067\u53CD\u5FDC\u304C\u8D77\u304D\u308B\u3002"
+  icon: {fileID: 21300000, guid: 8cdddf10492a69a44be2ce04bc398e30, type: 3}
+  rarity: 2
+  slot: 3
+  maxLevel: 3
+  effects: []
+  upgrades:
+  - money: 150
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 5
+  - money: 350
+    costs:
+    - material: {fileID: 11400000, guid: 3b2a8487ff0b98e4099124e0a13494e9, type: 2}
+      count: 8
+    - material: {fileID: 11400000, guid: 4bd9b630f17bfb040ab304d1785f7075, type: 2}
+      count: 2
+  skill: {fileID: 5485325450510455416, guid: f3875f5f0d872744fa7fabbdb08b6d38, type: 3}
+  strengthLabel: "\u91CD\u306A\u308B\u5206\u306E\u5A01\u529B"
+  strengthFormat: '{0:0%}'
+  strengths:
+  - 0.2
+  - 0.3
+  - 0.4

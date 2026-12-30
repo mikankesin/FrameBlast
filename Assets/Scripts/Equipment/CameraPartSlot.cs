@@ -9,5 +9,7 @@ namespace FrameBlast.Equipment
         Film,
         /// <summary>ストラップ：体の動きが変わる</summary>
         Strap,
+        /// <summary>カメラスキル：撮ったときや撃ったときに、特別なことが起きる</summary>
+        Skill,
     }
 }
