@@ -1,5 +1,6 @@
 using System;
 using FrameBlast.Audio;
+using FrameBlast.Photography;
 using UnityEngine;
 
 namespace FrameBlast.Gimmicks
@@ -29,6 +30,12 @@ namespace FrameBlast.Gimmicks
         /// <summary>一度入ったら、ずっと入ったままか</summary>
         public bool StaysOn => duration <= 0f;
         protected GimmickGlow Glow => glow;
+
+        /// <summary>photo を今撃つと、入るか</summary>
+        public bool Wants(Photo photo) => !IsOn && Accepts(photo);
+
+        /// <summary>photo を当てると入るか。写真を撃っても入らないスイッチは、いつも false</summary>
+        protected virtual bool Accepts(Photo photo) => false;
 
         protected virtual void Update()
         {
@@ -69,11 +76,12 @@ namespace FrameBlast.Gimmicks
             Changed?.Invoke(this);
         }
 
-        /// <summary>合わなかったことを、光と音で知らせる</summary>
+        /// <summary>合わなかったことを、光と音で知らせる。当たったのが写真なら、手札に戻る</summary>
         protected void Refuse()
         {
             if (glow != null) glow.FlashWrong();
             SoundPlayer.PlayAt(wrongSound, transform.position);
+            if (TryGetComponent(out GimmickTarget target)) target.Reject();
         }
 
         /// <summary>入った・切れた直後（見た目を変えるのに使う）</summary>

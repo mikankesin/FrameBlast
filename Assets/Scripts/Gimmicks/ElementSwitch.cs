@@ -53,6 +53,8 @@ namespace FrameBlast.Gimmicks
             else if (!IsOn) Refuse();
         }
 
+        protected override bool Accepts(Photo photo) => photo.Element == onElement;
+
         protected override void OnSwitched()
         {
             // 消える心配のない仕掛けは、灯ったあとは狙わなくてよい

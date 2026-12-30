@@ -34,8 +34,13 @@ namespace FrameBlast.Gimmicks
 
         void OnPhotoReceived(Photo photo, Hit hit)
         {
-            if (photo.Motion == needed && needed != PhotoMotion.None && photo.Carries(requiredAbility)) TurnOn();
+            if (Accepts(photo)) TurnOn();
             else if (!IsOn) Refuse();
+        }
+
+        protected override bool Accepts(Photo photo)
+        {
+            return photo.Motion == needed && needed != PhotoMotion.None && photo.Carries(requiredAbility);
         }
 
         protected override void OnSwitched()

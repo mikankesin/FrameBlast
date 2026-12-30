@@ -1,6 +1,7 @@
 using FrameBlast.Audio;
 using FrameBlast.Combat;
 using FrameBlast.Effects;
+using FrameBlast.Photography;
 using UnityEngine;
 
 namespace FrameBlast.Gimmicks
@@ -39,7 +40,7 @@ namespace FrameBlast.Gimmicks
         void OnStruck(Hit hit)
         {
             if (IsOn) return;
-            ElementReaction reaction = rules.AllowsReactions ? rules.Find(element, hit.Element) : null;
+            ElementReaction reaction = ReactionWith(hit.Element);
             if (reaction == null)
             {
                 Refuse();
@@ -49,6 +50,10 @@ namespace FrameBlast.Gimmicks
             foreach (SoundData sound in reaction.Sounds) SoundPlayer.PlayAt(sound, target.AimPoint);
             TurnOn();
         }
+
+        protected override bool Accepts(Photo photo) => ReactionWith(photo.Element) != null;
+
+        ElementReaction ReactionWith(Element other) => rules.AllowsReactions ? rules.Find(element, other) : null;
 
         protected override void OnSwitched()
         {

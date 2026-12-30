@@ -35,6 +35,9 @@ namespace FrameBlast.Gimmicks
             else if (!IsOn) Refuse();
         }
 
+        // 撮った方向から回り込んで当たるのは、モンスターの写真だけ
+        protected override bool Accepts(Photo photo) => photo.Kind == SubjectKind.Monster && photo.Direction == side;
+
         protected override void OnSwitched() => target.IsClosed = IsOn && StaysOn;
 
         /// <summary>direction の向きに飛んできたものが、決まった側から来たか</summary>

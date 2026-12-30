@@ -6,7 +6,7 @@ namespace FrameBlast.Gimmicks
 {
     /// <summary>
     /// 【5. 見せる門番】お題に合う写真を当てると入るスイッチ。お題は、額に入れた見本の写真で見せる（文字は使わない）。
-    /// 合った写真は、となりの額に入って残る。
+    /// 合った写真は、となりの額に入って残る。合わなかったときは、見本が光って、写真が手札に戻る。
     /// </summary>
     [RequireComponent(typeof(GimmickTarget))]
     public class PhotoRequestSwitch : GimmickSwitch
@@ -24,6 +24,8 @@ namespace FrameBlast.Gimmicks
         [SerializeField, Range(0f, 1f)] float minQuality = 0.3f;
 
         [Header("額")]
+        [Tooltip("見本の写真を飾ってある額")]
+        [SerializeField] GimmickPhotoFrame sampleFrame;
         [Tooltip("合った写真を入れる額。空なら入れない")]
         [SerializeField] GimmickPhotoFrame answerFrame;
 
@@ -49,18 +51,24 @@ namespace FrameBlast.Gimmicks
         void OnPhotoReceived(Photo photo, Hit hit)
         {
             if (IsOn) return;
-            if (!Matches(photo))
+            if (!Accepts(photo))
             {
                 Refuse();
+                if (sampleFrame != null) sampleFrame.Flash();
                 return;
             }
             Frame(photo.Image);
             TurnOn();
         }
 
-        protected override void OnSwitched() => target.IsClosed = IsOn && StaysOn;
+        protected override void OnSwitched()
+        {
+            target.IsClosed = IsOn && StaysOn;
+            // セーブから戻したときは、撃った写真が残っていないので、見本と同じ写真を入れておく
+            if (IsOn && answer == null && answerFrame != null) answerFrame.Show(sampleFrame.Picture);
+        }
 
-        bool Matches(Photo photo)
+        protected override bool Accepts(Photo photo)
         {
             if (subject != null && photo.Subject != subject) return false;
             if (photo.Quality < minQuality) return false;

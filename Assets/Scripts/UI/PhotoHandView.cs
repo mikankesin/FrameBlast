@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using FrameBlast.Combat;
+using FrameBlast.Gimmicks;
 using FrameBlast.Photography;
 using FrameBlast.Skills;
 using TMPro;
@@ -20,6 +21,8 @@ namespace FrameBlast.UI
         [SerializeField] PhotoLauncher launcher;
         [Tooltip("技の写真の、技の名前を調べるのに使う")]
         [SerializeField] PlayerSkills skills;
+        [Tooltip("写真が使える場所を探す仕組み")]
+        [SerializeField] PhotoSpotFinder spots;
         [Tooltip("写真 1 枚のカード")]
         [SerializeField] PhotoCardView cardPrefab;
         [Tooltip("カードを並べる場所（Horizontal Layout Group を付ける）")]
@@ -55,6 +58,13 @@ namespace FrameBlast.UI
         }
 
         void OnChanged(Photo _) => Refresh();
+
+        void LateUpdate()
+        {
+            if (spots == null || album == null) return;
+            for (int i = 0; i < album.Photos.Count && i < cards.Count; i++)
+                cards[i].Answer(spots.IsCalling(album.Photos[i]), spots.FitsAim(album.Photos[i]));
+        }
 
         /// <summary>この写真のカードだけ見えなくする（場所は空けておく）。チェキが飛んでくる間に使う。null で全部見せる</summary>
         public void HideCard(Photo photo)

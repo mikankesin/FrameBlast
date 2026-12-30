@@ -188,6 +188,7 @@ MonoBehaviour:
   matchElevation: 0
   elevation: 0
   minQuality: 0.3
+  sampleFrame: {fileID: 299868409912175590}
   answerFrame: {fileID: 1423451432398502672}
 --- !u!1 &4591701798783994022
 GameObject:
