@@ -26,6 +26,7 @@ namespace FrameBlast.Photography
         PhotoSubjectPart[] parts;
         IPhotoMotion motion;
         IPhotoQualityBoost boost;
+        IAttackMoment attack;
 
         /// <summary>これを主役にした写真が撮れたとき（撮ると反応する仕掛けに使う）</summary>
         public event Action<Photo> Taken;
@@ -36,6 +37,9 @@ namespace FrameBlast.Photography
 
         /// <summary>今の動き。動かないもの・止まっているものは None</summary>
         public PhotoMotion Motion => motion != null ? motion.CurrentMotion : PhotoMotion.None;
+
+        /// <summary>今、攻撃している瞬間か</summary>
+        public bool IsAttacking => attack != null && attack.IsAttacking;
 
         /// <summary>今の状態で part を撮ったときの、写りの良さの倍率</summary>
         public float QualityScale(BodyPart part) => boost != null ? boost.PhotoQualityScale(part) : 1f;
@@ -53,6 +57,7 @@ namespace FrameBlast.Photography
             parts = GetComponentsInChildren<PhotoSubjectPart>(true);
             motion = GetComponentInParent<IPhotoMotion>(true);
             boost = GetComponent<IPhotoQualityBoost>();
+            attack = GetComponentInParent<IAttackMoment>(true);
         }
 
         /// <summary>写真に撮られたことを知らせる（PhotoCamera から呼ぶ）</summary>

@@ -11,6 +11,7 @@ namespace FrameBlast.Photography
         const int DecoratedHeight = 720;
 
         RenderTexture decorated;
+        DecoSet decoSet;
 
         /// <summary>見せる絵。デコしてあれば、デコした絵</summary>
         public RenderTexture Image => decorated != null ? decorated : Original;
@@ -42,8 +43,22 @@ namespace FrameBlast.Photography
                 return;
             }
             Decoration = decoration;
+            decoSet = set;
             if (decorated == null) decorated = PhotoImageRecorder.CreateImage(Mathf.RoundToInt(DecoratedHeight * DecoPainter.Aspect), DecoratedHeight);
             set.Painter.Paint(Original, decoration, decorated);
+        }
+
+        /// <summary>デコも含めて同じ絵を、もう 1 枚作る</summary>
+        public PhotoPicture Duplicate()
+        {
+            if (Original == null) return null;
+            RenderTexture image = PhotoImageRecorder.CreateImage(Original.width, Original.height);
+            Graphics.Blit(Original, image);
+            // 小さいカードでは縮小した絵が使われるので、それも作り直す（作らないと真っ白になる）
+            image.GenerateMips();
+            PhotoPicture copy = new PhotoPicture(image);
+            if (Decoration != null) copy.Decorate(Decoration.Clone(), decoSet);
+            return copy;
         }
 
         /// <summary>絵を消して、メモリーを空ける</summary>

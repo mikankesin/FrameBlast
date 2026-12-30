@@ -18,6 +18,8 @@ namespace FrameBlast.UI
         [SerializeField] Color goldColor = new Color(1f, 0.84f, 0.42f);
         [Tooltip("ふちを金色にする、写りの良さ")]
         [SerializeField, Range(0f, 1f)] float goldQuality = 0.85f;
+        [Tooltip("技の写真のふちの色")]
+        [SerializeField] Color techniqueColor = new Color(1f, 0.5f, 0.16f);
 
         public RectTransform Rect => (RectTransform)transform;
 
@@ -25,10 +27,10 @@ namespace FrameBlast.UI
         {
             gameObject.SetActive(true);
             PhotoPictureFitter.Show(picture, photo.Image);
-            bool gold = photo.Quality >= goldQuality;
-            paper.color = gold ? goldColor : paperColor;
+            bool gold = photo.IsTechnique || photo.Quality >= goldQuality;
+            paper.color = photo.IsTechnique ? techniqueColor : gold ? goldColor : paperColor;
             glow.SetActive(gold);
-            qualityLabel.text = $"写り {photo.Quality * 100f:0}%";
+            qualityLabel.text = photo.IsTechnique ? $"技の写真 {photo.Quality * 100f:0}%" : $"写り {photo.Quality * 100f:0}%";
         }
 
         public void Hide()

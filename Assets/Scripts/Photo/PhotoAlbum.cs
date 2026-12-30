@@ -27,8 +27,8 @@ namespace FrameBlast.Photography
         public event Action<Photo> PhotoAdded;
         /// <summary>写真がなくなったとき（使った・押し出された）</summary>
         public event Action<Photo> PhotoRemoved;
-        /// <summary>写真をデコしたとき（装備している写真も含む）</summary>
-        public event Action<Photo> PhotoDecorated;
+        /// <summary>写真の中身が変わったとき（デコ・合成。装備している写真も含む）</summary>
+        public event Action<Photo> PhotoEdited;
         /// <summary>選んでいる写真が変わったとき（何も持っていなければ null）</summary>
         public event Action<Photo> SelectionChanged;
         /// <summary>印の付いた写真が変わったとき</summary>
@@ -87,8 +87,11 @@ namespace FrameBlast.Photography
             return true;
         }
 
-        /// <summary>写真の見た目が変わったことを、表示やセーブに知らせる（デコの画面から）</summary>
-        public void NotifyDecorated(Photo photo) => PhotoDecorated?.Invoke(photo);
+        /// <summary>手札にある、技の写真の数</summary>
+        public int TechniqueCount => photos.FindAll(photo => photo.IsTechnique).Count;
+
+        /// <summary>写真の中身が変わったことを、表示やセーブに知らせる（デコの画面と、作業台の合成から）</summary>
+        public void NotifyEdited(Photo photo) => PhotoEdited?.Invoke(photo);
 
         /// <summary>選ぶ写真を、となりに動かす（端まで行ったら反対の端へ）</summary>
         public void SelectOffset(int offset)
@@ -109,11 +112,11 @@ namespace FrameBlast.Photography
         /// <summary>印を付けた順番（0 から）。付いていなければ -1</summary>
         public int MarkOrder(Photo photo) => marked.IndexOf(photo);
 
-        /// <summary>選んでいる写真の印を付けたり外したりする。上限に達していたら付けない</summary>
+        /// <summary>選んでいる写真の印を付けたり外したりする。上限に達していたら付けない。技の写真は 1 枚で使うので、付けられない</summary>
         public void ToggleMarkSelected()
         {
             Photo photo = Selected;
-            if (photo == null) return;
+            if (photo == null || photo.IsTechnique) return;
             if (!marked.Remove(photo))
             {
                 if (marked.Count >= markLimit) return;

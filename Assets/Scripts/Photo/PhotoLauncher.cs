@@ -15,7 +15,8 @@ namespace FrameBlast.Photography
     /// ・環境の写真：写っていたものの属性を、狙った方向へ撃つ
     /// 狙いは画面の中央。中央の近くに相手がいれば、その相手を狙う（狙いの補助）。敵のほかに、マップの仕掛けも狙える。
     /// 手札で印を付けた写真があれば、印の写真をまとめて撃つ。モンスターの写真の構図がそろうとコンボになる（PhotoComboRules）。
-    /// FireAll を押すと、印に関係なく、手札の写真を全部まとめて撃つ。
+    /// FireAll を押すと、印に関係なく、手札の写真を全部まとめて撃つ。技の写真だけは残す。
+    /// 技の写真を選んで撃つと、写っていたモンスターの技が出る（IPhotoTechnique）。仕掛けを狙っているときは、ふつうの写真として飛ばす。
     /// 撃った写真は手札からなくなり、写真の紙（PhotoPaper）が弧を描いて飛んでいく。攻撃の写真だけは、写っていた攻撃になって飛ぶ。
     /// </summary>
     [RequireComponent(typeof(PlayerAim))]
@@ -65,6 +66,9 @@ namespace FrameBlast.Photography
         [Tooltip("まとめて撃つとき、弾が重ならないように出る位置をずらす距離（m）")]
         [SerializeField, Min(0f)] float volleySpread = 0.7f;
 
+        [Tooltip("リターンフィルムで手札に戻ってきた写真の、威力の倍率")]
+        [SerializeField, Range(0f, 1f)] float returnedDamageScale = 0.7f;
+
         [Header("飛び方")]
         [SerializeField] PhotoFlight flight = new PhotoFlight();
 
@@ -78,6 +82,8 @@ namespace FrameBlast.Photography
 
         PlayerAim aim;
         PlayerStats stats;
+        IPhotoTechnique technique;
+        IPhotoPassive passive;
         float lastFireTime = float.NegativeInfinity;
         readonly List<Photo> volley = new List<Photo>();
         readonly List<ComboKind> combos = new List<ComboKind>();
@@ -103,6 +109,9 @@ namespace FrameBlast.Photography
             return elementRules != null ? elementRules.FindBlend(elements) : null;
         }
 
+        /// <summary>撃つ写真が入っている手札</summary>
+        public PhotoAlbum Album => album;
+
         /// <summary>弾が出る位置</summary>
         public Transform Muzzle => muzzle != null ? muzzle : transform;
         public Vector3 MuzzlePosition => muzzle != null ? muzzle.position : transform.position + Vector3.up * 1.3f;
@@ -116,10 +125,21 @@ namespace FrameBlast.Photography
             return target != null ? target.AimPoint : aimPoint;
         }
 
+        /// <summary>今狙っている相手。いなければ null</summary>
+        public AimTarget FindTarget()
+        {
+            Camera cam = viewCamera != null ? viewCamera : Camera.main;
+            if (cam == null) return null;
+            FindAim(cam, out _, out AimTarget target);
+            return target;
+        }
+
         void Awake()
         {
             aim = GetComponent<PlayerAim>();
             stats = GetComponent<PlayerStats>();
+            technique = GetComponent<IPhotoTechnique>();
+            passive = GetComponent<IPhotoPassive>();
         }
 
         void OnEnable()
@@ -169,11 +189,15 @@ namespace FrameBlast.Photography
             Fired?.Invoke(volley.Count);
         }
 
-        /// <summary>撃つ写真を volley に入れる。all なら手札の全部。そうでなければ、印の写真があればその全部、なければ選んでいる 1 枚</summary>
+        /// <summary>撃つ写真を volley に入れる。all なら、技の写真を除いた手札の全部。そうでなければ、選んでいる技の写真、印の写真があればその全部、なければ選んでいる 1 枚</summary>
         void ChooseVolley(bool all)
         {
             volley.Clear();
-            if (all) volley.AddRange(album.Photos);
+            if (all)
+            {
+                foreach (Photo photo in album.Photos) if (!photo.IsTechnique) volley.Add(photo);
+            }
+            else if (album.Selected != null && album.Selected.IsTechnique) volley.Add(album.Selected);
             else if (album.Marked.Count > 0) volley.AddRange(album.Marked);
             else if (album.Selected != null) volley.Add(album.Selected);
         }
@@ -186,6 +210,9 @@ namespace FrameBlast.Photography
 
             FindAim(cam, out Vector3 aimPoint, out AimTarget target);
 
+            flying.Clear();
+            if (photos.Count == 1 && photos[0].IsTechnique && technique != null && (target == null || target is CombatTarget)) return technique.TryUse(photos[0]);
+
             bool hasMonster = false;
             foreach (Photo photo in photos) hasMonster |= photo.Kind == SubjectKind.Monster;
             if (hasMonster && target == null)
@@ -194,7 +221,6 @@ namespace FrameBlast.Photography
                 return false;
             }
 
-            flying.Clear();
             float comboMultiplier = comboRules.Evaluate(photos, combos);
             Action<CombatTarget> onStrike = combos.Count > 0 && target is CombatTarget enemy ? ComboOnFirstStrike(enemy) : null;
             Vector3 origin = MuzzlePosition;
@@ -205,28 +231,38 @@ namespace FrameBlast.Photography
             for (int i = 0; i < photos.Count; i++)
             {
                 Photo photo = photos[i];
-                float damage = photo.Subject.Power * photo.QualityScale(qualityDamageRange);
-                if (stats != null) damage *= stats.Current.AttackMultiplier(photo.Element);
+                float damage = DamageOf(photo);
                 Vector3 spread = SpreadOffset(i);
                 // 手元では、写真を束から配るくらいのずれにする
                 Vector3 hand = origin + spread * 0.2f;
+                Projectile projectile;
+                Hit hit;
 
                 switch (photo.Kind)
                 {
                     case SubjectKind.Monster:
                         Vector3 strikeOrigin = GetStrikeOrigin(target, photo) + spread;
-                        LaunchPhoto(photo, i, flight.CreateStrike(hand, strikeOrigin, target, i), hand, target.AimPoint - hand, target, new Hit(damage * comboMultiplier, photo.Element, photo.Quality, Vector3.zero, gameObject, comboMultiplier, reactionScale: reactionScale, blend: blend), onStrike);
+                        hit = new Hit(damage * comboMultiplier, photo.Element, photo.Potency, Vector3.zero, gameObject, comboMultiplier, reactionScale: reactionScale, blend: blend);
+                        projectile = LaunchPhoto(photo, i, flight.CreateStrike(hand, strikeOrigin, target, i), hand, target.AimPoint - hand, target, hit, onStrike);
+                        flying.Add(photo);
                         break;
 
                     case SubjectKind.Attack when photo.Subject.CopiedAttack != null:
-                        Launch(photo, photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, new Hit(damage, photo.Element, photo.Quality, Vector3.zero, gameObject, breaksArmor: photo.Subject.BreaksArmor, reactionScale: reactionScale, blend: blend));
+                        hit = new Hit(damage, photo.Element, photo.Potency, Vector3.zero, gameObject, breaksArmor: photo.Subject.BreaksArmor, reactionScale: reactionScale, blend: blend);
+                        projectile = Launch(photo, photo.Subject.CopiedAttack, origin + spread, aimPoint - origin, target, hit);
+                        // 弾には絵が映らないので、当たるまで残しておいて、消えるときに消す
+                        projectile.Finished += _ => photo.ReleaseImage();
+                        flying.Add(photo);
                         break;
 
                     default:
                         float scale = photo.Kind == SubjectKind.Environment ? environmentDamageScale : 1f;
-                        LaunchPhoto(photo, i, flight.CreateThrow(hand, aimPoint, target, i), hand, aimPoint - hand, target, new Hit(damage * scale, photo.Element, photo.Quality, Vector3.zero, gameObject, reactionScale: reactionScale, blend: blend), null);
+                        hit = new Hit(damage * scale, photo.Element, photo.Potency, Vector3.zero, gameObject, reactionScale: reactionScale, blend: blend);
+                        projectile = LaunchPhoto(photo, i, flight.CreateThrow(hand, aimPoint, target, i), hand, aimPoint - hand, target, hit, null);
+                        flying.Add(photo);
                         break;
                 }
+                passive?.OnLaunched(new PhotoShot(photo, projectile, target, hit, photos.Count == 1));
 
                 if (logShots)
                     Debug.Log($"[Fire] {photo.Subject.DisplayName}（{photo.Kind}）を撃った → {(target != null ? target.name : "狙った場所")}");
@@ -260,25 +296,46 @@ namespace FrameBlast.Photography
             return Quaternion.Euler(0f, angle, 0f) * Vector3.right * volleySpread + Vector3.up * (index % 2 == 0 ? 0.3f : -0.3f) * volleySpread;
         }
 
-        /// <summary>写真の紙を、path に沿って飛ばす</summary>
-        void LaunchPhoto(Photo photo, int index, PhotoPath path, Vector3 origin, Vector3 direction, AimTarget target, Hit hit, Action<CombatTarget> onStrike)
+        /// <summary>photo を撃ったときの、写りの良さと装備を合わせた威力。コンボなどは含まない</summary>
+        public float DamageOf(Photo photo)
+        {
+            float damage = photo.Subject.Power * photo.QualityScale(qualityDamageRange);
+            if (stats != null) damage *= stats.Current.AttackMultiplier(photo.Element);
+            if (photo.HasReturned) damage *= returnedDamageScale;
+            return passive != null ? damage * passive.DamageScale(photo) : damage;
+        }
+
+        /// <summary>photo を 1 枚で撃ったときの、攻撃の中身。scale は威力にかける割合</summary>
+        public Hit HitOf(Photo photo, float scale)
+        {
+            float reaction = stats != null ? stats.Current.Multiplier(PlayerStat.ReactionDamage) : 1f;
+            return new Hit(DamageOf(photo) * scale, photo.Element, photo.Potency, Vector3.zero, gameObject, reactionScale: reaction);
+        }
+
+        /// <summary>photo の写しを、手札を減らさずに、origin から target へ飛ばす。index は何枚目か（1 枚ごとにずらす）</summary>
+        public void LaunchCopy(Photo photo, Vector3 origin, AimTarget target, Hit hit, int index)
+        {
+            Vector3 start = origin + SpreadOffset(index) * 0.2f;
+            LaunchPhoto(photo.Copy(), index, flight.CreateThrow(start, target.AimPoint, target, index), start, target.AimPoint - start, target, hit, null);
+        }
+
+        /// <summary>写真の紙を、path に沿って飛ばす。絵は、飛んでいる紙が持ち主になる</summary>
+        Projectile LaunchPhoto(Photo photo, int index, PhotoPath path, Vector3 origin, Vector3 direction, AimTarget target, Hit hit, Action<CombatTarget> onStrike)
         {
             Projectile projectile = Instantiate(photoProjectile, origin, Quaternion.LookRotation(direction));
             if (onStrike != null) projectile.Striking += onStrike;
             HandOver(photo, projectile);
             projectile.Launch(hit, direction, target, transform, path);
-            if (projectile.TryGetComponent(out PhotoPaper paper))
-            {
-                paper.Show(photo, index % 2 != 0);
-                flying.Add(photo);
-            }
+            if (projectile.TryGetComponent(out PhotoPaper paper)) paper.Show(photo, index % 2 != 0);
+            return projectile;
         }
 
-        void Launch(Photo photo, Projectile prefab, Vector3 origin, Vector3 direction, AimTarget target, Hit hit)
+        Projectile Launch(Photo photo, Projectile prefab, Vector3 origin, Vector3 direction, AimTarget target, Hit hit)
         {
             Projectile projectile = Instantiate(prefab, origin, Quaternion.LookRotation(direction));
             HandOver(photo, projectile);
             projectile.Launch(hit, direction, target, transform);
+            return projectile;
         }
 
         /// <summary>当たった相手が写真の中身を見るもの（仕掛け）なら、写真を渡す</summary>

@@ -13,6 +13,7 @@ namespace FrameBlast.UI
     /// ファインダーの AF 枠。今撮ったら主役になる相手を、四隅の枠で囲む。
     /// ・枠の色で、写りの良さを見せる
     /// ・枠のそばに、名前・部位・向き・写りの良さを 1 行で出す
+    /// ・攻撃している瞬間は、枠の色を変えて、技の写真になることを知らせる
     /// ・図鑑のまだ埋まっていない条件に合うなら、それも出す
     /// ・印を付けた写真と合わせてコンボになるなら、先に知らせる
     /// 何が写るかは PhotoFocus が間をあけて調べ、枠の位置だけ毎フレーム追う。画面いっぱいの RectTransform に付ける。
@@ -46,6 +47,13 @@ namespace FrameBlast.UI
         [SerializeField] Color middleColor = new Color(0.35f, 0.95f, 0.8f, 0.95f);
         [SerializeField] Color highColor = new Color(1f, 0.8f, 0.3f, 1f);
 
+        [Header("技の写真になる瞬間")]
+        [SerializeField] Color techniqueColor = new Color(1f, 0.45f, 0.12f, 1f);
+        [Tooltip("なった瞬間の枠の大きさ。ここから 1 に縮む")]
+        [SerializeField, Min(1f)] float techniqueScale = 1.35f;
+        [Tooltip("説明の後ろに足す言葉")]
+        [SerializeField] string techniqueMark = "　<color=#FF8A3C>◆技</color>";
+
         [Header("説明")]
         [SerializeField] RectTransform tag;
         [SerializeField] TMP_Text tagLabel;
@@ -54,6 +62,9 @@ namespace FrameBlast.UI
 
         [Tooltip("図鑑の条件に合うときに、説明の後ろに足す言葉")]
         [SerializeField] string bookMark = "　<color=#F1D58B>◆図鑑</color>";
+
+        [Tooltip("付けているカメラスキルが働くときに、説明の後ろに足す言葉の色")]
+        [SerializeField] Color passiveColor = new Color(0.56f, 0.89f, 1f);
 
         [Header("コンボの予告")]
         [SerializeField] RectTransform combo;
@@ -65,6 +76,10 @@ namespace FrameBlast.UI
         PhotoSubject shown;
         Rect rect;
         Tween lockTween;
+        IPhotoPassive passive;
+        bool wasTechnique;
+
+        void Awake() => passive = photoCamera.GetComponent<IPhotoPassive>();
 
         void OnEnable()
         {
@@ -82,16 +97,24 @@ namespace FrameBlast.UI
             lockTween?.Kill();
         }
 
-        void OnSubjectChanged()
+        void OnSubjectChanged() => Snap(lockScale);
+
+        /// <summary>枠を一瞬大きくして、縮める</summary>
+        void Snap(float scale)
         {
             lockTween?.Kill();
-            frame.localScale = Vector3.one * lockScale;
+            frame.localScale = Vector3.one * scale;
             lockTween = frame.DOScale(1f, lockTime).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(gameObject);
         }
 
         void OnRefreshed()
         {
-            tagLabel.text = PhotoLabels.FocusTag(focus.Preview) + (book.WouldFill(focus.Preview) ? bookMark : "");
+            PhotoPreview preview = focus.Preview;
+            if (preview.IsTechnique && !wasTechnique) Snap(techniqueScale);
+            wasTechnique = preview.IsTechnique;
+            string note = passive?.FinderNote(preview);
+            tagLabel.text = PhotoLabels.FocusTag(preview) + (preview.IsTechnique ? techniqueMark : "") + (book.WouldFill(preview) ? bookMark : "")
+                + (note != null ? $"　<color=#{ColorUtility.ToHtmlStringRGB(passiveColor)}>◆{note}</color>" : "");
             string names = FindNewCombos();
             combo.gameObject.SetActive(names != null);
             if (names != null) comboLabel.text = names;
@@ -144,7 +167,7 @@ namespace FrameBlast.UI
             PlaceTag();
             PlaceCombo();
 
-            Color color = Color.Lerp(corners[0].color, ColorOf(focus.Rank), appearing ? 1f : 1f - Mathf.Exp(-14f * dt));
+            Color color = Color.Lerp(corners[0].color, focus.Preview.IsTechnique ? techniqueColor : ColorOf(focus.Rank), appearing ? 1f : 1f - Mathf.Exp(-14f * dt));
             foreach (Image corner in corners) corner.color = color;
             tagLabel.color = new Color(color.r, color.g, color.b, 1f);
             return true;

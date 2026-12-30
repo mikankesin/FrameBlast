@@ -40,11 +40,13 @@ namespace FrameBlast.Skills
             if (targets.Count > maxTargets) targets.RemoveRange(maxTargets, targets.Count - maxTargets);
         }
 
+        int Total => Mathf.RoundToInt(count * Reach);
+
         void Update()
         {
-            while (released < count && age >= released * interval) Release();
+            while (released < Total && age >= released * interval) Release();
             age += Time.deltaTime;
-            if (released >= count) Destroy(gameObject);
+            if (released >= Total) Destroy(gameObject);
         }
 
         void Release()

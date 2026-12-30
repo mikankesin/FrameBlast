@@ -7,7 +7,7 @@ using UnityEngine;
 namespace FrameBlast.Skills
 {
     /// <summary>
-    /// スキルの技の土台。プレハブに付け、PlayerSkills が作って Play を呼ぶ。
+    /// 技の土台。プレハブに付け、PlayerSkills が作って Play を呼ぶ。
     /// 動きと当たり判定は、これを継承して作る。見た目は属性の色に染まる。
     /// </summary>
     public abstract class SkillEffect : MonoBehaviour
@@ -36,14 +36,16 @@ namespace FrameBlast.Skills
         [SerializeField] SoundData castSound;
 
         protected SkillCast Cast { get; private set; }
+        /// <summary>技の大きさと、当たる広さの倍率</summary>
+        protected float Reach => Cast.Reach;
 
-        /// <summary>出している間、次のスキルを使えなくするか</summary>
+        /// <summary>出している間、次の技を使えなくするか</summary>
         public virtual bool IsBusy => false;
 
-        /// <summary>使ってから、技が続く時間（秒）。待ち時間は、これが過ぎてから数え始める</summary>
-        public virtual float ActiveTime => 0f;
+        /// <summary>しばらく残って働く技か（仲間）。残っている間に、別の仲間を呼ぶと入れ替わる</summary>
+        public virtual bool IsLasting => false;
 
-        /// <summary>続いている技を、途中で終わらせる（スキルが入れ替わったとき）</summary>
+        /// <summary>残っている技を、途中で終わらせる</summary>
         public virtual void Dismiss() { }
 
         public void Play(SkillCast cast)

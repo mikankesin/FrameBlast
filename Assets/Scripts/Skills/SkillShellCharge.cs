@@ -39,6 +39,7 @@ namespace FrameBlast.Skills
         readonly List<Renderer> hidden = new List<Renderer>();
         PlayerMovement movement;
         CharacterController body;
+        float radius;
         bool isCharging;
 
         public override bool IsBusy => isCharging;
@@ -55,6 +56,8 @@ namespace FrameBlast.Skills
             }
 
             isCharging = true;
+            radius = hitRadius * Reach;
+            shell.localScale *= Reach;
             PassThroughEnemies();
             movement.StartCharge(Cast.AimPoint - Cast.Caster.position, distance, duration);
             Follow();
@@ -67,7 +70,7 @@ namespace FrameBlast.Skills
             if (!isCharging) return;
             Follow();
             shell.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.Self);
-            HitInSphere(Cast.Caster.position + Vector3.up * 0.7f, hitRadius, struck);
+            HitInSphere(Cast.Caster.position + Vector3.up * 0.7f, radius, struck);
             if (movement.IsCharging) PassThroughEnemies();
             else Finish();
         }
@@ -75,7 +78,7 @@ namespace FrameBlast.Skills
         /// <summary>次のフレームで届くところにいる敵と、ぶつからないようにする</summary>
         void PassThroughEnemies()
         {
-            float reach = hitRadius + distance / duration * Time.maximumDeltaTime;
+            float reach = radius + distance / duration * Time.maximumDeltaTime;
             int count = Physics.OverlapSphereNonAlloc(Cast.Caster.position, reach, ahead, passThrough, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
                 if (passed.Add(ahead[i])) Physics.IgnoreCollision(body, ahead[i], true);

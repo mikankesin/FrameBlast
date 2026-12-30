@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Equipment.CameraPartData
   id: strap_skill
   displayName: "\u661F\u98FE\u308A\u306E\u30B9\u30C8\u30E9\u30C3\u30D7"
-  description: "\u661F\u306E\u98FE\u308A\u304C\u4ED8\u3044\u305F\u30B9\u30C8\u30E9\u30C3\u30D7\u3002\u30B9\u30AD\u30EB\u3092\u3001\u65E9\u304F\u307E\u305F\u4F7F\u3048\u308B\u3088\u3046\u306B\u306A\u308B\u3002"
+  description: "\u661F\u306E\u98FE\u308A\u304C\u4ED8\u3044\u305F\u30B9\u30C8\u30E9\u30C3\u30D7\u3002\u6280\u306E\u5199\u771F\u306E\u5A01\u529B\u304C\u4E0A\u304C\u308B\u3002"
   icon: {fileID: 21300000, guid: db0fe49a91629344991d39b33f37d468, type: 3}
   rarity: 3
   slot: 2
@@ -22,9 +22,9 @@ MonoBehaviour:
   effects:
   - stat: 26
     values:
-    - -0.15
-    - -0.25
-    - -0.35
+    - 0.15
+    - 0.25
+    - 0.35
   - stat: 30
     values:
     - -0.1

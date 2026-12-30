@@ -25,9 +25,10 @@ namespace FrameBlast.Skills
             float down = Flat(forward).magnitude * Mathf.Tan(maxDownAngle * Mathf.Deg2Rad);
             forward.y = Mathf.Max(forward.y, -down);
 
-            for (int i = 0; i < count; i++)
+            int total = Mathf.RoundToInt(count * Reach);
+            for (int i = 0; i < total; i++)
             {
-                float angle = count > 1 ? Mathf.Lerp(-0.5f, 0.5f, (float)i / (count - 1)) * fanAngle : 0f;
+                float angle = total > 1 ? Mathf.Lerp(-0.5f, 0.5f, (float)i / (total - 1)) * fanAngle * Reach : 0f;
                 Vector3 direction = (Quaternion.AngleAxis(angle, Vector3.up) * forward).normalized;
                 Projectile shot = Instantiate(needle, transform.position, Quaternion.LookRotation(direction));
                 shot.Launch(Cast.CreateHit(direction, damageShare), direction, null, Cast.Caster);

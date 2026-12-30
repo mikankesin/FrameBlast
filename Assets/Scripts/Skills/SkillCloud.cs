@@ -25,7 +25,7 @@ namespace FrameBlast.Skills
             if (TryFindGround(position, out float ground)) position.y = ground;
             transform.position = position + Vector3.up * height;
             PlayGroundEffect(releaseEffect, transform.position, 0.8f);
-            GetComponent<LingeringCloud>().Release(Cast.CreateHit(Vector3.zero), false);
+            GetComponent<LingeringCloud>().Release(Cast.CreateHit(Vector3.zero), false, Reach);
         }
     }
 }

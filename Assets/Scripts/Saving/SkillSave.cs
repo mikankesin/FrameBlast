@@ -1,35 +1,12 @@
 using System;
-using FrameBlast.Combat;
-using FrameBlast.Photography;
-using FrameBlast.Skills;
 
 namespace FrameBlast.Saving
 {
-    /// <summary>図鑑がなかったころのセーブに残っているスキル 1 つ。読むだけで、もう書かない（今は MonsterSave）</summary>
+    /// <summary>図鑑がなかったころのセーブに残っている、捕まえたモンスター。読むだけで、もう書かない（今は MonsterSave）</summary>
     [Serializable]
     public class SkillSave
     {
-        public string id;
-        public string element;
-        public float power;
-        /// <summary>属性の効き目</summary>
-        public float quality;
-        /// <summary>次に使えるまでの残り時間（秒）</summary>
-        public float cooldownLeft;
-        /// <summary>元のモンスターの写真</summary>
+        /// <summary>モンスターの写真</summary>
         public PhotoSave first;
-        /// <summary>属性を変えるのに使った写真。なければ空</summary>
-        public PhotoSave second;
-
-        /// <summary>スキルに戻す。空の枠（スキルが 2 つ持てたころのセーブ）や、もうない技なら null</summary>
-        public PhotoSkill ToSkill(GameDataCatalog catalog, PhotoImageStore images)
-        {
-            if (string.IsNullOrEmpty(id)) return null;
-            SkillData data = catalog.FindSkill(id);
-            if (data == null || !Enum.TryParse(element, out Element parsed)) return null;
-
-            Photo capture = first.ToPhoto(catalog, images);
-            return capture != null ? new PhotoSkill(data, parsed, power, quality, capture, second.ToPhoto(catalog, images)) : null;
-        }
     }
 }

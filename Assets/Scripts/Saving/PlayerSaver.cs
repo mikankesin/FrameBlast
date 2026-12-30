@@ -9,15 +9,14 @@ using FrameBlast.Items;
 using FrameBlast.Photography;
 using FrameBlast.Player;
 using FrameBlast.Quests;
-using FrameBlast.Skills;
 using FrameBlast.Travel;
 using UnityEngine;
 
 namespace FrameBlast.Saving
 {
-    /// <summary>プレイヤーの体力・持ち物・装備・写真・スキル・能力・場所を、セーブに出し入れする</summary>
+    /// <summary>プレイヤーの体力・持ち物・装備・写真・図鑑・能力・場所を、セーブに出し入れする</summary>
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(PlayerItems), typeof(PhotoAlbum), typeof(PlayerSkills))]
+    [RequireComponent(typeof(PlayerItems), typeof(PhotoAlbum))]
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim), typeof(Health))]
     [RequireComponent(typeof(PhotoSeller), typeof(PlayerAbilities), typeof(PhotoModes))]
     [RequireComponent(typeof(TravelLog), typeof(MonsterLog), typeof(QuestLog))]
@@ -27,7 +26,6 @@ namespace FrameBlast.Saving
         PlayerItems items;
         PhotoAlbum album;
         PhotoSeller seller;
-        PlayerSkills skills;
         PlayerAbilities abilities;
         PhotoModes modes;
         PlayerMovement movement;
@@ -50,7 +48,6 @@ namespace FrameBlast.Saving
             items = GetComponent<PlayerItems>();
             album = GetComponent<PhotoAlbum>();
             seller = GetComponent<PhotoSeller>();
-            skills = GetComponent<PlayerSkills>();
             abilities = GetComponent<PlayerAbilities>();
             modes = GetComponent<PhotoModes>();
             movement = GetComponent<PlayerMovement>();
@@ -69,8 +66,7 @@ namespace FrameBlast.Saving
             items.Equipment.Changed += OnChanged;
             album.PhotoAdded += OnPhotoChanged;
             album.PhotoRemoved += OnPhotoChanged;
-            album.PhotoDecorated += OnPhotoChanged;
-            skills.Changed += OnChanged;
+            album.PhotoEdited += OnPhotoChanged;
             abilities.Unlocked += OnAbilityChanged;
             abilities.Kept += OnAbilityChanged;
             travel.Found += OnTravelFound;
@@ -88,8 +84,7 @@ namespace FrameBlast.Saving
             items.Equipment.Changed -= OnChanged;
             album.PhotoAdded -= OnPhotoChanged;
             album.PhotoRemoved -= OnPhotoChanged;
-            album.PhotoDecorated -= OnPhotoChanged;
-            skills.Changed -= OnChanged;
+            album.PhotoEdited -= OnPhotoChanged;
             abilities.Unlocked -= OnAbilityChanged;
             abilities.Kept -= OnAbilityChanged;
             travel.Found -= OnTravelFound;
@@ -129,10 +124,7 @@ namespace FrameBlast.Saving
             List<Photo> photos = new List<Photo>(album.Photos);
             for (int i = 0; i < items.Equipment.PhotoSlotCount; i++) photos.Add(items.Equipment.PhotoAt(i));
             foreach (MonsterRecord record in book.Records)
-            {
                 for (int i = 0; i < record.Page.Goals.Count; i++) photos.Add(record.PhotoAt(i));
-                photos.Add(record.ElementPhoto);
-            }
             photos.RemoveAll(p => p == null);
             return photos;
         }
@@ -160,8 +152,6 @@ namespace FrameBlast.Saving
             foreach (Photo photo in album.Photos) data.hand.Add(new PhotoSave(photo));
             data.selectedPhoto = album.SelectedIndex;
             foreach (MonsterRecord record in book.Records) if (record.IsKnown) data.monsters.Add(new MonsterSave(record));
-            data.skillMonster = book.Equipped != null ? book.Equipped.Page.Monster.Id : "";
-            data.skillCooldown = skills.CooldownLeft;
             foreach (CameraAbilityData ability in abilities.Owned) data.abilities.Add(ability.Id);
             data.photoMode = modes.Mode != null ? modes.Mode.Id : "";
             foreach (SubjectData subject in seller.SoldSubjects)
@@ -206,17 +196,11 @@ namespace FrameBlast.Saving
         void RestoreBook(SaveData data, GameDataCatalog catalog, PhotoImageStore images)
         {
             foreach (MonsterSave save in data.monsters) save.RestoreTo(book, catalog, images);
-            MonsterRecord equipped = string.IsNullOrEmpty(data.skillMonster) ? null : book.Find(data.skillMonster);
-            float cooldown = data.skillCooldown;
             foreach (SkillSave save in data.skills)
             {
-                PhotoSkill skill = save.ToSkill(catalog, images);
-                MonsterRecord record = skill != null ? book.RestoreOld(skill) : null;
-                if (record == null || equipped != null) continue;
-                equipped = record;
-                cooldown = save.cooldownLeft;
+                Photo photo = save.first?.ToPhoto(catalog, images);
+                if (photo != null) book.RestoreOld(photo);
             }
-            if (equipped != null && equipped.Skill != null) skills.Restore(equipped.Skill, cooldown);
         }
 
         void RestoreEquipment(SaveData data, GameDataCatalog catalog, PhotoImageStore images)

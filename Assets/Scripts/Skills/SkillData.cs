@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FrameBlast.Skills
 {
-    /// <summary>スキルの技の形 1 種類。どのモンスターから覚えるかと、強さ・待ち時間・出す技を決める</summary>
+    /// <summary>技の形 1 種類。どのモンスターの技かと、強さ・出すものを決める</summary>
     [CreateAssetMenu(fileName = "Skill", menuName = "FrameBlast/スキルデータ")]
     public class SkillData : ScriptableObject
     {
@@ -12,16 +12,14 @@ namespace FrameBlast.Skills
         [SerializeField] string id;
         [Tooltip("技の名前。属性があれば、前に「炎の」などが付く")]
         [SerializeField] string displayName;
-        [Tooltip("スキルの画面に出す説明")]
+        [Tooltip("図鑑の画面に出す説明")]
         [SerializeField, TextArea] string description;
-        [Tooltip("図鑑の条件をそろえると、この技を覚えるモンスター")]
+        [Tooltip("攻撃の瞬間を撮ると、この技の写真になるモンスター")]
         [SerializeField] List<SubjectData> sources = new List<SubjectData>();
 
         [Header("強さ")]
         [Tooltip("モンスターの写真の威力にかける倍率")]
         [SerializeField, Min(0f)] float powerScale = 1.2f;
-        [Tooltip("使ってから、次に使えるようになるまでの時間（秒）")]
-        [SerializeField, Min(0f)] float cooldown = 15f;
 
         [Tooltip("使ったときに出すもの")]
         [SerializeField] SkillEffect effect;
@@ -30,7 +28,6 @@ namespace FrameBlast.Skills
         public string DisplayName => displayName;
         public string Description => description;
         public float PowerScale => powerScale;
-        public float Cooldown => cooldown;
         public SkillEffect Effect => effect;
 
         public bool ComesFrom(SubjectData subject) => sources.Contains(subject);

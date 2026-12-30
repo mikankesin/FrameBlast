@@ -25,12 +25,15 @@ namespace FrameBlast.Photography
         PhotoCamera photoCamera;
         PhotoPreview preview;
         PhotoSubject subject;
+        bool isTechnique;
         float nextTime;
 
         /// <summary>ピントの合っている相手が替わったとき（いなくなったときは呼ばない）</summary>
         public event Action SubjectChanged;
         /// <summary>写りの良さが「高」になったとき</summary>
         public event Action ReachedHigh;
+        /// <summary>今撮ると技の写真になる、攻撃の瞬間になったとき</summary>
+        public event Action TechniqueReady;
         /// <summary>調べ直したとき（相手がいるときだけ）</summary>
         public event Action Refreshed;
 
@@ -72,6 +75,8 @@ namespace FrameBlast.Photography
                 return;
             }
 
+            bool wasTechnique = subject == preview.Subject && isTechnique;
+            isTechnique = preview.IsTechnique;
             bool changed = preview.Subject != subject;
             subject = preview.Subject;
             QualityRank before = changed ? QualityRank.Low : Rank;
@@ -79,6 +84,7 @@ namespace FrameBlast.Photography
 
             if (changed) SubjectChanged?.Invoke();
             if (Rank == QualityRank.High && before != QualityRank.High) ReachedHigh?.Invoke();
+            if (isTechnique && !wasTechnique) TechniqueReady?.Invoke();
             Refreshed?.Invoke();
         }
 

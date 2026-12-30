@@ -20,6 +20,8 @@ namespace FrameBlast.Photography
         [SerializeField] SoundData shutterMissed;
         [Tooltip("ピントの合う相手が替わった・写りがとても良くなった")]
         [SerializeField] SoundData focus;
+        [Tooltip("技の写真を撮れる、攻撃の瞬間になった")]
+        [SerializeField] SoundData techniqueReady;
         [Tooltip("写真のモードを切り替えた")]
         [SerializeField] SoundData switchMode;
 
@@ -61,6 +63,7 @@ namespace FrameBlast.Photography
             photoCamera.ShutterReleased += OnShutterReleased;
             photoFocus.SubjectChanged += OnFocused;
             photoFocus.ReachedHigh += OnFocused;
+            photoFocus.TechniqueReady += OnTechniqueReady;
             modes.Switched += OnModeSwitched;
             album.SelectionChanged += OnSelectionChanged;
             album.MarksChanged += OnMarksChanged;
@@ -73,6 +76,7 @@ namespace FrameBlast.Photography
             photoCamera.ShutterReleased -= OnShutterReleased;
             photoFocus.SubjectChanged -= OnFocused;
             photoFocus.ReachedHigh -= OnFocused;
+            photoFocus.TechniqueReady -= OnTechniqueReady;
             modes.Switched -= OnModeSwitched;
             album.SelectionChanged -= OnSelectionChanged;
             album.MarksChanged -= OnMarksChanged;
@@ -95,6 +99,8 @@ namespace FrameBlast.Photography
 
         /// <summary>続けて替わったときに鳴りすぎないようにする間隔は、音のデータ（minInterval）で決める</summary>
         void OnFocused() => SoundPlayer.Play(focus);
+
+        void OnTechniqueReady() => SoundPlayer.Play(techniqueReady);
 
         void OnModeSwitched() => SoundPlayer.Play(switchMode);
 

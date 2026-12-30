@@ -1,10 +1,11 @@
+using FrameBlast.Bestiary;
 using FrameBlast.Combat;
+using FrameBlast.Photography;
 using FrameBlast.Skills;
-using UnityEngine;
 
 namespace FrameBlast.UI
 {
-    /// <summary>スキルの中身を、画面に出す日本語にする</summary>
+    /// <summary>技の中身を、画面に出す日本語にする</summary>
     public static class SkillLabels
     {
         /// <summary>例：「炎のビーム」「甲羅アタック」</summary>
@@ -27,31 +28,25 @@ namespace FrameBlast.UI
         }
 
         /// <summary>例：「水　効き目 80%」</summary>
-        public static string ElementDetail(PhotoSkill skill)
+        public static string ElementDetail(Element element, float potency)
         {
-            return skill.Element == Element.None ? "属性なし" : $"{ElementPrefix(skill.Element).TrimEnd('の')}　効き目 {skill.Potency * 100f:0}%";
+            return element == Element.None ? "属性なし" : $"{ElementPrefix(element).TrimEnd('の')}　効き目 {potency * 100f:0}%";
         }
 
-        /// <summary>例：「威力 36　待ち時間 14 秒」。cooldown は、装備を合わせた待ち時間（秒）</summary>
-        public static string Detail(PhotoSkill skill, float cooldown) => $"威力 {Mathf.RoundToInt(skill.Power)}　待ち時間 {cooldown:0} 秒";
-
-        /// <summary>合成の画面に出す、今のスキルと合成した後のスキル。next が null なら、今のスキルだけ</summary>
-        public static string SynthesisLines(PhotoSkill current, PhotoSkill next)
+        /// <summary>図鑑のそろい具合と、技の威力。例：「威力 ×1.2　そろうと ×1.5 で、範囲も広がる」</summary>
+        public static string BookPower(MonsterRecord record, SkillRecipeBook recipes)
         {
-            if (current == null) return "";
-            string now = $"今　{Name(current)}（{ElementDetail(current)}）";
-            return next == null ? now : $"{now}\n<color=#3F8A55>→　{Name(next)}（{ElementDetail(next)}）</color>";
+            string now = $"威力 ×{recipes.PowerOf(record):0.0}";
+            return record.IsComplete ? now + "　範囲も広い" : $"{now}　そろうと ×{recipes.CompletePower:0.0} で、範囲も広がる";
         }
 
-        public static string Message(SynthesisResult result)
+        /// <summary>合成の画面に出す、今の技と、合成した後の技。canFuse でなければ、今の技だけ</summary>
+        public static string SynthesisLines(PhotoSkill skill, Photo material, bool canFuse)
         {
-            switch (result)
-            {
-                case SynthesisResult.NeedSkill: return "先に、モンスター図鑑の条件をそろえて、スキルを覚えてください";
-                case SynthesisResult.NeedPhoto: return "写真を選んでください";
-                case SynthesisResult.NoChange: return "同じ属性なら、もっとよく写った写真が必要です";
-                default: return "";
-            }
+            string now = $"今　{Name(skill)}（{ElementDetail(skill.Element, skill.Potency)}）";
+            if (!canFuse) return now;
+            string next = ElementPrefix(material.Element) + skill.Data.DisplayName;
+            return $"{now}\n<color=#3F8A55>→　{next}（{ElementDetail(material.Element, material.Quality)}）</color>";
         }
     }
 }

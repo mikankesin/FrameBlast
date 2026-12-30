@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using FrameBlast.Photography;
-using FrameBlast.Skills;
 using UnityEngine;
 
 namespace FrameBlast.Bestiary
@@ -9,12 +8,11 @@ namespace FrameBlast.Bestiary
     /// <summary>
     /// プレイヤーのモンスター図鑑。撮った写真を見て、条件に合ったものを記録する。
     /// ・初めて撮ると、名前と条件が分かる
-    /// ・条件が全部そろうと、そのモンスターのスキルを覚える。強さは、いちばん写りの良い写真で決まる
-    /// ・もっと良い写真が撮れたら、差し替えて強くなる
-    /// ・覚えたスキルはずっと残り、使う 1 つを図鑑の画面で選ぶ（PlayerSkills）
+    /// ・条件が埋まるほど、そのモンスターの技の写真が強くなる（SkillRecipeBook）
+    /// ・もっと良い写真が撮れたら、差し替える
     /// </summary>
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(PhotoCamera), typeof(PlayerSkills))]
+    [RequireComponent(typeof(PhotoCamera))]
     public class MonsterLog : MonoBehaviour
     {
         /// <summary>写りの良さがこれだけ上がったら、前の写真と差し替える</summary>
@@ -26,14 +24,13 @@ namespace FrameBlast.Bestiary
 
         readonly List<MonsterRecord> records = new List<MonsterRecord>();
         PhotoCamera photoCamera;
-        PlayerSkills skills;
 
         /// <summary>初めて撮ったとき（名前と条件が分かった）</summary>
         public event Action<MonsterRecord> Met;
         /// <summary>条件が 1 つ埋まったとき（何番目か）</summary>
         public event Action<MonsterRecord, int> Filled;
-        /// <summary>条件がそろって、スキルを覚えたとき</summary>
-        public event Action<MonsterRecord> Learned;
+        /// <summary>条件が全部そろったとき</summary>
+        public event Action<MonsterRecord> Completed;
         /// <summary>条件に合う写真を撮ったとき。もう埋まっていても呼ぶ</summary>
         public event Action<MonsterRecord, int> Shot;
 
@@ -42,26 +39,21 @@ namespace FrameBlast.Bestiary
 
         /// <summary>図鑑の全ページの記録（ページの順）</summary>
         public IReadOnlyList<MonsterRecord> Records => records;
-        /// <summary>今使っているスキルのページ。なければ null</summary>
-        public MonsterRecord Equipped => skills.Current != null ? records.Find(r => r.Skill == skills.Current) : null;
 
         void Awake()
         {
             photoCamera = GetComponent<PhotoCamera>();
-            skills = GetComponent<PlayerSkills>();
             foreach (MonsterBookPage page in book.Pages) records.Add(new MonsterRecord(page));
         }
 
         void OnEnable()
         {
             photoCamera.PhotoTaken += OnPhotoTaken;
-            skills.Synthesized += OnSynthesized;
         }
 
         void OnDisable()
         {
             photoCamera.PhotoTaken -= OnPhotoTaken;
-            skills.Synthesized -= OnSynthesized;
         }
 
         void OnDestroy()
@@ -82,14 +74,6 @@ namespace FrameBlast.Bestiary
                 }
             }
             return false;
-        }
-
-        /// <summary>record のスキルを使うようにする。覚えていなければ false</summary>
-        public bool Equip(MonsterRecord record)
-        {
-            if (record.Skill == null) return false;
-            skills.Equip(record.Skill);
-            return true;
         }
 
         /// <summary>図鑑の画面を開いたことを知らせる（案内に使う）</summary>
@@ -130,58 +114,27 @@ namespace FrameBlast.Bestiary
                 record.IsKnown = true;
                 if (!filled) Met?.Invoke(record);
             }
-            if (copy != null && record.IsComplete) UpdateSkill(record, !wasComplete);
-        }
-
-        void UpdateSkill(MonsterRecord record, bool isNew)
-        {
-            PhotoSkill previous = record.Skill;
-            PhotoSkill next = MakeSkill(record);
-            if (next == null) return;
-            record.Skill = next;
-            if (previous != null && skills.Current == previous) skills.Improve(next);
-            if (!isNew) return;
-            if (skills.Current == null) skills.Equip(next);
-            Learned?.Invoke(record);
-        }
-
-        PhotoSkill MakeSkill(MonsterRecord record)
-        {
-            Photo best = record.BestPhoto;
-            PhotoSkill skill = best != null ? skills.Recipes.Learn(best) : null;
-            if (skill == null || record.ElementPhoto == null) return skill;
-            return skills.Recipes.ChangeElement(skill, record.ElementPhoto) ?? skill;
-        }
-
-        void OnSynthesized(PhotoSkill before, PhotoSkill after)
-        {
-            MonsterRecord record = records.Find(r => r.Skill == before);
-            if (record == null) return;
-            record.Skill = after;
-            record.SetElementPhoto(after.ElementPhoto);
+            if (record.IsComplete && !wasComplete) Completed?.Invoke(record);
         }
 
         /// <summary>monster のページの記録。図鑑になければ null</summary>
         public MonsterRecord Find(string monsterId) => records.Find(r => r.Page.Monster.Id == monsterId);
 
         /// <summary>セーブから、記録 1 つを戻す。photos は条件の順で、まだのところは null</summary>
-        public void Restore(MonsterRecord record, IReadOnlyList<Photo> photos, Photo elementPhoto)
+        public void Restore(MonsterRecord record, IReadOnlyList<Photo> photos)
         {
             record.IsKnown = true;
             for (int i = 0; i < record.Page.Goals.Count && i < photos.Count; i++) record.SetPhoto(i, photos[i]);
-            record.SetElementPhoto(elementPhoto);
-            if (record.IsComplete) record.Skill = MakeSkill(record);
         }
 
-        /// <summary>図鑑がなかったころに覚えたスキルを、覚えたことにして戻す</summary>
-        public MonsterRecord RestoreOld(PhotoSkill skill)
+        /// <summary>図鑑がなかったころに捕まえたモンスターを、条件をそろえたことにして戻す</summary>
+        public void RestoreOld(Photo photo)
         {
-            MonsterRecord record = Find(skill.SourcePhoto.Subject.Id);
-            if (record == null) return null;
+            MonsterRecord record = Find(photo.Subject.Id);
+            if (record == null) return;
             Photo[] photos = new Photo[record.Page.Goals.Count];
-            Array.Fill(photos, skill.SourcePhoto);
-            Restore(record, photos, skill.ElementPhoto);
-            return record;
+            Array.Fill(photos, photo);
+            Restore(record, photos);
         }
     }
 }

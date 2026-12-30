@@ -55,13 +55,14 @@ namespace FrameBlast.Skills
             Strike(step);
         }
 
-        float HalfWidth => Mathf.Lerp(startHalfWidth, endHalfWidth, travelled / range);
+        float HalfWidth => Mathf.Lerp(startHalfWidth, endHalfWidth, travelled / range) * Reach;
+        float Height => height * Reach;
 
         void UpdateShape()
         {
             // 出始めに、下から盛り上がる
             float rise = Mathf.Clamp01(travelled / 1.5f + 0.2f);
-            visual.localScale = new Vector3(HalfWidth, height * rise, HalfWidth);
+            visual.localScale = new Vector3(HalfWidth, Height * rise, HalfWidth);
             SetIntensity(Mathf.Clamp01((range - travelled) / fadeDistance));
         }
 
@@ -75,7 +76,7 @@ namespace FrameBlast.Skills
 
         void Strike(float step)
         {
-            Vector3 half = new Vector3(HalfWidth, height * 0.5f, 0.5f + step);
+            Vector3 half = new Vector3(HalfWidth, Height * 0.5f, 0.5f + step);
             int count = Physics.OverlapBoxNonAlloc(transform.position + Vector3.up * half.y, half, overlaps, transform.rotation, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {

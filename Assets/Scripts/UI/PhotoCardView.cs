@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
-    /// <summary>手札の写真 1 枚の表示。撮った絵だけを出し、名前や属性などの情報は出さない。まとめて撃つ印が付いていれば、撃つ順の番号を出す</summary>
+    /// <summary>手札の写真 1 枚の表示。撮った絵だけを出し、名前や属性などの情報は出さない。技の写真だけは、枠の色を変える。まとめて撃つ印が付いていれば、撃つ順の番号を出す</summary>
     public class PhotoCardView : MonoBehaviour
     {
         [Tooltip("撮った絵")]
@@ -15,6 +15,8 @@ namespace FrameBlast.UI
         [SerializeField] GameObject selectedFrame;
         [Tooltip("選んでいるときの大きさ")]
         [SerializeField, Min(1f)] float selectedScale = 1.1f;
+        [Tooltip("技の写真のときだけ表示する枠")]
+        [SerializeField] GameObject techniqueFrame;
         [Tooltip("まとめて撃つ印が付いているときだけ表示する目印")]
         [SerializeField] GameObject markBadge;
         [Tooltip("印の目印に出す、撃つ順の番号")]
@@ -40,6 +42,7 @@ namespace FrameBlast.UI
         public void Bind(Photo photo, bool selected, int markOrder)
         {
             PhotoPictureFitter.Show(picture, photo.Image);
+            techniqueFrame.SetActive(photo.IsTechnique);
             if (selectedFrame != null) selectedFrame.SetActive(selected);
             if (markBadge != null) markBadge.SetActive(markOrder >= 0);
             if (markNumber != null && markOrder >= 0) markNumber.text = (markOrder + 1).ToString();

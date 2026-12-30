@@ -39,8 +39,8 @@ namespace FrameBlast.Equipment
         [InspectorName("手札の枚数")] HandCapacity = 24,
         /// <summary>モードの能力（止める・見通す・移す）が効いている時間</summary>
         [InspectorName("能力の続く時間")] AbilityTime = 25,
-        /// <summary>スキルを使ったあとの待ち時間。小さいほど早くまた使える</summary>
-        [InspectorName("スキルの待ち時間")] SkillCooldown = 26,
+        /// <summary>技の写真の威力</summary>
+        [InspectorName("技の写真の威力")] TechniquePower = 26,
         /// <summary>回避で進む距離</summary>
         [InspectorName("回避の距離")] DodgeDistance = 30,
         /// <summary>攻撃を受けた後の無敵時間</summary>

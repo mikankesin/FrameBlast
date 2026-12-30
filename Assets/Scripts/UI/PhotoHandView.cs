@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using FrameBlast.Combat;
 using FrameBlast.Photography;
+using FrameBlast.Skills;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,7 +10,7 @@ namespace FrameBlast.UI
 {
     /// <summary>
     /// 手札（PhotoAlbum）の表示。写真が増えた・減った・選び直した・印を付けたときに作り直す。
-    /// 印の写真でコンボができるときは、その名前と倍率を出す。
+    /// 技の写真を選んでいるときは技の名前を、印の写真でコンボができるときは、その名前と倍率を出す。
     /// </summary>
     public class PhotoHandView : MonoBehaviour
     {
@@ -17,6 +18,8 @@ namespace FrameBlast.UI
         [SerializeField] PhotoAlbum album;
         [Tooltip("写真を撃つ仕組み（コンボの予告に使う）")]
         [SerializeField] PhotoLauncher launcher;
+        [Tooltip("技の写真の、技の名前を調べるのに使う")]
+        [SerializeField] PlayerSkills skills;
         [Tooltip("写真 1 枚のカード")]
         [SerializeField] PhotoCardView cardPrefab;
         [Tooltip("カードを並べる場所（Horizontal Layout Group を付ける）")]
@@ -35,7 +38,7 @@ namespace FrameBlast.UI
             if (album == null) return;
             album.PhotoAdded += OnChanged;
             album.PhotoRemoved += OnChanged;
-            album.PhotoDecorated += OnChanged;
+            album.PhotoEdited += OnChanged;
             album.SelectionChanged += OnChanged;
             album.MarksChanged += Refresh;
             Refresh();
@@ -46,7 +49,7 @@ namespace FrameBlast.UI
             if (album == null) return;
             album.PhotoAdded -= OnChanged;
             album.PhotoRemoved -= OnChanged;
-            album.PhotoDecorated -= OnChanged;
+            album.PhotoEdited -= OnChanged;
             album.SelectionChanged -= OnChanged;
             album.MarksChanged -= Refresh;
         }
@@ -103,6 +106,13 @@ namespace FrameBlast.UI
         void RefreshCombo()
         {
             if (comboLabel == null) return;
+            Photo selected = album.Selected;
+            if (selected != null && selected.IsTechnique)
+            {
+                comboLabel.gameObject.SetActive(true);
+                comboLabel.text = $"技　{SkillLabels.Name(skills.Read(selected))}";
+                return;
+            }
 
             float multiplier = launcher != null ? launcher.PreviewCombos(album.Marked, combos) : 1f;
             ElementReaction blend = launcher != null ? launcher.PreviewBlend(album.Marked) : null;

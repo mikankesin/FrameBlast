@@ -11,7 +11,7 @@ namespace FrameBlast.Saving
 {
     /// <summary>
     /// 自動セーブ。始まったときに前回の続きを読み、遊んでいる間は次のときに残す。
-    /// ・持ち物・装備・写真・スキルが変わったり、マップの仕掛けを解いたりして、少したったとき
+    /// ・持ち物・装備・写真が変わったり、マップの仕掛けを解いたりして、少したったとき
     /// ・メニューを閉じたとき（SaveNow）
     /// ・ある程度歩いたとき、タイトルに戻るとき、ゲームを終えるとき、ダンジョンに出入りするとき（Finish）
     /// ダンジョンの中では、持ち物だけを読み書きする。場所とマップの様子は、入る前のワールドのまま残すので、
@@ -295,16 +295,8 @@ namespace FrameBlast.Saving
             HashSet<string> ids = new HashSet<string>();
             foreach (PhotoSave photo in data.hand) ids.Add(photo.image);
             foreach (PhotoSave photo in data.equippedPhotos) ids.Add(photo.image);
-            foreach (SkillSave skill in data.skills)
-            {
-                if (skill.first != null) ids.Add(skill.first.image);
-                if (skill.second != null) ids.Add(skill.second.image);
-            }
-            foreach (MonsterSave monster in data.monsters)
-            {
-                foreach (PhotoSave photo in monster.photos) ids.Add(photo.image);
-                if (monster.element != null) ids.Add(monster.element.image);
-            }
+            foreach (SkillSave skill in data.skills) if (skill.first != null) ids.Add(skill.first.image);
+            foreach (MonsterSave monster in data.monsters) foreach (PhotoSave photo in monster.photos) ids.Add(photo.image);
             foreach (TravelSave point in data.travelPoints) ids.Add(point.image);
             ids.Remove(null);
             return ids;

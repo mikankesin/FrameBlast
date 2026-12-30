@@ -191,7 +191,7 @@ namespace FrameBlast.UI
         /// <summary>変えた写真を、手札の表示とセーブに知らせる</summary>
         void NotifyChanged()
         {
-            if (isChanged && editor.Photo != null) album.NotifyDecorated(editor.Photo);
+            if (isChanged && editor.Photo != null) album.NotifyEdited(editor.Photo);
             isChanged = false;
         }
 

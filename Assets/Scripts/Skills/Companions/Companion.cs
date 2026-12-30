@@ -55,7 +55,7 @@ namespace FrameBlast.Skills
             Cast = cast;
             Index = index;
             Count = count;
-            fullScale = model.localScale;
+            fullScale = model.localScale * cast.Reach;
             OnJoin();
             Appear();
         }

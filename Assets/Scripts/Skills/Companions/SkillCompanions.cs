@@ -38,7 +38,7 @@ namespace FrameBlast.Skills
         float age;
         bool isDismissed;
 
-        public override float ActiveTime => duration;
+        public override bool IsLasting => true;
 
         protected override void OnPlay()
         {
@@ -108,7 +108,7 @@ namespace FrameBlast.Skills
         public void StrikeAround(Vector3 center, float radius)
         {
             struck.Clear();
-            HitInSphere(center, radius, struck, damageShare);
+            HitInSphere(center, radius * Reach, struck, damageShare);
         }
     }
 }

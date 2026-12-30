@@ -48,7 +48,7 @@ namespace FrameBlast.Skills
         protected override void OnPlay()
         {
             movement = Cast.Caster.GetComponent<PlayerMovement>();
-            lineWidths = System.Array.ConvertAll(lines, l => l.widthMultiplier);
+            lineWidths = System.Array.ConvertAll(lines, l => l.widthMultiplier * Reach);
             direction = (Cast.AimPoint - FindOrigin()).normalized;
             UpdateBeam();
         }
@@ -112,7 +112,7 @@ namespace FrameBlast.Skills
                 for (int p = 0; p <= last; p++) lines[i].SetPosition(p, Vector3.Lerp(origin, end, (float)p / last));
                 lines[i].widthMultiplier = lineWidths[i] * shape * flicker;
             }
-            Vector3 scale = Vector3.one * Mathf.Max(0.01f, shape * flicker);
+            Vector3 scale = Vector3.one * Mathf.Max(0.01f, shape * flicker * Reach);
             impact.localScale = scale;
             if (muzzleVisual != null) muzzleVisual.localScale = scale;
             return length;
@@ -122,7 +122,7 @@ namespace FrameBlast.Skills
         {
             struck.Clear();
             Vector3 origin = FindOrigin();
-            int count = Physics.SphereCastNonAlloc(origin, radius, direction, hits, length, ~0, QueryTriggerInteraction.Ignore);
+            int count = Physics.SphereCastNonAlloc(origin, radius * Reach, direction, hits, length, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
                 CombatTarget target = hits[i].collider.GetComponentInParent<CombatTarget>();

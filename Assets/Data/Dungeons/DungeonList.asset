@@ -40,7 +40,7 @@ MonoBehaviour:
   - scene: Tutorial05
     heading: "\u624B\u307B\u3069\u304D \u4E94"
     title: "\u56F3\u9451"
-    summary: "\u56F3\u9451\u306E\u6761\u4EF6\u3069\u304A\u308A\u306B\u30E2\u30F3\u30B9\u30BF\u30FC\u3092\u64AE\u3063\u3066\u3001\n\u30B9\u30AD\u30EB\u3068\u3057\u3066\u529B\u3092\u501F\u308A\u308B\u3002"
+    summary: "\u653B\u6483\u306E\u77AC\u9593\u3092\u64AE\u3063\u3066\u3001\n\u30E2\u30F3\u30B9\u30BF\u30FC\u306E\u6280\u3092\u4F7F\u3046\u3002"
     picture: {fileID: 21300000, guid: a6683762d1d46e640a35b9fc9559bb2f, type: 3}
     startsGroup: 0
   - scene: Dungeon04

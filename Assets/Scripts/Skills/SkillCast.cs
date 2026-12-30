@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FrameBlast.Skills
 {
-    /// <summary>スキルを 1 回使うときの中身。PlayerSkills が作り、SkillEffect に渡す</summary>
+    /// <summary>技を 1 回使うときの中身。PlayerSkills が作り、SkillEffect に渡す</summary>
     public class SkillCast
     {
         static readonly RaycastHit[] groundHits = new RaycastHit[16];
@@ -16,6 +16,8 @@ namespace FrameBlast.Skills
         public float Potency { get; }
         /// <summary>反応のダメージにかける倍率</summary>
         public float ReactionScale { get; }
+        /// <summary>技の大きさと、当たる広さの倍率（図鑑がそろうと大きくなる）</summary>
+        public float Reach { get; }
         /// <summary>使ったプレイヤー</summary>
         public Transform Caster { get; }
         /// <summary>技が出る位置</summary>
@@ -23,12 +25,13 @@ namespace FrameBlast.Skills
 
         readonly Func<Vector3> aim;
 
-        public SkillCast(float damage, Element element, float potency, float reactionScale, Transform caster, Transform muzzle, Func<Vector3> aim)
+        public SkillCast(float damage, Element element, float potency, float reactionScale, float reach, Transform caster, Transform muzzle, Func<Vector3> aim)
         {
             Damage = damage;
             Element = element;
             Potency = potency;
             ReactionScale = reactionScale;
+            Reach = reach;
             Caster = caster;
             Muzzle = muzzle;
             this.aim = aim;

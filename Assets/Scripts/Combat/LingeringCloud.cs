@@ -46,19 +46,27 @@ namespace FrameBlast.Combat
         readonly HashSet<IHittable> struck = new HashSet<IHittable>();
         Hit hit;
         bool fromEnemy;
+        float size = 1f;
         bool released;
         float age;
         float nextTickTime;
 
-        /// <summary>今の広がり（m）</summary>
-        float CurrentRadius => radius * Mathf.Clamp01(age / growTime);
+        /// <summary>広がりきったときの広さ（半径、m）</summary>
+        public float Radius => radius * size;
+        /// <summary>残っている時間（秒）</summary>
+        public float Duration => duration;
 
-        /// <summary>雲を出す。byEnemy は、敵が出したか</summary>
-        public void Release(Hit payload, bool byEnemy)
+        /// <summary>今の広がり（m）</summary>
+        float CurrentRadius => radius * size * Mathf.Clamp01(age / growTime);
+
+        /// <summary>雲を出す。byEnemy は、敵が出したか。scale は広さの倍率</summary>
+        public void Release(Hit payload, bool byEnemy, float scale = 1f)
         {
             // 押し出さないように、向きのない攻撃にする
             hit = new Hit(payload.Damage * damageScale, payload.Element, payload.Potency, Vector3.zero, payload.Source, reactionScale: payload.ReactionScale);
             fromEnemy = byEnemy;
+            size = scale;
+            transform.localScale *= scale;
             released = true;
             // 出た瞬間には当てず、広がりはじめに逃げる間を残す
             nextTickTime = growTime * 0.6f;

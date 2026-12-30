@@ -10,7 +10,7 @@ namespace FrameBlast.UI
 {
     /// <summary>
     /// モンスター図鑑。左の一覧から選ぶと、右に条件と、撮った写真が出る。
-    /// 条件がそろったモンスターに決めると、そのスキルを使うようになる。
+    /// 条件が埋まるほど、そのモンスターの技の写真が強くなる。
     /// </summary>
     public class MonsterBookMenu : GameMenu
     {
@@ -36,11 +36,8 @@ namespace FrameBlast.UI
         [Tooltip("条件の札。モンスターの条件の数だけ使う")]
         [SerializeField] BookGoalView[] goals = new BookGoalView[0];
 
-        [Header("スキル")]
-        [Tooltip("覚えていれば中身を、まだなら「条件をそろえると」を出す")]
+        [Header("技")]
         [SerializeField] SkillSlotView skill;
-        [Tooltip("今使っているか、決めると何が起きるか")]
-        [SerializeField] TMP_Text actionLabel;
 
         readonly List<MonsterRowView> rows = new List<MonsterRowView>();
 
@@ -82,7 +79,7 @@ namespace FrameBlast.UI
             Open();
             if (rows.Count == 0) Build();
             RefreshRows();
-            MonsterRowView first = rows.Find(row => row.Record == log.Equipped) ?? rows.Find(row => row.Record.IsKnown) ?? rows[0];
+            MonsterRowView first = rows.Find(row => row.Record.IsKnown) ?? rows[0];
             ShowDetail(first);
             first.Select();
             log.NotifyOpened();
@@ -93,22 +90,21 @@ namespace FrameBlast.UI
             foreach (MonsterRecord record in log.Records)
             {
                 MonsterRowView row = Instantiate(rowPrefab, list);
-                row.Show(record, false);
+                row.Show(record);
                 row.Focused += ShowDetail;
-                row.Chosen += Choose;
                 rows.Add(row);
             }
         }
 
         void RefreshRows()
         {
-            int learned = 0;
+            int completed = 0;
             foreach (MonsterRowView row in rows)
             {
-                row.Show(row.Record, row.Record == log.Equipped);
-                if (row.Record.Skill != null) learned++;
+                row.Show(row.Record);
+                if (row.Record.IsComplete) completed++;
             }
-            countLabel.text = $"覚えたスキル　{learned} / {rows.Count}";
+            countLabel.text = $"完成　{completed} / {rows.Count}";
         }
 
         void ShowDetail(MonsterRowView row)
@@ -122,21 +118,7 @@ namespace FrameBlast.UI
                 goals[i].gameObject.SetActive(used);
                 if (used) goals[i].Show(record, i);
             }
-            skill.Bind(record.Skill, record.Skill != null ? skills.CooldownOf(record.Skill) : 0f, skills.ButtonName);
-            actionLabel.text = record.Skill == null ? "" : record == log.Equipped ? "このスキルを使っています" : "選ぶと、このスキルに替えます";
-        }
-
-        void Choose(MonsterRowView row)
-        {
-            if (row.Record == log.Equipped) return;
-            if (!log.Equip(row.Record))
-            {
-                sounds.Play(UiSound.Error);
-                return;
-            }
-            sounds.Play(UiSound.Equip);
-            RefreshRows();
-            ShowDetail(row);
+            skill.Bind(record, skills.Recipes);
         }
     }
 }

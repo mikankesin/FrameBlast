@@ -12,8 +12,6 @@ namespace FrameBlast.Saving
         public string monster;
         /// <summary>条件ごとの写真。まだのところは空</summary>
         public List<PhotoSave> photos = new List<PhotoSave>();
-        /// <summary>スキルの属性を変えるのに使った写真。なければ空</summary>
-        public PhotoSave element;
 
         public MonsterSave() { }
 
@@ -21,7 +19,6 @@ namespace FrameBlast.Saving
         {
             monster = record.Page.Monster.Id;
             for (int i = 0; i < record.Page.Goals.Count; i++) photos.Add(new PhotoSave(record.PhotoAt(i)));
-            element = new PhotoSave(record.ElementPhoto);
         }
 
         public void RestoreTo(MonsterLog log, GameDataCatalog catalog, PhotoImageStore images)
@@ -42,7 +39,7 @@ namespace FrameBlast.Saving
                 }
                 restored.Add(photo);
             }
-            log.Restore(record, restored, element.ToPhoto(catalog, images));
+            log.Restore(record, restored);
         }
     }
 }

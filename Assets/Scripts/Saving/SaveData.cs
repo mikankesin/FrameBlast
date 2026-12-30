@@ -33,16 +33,12 @@ namespace FrameBlast.Saving
         public List<string> equippedFrames = new List<string>();
         public List<string> equippedParts = new List<string>();
 
-        [Header("写真とスキル")]
+        [Header("写真")]
         public List<PhotoSave> hand = new List<PhotoSave>();
         public int selectedPhoto;
         /// <summary>モンスター図鑑（撮ったことのあるモンスターだけ）</summary>
         public List<MonsterSave> monsters = new List<MonsterSave>();
-        /// <summary>使うスキルのモンスター。なければ空</summary>
-        public string skillMonster = "";
-        /// <summary>スキルを次に使えるまでの残り時間（秒）</summary>
-        public float skillCooldown;
-        /// <summary>図鑑がなかったころのスキル。読むだけで、もう書かない</summary>
+        /// <summary>図鑑がなかったころの、捕まえたモンスター。読むだけで、もう書かない</summary>
         public List<SkillSave> skills = new List<SkillSave>();
         /// <summary>最近売った写真（続けて売ったときの値下がり）</summary>
         public List<SoldPhotoSave> soldPhotos = new List<SoldPhotoSave>();

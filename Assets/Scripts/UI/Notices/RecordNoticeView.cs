@@ -41,7 +41,7 @@ namespace FrameBlast.UI
             travel.Found += OnFound;
             book.Met += OnMet;
             book.Filled += OnFilled;
-            book.Learned += OnLearned;
+            book.Completed += OnCompleted;
             quests.Started += OnQuestStarted;
             quests.Finished += OnQuestFinished;
         }
@@ -51,7 +51,7 @@ namespace FrameBlast.UI
             travel.Found -= OnFound;
             book.Met -= OnMet;
             book.Filled -= OnFilled;
-            book.Learned -= OnLearned;
+            book.Completed -= OnCompleted;
             quests.Started -= OnQuestStarted;
             quests.Finished -= OnQuestFinished;
         }
@@ -63,7 +63,7 @@ namespace FrameBlast.UI
         void OnFilled(MonsterRecord record, int goal) =>
             waiting.Enqueue(($"図鑑　{record.Page.Monster.DisplayName}　{BookLabels.Progress(record)}", BookLabels.GoalName(record.Page.Goals[goal])));
 
-        void OnLearned(MonsterRecord record) => waiting.Enqueue(("図鑑の条件がそろって、スキルを覚えた", SkillLabels.Name(record.Skill)));
+        void OnCompleted(MonsterRecord record) => waiting.Enqueue(("図鑑がそろって、技が強くなった", record.Page.Monster.DisplayName));
 
         void OnQuestStarted(QuestRecord record) => waiting.Enqueue(("新しいクエスト", record.Data.Title));
 

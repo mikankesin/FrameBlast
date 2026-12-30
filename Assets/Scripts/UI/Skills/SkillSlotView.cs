@@ -1,34 +1,40 @@
+using FrameBlast.Bestiary;
+using FrameBlast.Photography;
 using FrameBlast.Skills;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
-    /// <summary>スキル 1 つの説明の札（図鑑の画面）</summary>
+    /// <summary>モンスターの技の説明の札（図鑑の画面）</summary>
     public class SkillSlotView : MonoBehaviour
     {
-        [Tooltip("使うボタンの名前。なければ空のまま")]
-        [SerializeField] TMP_Text keyLabel;
-        [Tooltip("スキルがあるときだけ出すもの")]
+        [Tooltip("技が分かっているときだけ出すもの")]
         [SerializeField] GameObject filled;
-        [Tooltip("スキルがないときだけ出すもの")]
+        [Tooltip("まだ分からないときだけ出すもの")]
         [SerializeField] GameObject empty;
-        [SerializeField] SkillPictureView picture;
+        [Tooltip("いちばん写りの良い写真。まだなければ隠す")]
+        [SerializeField] RawImage picture;
+        [SerializeField] GameObject pictureFrame;
         [SerializeField] TMP_Text nameLabel;
         [SerializeField] TMP_Text detailLabel;
         [SerializeField] TMP_Text descriptionLabel;
 
-        /// <summary>skill が null なら、空の札にする。cooldown は、装備を合わせた待ち時間（秒）</summary>
-        public void Bind(PhotoSkill skill, float cooldown, string buttonName = "")
+        /// <summary>まだ撮ったことのないモンスターなら、空の札にする</summary>
+        public void Bind(MonsterRecord record, SkillRecipeBook recipes)
         {
+            SkillData skill = record.IsKnown ? recipes.SkillFrom(record.Page.Monster) : null;
             filled.SetActive(skill != null);
             empty.SetActive(skill == null);
             if (skill == null) return;
-            if (keyLabel != null) keyLabel.text = buttonName;
-            picture.Show(skill);
-            nameLabel.text = SkillLabels.Name(skill);
-            detailLabel.text = $"{SkillLabels.Detail(skill, cooldown)}　{SkillLabels.ElementDetail(skill)}";
-            descriptionLabel.text = skill.Data.Description;
+
+            Photo best = record.BestPhoto;
+            pictureFrame.SetActive(best != null);
+            if (best != null) PhotoPictureFitter.Show(picture, best.Image);
+            nameLabel.text = skill.DisplayName;
+            detailLabel.text = SkillLabels.BookPower(record, recipes);
+            descriptionLabel.text = skill.Description;
         }
     }
 }

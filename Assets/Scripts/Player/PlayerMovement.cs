@@ -74,6 +74,7 @@ namespace FrameBlast.Player
         CharacterController controller;
         PlayerStats stats;
         Vector3 horizontalVelocity;
+        Vector3 dragVelocity;
         float verticalVelocity;
         bool isDashing;
         bool dashLatched;
@@ -238,12 +239,16 @@ namespace FrameBlast.Player
             UpdateJump(!isDodging && !IsCharging);
             UpdateGravity();
 
-            Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
+            Vector3 velocity = horizontalVelocity + dragVelocity + Vector3.up * verticalVelocity;
+            dragVelocity = Vector3.zero;
             CollisionFlags hits = controller.Move(velocity * Time.deltaTime);
 
             // 天井に頭をぶつけたら、上昇をやめて落ち始める
             if ((hits & CollisionFlags.Above) != 0 && verticalVelocity > 0f) verticalVelocity = 0f;
         }
+
+        /// <summary>このフレームの間だけ、velocity の速さで引っぱる（吸い込みの渦など）。続けるには、毎フレーム呼ぶ</summary>
+        public void Drag(Vector3 velocity) => dragVelocity += velocity;
 
         /// <summary>
         /// 入力をカメラから見た向きに直す。

@@ -19,7 +19,7 @@ namespace FrameBlast.Guides
         [InspectorName("アイテムを拾う")] PickUp,
         [InspectorName("モンスター図鑑を開く")] OpenBook,
         [InspectorName("図鑑の条件に合う写真を撮る")] FillBook,
-        [InspectorName("スキルを使う")] UseSkill,
+        [InspectorName("技の写真を撃つ")] UseSkill,
         [InspectorName("カメラの能力を手に入れる")] UnlockAbility,
         [InspectorName("属性の反応を起こす")] React,
         [InspectorName("スイッチを入れる")] SwitchOn,

@@ -38,6 +38,7 @@ namespace FrameBlast.Skills
 
         readonly HashSet<CombatTarget> struck = new HashSet<CombatTarget>();
         Vector3 direction;
+        float radius;
         float age;
         bool isReturning;
 
@@ -45,6 +46,8 @@ namespace FrameBlast.Skills
         {
             direction = Flat(Cast.AimPoint - Cast.Caster.position);
             direction = direction.sqrMagnitude > 0.01f ? direction.normalized : Cast.Caster.forward;
+            radius = hitRadius * Reach;
+            visual.localScale *= Reach;
         }
 
         void Update()
@@ -100,8 +103,8 @@ namespace FrameBlast.Skills
 
             // 1 フレームで大きく動いても、間の敵を飛ばさない
             Vector3 from = transform.position;
-            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(from, next) / hitRadius));
-            for (int i = 1; i <= steps; i++) HitInSphere(Vector3.Lerp(from, next, (float)i / steps), hitRadius, struck);
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(from, next) / radius));
+            for (int i = 1; i <= steps; i++) HitInSphere(Vector3.Lerp(from, next, (float)i / steps), radius, struck);
             transform.position = next;
         }
 

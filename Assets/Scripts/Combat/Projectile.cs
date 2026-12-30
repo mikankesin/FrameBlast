@@ -59,6 +59,8 @@ namespace FrameBlast.Combat
         public event Action<CombatTarget> Striking;
         /// <summary>攻撃を受けるもの（敵・仕掛け）に当たったとき。攻撃を渡したあとに呼ぶ</summary>
         public event Action<IHittable, Hit> Landed;
+        /// <summary>当たるか、時間がたつかして、消えるとき（消えた場所）</summary>
+        public event Action<Vector3> Finished;
 
         /// <summary>撃ち出す。target があれば、その中心に向かって曲がる。route があれば、それに沿って飛ぶ</summary>
         public void Launch(Hit payload, Vector3 launchDirection, AimTarget target, Transform shooter, IProjectilePath route = null)
@@ -115,6 +117,7 @@ namespace FrameBlast.Combat
         void FollowPath()
         {
             Vector3 step = path.Advance(Time.deltaTime) - transform.position;
+            if (!launched) return;
             float distance = step.magnitude;
             if (distance > 0.0001f) direction = step / distance;
             bool solid = path.IsSolid;
@@ -182,8 +185,14 @@ namespace FrameBlast.Combat
             Remove();
         }
 
+        /// <summary>当てずに消す（手元に戻ったブーメランなど）</summary>
+        public void Vanish() => Remove();
+
         void Remove()
         {
+            if (!launched) return;
+            launched = false;
+            Finished?.Invoke(transform.position);
             if (trail != null) trail.Detach();
             Destroy(gameObject);
         }

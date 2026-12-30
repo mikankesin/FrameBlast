@@ -161,16 +161,15 @@ namespace FrameBlast.EditorTools
             return null;
         }
 
-        static BalancePage Skills() => new BalancePage("スキル", "威力は、図鑑に貼ったモンスターの写真の威力にかける。技の広さや速さは、行を選ぶと下に出る。", SkillRows,
+        static BalancePage Skills() => new BalancePage("技", "技の写真の威力。モンスターの写真の威力にかける。技の広さや速さは、行を選ぶと下に出る。", SkillRows,
             BalanceColumn.Show("もとの敵", SkillSources, 130f),
-            BalanceColumn.Edit<SkillData>("威力の倍率", "powerScale"),
-            BalanceColumn.Edit<SkillData>("待ち時間", "cooldown"));
+            BalanceColumn.Edit<SkillData>("威力の倍率", "powerScale"));
 
         static List<BalanceRow> SkillRows()
         {
-            return Load<SkillData>(DataFolder).OrderBy(skill => skill.Cooldown).Select(skill =>
+            return Load<SkillData>(DataFolder).OrderBy(skill => skill.DisplayName).Select(skill =>
             {
-                BalanceRow row = new BalanceRow(skill.DisplayName, skill).Add("スキル", skill);
+                BalanceRow row = new BalanceRow(skill.DisplayName, skill).Add("技", skill);
                 if (skill.Effect == null) return row;
                 AddComponents(row, skill.Effect.gameObject);
                 foreach (MonoBehaviour part in GameParts(skill.Effect.gameObject)) AddReferenced(row, part);
@@ -234,7 +233,7 @@ namespace FrameBlast.EditorTools
             rows.Add(new BalanceRow("撮影", player).Add("カメラ", Part<PhotoCamera>(player)).Add("アルバム", Part<PhotoAlbum>(player)));
             rows.Add(new BalanceRow("写真の装備", player).Add("装備", Part<PlayerEquipment>(player)));
             rows.Add(new BalanceRow("写真を売る", player).Add("売る", Part<PhotoSeller>(player)));
-            foreach (SkillRecipeBook book in Load<SkillRecipeBook>(DataFolder)) rows.Add(new BalanceRow("スキル", book).Add("スキルの決まり", book));
+            foreach (SkillRecipeBook book in Load<SkillRecipeBook>(DataFolder)) rows.Add(new BalanceRow("技", book).Add("技の写真の決まり", book));
             return rows;
         }
 

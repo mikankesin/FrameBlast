@@ -13,7 +13,8 @@ namespace FrameBlast.UI
         /// <summary>写真。アイテムのときは null</summary>
         public Photo Photo;
         /// <summary>同じものかを見分けるためのもの</summary>
-        public object Key => Photo != null ? (object)Photo : Item;
+        public object Key { get => key ?? (Photo != null ? (object)Photo : Item); set => key = value; }
+        object key;
         /// <summary>絵の下に出す文字（値段や Lv）</summary>
         public string Caption = "";
         /// <summary>今付けているか</summary>

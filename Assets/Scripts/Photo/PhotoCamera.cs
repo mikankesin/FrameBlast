@@ -13,6 +13,7 @@ namespace FrameBlast.Photography
     /// ・写っている被写体のうち、いちばん狙えているもの（SubjectFraming.AimOffset）を主役にする
     /// ・モンスターなら、部位と撮った角度も記録する
     /// ・今のモード（PhotoModes）を写真に記録し、写っていたもの全部に、写ったことを知らせる
+    /// ・モンスターが攻撃している瞬間なら、技の写真になる（IPhotoTechnique）
     /// ・写真は PhotoAlbum に入れる。何も写っていなければ写真にならない
     /// </summary>
     [RequireComponent(typeof(PlayerAim))]
@@ -45,6 +46,8 @@ namespace FrameBlast.Photography
         PhotoModes modes;
         PlayerStats stats;
         IShutterCatch shutterCatch;
+        IPhotoTechnique technique;
+        IPhotoPassive passive;
         float lastShotTime = float.NegativeInfinity;
         float aimStartTime;
         bool wasAiming;
@@ -72,7 +75,7 @@ namespace FrameBlast.Photography
         }
 
         /// <summary>装備を合わせた、次に撮れるまでの時間（秒）</summary>
-        float ShutterInterval => shutterCooldown * StatMultiplier(PlayerStat.ShutterInterval);
+        float ShutterInterval => shutterCooldown * StatMultiplier(PlayerStat.ShutterInterval) * (passive != null ? passive.ShutterScale : 1f);
 
         /// <summary>構え終わって、撮れる状態か（次に撮れるまでの待ち時間は含まない）</summary>
         public bool IsReady => aim.IsAiming && wasAiming && Time.time - aimStartTime >= readyDelay;
@@ -86,6 +89,8 @@ namespace FrameBlast.Photography
             stats = GetComponent<PlayerStats>();
             modes = GetComponent<PhotoModes>();
             shutterCatch = GetComponent<IShutterCatch>();
+            technique = GetComponent<IPhotoTechnique>();
+            passive = GetComponent<IPhotoPassive>();
         }
 
         void OnEnable()
@@ -122,6 +127,7 @@ namespace FrameBlast.Photography
             }
 
             Photo photo = Take(preview);
+            passive?.OnTaken(photo, preview.Subject, exposed);
             if (album != null) album.Add(photo);
             PhotoTaken?.Invoke(photo);
             preview.Subject.NotifyTaken(photo);
@@ -133,6 +139,9 @@ namespace FrameBlast.Photography
         {
             return IsReady && ShutterCharge >= 1f;
         }
+
+        /// <summary>今のモードの能力。「ふつう」なら null</summary>
+        CameraAbilityData Mode => modes != null ? modes.Mode : null;
 
         /// <summary>装備による倍率</summary>
         float StatMultiplier(PlayerStat stat) => stats != null ? stats.Current.Multiplier(stat) : 1f;
@@ -158,6 +167,9 @@ namespace FrameBlast.Photography
             }
             return true;
         }
+
+        /// <summary>最後に調べたとき（TryPreview）に、画面に写っていたもの</summary>
+        public IReadOnlyList<SubjectFraming> Visible => visible;
 
         /// <summary>今撮ったら、どんな写真になるかを調べる。何も写らなければ false</summary>
         public bool TryPreview(out PhotoPreview preview)
@@ -185,14 +197,16 @@ namespace FrameBlast.Photography
                 elevation = PhotoAnalyzer.GetElevation(bounds.center, cameraPosition, framing);
             }
 
-            float quality = Mathf.Clamp01(main.Quality * StatMultiplier(PlayerStat.PhotoQuality) * target.QualityScale(part));
-            return new PhotoPreview(main, quality, part, direction, elevation);
+            float quality = Mathf.Clamp01(main.Quality * StatMultiplier(PlayerStat.PhotoQuality) * target.QualityScale(part) * (passive != null ? passive.QualityScale : 1f));
+            bool isTechnique = technique != null && technique.CanCapture(target, Mode);
+            float distance = Vector3.Distance(cameraPosition, target.transform.position);
+            return new PhotoPreview(main, quality, part, direction, elevation, distance, isTechnique);
         }
 
         /// <summary>preview の中身で、今の画面を写真にする</summary>
         Photo Take(PhotoPreview preview)
         {
-            Photo photo = preview.ToPhoto(Time.time, modes != null ? modes.Mode : null);
+            Photo photo = preview.ToPhoto(Time.time, Mode);
             photo.AbilityTimeScale = StatMultiplier(PlayerStat.AbilityTime);
             if (imageRecorder != null) photo.AttachPicture(new PhotoPicture(imageRecorder.Record(ViewCamera)));
             return photo;
@@ -203,6 +217,7 @@ namespace FrameBlast.Photography
             string text = $"[Photo] {photo.Subject.DisplayName}（{photo.Kind}／属性 {photo.Element}）写り {photo.Quality:P0}";
             if (photo.Kind == SubjectKind.Monster)
                 text += $"／部位 {photo.Part}／方向 {photo.Direction}／高さ {photo.Elevation}";
+            if (photo.IsTechnique) text += "／技の写真";
             if (photo.Mode != null) text += $"／モード {photo.Mode.ModeName}";
             if (photo.Motion != PhotoMotion.None) text += $"／動き {photo.Motion}";
             return text;

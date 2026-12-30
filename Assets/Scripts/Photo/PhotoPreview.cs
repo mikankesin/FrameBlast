@@ -17,18 +17,29 @@ namespace FrameBlast.Photography
         public readonly ShotDirection Direction;
         public readonly ShotElevation Elevation;
 
+        /// <summary>カメラから主役までの距離（m）</summary>
+        public readonly float Distance;
+        /// <summary>技の写真になるか</summary>
+        public readonly bool IsTechnique;
+
         public PhotoSubject Subject => Framing.Subject;
 
-        public PhotoPreview(SubjectFraming framing, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation)
+        public PhotoPreview(SubjectFraming framing, float quality, BodyPart part, ShotDirection direction, ShotElevation elevation, float distance, bool isTechnique)
         {
             Framing = framing;
             Quality = quality;
             Part = part;
             Direction = direction;
             Elevation = elevation;
+            Distance = distance;
+            IsTechnique = isTechnique;
         }
 
         /// <summary>この内容の写真を作る。絵は付いていない。mode は撮ったときのモード（「ふつう」なら null）</summary>
-        public Photo ToPhoto(float takenAt, CameraAbilityData mode = null) => new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt, Subject.Motion, mode);
+        public Photo ToPhoto(float takenAt, CameraAbilityData mode = null) => new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt, Subject.Motion, mode)
+        {
+            Distance = Distance,
+            IsTechnique = IsTechnique,
+        };
     }
 }

@@ -102,10 +102,10 @@ namespace FrameBlast.Skills
             blastVisual.gameObject.SetActive(true);
             blastVisual.localScale = Vector3.zero;
             SoundPlayer.PlayAt(blastSound, transform.position);
-            PlayEffect(blastEffect, transform.position, Quaternion.identity);
-            PlayGroundEffect(groundEffect, transform.position);
-            PlayElementBurst(transform.position + Vector3.up * 0.5f, elementScale);
-            HitInSphere(transform.position, blastRadius, new HashSet<CombatTarget>());
+            PlayEffect(blastEffect, transform.position, Quaternion.identity, Reach);
+            PlayGroundEffect(groundEffect, transform.position, Reach);
+            PlayElementBurst(transform.position + Vector3.up * 0.5f, elementScale * Reach);
+            HitInSphere(transform.position, blastRadius * Reach, new HashSet<CombatTarget>());
         }
 
         void UpdateBlast()
@@ -113,7 +113,7 @@ namespace FrameBlast.Skills
             float t = age / blastDuration;
             // 勢いよく広がって、ゆっくり止まる
             float grow = 1f - Mathf.Pow(1f - Mathf.Clamp01(t * 1.4f), 3f);
-            blastVisual.localScale = Vector3.one * (blastRadius * grow);
+            blastVisual.localScale = Vector3.one * (blastRadius * Reach * grow);
             SetIntensity(blastOpacity * Mathf.Clamp01(1f - t));
             if (t >= 1f) Destroy(gameObject, 0.6f);
         }

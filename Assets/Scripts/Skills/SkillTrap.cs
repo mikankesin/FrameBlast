@@ -61,7 +61,7 @@ namespace FrameBlast.Skills
             Vector3 forward = offset.sqrMagnitude > 0.01f ? offset : Cast.Caster.forward;
             transform.SetPositionAndRotation(position, Quaternion.LookRotation(forward));
 
-            fullScale = animator.transform.localScale;
+            fullScale = animator.transform.localScale * Reach;
             animator.transform.localScale = Vector3.zero;
             flash.gameObject.SetActive(false);
             PlayGroundEffect(placeEffect, position, 0.7f);
@@ -85,7 +85,7 @@ namespace FrameBlast.Skills
 
                 case Phase.Bitten:
                     float t = Mathf.Clamp01(age / lingerTime);
-                    flash.localScale = Vector3.one * (biteRadius * (1f - Mathf.Pow(1f - t, 3f)));
+                    flash.localScale = Vector3.one * (biteRadius * Reach * (1f - Mathf.Pow(1f - t, 3f)));
                     SetIntensity(1f - t);
                     if (t >= 1f) Enter(Phase.Leaving);
                     break;
@@ -107,7 +107,7 @@ namespace FrameBlast.Skills
         CombatTarget FindVictim()
         {
             CombatTarget nearest = null;
-            float best = triggerRadius;
+            float best = triggerRadius * Reach;
             foreach (CombatTarget target in CombatTarget.Active)
             {
                 float distance = Vector3.Distance(target.transform.position, transform.position);
@@ -134,7 +134,7 @@ namespace FrameBlast.Skills
             if (sparks != null) sparks.Play();
             SoundPlayer.PlayAt(biteSound, transform.position);
             PlayGroundEffect(biteEffect, transform.position, 0.8f);
-            HitInSphere(transform.position + Vector3.up * 0.7f, biteRadius, new HashSet<CombatTarget>());
+            HitInSphere(transform.position + Vector3.up * 0.7f, biteRadius * Reach, new HashSet<CombatTarget>());
             Enter(Phase.Bitten);
         }
     }

@@ -30,7 +30,7 @@ namespace FrameBlast.UI
                 case PlayerStat.AimSpeed: return "構え中の速さ";
                 case PlayerStat.HandCapacity: return "手札";
                 case PlayerStat.AbilityTime: return "能力の時間";
-                case PlayerStat.SkillCooldown: return "スキルの待ち";
+                case PlayerStat.TechniquePower: return "技の威力";
                 case PlayerStat.DodgeDistance: return "回避の距離";
                 case PlayerStat.Regeneration: return "自然回復";
                 default: return "無敵時間";
@@ -45,8 +45,8 @@ namespace FrameBlast.UI
             return (number >= 0 ? "+" : "") + number + (isCount ? "枚" : "%");
         }
 
-        /// <summary>上がると損をする能力か（撮る間隔・スキルの待ち時間）</summary>
-        public static bool LowerIsBetter(PlayerStat stat) => stat == PlayerStat.ShutterInterval || stat == PlayerStat.SkillCooldown;
+        /// <summary>上がると損をする能力か（撮る間隔）</summary>
+        public static bool LowerIsBetter(PlayerStat stat) => stat == PlayerStat.ShutterInterval;
 
         public static string SlotName(CameraPartSlot slot)
         {
@@ -72,14 +72,15 @@ namespace FrameBlast.UI
         {
             StringBuilder text = new StringBuilder();
             foreach (PartEffect effect in part.Effects)
-            {
-                string now = Value(effect.Stat, effect.ValueAt(level));
-                string next = Value(effect.Stat, effect.ValueAt(nextLevel));
-                if (text.Length > 0) text.Append('\n');
-                text.Append(StatName(effect.Stat)).Append(' ').Append(now);
-                if (next != now) text.Append(" <color=#3F8A55>→ ").Append(next).Append("</color>");
-            }
+                AppendLine(text, StatName(effect.Stat), Value(effect.Stat, effect.ValueAt(level)), Value(effect.Stat, effect.ValueAt(nextLevel)));
             return text.ToString();
+        }
+
+        static void AppendLine(StringBuilder text, string name, string now, string next)
+        {
+            if (text.Length > 0) text.Append('\n');
+            text.Append(name).Append(' ').Append(now);
+            if (next != now) text.Append(" <color=#3F8A55>→ ").Append(next).Append("</color>");
         }
 
         /// <summary>次の強化で変わる効果（作業台の画面用）</summary>

@@ -147,16 +147,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Skill",
-                    "type": "Button",
-                    "id": "2af7a8fb-26c1-429f-95dd-73ac89338d2d",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "SwitchMode",
                     "type": "Button",
                     "id": "7c1f4e02-9a5d-4b1e-8f63-2d5a90c7b311",
@@ -714,28 +704,6 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Crouch",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "c36f7869-3835-4aca-a59b-03f52caca13e",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Skill",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "8fe4321b-a2e7-4609-b48c-9017405645a0",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Skill",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
