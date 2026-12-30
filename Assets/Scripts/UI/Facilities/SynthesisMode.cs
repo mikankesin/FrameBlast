@@ -1,3 +1,4 @@
+using FrameBlast.Abilities;
 using System.Collections.Generic;
 using FrameBlast.Combat;
 using FrameBlast.Photography;
@@ -29,7 +30,8 @@ namespace FrameBlast.UI
 
         TradeEntry CreateEntry(Photo photo)
         {
-            PhotoSkill next = skills.Recipes.ChangeElement(skills.Current, photo);
+            // 属性を使えるようになるまでは、合成しても何も変わらない
+            PhotoSkill next = PlayerAbilities.AllowsElements ? skills.Recipes.ChangeElement(skills.Current, photo) : null;
             SynthesisResult check = skills.Current == null ? SynthesisResult.NeedSkill
                 : next == null ? SynthesisResult.NoChange
                 : SynthesisResult.Ok;
@@ -40,7 +42,7 @@ namespace FrameBlast.UI
                 Status = $"手札　{album.Photos.Count} / {album.Capacity} 枚",
                 Effects = SkillLabels.SynthesisLines(skills.Current, next),
                 MaxCount = check == SynthesisResult.Ok ? 1 : 0,
-                BlockedReason = check == SynthesisResult.NoChange && photo.Element == Element.None
+                BlockedReason = !PlayerAbilities.AllowsElements ? "まだ属性を使えません" : check == SynthesisResult.NoChange && photo.Element == Element.None
                     ? "属性のない写真では、変わりません"
                     : SkillLabels.Message(check),
                 ActionLabel = "合成する",

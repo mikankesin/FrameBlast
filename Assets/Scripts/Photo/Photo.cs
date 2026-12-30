@@ -16,8 +16,8 @@ namespace FrameBlast.Photography
         public SubjectData Subject { get; }
         /// <summary>被写体の種類</summary>
         public SubjectKind Kind => Subject.Kind;
-        /// <summary>被写体の属性</summary>
-        public Element Element => Subject.Element;
+        /// <summary>この写真の属性。属性を使えるようになるまでは、どれも無属性（PlayerAbilities.AllowsElements）</summary>
+        public Element Element => PlayerAbilities.AllowsElements ? Subject.Element : Element.None;
         /// <summary>写りの良さ（0〜1）。撃ったときの強さになる</summary>
         public float Quality { get; }
         /// <summary>写りの良さで決まる倍率。range は、いちばん悪いときと、いちばん良いときの倍率</summary>

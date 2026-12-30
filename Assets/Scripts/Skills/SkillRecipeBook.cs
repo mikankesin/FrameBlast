@@ -26,7 +26,7 @@ namespace FrameBlast.Skills
             SkillData data = SkillFrom(photo.Subject);
             if (data == null) return null;
             float power = photo.Subject.Power * photo.QualityScale(qualityPowerRange) * data.PowerScale;
-            return new PhotoSkill(data, photo.Element, power, photo.Quality, photo, null);
+            return new PhotoSkill(data, photo.Subject.Element, power, photo.Quality, photo, null);
         }
 
         /// <summary>skill に photo を合成して、属性を変えたスキル。変わらなければ null（写真は減らない。画面の予告にも使う）</summary>
@@ -34,9 +34,11 @@ namespace FrameBlast.Skills
         {
             if (skill == null || photo == null) return null;
             // 同じ属性でも、もっとよく写った写真なら、効き目を上げられる
-            bool stronger = photo.Element != Combat.Element.None && photo.Quality > skill.Potency;
-            if (photo.Element == skill.Element && !stronger) return null;
-            return new PhotoSkill(skill.Data, photo.Element, skill.Power, photo.Quality, skill.SourcePhoto, photo);
+            // 属性をまだ使えないときも、覚えている属性で比べる
+            Combat.Element element = photo.Subject.Element;
+            bool stronger = element != Combat.Element.None && photo.Quality > skill.Potency;
+            if (element == skill.BaseElement && !stronger) return null;
+            return new PhotoSkill(skill.Data, element, skill.Power, photo.Quality, skill.SourcePhoto, photo);
         }
     }
 }

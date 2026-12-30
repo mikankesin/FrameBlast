@@ -14,6 +14,8 @@ namespace FrameBlast.Abilities
     {
         [Tooltip("このシーンの中だけで使える能力。手に入れたことにはならず、外には持ち出せない（ヌシの間や、仕掛けを試すシーンで使う）")]
         [SerializeField] List<CameraAbilityData> startingAbilities = new List<CameraAbilityData>();
+        [Tooltip("写真とスキルの属性を使うのにいる能力。手に入れるまでは、何を撮っても無属性になる。空なら、始めから使える")]
+        [SerializeField] CameraAbilityData elementAbility;
 
         readonly List<CameraAbilityData> owned = new List<CameraAbilityData>();
         readonly List<CameraAbilityData> borrowed = new List<CameraAbilityData>();
@@ -47,6 +49,9 @@ namespace FrameBlast.Abilities
         {
             return required == null || (Current != null && Current.Has(required));
         }
+
+        /// <summary>写真とスキルの属性を、今使えるか</summary>
+        public static bool AllowsElements => Current == null || Allows(Current.elementAbility);
 
         /// <summary>今使えるか。シーンの中だけで使えるものや、借りているものも含む</summary>
         public bool Has(CameraAbilityData ability) => owned.Contains(ability) || borrowed.Contains(ability) || startingAbilities.Contains(ability);
