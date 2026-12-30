@@ -3354,6 +3354,7 @@ GameObject:
   - component: {fileID: 3692120857701501819}
   - component: {fileID: 2393336064614884880}
   - component: {fileID: 4324829412750370183}
+  - component: {fileID: 6583286013838957136}
   m_Layer: 0
   m_Name: EternalFrame
   m_TagString: Untagged
@@ -3425,7 +3426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa53841f0ae12f47b7fa9d182bde587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.Health
-  maxHealth: 640
+  maxHealth: 5120
 --- !u!114 &458300832686171691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3973,6 +3974,35 @@ MonoBehaviour:
   landEffect: {fileID: 8875513301718763359, guid: 3ae6dee7b0c61774d96440ca3aff304c, type: 3}
   effectScale: 2
   landSound: {fileID: 11400000, guid: 503ff3dd7033f5e49b6b50789e502118, type: 2}
+--- !u!114 &6583286013838957136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861640855843724635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 079a40db78660444eb745047e3431fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.FrameEntrance
+  frame: {fileID: 3274053889574773477}
+  hiddenDepth: 8
+  riseTime: 4
+  riseSound: {fileID: 11400000, guid: 4026722ec91fcb541907b75286424dd6, type: 2}
+  riseEffect: {fileID: 4009142082095579236, guid: 5ea9c81a41131644199c288f59ed6a91, type: 3}
+  effectScale: 1.5
+  gems:
+  - {fileID: 5600665402750715089}
+  - {fileID: 2253225672222570207}
+  - {fileID: 7871011322995358293}
+  - {fileID: 6490806539024002161}
+  gemColor: {r: 6, g: 3.4, b: 0.9, a: 1}
+  gemSound: {fileID: 11400000, guid: fb17a07873a4d124c8e9b354421178f9, type: 2}
+  eye: {fileID: 3852796320939926371}
+  eyeLight: {fileID: 250442161775386259}
+  openTime: 1.4
+  openSound: {fileID: 11400000, guid: 99c6369b378a415428c43e5a8564777e, type: 2}
 --- !u!1 &7106712138728376225
 GameObject:
   m_ObjectHideFlags: 0

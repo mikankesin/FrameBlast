@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace FrameBlast.Bosses
 {
-    /// <summary>【永遠の額縁】倒されると、背中の枠が後ろへ倒れて砕ける</summary>
+    /// <summary>【思い出の守り人】倒されると、背中の枠が後ろへ倒れて砕ける</summary>
     [RequireComponent(typeof(EnemyBrain))]
     public class FrameFall : MonoBehaviour
     {

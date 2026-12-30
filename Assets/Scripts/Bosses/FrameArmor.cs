@@ -11,7 +11,7 @@ using Random = UnityEngine.Random;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【永遠の額縁】閉じ込めた 4 つの思い出（FrameSeal）を、順番にまとう。
+    /// 【思い出の守り人】閉じ込めた 4 つの思い出（FrameSeal）を、順番にまとう。
     /// まとっている思い出に合うカメラの能力を使うと、一度で構えが崩れ、起き上がると次の思い出をまとう。
     /// ふつうに当てたダメージは、ほとんど通らない。
     /// </summary>
@@ -104,7 +104,8 @@ namespace FrameBlast.Bosses
             Target.PhotoReceived -= OnPhotoReceived;
             subject.Exposed -= OnExposed;
             photoStop.Stopped -= OnStopped;
-            if (IsHidden) SetHidden(false);
+            // シーンが閉じるときは、エフェクトを出さない
+            if (IsHidden && gameObject.scene.isLoaded) SetHidden(false);
         }
 
         protected override void Update()

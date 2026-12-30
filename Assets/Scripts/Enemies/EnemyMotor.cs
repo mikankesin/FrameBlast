@@ -1,3 +1,4 @@
+using FrameBlast.Player;
 using UnityEngine;
 
 namespace FrameBlast.Enemies
@@ -25,6 +26,10 @@ namespace FrameBlast.Enemies
         /// <summary>まっすぐ進めないときに、順番に試す向き（度）</summary>
         static readonly float[] avoidAngles = { 0f, 35f, -35f, 70f, -70f, 105f, -105f };
         static readonly RaycastHit[] hits = new RaycastHit[8];
+        /// <summary>主人公の体の大きさ（m）と、重なったときに離れる速さ（m/秒）</summary>
+        const float PlayerRadius = 0.3f;
+        const float PlayerHeight = 1.6f;
+        const float SeparateSpeed = 4f;
 
         CharacterController controller;
         Vector3 velocity;
@@ -107,7 +112,26 @@ namespace FrameBlast.Enemies
             velocity = Vector3.MoveTowards(velocity, desiredVelocity, acceleration * dt);
             push = Vector3.MoveTowards(push, Vector3.zero, knockbackDamping * dt);
             verticalVelocity = controller.isGrounded && verticalVelocity <= 0f ? -2f : verticalVelocity - gravity * dt;
-            controller.Move((velocity * SpeedScale + push + Vector3.up * verticalVelocity) * dt);
+            Vector3 step = KeepOffPlayer((velocity * SpeedScale + push) * dt, dt);
+            controller.Move(step + Vector3.up * (verticalVelocity * dt));
+        }
+
+        /// <summary>主人公に重なる分の動きを取りのぞく。突進などの勢いで、上に乗り上げないようにする</summary>
+        Vector3 KeepOffPlayer(Vector3 step, float dt)
+        {
+            PlayerHitReceiver player = PlayerHitReceiver.Current;
+            if (player == null) return step;
+            float scale = transform.lossyScale.x;
+            Vector3 to = player.transform.position - transform.position;
+            if (to.y > controller.height * scale * 0.8f || to.y < -PlayerHeight) return step;
+            to.y = 0f;
+            float distance = to.magnitude;
+            Vector3 direction = distance > 0.01f ? to / distance : transform.forward;
+            float room = distance - controller.radius * scale - PlayerRadius;
+            // もう重なっていれば、少しずつ離れる
+            float allowed = Mathf.Max(room, -SeparateSpeed * dt);
+            float inward = Vector3.Dot(step, direction);
+            return inward > allowed ? step - direction * (inward - allowed) : step;
         }
 
         void Turn(Vector3 direction, float turnSpeed)

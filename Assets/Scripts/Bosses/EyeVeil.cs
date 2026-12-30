@@ -11,7 +11,7 @@ using UnityEngine;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【見つめる瞳】姿を消す。消えている間は、「見通す」モードで構えたときだけ、うっすら見える（GhostView）。
+    /// 【霧鏡のフクロウ】姿を消す。消えている間は、「見通す」モードで構えたときだけ、うっすら見える（GhostView）。
     /// 消えたまま光の玉を撃ってくる。写真に撮ると姿が現れて、しばらく動けなくなる。
     /// 段階が進むと、消えるたびにまぼろし（EyeDecoy）が混じる。
     /// </summary>
@@ -89,7 +89,8 @@ namespace FrameBlast.Bosses
         {
             subject.Exposed -= OnExposed;
             if (phases != null) phases.Advanced -= OnAdvanced;
-            if (IsHidden) SetHidden(false);
+            // シーンが閉じるときは、エフェクトを出さない
+            if (IsHidden && gameObject.scene.isLoaded) SetHidden(false);
         }
 
         /// <summary>段階が進んだら、ほえ終わるとすぐに、まぼろしと一緒に消える</summary>

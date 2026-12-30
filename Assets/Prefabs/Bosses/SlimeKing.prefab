@@ -40393,7 +40393,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6642054793935984310, guid: 55965a05908048f49a56474a86aac476, type: 3}
       propertyPath: maxHealth
-      value: 460
+      value: 3680
       objectReference: {fileID: 0}
     - target: {fileID: 6926499614291532343, guid: 55965a05908048f49a56474a86aac476, type: 3}
       propertyPath: drops.Array.size

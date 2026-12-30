@@ -133,3 +133,195 @@ MonoBehaviour:
     - kind: 3
       minQuality: 0.3
       attack: {fileID: 0}
+  - monster: {fileID: 11400000, guid: cabb1129c0a88a044a94493481e1db18, type: 2}
+    description: "\u77F3\u306E\u677F\u3092\u56DE\u3057\u3066\u8EAB\u3092\u5B88\u308B\u3002\u64AE\u3063\u3066\u6B62\u3081\u308B\u3068\u3001\u677F\u304C\u958B\u304F\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 2
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: 986e0490c63615d42a1c07b948833a99, type: 2}
+  - monster: {fileID: 11400000, guid: d8afa55b6e2e6624caef30866f0bd4e5, type: 2}
+    description: "\u524D\u306F\u304B\u305F\u3044\u88C5\u7532\u3002\u8D70\u308A\u51FA\u3059\u77AC\u9593\u3092\u64AE\u308B\u3068\u3001\u88C5\u7532\u306B\u3059\u304D\u9593\u304C\u3067\u304D\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 2
+      minQuality: 0.3
+      attack: {fileID: 0}
+  - monster: {fileID: 11400000, guid: 6b153bf3856f2f74c848dd14e5824cd7, type: 2}
+    description: "\u91CD\u308A\u3092\u632F\u308A\u306A\u304C\u3089\u98DB\u3076\u3002\u3044\u3064\u64AE\u3063\u3066\u3082\u300C\u63FA\u308C\u308B\u300D\u304C\u5199\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 4
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: c70067d5c5d8e7f4b99f3d59063a85be, type: 2}
+  - monster: {fileID: 11400000, guid: c7a61161b9ece4141aa97c886e425fce, type: 2}
+    description: "\u91DD\u3092\u4E09\u3064\u7D9A\u3051\u3066\u6483\u3064\u3002\u6483\u3063\u3066\u3044\u308B\u9593\u3092\u64AE\u308B\u3068\u3001\u3088\u304F\u6B62\u307E\u308B\u3002"
+    goals:
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 4
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: e8ba141eb467f3f4c93870579ef37377, type: 2}
+  - monster: {fileID: 11400000, guid: 44fcf691f18fc74438313e0c3764500b, type: 2}
+    description: "\u9727\u306B\u307E\u304E\u308C\u3066\u3001\u59FF\u304C\u898B\u3048\u306A\u3044\u3002\u898B\u901A\u3059\u5199\u771F\u3067\u73FE\u308C\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 2
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: 914416348040254469091755308bc369, type: 2}
+  - monster: {fileID: 11400000, guid: 140a216bf4c0bb24c80eda13ecefb6f1, type: 2}
+    description: "\u3075\u3060\u3093\u306F\u59FF\u3092\u6D88\u3057\u3066\u3044\u308B\u3002\u672C\u7269\u306F\u3001\u77B3\u306E\u4E2D\u304C\u5149\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: e8ba141eb467f3f4c93870579ef37377, type: 2}
+  - monster: {fileID: 11400000, guid: d597aad783b6074409b9d3f193b8c990, type: 2}
+    description: "\u59FF\u3092\u6D88\u3057\u3066\u8FD1\u3065\u304D\u3001\u80DE\u5B50\u3092\u5E83\u3052\u308B\u3002\u5F8C\u308D\u306B\u6B8B\u50CF\u304C\u898B\u3048\u308B\u3002"
+    goals:
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 3
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: bbed11704aa1d4b4fa518a801a61e9ea, type: 2}
+  - monster: {fileID: 11400000, guid: 476af6a5155baac4fae2a84ef13cc75b, type: 2}
+    description: "\u5CA9\u306E\u3075\u308A\u3092\u3057\u3066\u5F85\u3063\u3066\u3044\u308B\u3002\u898B\u901A\u3059\u5199\u771F\u3067\u3001\u6B63\u4F53\u304C\u3070\u308C\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 5
+      minQuality: 0.7
+      attack: {fileID: 0}
+  - monster: {fileID: 11400000, guid: 1d4e6d280eb3ce54f9db354aaf97f5fc, type: 2}
+    description: "\u305A\u3063\u3068\u56DE\u3063\u3066\u3044\u308B\u9CE5\u3002\u3044\u3064\u64AE\u3063\u3066\u3082\u300C\u56DE\u308B\u300D\u304C\u5199\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 3
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 5
+      minQuality: 0.7
+      attack: {fileID: 0}
+  - monster: {fileID: 11400000, guid: 0fe8a5c81cf47f748b3fcc1e3f38ca15, type: 2}
+    description: "\u8179\u3067\u3059\u3079\u3063\u3066\u4F53\u5F53\u305F\u308A\u3059\u308B\u3002\u3044\u3064\u64AE\u3063\u3066\u3082\u300C\u3059\u3079\u308B\u300D\u304C\u5199\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 2
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 3
+      minQuality: 0.3
+      attack: {fileID: 0}
+  - monster: {fileID: 11400000, guid: 4430cdf223f61a3478ac0f32a4cbedcf, type: 2}
+    description: "\u5927\u304D\u306A\u76FE\u3067\u524D\u3092\u5B88\u308B\u3002\u300C\u56DE\u308B\u300D\u3092\u5F53\u3066\u308B\u3068\u3001\u80CC\u4E2D\u306E\u30BC\u30F3\u30DE\u30A4\u3092\u898B\u305B\u3066\u5012\u308C\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 5
+      minQuality: 0.7
+      attack: {fileID: 0}
+  - monster: {fileID: 11400000, guid: 8969dec067d018d4d9553f391b70c2a9, type: 2}
+    description: "\u77F3\u306E\u6BBB\u3068\u30CF\u30B5\u30DF\u3067\u3001\u3069\u3053\u3082\u5B88\u3063\u3066\u3044\u308B\u3002\u5199\u771F\u306E\u52D5\u304D\u3092\u5F53\u3066\u308B\u3068\u3001\u3072\u3063\u304F\u308A\u8FD4\u308B\u3002"
+    goals:
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 2
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 3
+      minQuality: 0.3
+      attack: {fileID: 0}
+  - monster: {fileID: 11400000, guid: d9997eb8efd11694c89c6aad1d2eac4f, type: 2}
+    description: "\u706B\u9262\u306B\u5165\u3063\u305F\u30B9\u30E9\u30A4\u30E0\u3002\u706B\u306E\u307E\u3082\u308A\u306F\u3001\u307B\u304B\u306E\u5C5E\u6027\u3067\u5272\u308C\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: c70067d5c5d8e7f4b99f3d59063a85be, type: 2}
+  - monster: {fileID: 11400000, guid: b9ecf44282cdb614c9256d7be9922fa2, type: 2}
+    description: "\u96FB\u6C17\u3092\u305F\u3081\u3066\u6D6E\u304B\u3076\u30AF\u30E9\u30B2\u3002\u96F7\u306E\u307E\u3082\u308A\u306F\u3001\u307B\u304B\u306E\u5C5E\u6027\u3067\u5272\u308C\u308B\u3002"
+    goals:
+    - kind: 4
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 5
+      minQuality: 0.7
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: e8ba141eb467f3f4c93870579ef37377, type: 2}
+  - monster: {fileID: 11400000, guid: 716d4597374311d42910e6d56382855f, type: 2}
+    description: "\u6C37\u306E\u7D50\u6676\u3092\u80CC\u8CA0\u3063\u3066\u3044\u308B\u3002\u6C37\u306E\u307E\u3082\u308A\u306F\u3001\u307B\u304B\u306E\u5C5E\u6027\u3067\u5272\u308C\u308B\u3002"
+    goals:
+    - kind: 1
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 2
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: 914416348040254469091755308bc369, type: 2}
+  - monster: {fileID: 11400000, guid: fe5f2c320f8cb2b4a8f6b11d320ddf36, type: 2}
+    description: "\u4F53\u306E\u8272\u304C\u5909\u308F\u308B\u30AB\u30E1\u30EC\u30AA\u30F3\u3002\u9577\u3044\u820C\u3067\u6253\u3063\u3066\u304F\u308B\u3002"
+    goals:
+    - kind: 0
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 2
+      minQuality: 0.3
+      attack: {fileID: 0}
+    - kind: 6
+      minQuality: 0
+      attack: {fileID: 11400000, guid: 986e0490c63615d42a1c07b948833a99, type: 2}

@@ -50,6 +50,8 @@ namespace FrameBlast.Enemies
         }
 
         [SerializeField] EnemyData data;
+        [Tooltip("動ける間、いつ撮っても写る動き（コマのように、ずっと回っている敵など）")]
+        [SerializeField] PhotoMotion usualMotion = PhotoMotion.None;
 
         CombatTarget combat;
         Health health;
@@ -118,6 +120,8 @@ namespace FrameBlast.Enemies
             get
             {
                 if (isStopped) return PhotoMotion.None;
+                bool isDown = state == EnemyState.Down || state == EnemyState.Immobilized || state == EnemyState.Dead;
+                if (usualMotion != PhotoMotion.None && !isDown) return usualMotion;
                 if (state == EnemyState.Attack && currentAttack != null) return currentAttack.Motion;
                 return CarriedMotion;
             }
@@ -336,10 +340,12 @@ namespace FrameBlast.Enemies
             return true;
         }
 
-        /// <summary>すぐに気づかせる（戦いの途中で出てくる敵）</summary>
+        /// <summary>すぐに気づかせる（戦いの途中で出てくる敵）。待ちぶせする敵は、物のふりをして待つ</summary>
         public void Alert()
         {
-            if (state == EnemyState.Wander) StartNotice();
+            if (state != EnemyState.Wander) return;
+            if (ambush != null) Rest();
+            else StartNotice();
         }
 
         void StartNotice()

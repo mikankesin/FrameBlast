@@ -7,7 +7,7 @@ using UnityEngine;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【移り気な大スライム】時間がたつか、倒れて起き上がるたびに、まとう属性が変わる。体の色と、撃ってくる弾も変わる。
+    /// 【万華鏡スライム】時間がたつか、倒れて起き上がるたびに、まとう属性が変わる。体の色と、撃ってくる弾も変わる。
     /// まとっている属性とちがう属性を当てると反応して、構えが崩れる（ReactionArmor）。
     /// </summary>
     [RequireComponent(typeof(EnemyBrain), typeof(ReactionArmor), typeof(ElementStatus))]

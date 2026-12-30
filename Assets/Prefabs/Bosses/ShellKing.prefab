@@ -178,7 +178,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6642054793935984310, guid: 045dcedb5467bcc41b16d04341809044, type: 3}
       propertyPath: maxHealth
-      value: 420
+      value: 3360
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6052756293634397133, guid: 045dcedb5467bcc41b16d04341809044, type: 3}

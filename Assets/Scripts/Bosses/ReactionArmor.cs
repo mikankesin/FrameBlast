@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FrameBlast.Bosses
 {
-    /// <summary>【移り気な大スライム】ふつうの攻撃はほとんど通らない。まとっている属性と反応させると、一度で構えが崩れる</summary>
+    /// <summary>【万華鏡スライム】ふつうの攻撃はほとんど通らない。まとっている属性と反応させると、一度で構えが崩れる</summary>
     public class ReactionArmor : BossArmor
     {
         [Header("属性の反応")]

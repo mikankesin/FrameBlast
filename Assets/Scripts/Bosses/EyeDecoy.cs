@@ -9,7 +9,7 @@ using UnityEngine;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【見つめる瞳】姿を消したときに混じる、まぼろし。「見通す」モードのファインダーにだけ写り、撮ると消える。
+    /// 【霧鏡のフクロウ】姿を消したときに混じる、まぼろし。「見通す」モードのファインダーにだけ写り、撮ると消える。
     /// 本物はいつもこちらを見ているが、まぼろしは目をそらしている。
     /// </summary>
     [RequireComponent(typeof(PhotoSubject), typeof(GhostView))]

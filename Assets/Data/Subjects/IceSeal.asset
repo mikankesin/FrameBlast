@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f3671dd3cf8b42ba4d8d58a44b715, type: 3}
+  m_Name: IceSeal
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
+  id: ice_seal
+  displayName: "\u6C37\u6ED1\u308A\u30A2\u30B6\u30E9\u30B7"
+  kind: 0
+  element: 4
+  power: 9
+  copiedAttack: {fileID: 0}
+  breaksArmor: 0
+  equipAttack: 0.08
+  equipSpeed: 0.15
+  sellPrice: 3

@@ -1925,7 +1925,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa53841f0ae12f47b7fa9d182bde587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Combat.Health
-  maxHealth: 460
+  maxHealth: 3680
 --- !u!114 &3653136891727196325
 MonoBehaviour:
   m_ObjectHideFlags: 0

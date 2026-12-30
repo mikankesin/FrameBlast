@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace FrameBlast.UI
 {
-    /// <summary>【永遠の額縁】が今まとっている思い出と、その割り方を、体力の下に出す</summary>
+    /// <summary>【思い出の守り人】が今まとっている思い出と、その割り方を、体力の下に出す</summary>
     public class FrameSealView : MonoBehaviour
     {
         [SerializeField] CanvasGroup group;

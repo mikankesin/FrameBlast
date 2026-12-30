@@ -1,6 +1,6 @@
 namespace FrameBlast.Bosses
 {
-    /// <summary>【永遠の額縁】がまとう思い出。それぞれ、ちがうカメラの能力で割れる</summary>
+    /// <summary>【思い出の守り人】がまとう思い出。それぞれ、ちがうカメラの能力で割れる</summary>
     public enum FrameSeal
     {
         None,

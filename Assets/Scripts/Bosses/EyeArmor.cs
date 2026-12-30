@@ -4,7 +4,7 @@ using FrameBlast.Enemies;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【見つめる瞳】攻撃するために絞りを開いている間だけ、中の瞳に当たる。閉じている間は弾かれる。
+    /// 【霧鏡のフクロウ】攻撃するために絞りを開いている間だけ、中の瞳に当たる。閉じている間は弾かれる。
     /// 姿を消している間（EyeVeil）は、開いていても当たらない。
     /// </summary>
     public class EyeArmor : BossArmor

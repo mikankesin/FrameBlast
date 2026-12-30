@@ -18,6 +18,9 @@ MonoBehaviour:
     2 \u56DE\u5F53\u305F\u308B"
   sources:
   - {fileID: 11400000, guid: 49f30039fdb193347acb2df8a1af33aa, type: 2}
+  - {fileID: 11400000, guid: 44fcf691f18fc74438313e0c3764500b, type: 2}
+  - {fileID: 11400000, guid: 1d4e6d280eb3ce54f9db354aaf97f5fc, type: 2}
+  - {fileID: 11400000, guid: 716d4597374311d42910e6d56382855f, type: 2}
   powerScale: 1.6
   cooldown: 12
   effect: {fileID: 8777445756245076680, guid: ecc8007772744d24e87417e9d2c9c953, type: 3}

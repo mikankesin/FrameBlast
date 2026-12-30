@@ -8,7 +8,7 @@ using UnityEngine;
 namespace FrameBlast.Bosses
 {
     /// <summary>
-    /// 【回る大甲羅】甲羅に弱点はない。「移す」モードで動きを写した写真を当てると、動きが移って構えが崩れる。
+    /// 【時止まりの大水車ガメ】甲羅に弱点はない。「移す」モードで動きを写した写真を当てると、動きが移って構えが崩れる。
     /// 回って走り回っているところへ「回る」写真を当てると、回りすぎて一度で崩れ、長く倒れる。
     /// </summary>
     [RequireComponent(typeof(ModelSpin))]

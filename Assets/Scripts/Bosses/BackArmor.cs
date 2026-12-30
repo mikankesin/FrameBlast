@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FrameBlast.Bosses
 {
-    /// <summary>【石の番人】背中の核だけが弱点。後ろから当てる（背中を撮った写真を撃つ）と効く</summary>
+    /// <summary>【刻みの番人】背中の核だけが弱点。後ろから当てる（背中を撮った写真を撃つ）と効く</summary>
     public class BackArmor : BossArmor
     {
         [Header("弱点")]

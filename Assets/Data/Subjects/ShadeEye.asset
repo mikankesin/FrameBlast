@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f3671dd3cf8b42ba4d8d58a44b715, type: 3}
+  m_Name: ShadeEye
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
+  id: shade_eye
+  displayName: "\u5F71\u5206\u8EAB\u30E1\u30C0\u30DE"
+  kind: 0
+  element: 3
+  power: 12
+  copiedAttack: {fileID: 0}
+  breaksArmor: 0
+  equipAttack: 0.18
+  equipSpeed: 0.1
+  sellPrice: 14
