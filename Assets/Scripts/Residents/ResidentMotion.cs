@@ -36,6 +36,15 @@ namespace FrameBlast.Residents
         [Tooltip("これより遠いときは、動きを休む（m）")]
         [SerializeField, Min(1f)] float activeDistance = 45f;
 
+        [Header("歩く")]
+        [Tooltip("1 歩で進む長さ（m）")]
+        [SerializeField, Min(0.1f)] float strideLength = 0.75f;
+        [Tooltip("歩くときの、体の上下（m）")]
+        [SerializeField, Min(0f)] float strideHeight = 0.05f;
+        [Tooltip("歩くときの、体のゆれと腕の振り（度）")]
+        [SerializeField, Min(0f)] float strideRoll = 3f;
+        [SerializeField, Min(0f)] float strideSwing = 32f;
+
         [Header("喜ぶ")]
         [SerializeField, Min(0f)] float hopHeight = 0.28f;
         [SerializeField, Min(0.05f)] float hopTime = 0.38f;
@@ -48,11 +57,17 @@ namespace FrameBlast.Residents
         Quaternion leftRest;
         Quaternion rightRest;
         Vector3 bodyRest;
+        Quaternion bodyTurn;
         Vector3 markRest;
         float phase;
         float yaw;
         float cheer;
         float hop;
+        float step;
+        float walk;
+
+        /// <summary>歩いている速さ（m/秒）。止まっていれば 0</summary>
+        public float Pace { get; set; }
 
         void Awake()
         {
@@ -61,6 +76,7 @@ namespace FrameBlast.Residents
             leftRest = leftArm.localRotation;
             rightRest = rightArm.localRotation;
             bodyRest = body.localPosition;
+            bodyTurn = body.localRotation;
             if (mark != null) markRest = mark.localPosition;
             // 並んでいる住人の動きがそろわないように、場所でずらす
             phase = Mathf.Repeat(transform.position.x * 0.37f + transform.position.z * 0.61f, 1f) * Mathf.PI * 2f;
@@ -98,7 +114,11 @@ namespace FrameBlast.Residents
             float time = Time.unscaledTime * breathRate * Mathf.PI * 2f + phase;
             float breath = Mathf.Sin(time);
             body.localScale = new Vector3(1f - breath * breathSize * 0.4f, 1f + breath * breathSize, 1f - breath * breathSize * 0.4f);
-            body.localPosition = bodyRest + Vector3.up * (hop * hopHeight);
+            walk = Mathf.MoveTowards(walk, Pace > 0f ? 1f : 0f, Time.deltaTime * 5f);
+            step += Pace / strideLength * Mathf.PI * Time.deltaTime;
+            float stride = Mathf.Sin(step) * walk;
+            body.localPosition = bodyRest + Vector3.up * (hop * hopHeight + Mathf.Abs(stride) * strideHeight);
+            body.localRotation = bodyTurn * Quaternion.Euler(0f, 0f, stride * strideRoll);
 
             float wanted = 0f;
             if (distance < lookDistance)
@@ -111,7 +131,7 @@ namespace FrameBlast.Residents
             float pitch = (isSad && distance > lookDistance ? sadAngle : isSad ? sadAngle * 0.4f : -2f) + breath * 0.8f;
             head.localRotation = headRest * Quaternion.Euler(pitch * (1f - cheer), yaw, Mathf.Sin(time * 0.5f) * 1.5f);
 
-            float swing = Mathf.Sin(time * 0.5f + 1f) * armSwing;
+            float swing = Mathf.Sin(time * 0.5f + 1f) * armSwing + stride * strideSwing;
             leftArm.localRotation = leftRest * Quaternion.Euler(swing, 0f, -cheer * cheerAngle);
             rightArm.localRotation = rightRest * Quaternion.Euler(-swing, 0f, cheer * cheerAngle);
 

@@ -12,5 +12,6 @@ namespace FrameBlast.Quests
         [InspectorName("物語の場面（key）を見る")] SeeMovie,
         [InspectorName("頼まれた写真を撮る")] TakePhoto,
         [InspectorName("写真を渡す")] GivePhoto,
+        [InspectorName("住人の話（key）を聞く")] Hear,
     }
 }

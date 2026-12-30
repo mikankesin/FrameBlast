@@ -17,7 +17,7 @@ namespace FrameBlast.Quests
         [SerializeField] string place;
         [Tooltip("goal が「能力を手に入れる」のとき")]
         [SerializeField] CameraAbilityData ability;
-        [Tooltip("ダンジョンのシーンの名前か、物語の場面の id")]
+        [Tooltip("ダンジョンのシーンの名前か、物語の場面・遺跡番の話の id")]
         [SerializeField] string key;
 
         public string Text => text;

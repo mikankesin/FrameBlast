@@ -111,7 +111,11 @@ namespace FrameBlast.Quests
 
         void Check()
         {
-            if (isQuiet) FindHelped();
+            if (isQuiet)
+            {
+                FindHelped();
+                FindPassed();
+            }
             bool previousDone = true;
             foreach (QuestRecord record in records)
             {
@@ -150,6 +154,7 @@ namespace FrameBlast.Quests
                     return hasTalked || (saver != null && saver.HasClearedAny);
                 case QuestGoal.Ability: return PlayerAbilities.Current != null && PlayerAbilities.Current.Has(step.Ability);
                 case QuestGoal.ClearDungeon: return saver != null && saver.HasCleared(step.Key);
+                case QuestGoal.Hear:
                 case QuestGoal.SeeMovie: return saver != null && saver.HasSeen(step.Key);
                 case QuestGoal.TakePhoto: return HasPhotoFor(record);
                 default: return false; // 渡したことは、OnHelped で知る
@@ -196,6 +201,33 @@ namespace FrameBlast.Quests
             if (record == null) return;
             Begin(record);
             SetStep(record, record.Data.Steps.Count);
+        }
+
+        /// <summary>
+        /// 後ろのメインが始まっているか、もう進んでいれば、前のメインは済んだことにする。
+        /// クエスト帳がなかったころや、目的を足す前のセーブで、前のメインに戻らないようにする
+        /// </summary>
+        void FindPassed()
+        {
+            bool isPassed = false;
+            for (int i = records.Count - 1; i >= 0; i--)
+            {
+                QuestRecord record = records[i];
+                if (record.Data.Kind != QuestKind.Main) continue;
+                if (isPassed)
+                {
+                    Begin(record);
+                    SetStep(record, record.Data.Steps.Count);
+                }
+                else isPassed = record.IsStarted || HasProgress(record);
+            }
+        }
+
+        bool HasProgress(QuestRecord record)
+        {
+            foreach (QuestStep step in record.Data.Steps)
+                if ((step.Goal == QuestGoal.Ability || step.Goal == QuestGoal.ClearDungeon) && IsDone(record, step)) return true;
+            return false;
         }
 
         /// <summary>クエスト帳がなかったころのセーブで、もう済ませた頼みごとを入れる</summary>

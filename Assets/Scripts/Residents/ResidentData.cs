@@ -12,6 +12,10 @@ namespace FrameBlast.Residents
         [Header("台詞")]
         [Tooltip("初めて話したとき。頼みごとがあれば、ここで頼む")]
         [SerializeField, TextArea(2, 3)] string[] greeting = new string[0];
+        [Tooltip("初めて話したとき、最後に足す話。空なら足さない")]
+        [SerializeField, TextArea(2, 3)] string rumor;
+        [Tooltip("rumor は、この名前の話（遺跡番の話の id）を聞いたあとは言わない")]
+        [SerializeField] string rumorUntil;
         [Tooltip("頼んだあと、まだ済んでいないとき")]
         [SerializeField, TextArea(2, 3)] string[] waiting = new string[0];
         [Tooltip("写真を受け取ったとき")]
@@ -28,6 +32,8 @@ namespace FrameBlast.Residents
 
         public string DisplayName => displayName;
         public IReadOnlyList<string> Greeting => greeting;
+        public string Rumor => rumor;
+        public string RumorUntil => rumorUntil;
         public IReadOnlyList<string> Waiting => waiting;
         public IReadOnlyList<string> Thanks => thanks;
         public IReadOnlyList<string> After => after;

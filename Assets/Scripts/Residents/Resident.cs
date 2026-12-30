@@ -4,6 +4,7 @@ using FrameBlast.Facilities;
 using FrameBlast.Gimmicks;
 using FrameBlast.Items;
 using FrameBlast.Photography;
+using FrameBlast.Saving;
 using UnityEngine;
 
 namespace FrameBlast.Residents
@@ -46,11 +47,23 @@ namespace FrameBlast.Residents
 
         public override void Use() => Talked?.Invoke(this);
 
+        /// <summary>初めて話すときに、うわさ話を足すか</summary>
+        bool HasRumor => !string.IsNullOrEmpty(data.Rumor) && !IsDone && !IsAfterEnding
+            && GameSaver.Current != null && !GameSaver.Current.HasSeen(data.RumorUntil);
+
+        /// <summary>話すことを替える（RuinKeeper が、場所ごとに替える）。wasHeard は、もう聞いた話か</summary>
+        public void Assign(ResidentData newData, bool wasHeard)
+        {
+            data = newData;
+            hasTalked = wasHeard;
+        }
+
         /// <summary>今話すこと。呼ぶと、話したことになる</summary>
         public IReadOnlyList<string> Talk()
         {
             bool isFirst = !hasTalked;
             hasTalked = true;
+            if (isFirst && HasRumor) return new List<string>(data.Greeting) { data.Rumor };
             if (IsWaiting) return isFirst || data.Waiting.Count == 0 ? data.Greeting : data.Waiting;
             if (IsAfterEnding && data.Ending.Count > 0) return data.Ending;
             return (isFirst && !IsDone) || data.After.Count == 0 ? data.Greeting : data.After;
