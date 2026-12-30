@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using FrameBlast.Gimmicks;
+using FrameBlast.Travel;
 
 namespace FrameBlast.Guides
 {
@@ -14,12 +15,15 @@ namespace FrameBlast.Guides
         [SerializeField] GuideGoal goal;
         [Tooltip("目標が「スイッチを入れる」のとき、そのスイッチ")]
         [SerializeField] GimmickSwitch target;
+        [Tooltip("目標が「地図の目印を撮る」のとき、その目印")]
+        [SerializeField] TravelPoint point;
         [Tooltip("目標が「時間がたつ」のとき、出しておく時間（秒）")]
         [SerializeField, Min(0f)] float time = 6f;
 
         public string Text => text;
         public GuideGoal Goal => goal;
         public GimmickSwitch Target => target;
+        public TravelPoint Point => point;
         public float Time => time;
     }
 }

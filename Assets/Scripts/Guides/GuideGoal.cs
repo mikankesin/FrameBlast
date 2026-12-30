@@ -24,5 +24,7 @@ namespace FrameBlast.Guides
         [InspectorName("属性の反応を起こす")] React,
         [InspectorName("スイッチを入れる")] SwitchOn,
         [InspectorName("時間がたつ")] Wait,
+        [InspectorName("地図の目印を撮る")] FindPoint,
+        [InspectorName("地図を開く")] OpenMap,
     }
 }

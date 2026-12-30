@@ -24,8 +24,6 @@ namespace FrameBlast.Travel
         [SerializeField, TextArea] string summary;
         [Tooltip("ダンジョンの入口か。地図の印の色が変わる")]
         [SerializeField] bool isDungeon;
-        [Tooltip("写真に撮らなくても、初めから移動できるか")]
-        [SerializeField] bool knownFromStart;
         [Tooltip("移動したときに立つ場所と向き")]
         [SerializeField] Transform arrival;
 
@@ -47,7 +45,6 @@ namespace FrameBlast.Travel
         public string Region => region;
         public string Summary => summary;
         public bool IsDungeon => isDungeon;
-        public bool KnownFromStart => knownFromStart;
         /// <summary>地図の印を出す場所</summary>
         public Vector3 Position => center.position;
         public Vector3 ArrivalPosition => arrival.position;

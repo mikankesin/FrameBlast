@@ -7,6 +7,7 @@ using FrameBlast.Items;
 using FrameBlast.Photography;
 using FrameBlast.Player;
 using FrameBlast.Skills;
+using FrameBlast.Travel;
 
 namespace FrameBlast.Guides
 {
@@ -27,6 +28,7 @@ namespace FrameBlast.Guides
         readonly MonsterLog book;
         readonly PlayerSkills skills;
         readonly PlayerAbilities abilities;
+        readonly TravelLog travel;
 
         /// <summary>前にやったことの一覧。覚えておかないときは null</summary>
         readonly HashSet<GuideGoal> reached;
@@ -49,6 +51,7 @@ namespace FrameBlast.Guides
             book = player.GetComponent<MonsterLog>();
             skills = player.GetComponent<PlayerSkills>();
             abilities = player.GetComponent<PlayerAbilities>();
+            travel = player.GetComponent<TravelLog>();
         }
 
         public void Listen()
@@ -63,6 +66,7 @@ namespace FrameBlast.Guides
             book.Shot += OnBookShot;
             skills.Used += OnSkillUsed;
             abilities.Unlocked += OnUnlocked;
+            travel.MapOpened += OnMapOpened;
             CombatTarget.DamageTaken += OnDamageTaken;
         }
 
@@ -78,6 +82,7 @@ namespace FrameBlast.Guides
             book.Shot -= OnBookShot;
             skills.Used -= OnSkillUsed;
             abilities.Unlocked -= OnUnlocked;
+            travel.MapOpened -= OnMapOpened;
             CombatTarget.DamageTaken -= OnDamageTaken;
         }
 
@@ -103,6 +108,7 @@ namespace FrameBlast.Guides
                 case GuideGoal.Aim: return Hold(aim.IsAiming, deltaTime) >= HoldTime;
                 case GuideGoal.Wait: return Hold(true, deltaTime) >= line.Time;
                 case GuideGoal.SwitchOn: return line.Target != null && line.Target.IsOn;
+                case GuideGoal.FindPoint: return line.Point != null && travel.CanTravel(line.Point);
             }
             return isDone;
         }
@@ -160,6 +166,8 @@ namespace FrameBlast.Guides
         void OnSkillUsed() => Reach(GuideGoal.UseSkill);
 
         void OnUnlocked(CameraAbilityData ability) => Reach(GuideGoal.UnlockAbility);
+
+        void OnMapOpened() => Reach(GuideGoal.OpenMap);
 
         void OnDamageTaken(DamageReport report)
         {

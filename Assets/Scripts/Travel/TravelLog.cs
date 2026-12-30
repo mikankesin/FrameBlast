@@ -20,6 +20,9 @@ namespace FrameBlast.Travel
         /// <summary>初めて目印を撮ったとき</summary>
         public event Action<TravelPoint> Found;
 
+        /// <summary>地図を開いたとき</summary>
+        public event Action MapOpened;
+
         public IReadOnlyList<TravelRecord> Records => records;
 
         void OnEnable() => PhotoCamera.ShutterOpened += OnShutterOpened;
@@ -35,16 +38,18 @@ namespace FrameBlast.Travel
         public TravelRecord Find(TravelPoint point) => records.Find(r => r.PointId == point.Id);
 
         /// <summary>地図から point に移動できるか</summary>
-        public bool CanTravel(TravelPoint point) => point.KnownFromStart || Find(point) != null;
+        public bool CanTravel(TravelPoint point) => Find(point) != null;
+
+        /// <summary>地図を開いたことを知らせる（案内に使う）</summary>
+        public void NotifyMapOpened() => MapOpened?.Invoke();
 
         void OnShutterOpened(PhotoCamera photoCamera)
         {
             foreach (TravelPoint point in TravelPoint.Active)
             {
                 if (Find(point) != null || !point.IsInFrame(photoCamera.ViewCamera, photoCamera.Framing.occlusionMask)) continue;
-                bool isNew = !point.KnownFromStart;
                 records.Add(new TravelRecord(point.Id, new PhotoPicture(imageRecorder.Record(photoCamera.ViewCamera))));
-                if (isNew) Found?.Invoke(point);
+                Found?.Invoke(point);
             }
         }
 
