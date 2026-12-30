@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace FrameBlast.UI
 {
-    /// <summary>いつでも開けるメニュー（装備・持ち物）を開け閉めする</summary>
+    /// <summary>いつでも開けるメニュー（装備・持ち物・デコ）を開け閉めする</summary>
     public class EquipmentMenu : GameMenu
     {
         [Header("入力")]
@@ -16,6 +16,8 @@ namespace FrameBlast.UI
         [SerializeField] MenuPages pages;
         [Tooltip("持ち物のページ")]
         [SerializeField] GameObject inventoryPage;
+        [Tooltip("デコのページ")]
+        [SerializeField] DecoPanel decoPage;
 
         protected override void OnEnable()
         {
@@ -39,6 +41,12 @@ namespace FrameBlast.UI
                     pages.Open(inventoryPage);
                     Open();
                 }
+                return;
+            }
+
+            if (decoPage.isActiveAndEnabled && decoPage.UsesCancel)
+            {
+                KeepPlayerStopped();
                 return;
             }
 

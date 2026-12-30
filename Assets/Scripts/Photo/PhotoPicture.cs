@@ -1,4 +1,5 @@
 using System;
+using FrameBlast.Decorations;
 using UnityEngine;
 
 namespace FrameBlast.Photography
@@ -6,7 +7,17 @@ namespace FrameBlast.Photography
     /// <summary>写真の絵 1 枚と、それを見分ける名前。作ったものが持ち主で、いらなくなったら Release する</summary>
     public class PhotoPicture
     {
-        public RenderTexture Image { get; private set; }
+        /// <summary>デコした絵の縦の大きさ（ピクセル）。スタンプがきれいに見えるように、撮った絵より細かくする</summary>
+        const int DecoratedHeight = 720;
+
+        RenderTexture decorated;
+
+        /// <summary>見せる絵。デコしてあれば、デコした絵</summary>
+        public RenderTexture Image => decorated != null ? decorated : Original;
+        /// <summary>撮ったままの絵。ファイルに残すのはこちらで、デコはいつでもやり直せる</summary>
+        public RenderTexture Original { get; private set; }
+        /// <summary>この絵のデコ。していなければ null</summary>
+        public PhotoDecoration Decoration { get; private set; }
         /// <summary>セーブのファイル名になる</summary>
         public string Id { get; }
 
@@ -16,17 +27,40 @@ namespace FrameBlast.Photography
         /// <summary>セーブしてあった絵</summary>
         public PhotoPicture(RenderTexture image, string id)
         {
-            Image = image;
+            Original = image;
             Id = id;
+        }
+
+        /// <summary>デコを描き直す。空のデコなら、撮ったままの絵に戻す</summary>
+        public void Decorate(PhotoDecoration decoration, DecoSet set)
+        {
+            if (Original == null) return;
+            if (decoration == null || decoration.IsEmpty)
+            {
+                Decoration = null;
+                Destroy(ref decorated);
+                return;
+            }
+            Decoration = decoration;
+            if (decorated == null) decorated = PhotoImageRecorder.CreateImage(Mathf.RoundToInt(DecoratedHeight * DecoPainter.Aspect), DecoratedHeight);
+            set.Painter.Paint(Original, decoration, decorated);
         }
 
         /// <summary>絵を消して、メモリーを空ける</summary>
         public void Release()
         {
-            if (Image == null) return;
-            Image.Release();
-            UnityEngine.Object.Destroy(Image);
-            Image = null;
+            Destroy(ref decorated);
+            RenderTexture original = Original;
+            Destroy(ref original);
+            Original = null;
+        }
+
+        static void Destroy(ref RenderTexture image)
+        {
+            if (image == null) return;
+            image.Release();
+            UnityEngine.Object.Destroy(image);
+            image = null;
         }
     }
 }

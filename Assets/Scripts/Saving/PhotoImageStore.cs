@@ -32,13 +32,13 @@ namespace FrameBlast.Saving
         /// <summary>絵を、裏でファイルにする。もうしてあれば何もせずに false</summary>
         public bool Store(PhotoPicture picture)
         {
-            if (picture == null || picture.Image == null || !stored.Add(picture.Id)) return false;
+            if (picture == null || picture.Original == null || !stored.Add(picture.Id)) return false;
 
             string id = picture.Id;
-            int width = picture.Image.width;
-            int height = picture.Image.height;
+            int width = picture.Original.width;
+            int height = picture.Original.height;
             readbacks++;
-            AsyncGPUReadback.Request(picture.Image, 0, TextureFormat.RGBA32, request =>
+            AsyncGPUReadback.Request(picture.Original, 0, TextureFormat.RGBA32, request =>
             {
                 readbacks--;
                 if (request.hasError)
@@ -56,9 +56,9 @@ namespace FrameBlast.Saving
         /// <summary>絵を、その場でファイルにする（ゲームを終えるとき）</summary>
         public void StoreNow(PhotoPicture picture)
         {
-            if (picture == null || picture.Image == null || stored.Contains(picture.Id)) return;
+            if (picture == null || picture.Original == null || stored.Contains(picture.Id)) return;
 
-            RenderTexture image = picture.Image;
+            RenderTexture image = picture.Original;
             RenderTexture previous = RenderTexture.active;
             Texture2D copy = new Texture2D(image.width, image.height, TextureFormat.RGBA32, false);
             RenderTexture.active = image;

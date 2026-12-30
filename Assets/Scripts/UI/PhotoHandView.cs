@@ -35,6 +35,7 @@ namespace FrameBlast.UI
             if (album == null) return;
             album.PhotoAdded += OnChanged;
             album.PhotoRemoved += OnChanged;
+            album.PhotoDecorated += OnChanged;
             album.SelectionChanged += OnChanged;
             album.MarksChanged += Refresh;
             Refresh();
@@ -45,6 +46,7 @@ namespace FrameBlast.UI
             if (album == null) return;
             album.PhotoAdded -= OnChanged;
             album.PhotoRemoved -= OnChanged;
+            album.PhotoDecorated -= OnChanged;
             album.SelectionChanged -= OnChanged;
             album.MarksChanged -= Refresh;
         }

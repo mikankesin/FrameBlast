@@ -27,6 +27,8 @@ namespace FrameBlast.Photography
         public event Action<Photo> PhotoAdded;
         /// <summary>写真がなくなったとき（使った・押し出された）</summary>
         public event Action<Photo> PhotoRemoved;
+        /// <summary>写真をデコしたとき（装備している写真も含む）</summary>
+        public event Action<Photo> PhotoDecorated;
         /// <summary>選んでいる写真が変わったとき（何も持っていなければ null）</summary>
         public event Action<Photo> SelectionChanged;
         /// <summary>印の付いた写真が変わったとき</summary>
@@ -84,6 +86,9 @@ namespace FrameBlast.Photography
             RemoveAt(index, releaseImage);
             return true;
         }
+
+        /// <summary>写真の見た目が変わったことを、表示やセーブに知らせる（デコの画面から）</summary>
+        public void NotifyDecorated(Photo photo) => PhotoDecorated?.Invoke(photo);
 
         /// <summary>選ぶ写真を、となりに動かす（端まで行ったら反対の端へ）</summary>
         public void SelectOffset(int offset)

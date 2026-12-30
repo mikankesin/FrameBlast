@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace FrameBlast.UI
 {
-    /// <summary>メニューのページ（装備・持ち物）を切り替える。前に開いていたページを覚えておく</summary>
+    /// <summary>メニューのページ（装備・持ち物・デコなど）を切り替える。前に開いていたページを覚えておく</summary>
     public class MenuPages : MonoBehaviour
     {
         [Serializable]
@@ -30,6 +30,9 @@ namespace FrameBlast.UI
 
         int current;
 
+        /// <summary>ページを替えられないようにするか（ページの中で、何かを引っぱっている間など）</summary>
+        public bool IsLocked { get; set; }
+
         void Awake()
         {
             for (int i = 0; i < pages.Length; i++)
@@ -48,6 +51,7 @@ namespace FrameBlast.UI
 
         void Update()
         {
+            if (IsLocked) return;
             if (previousAction.action.WasPressedThisFrame()) Switch((current + pages.Length - 1) % pages.Length);
             else if (nextAction.action.WasPressedThisFrame()) Switch((current + 1) % pages.Length);
         }

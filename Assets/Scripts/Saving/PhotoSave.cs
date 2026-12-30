@@ -1,4 +1,5 @@
 using System;
+using FrameBlast.Decorations;
 using FrameBlast.Photography;
 
 namespace FrameBlast.Saving
@@ -19,6 +20,7 @@ namespace FrameBlast.Saving
         /// <summary>モードの能力が効く時間の倍率</summary>
         public float abilityTimeScale = 1f;
         public string image;
+        public PhotoDecoration decoration = new PhotoDecoration();
 
         public PhotoSave() { }
 
@@ -35,6 +37,8 @@ namespace FrameBlast.Saving
             mode = photo.Mode != null ? photo.Mode.Id : "";
             abilityTimeScale = photo.AbilityTimeScale;
             image = photo.Image != null ? photo.Picture.Id : "";
+            // 裏で書いている間にデコが変わってもよいように、写し取る
+            if (photo.Picture?.Decoration != null) decoration = photo.Picture.Decoration.Clone();
         }
 
         /// <summary>写真に戻す。空の枠や、もうない被写体なら null</summary>
@@ -48,6 +52,7 @@ namespace FrameBlast.Saving
                 string.IsNullOrEmpty(mode) ? null : catalog.FindAbility(mode));
             photo.AbilityTimeScale = abilityTimeScale;
             photo.AttachPicture(images.Load(image));
+            photo.Picture?.Decorate(decoration, catalog.Decorations);
             return photo;
         }
 

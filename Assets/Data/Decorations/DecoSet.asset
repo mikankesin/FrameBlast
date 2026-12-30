@@ -1,0 +1,174 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c52c2a23aa3c4498f8a29426de94d8, type: 3}
+  m_Name: DecoSet
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Decorations.DecoSet
+  stamps:
+  - id: Heart
+    texture: {fileID: 2800000, guid: 72b5c2ae52408964cb74bdbb91e6d419, type: 3}
+  - id: TwoHearts
+    texture: {fileID: 2800000, guid: ec1968d24d8b6374ea0885f72d3c128e, type: 3}
+  - id: Star
+    texture: {fileID: 2800000, guid: 76ee04435d447d64caf0e6c17ef978ab, type: 3}
+  - id: Sparkle
+    texture: {fileID: 2800000, guid: 0a27b591b43028e46ac5888253745ff2, type: 3}
+  - id: Flower
+    texture: {fileID: 2800000, guid: 63a1f4690ac101d4bb6299e9d380f3e7, type: 3}
+  - id: Daisy
+    texture: {fileID: 2800000, guid: bf2ad3dfcfac2004a9fd1996e176fe69, type: 3}
+  - id: Ribbon
+    texture: {fileID: 2800000, guid: 00f75b0c803536f4bad8c82b3a24e0a4, type: 3}
+  - id: Crown
+    texture: {fileID: 2800000, guid: 35b16161e3cd6df4aba495ffc9eb2fd2, type: 3}
+  - id: CatEars
+    texture: {fileID: 2800000, guid: 6bdf86ef3c0f3724fa0e937351b47ac5, type: 3}
+  - id: Sunglasses
+    texture: {fileID: 2800000, guid: 62da3bff91b28fb4cbdf42832bad9b9c, type: 3}
+  - id: Cheeks
+    texture: {fileID: 2800000, guid: 018d0a8be356a9845adec84d625be250, type: 3}
+  - id: Balloon
+    texture: {fileID: 2800000, guid: 4777b7373135f404787a90773018b1d8, type: 3}
+  - id: Note
+    texture: {fileID: 2800000, guid: e2e0fd7531cb7d3459c2fc4a32e5339e, type: 3}
+  - id: Moon
+    texture: {fileID: 2800000, guid: 9ba3297e1554df5449d93964c0371dfb, type: 3}
+  - id: Paw
+    texture: {fileID: 2800000, guid: 15c3c318c3d485944949f44a9e6a34f2, type: 3}
+  - id: Thunder
+    texture: {fileID: 2800000, guid: 1511620e93b2e5b419354c8f68df90b8, type: 3}
+  - id: Fire
+    texture: {fileID: 2800000, guid: c993c87281f75124f8cb872e42e194e7, type: 3}
+  - id: Snow
+    texture: {fileID: 2800000, guid: 67ff01ae8ec78864abf2f336c16063c1, type: 3}
+  - id: Clover
+    texture: {fileID: 2800000, guid: 09803afbdeebbc943b3791af21376e33, type: 3}
+  - id: Mustache
+    texture: {fileID: 2800000, guid: 0bf31e36ad8dcdd4c935e290191eebca, type: 3}
+  - id: Camera
+    texture: {fileID: 2800000, guid: af83dde28a9702744996d9db33da8577, type: 3}
+  - id: Angry
+    texture: {fileID: 2800000, guid: 640b03376288de14c9a39769d984c9d7, type: 3}
+  - id: Sweat
+    texture: {fileID: 2800000, guid: 6fc2440d57fb6054cb3f7943e2e85c21, type: 3}
+  - id: Rainbow
+    texture: {fileID: 2800000, guid: 465ed5b075c6069488bb5f155ff5c9b1, type: 3}
+  - id: WordYatta
+    texture: {fileID: 2800000, guid: 500b982647a58094f8cc642692509193, type: 3}
+  - id: WordNice
+    texture: {fileID: 2800000, guid: 2cf97ed87bae0d54186a8edcfbb1abbc, type: 3}
+  - id: WordKawaii
+    texture: {fileID: 2800000, guid: 889e3cfcb18407945a2bf5b779647e4e, type: 3}
+  - id: WordTsuyoi
+    texture: {fileID: 2800000, guid: 8a7d2f54e91a0d346aefa66be845f219, type: 3}
+  - id: WordPeace
+    texture: {fileID: 2800000, guid: 822a75d83432ef141a56b8672d64e662, type: 3}
+  - id: WordBikkuri
+    texture: {fileID: 2800000, guid: 2efe01821de688040b5a25aaf9c78a3d, type: 3}
+  - id: WordNakayoshi
+    texture: {fileID: 2800000, guid: 509850d593bb8e7448d91c8bf0783d6a, type: 3}
+  - id: WordGekisha
+    texture: {fileID: 2800000, guid: 3e006ec1ca1668b429f97508482236ce, type: 3}
+  frames:
+  - id: Film
+    texture: {fileID: 2800000, guid: 37ea1f98e53a08449a40c17aa35612d1, type: 3}
+  - id: Print
+    texture: {fileID: 2800000, guid: 2f470d4cc3746074aab294be20424052, type: 3}
+  - id: Garden
+    texture: {fileID: 2800000, guid: 5d41db479608689408dc6e50b53a0f8a, type: 3}
+  - id: Night
+    texture: {fileID: 2800000, guid: 155bdaf5683f53241a8eee521b671420, type: 3}
+  patterns:
+  - id: Plain
+    texture: {fileID: 2800000, guid: b97943933408bca4db5cc9dd05875e7c, type: 3}
+  - id: Dot
+    texture: {fileID: 2800000, guid: 061a8b64abdf89145851e34aa42f818d, type: 3}
+  - id: Stripe
+    texture: {fileID: 2800000, guid: 94374a352513cf249adf421464e2cf56, type: 3}
+  - id: Check
+    texture: {fileID: 2800000, guid: f42856dcf64da5a41ae6d1b7d87abb85, type: 3}
+  - id: Gingham
+    texture: {fileID: 2800000, guid: d68fd286a5555f2419e4daa0fd000f9b, type: 3}
+  - id: Heart
+    texture: {fileID: 2800000, guid: dfe46a78be969e44b9b9b878f7cd31ad, type: 3}
+  - id: Star
+    texture: {fileID: 2800000, guid: d5cfc4f74a6adb445a4fbcd5e015b097, type: 3}
+  - id: Flower
+    texture: {fileID: 2800000, guid: ac58e30e7f2efdc41977f374175ca243, type: 3}
+  colors:
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 1, g: 0.8392157, b: 0.8784314, a: 1}
+  - {r: 1, g: 0.49803922, b: 0.6392157, a: 1}
+  - {r: 0.8862745, g: 0.3137255, b: 0.24705882, a: 1}
+  - {r: 1, g: 0.62352943, b: 0.18039216, a: 1}
+  - {r: 1, g: 0.8235294, b: 0.24705882, a: 1}
+  - {r: 0.4, g: 0.7607843, b: 0.45490196, a: 1}
+  - {r: 0.49803922, g: 0.84705883, b: 0.76862746, a: 1}
+  - {r: 0.37254903, g: 0.65882355, b: 0.9098039, a: 1}
+  - {r: 0.23137255, g: 0.29411766, b: 0.54901963, a: 1}
+  - {r: 0.60784316, g: 0.48235294, b: 0.8784314, a: 1}
+  - {r: 0.22745098, g: 0.2, b: 0.2509804, a: 1}
+  penWidths:
+  - 0.012
+  - 0.024
+  - 0.045
+  readyFrames:
+  - image: 
+    pattern: Dot
+    baseColor: 2
+    patternColor: 0
+    width: 0.45
+    round: 0.5
+    edge: 0
+    corner: 
+  - image: 
+    pattern: Heart
+    baseColor: 1
+    patternColor: 2
+    width: 0.5
+    round: 0.4
+    edge: 1
+    corner: 
+  - image: 
+    pattern: Gingham
+    baseColor: 0
+    patternColor: 8
+    width: 0.45
+    round: 0.4
+    edge: 0
+    corner: Ribbon
+  - image: 
+    pattern: Stripe
+    baseColor: 0
+    patternColor: 3
+    width: 0.35
+    round: 0.2
+    edge: 0
+    corner: 
+  - image: 
+    pattern: Star
+    baseColor: 9
+    patternColor: 5
+    width: 0.5
+    round: 0.6
+    edge: 0
+    corner: Star
+  - image: 
+    pattern: Plain
+    baseColor: 0
+    patternColor: 0
+    width: 0.3
+    round: 0.3
+    edge: 1
+    corner: Flower
+  frameWidth: {x: 0.03, y: 0.19}
+  cornerSize: 0.21
+  shader: {fileID: 4800000, guid: 967ba33e30fd6de47909ed45474109e5, type: 3}
