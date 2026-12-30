@@ -4,6 +4,7 @@ using FrameBlast.Audio;
 using FrameBlast.Effects;
 using FrameBlast.Gimmicks;
 using FrameBlast.Photography;
+using FrameBlast.Story;
 using UnityEngine;
 using UnityEngine.Rendering.HighDefinition;
 
@@ -38,6 +39,8 @@ namespace FrameBlast.Abilities
         [SerializeField, Min(1f)] float awakeLamp = 3f;
         [SerializeField] OneShotEffect effect;
         [SerializeField] SoundData colorSound;
+        [Tooltip("撮ったときに見せる物語の場面。まだ見ていなければ、これに合わせて色が戻る。空なら見せない")]
+        [SerializeField] MuralMovie movie;
 
         PhotoSubject subject;
         Tween colorTween;
@@ -78,13 +81,22 @@ namespace FrameBlast.Abilities
 
         IEnumerator Wake()
         {
+            bool isShown = movie != null && movie.TryPlay();
+            float time = isShown ? movie.ColorTime : colorTime;
             // 線は、撮れたしるしに一度強く光ってから消える
             glow.SetLevel(1f);
             SoundPlayer.PlayAt(colorSound, transform.position);
             EffectPlayer.PlayAt(effect, paint.transform.position, Quaternion.identity);
-            lamp.DOIntensity(lamp.intensity * awakeLamp, colorTime);
-            colorTween = DOVirtual.Float(0f, 1f, colorTime, SetColor).SetEase(Ease.InOutSine);
-            yield return new WaitForSeconds(unlockDelay);
+            lamp.DOIntensity(lamp.intensity * awakeLamp, time);
+            colorTween = DOVirtual.Float(0f, 1f, time, SetColor).SetEase(Ease.InOutSine);
+            if (isShown)
+            {
+                while (movie.IsPlaying) yield return null;
+                // 途中でとばしたときも、色を戻しきる
+                lamp.DOComplete();
+                colorTween.Complete();
+            }
+            else yield return new WaitForSeconds(unlockDelay);
 
             glow.SetDormant(true);
             PlayerAbilities player = PlayerAbilities.Current;

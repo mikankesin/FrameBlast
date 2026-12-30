@@ -6,6 +6,7 @@ using FrameBlast.Equipment;
 using FrameBlast.Gimmicks;
 using FrameBlast.Photography;
 using FrameBlast.Saving;
+using FrameBlast.Story;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -24,7 +25,9 @@ namespace FrameBlast.UI
         [Header("始まり")]
         [Tooltip("入ったら、終わりの画面を出すスイッチ")]
         [SerializeField] GimmickSwitch goal;
-        [Tooltip("倒してから、画面を出すまでの時間（秒）。ヌシが割れるところを見せる")]
+        [Tooltip("倒したら見せる、物語の場面。見終わってから、この画面を出す")]
+        [SerializeField] EndingMovie movie;
+        [Tooltip("movie が空のとき、倒してから画面を出すまでの時間（秒）。ヌシが割れるところを見せる")]
         [SerializeField, Min(0f)] float delay = 6f;
         [SerializeField, Min(0.05f)] float fadeTime = 1.6f;
         [SerializeField] CanvasGroup group;
@@ -83,7 +86,12 @@ namespace FrameBlast.UI
 
         IEnumerator Show()
         {
-            yield return new WaitForSeconds(delay);
+            if (movie == null) yield return new WaitForSeconds(delay);
+            else
+            {
+                movie.Play();
+                while (movie.IsPlaying) yield return null;
+            }
             // ほかのメニューを開いていたら、閉じるまで待つ
             while (!CanOpen) yield return null;
 
