@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: TownCrafter
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Residents.ResidentData
   displayName: "\u753A\u306E\u7D30\u5DE5\u5E2B"
+  talkName: "\u753A\u306E\u7D30\u5DE5\u5E2B"
+  talkSheet: "\u753A"
   greeting:
   - "\u6C37\u306E\u7D50\u6676\u306E\u5199\u771F\u3092\u63A2\u3057\u3066\u308B\u3093\u3060\u3002\n\u30AC\u30E9\u30B9\u7D30\u5DE5\u306E\u898B\u672C\u306B\u3057\u305F\u304F\u3066\u306D\u3002"
   waiting:

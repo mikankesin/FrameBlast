@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Keeper01_Village
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Residents.ResidentData
   displayName: "\u907A\u8DE1\u756A"
+  talkName: "\u907A\u8DE1\u756A 1\uFF08\u6751\uFF09"
+  talkSheet: "\u907A\u8DE1\u756A"
   meeting: 
   greeting:
   - "\u898B\u306A\u3044\u9854\u3060\u306A\u3002\u65C5\u306E\u4EBA\u304B\uFF1F"

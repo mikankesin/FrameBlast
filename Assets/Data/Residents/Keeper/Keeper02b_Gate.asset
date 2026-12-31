@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Keeper02b_Gate
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Residents.ResidentData
   displayName: "\u907A\u8DE1\u756A"
+  talkName: "\u907A\u8DE1\u756A 3\uFF08\u9580\u306E\u524D\uFF09"
+  talkSheet: "\u907A\u8DE1\u756A"
   meeting: 
   greeting:
   - "\u7740\u3044\u305F\u305E\u3002\u3053\u3053\u304C\u305D\u306E\u9580\u3060\u3002"

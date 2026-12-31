@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Keeper11_Ruin
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Residents.ResidentData
   displayName: "\u907A\u8DE1\u756A"
+  talkName: "\u907A\u8DE1\u756A 12\uFF08\u5927\u907A\u8DE1\uFF09"
+  talkSheet: "\u907A\u8DE1\u756A"
   greeting:
   - "\u3053\u306E\u5148\u306F\u8DB3\u5834\u304C\u52D5\u3044\u3066\u3066\u3001\u6E21\u308C\u306A\u304B\u3063\u305F\u3002"
   - "\u6B62\u3081\u3089\u308C\u308B\u306E\u306F\u3001\u305D\u306E\u30AB\u30E1\u30E9\u3060\u3051\u3060\u306A\u3002"

@@ -9,6 +9,12 @@ namespace FrameBlast.Residents
     {
         [SerializeField] string displayName;
 
+        [Header("会話の表（FrameBlast > 会話）")]
+        [Tooltip("表での、この話の名前。ほかと重ならないようにする。ゲームには出ない。例：遺跡番 3（門の前）")]
+        [SerializeField] string talkName;
+        [Tooltip("表の、どのシートに書くか。例：村")]
+        [SerializeField] string talkSheet;
+
         [Header("台詞")]
         [Tooltip("初めて会ったとき、最初に 1 度だけ言う話（セーブに残る）。空なら言わない")]
         [SerializeField, TextArea(2, 3)] string meeting;
@@ -33,6 +39,8 @@ namespace FrameBlast.Residents
         [SerializeField] ResidentReward[] rewards = new ResidentReward[0];
 
         public string DisplayName => displayName;
+        public string TalkName => string.IsNullOrEmpty(talkName) ? name : talkName;
+        public string TalkSheet => string.IsNullOrEmpty(talkSheet) ? "そのほか" : talkSheet;
         public string Meeting => meeting;
         public IReadOnlyList<string> Greeting => greeting;
         public string Rumor => rumor;

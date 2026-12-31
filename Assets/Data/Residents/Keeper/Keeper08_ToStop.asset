@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Keeper08_ToStop
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Residents.ResidentData
   displayName: "\u907A\u8DE1\u756A"
+  talkName: "\u907A\u8DE1\u756A 9\uFF08\u6C34\u8ECA\u306E\u4E18\u306E\u3042\u3068\uFF09"
+  talkSheet: "\u907A\u8DE1\u756A"
   greeting:
   - "\u3042\u3068 1 \u3064\u3060\u3002"
   - "\u5317\u6771\u306B\u77F3\u306E\u9580\u304C\u3042\u308B\u3002\n\u6B6F\u8ECA\u304C\u6B62\u307E\u3063\u3066\u3066\u3001\u305A\u3063\u3068\u9589\u307E\u3063\u305F\u307E\u307E\u3060\u3002"

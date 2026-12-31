@@ -95,12 +95,15 @@ namespace FrameBlast.UI
             titleLabel.text = record != null ? record.Data.Title : EmptyTitle;
             summaryLabel.text = record != null ? record.Data.Summary : EmptySummary;
             stepsBack.SetActive(record != null);
+            // 先の目的は、そこまで進むまで出さない。行より多いときは、今の目的が見えるように、古いものから隠す
+            int shownCount = record != null ? Mathf.Min(record.Step + 1, record.Data.Steps.Count) : 0;
+            int first = Mathf.Max(0, shownCount - steps.Length);
             for (int i = 0; i < steps.Length; i++)
             {
-                // 先の目的は、そこまで進むまで出さない
-                bool used = record != null && i < record.Data.Steps.Count && i <= record.Step;
+                int index = first + i;
+                bool used = index < shownCount;
                 steps[i].gameObject.SetActive(used);
-                if (used) steps[i].Show(record.Data.Steps[i].Text, record.Data.Steps[i].Hint, i < record.Step);
+                if (used) steps[i].Show(record.Data.Steps[index].Text, record.Data.Steps[index].Hint, index < record.Step);
             }
             rewardLabel.text = record != null && record.Data.Giver != null ? RewardOf(record.Data.Giver) : "";
             actionLabel.text = record == null || record.IsFinished ? "" : record == log.Tracked ? TrackedNote : TrackNote;
