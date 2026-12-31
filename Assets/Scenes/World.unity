@@ -205,6 +205,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.9
@@ -434,6 +438,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2343,6 +2351,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -3586,6 +3598,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LeatherScrap
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -3955,6 +3971,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GoldBuckle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6051,6 +6071,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ClearCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6444,6 +6468,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GoldBuckle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7523,14 +7551,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: OpeningScreen
       objectReference: {fileID: 0}
-    - target: {fileID: 5826373184028087964, guid: d073e1719cadfb3499a2f02ed9f34778, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4292404716
-      objectReference: {fileID: 0}
-    - target: {fileID: 5826373184028087964, guid: d073e1719cadfb3499a2f02ed9f34778, type: 3}
-      propertyPath: m_TextStyleHashCode
-      value: -1183493901
-      objectReference: {fileID: 0}
     - target: {fileID: 6069460114093613096, guid: d073e1719cadfb3499a2f02ed9f34778, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -8248,6 +8268,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GoldBuckle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9337,6 +9361,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -10036,6 +10064,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11492,9 +11524,7 @@ Transform:
   - {fileID: 1388083171}
   - {fileID: 279173295}
   - {fileID: 1330400037}
-  - {fileID: 1485688776}
-  - {fileID: 1071319847}
-  - {fileID: 1210249818}
+  - {fileID: 1403860585}
   m_Father: {fileID: 1978559634}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &82499006
@@ -11586,6 +11616,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: LeatherScrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12020,12 +12054,11 @@ Transform:
   m_Children:
   - {fileID: 396023050}
   - {fileID: 1499377451}
-  - {fileID: 2017243502}
-  - {fileID: 529260222}
   - {fileID: 1131745821}
   - {fileID: 467092115}
   - {fileID: 1165251742}
   - {fileID: 1708601002}
+  - {fileID: 1771715058}
   m_Father: {fileID: 1978559634}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &84727316
@@ -12986,6 +13019,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15480,6 +15517,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -16074,6 +16115,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -16319,6 +16364,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23480,7 +23529,7 @@ MonoBehaviour:
   far:
     point: {fileID: 69098037}
     moveTime: 0
-    holdTime: 3.4
+    holdTime: 2.6
   stonesStart: {fileID: 868167717}
   stonesView:
     point: {fileID: 1966850568}
@@ -23489,7 +23538,7 @@ MonoBehaviour:
   frameView:
     point: {fileID: 1166325975}
     moveTime: 4.5
-    holdTime: 3
+    holdTime: 1.4
   stones:
   - {fileID: 658317283}
   - {fileID: 678254325}
@@ -23504,8 +23553,6 @@ MonoBehaviour:
   streamTime: 2.5
   gate: {fileID: 901870433}
   gateTime: 2.2
-  stoneLine: "\u9060\u304F\u306E\u907A\u8DE1\u3067\u3001\u4F55\u304B\u304C\u5149\u3063\u3066\u3044\u308B"
-  frameLine: "\u3053\u306E\u984D\u7E01\u306F\u3001\u81EA\u5206\u304C\u4F5C\u3063\u305F\u3082\u306E\u3060"
   stoneSound: {fileID: 11400000, guid: fb17a07873a4d124c8e9b354421178f9, type: 2}
   streamSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   gateSound: {fileID: 11400000, guid: 377910eeaf2a754469964fa146c006c3, type: 2}
@@ -27072,6 +27119,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35481,6 +35532,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -40458,6 +40513,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -40539,10 +40598,6 @@ PrefabInstance:
     - target: {fileID: 5437366671088627417, guid: bf305f004273e2a448522cfea069cdde, type: 3}
       propertyPath: m_Name
       value: MovieScreen
-      objectReference: {fileID: 0}
-    - target: {fileID: 5826373184028087964, guid: bf305f004273e2a448522cfea069cdde, type: 3}
-      propertyPath: m_TextStyleHashCode
-      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 6069460114093613096, guid: bf305f004273e2a448522cfea069cdde, type: 3}
       propertyPath: m_Pivot.x
@@ -40960,6 +41015,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -41571,6 +41630,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GoldBuckle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -43608,6 +43671,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: HealingPotion
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -46474,6 +46541,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GlassShard
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -48355,6 +48426,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -50943,6 +51018,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -54084,7 +54163,6 @@ Transform:
   - {fileID: 1327205822}
   - {fileID: 933323836}
   - {fileID: 1936715055}
-  - {fileID: 844145648}
   m_Father: {fileID: 83870755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &396441695
@@ -56463,11 +56541,11 @@ MonoBehaviour:
   lying:
     point: {fileID: 2005865489}
     moveTime: 0
-    holdTime: 2.6
+    holdTime: 1.8
   sitting:
     point: {fileID: 200951065}
     moveTime: 3.2
-    holdTime: 2.2
+    holdTime: 1.8
   looking:
     point: {fileID: 2098126393}
     moveTime: 2.4
@@ -56475,15 +56553,11 @@ MonoBehaviour:
   framing:
     point: {fileID: 1191010716}
     moveTime: 0
-    holdTime: 2.4
+    holdTime: 2
   framingFieldOfView: 42
   foundCamera: {fileID: 1596724681}
   raisedPoint: {fileID: 2042673471}
   raiseTime: 1.1
-  wakeLine: "\u3053\u3053\u306F\u3069\u3053\u3060\u308D\u3046\u3002\u4F55\u3082\u601D\u3044\u51FA\u305B\u306A\u3044"
-  villageLine: "\u5411\u3053\u3046\u306B\u6751\u304C\u3042\u308B"
-  cameraLine: "\u30AB\u30E1\u30E9\u304C\u843D\u3061\u3066\u3044\u308B"
-  framingLine: "\u4F7F\u3044\u65B9\u306F\u3001\u306A\u305C\u304B\u5206\u304B\u308B"
   recorder: {fileID: 1753390340}
   raiseSound: {fileID: 11400000, guid: feece85dba7007b4fb1b235701274690, type: 2}
   shutterSound: {fileID: 11400000, guid: 95fdeb2c2bae66141a1394952843b711, type: 2}
@@ -57447,6 +57521,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: LeatherScrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -59775,6 +59853,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -61948,6 +62030,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -62421,6 +62507,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -65809,6 +65899,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -69353,6 +69447,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ClearCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -70306,7 +70404,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 83870755}
+    m_TransformParent: {fileID: 1771715058}
     m_Modifications:
     - target: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: item
@@ -70324,17 +70422,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.2
+      value: 0.19995117
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.4078283
+      value: 0.019999504
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.4
+      value: -1.5999908
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.w
@@ -70342,15 +70444,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -72241,6 +72343,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -72404,6 +72510,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -73151,6 +73261,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: HealingPotion
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -76598,6 +76712,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GlassShard
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -77011,6 +77129,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -77181,6 +77303,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GlassShard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -77473,6 +77599,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030971965, guid: abc00000000006585424960363013979, type: 3}
   m_PrefabInstance: {fileID: 596674177}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &598787811
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 598787812}
+  m_Layer: 0
+  m_Name: Treasure
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &598787812
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598787811}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.000007927418, y: 3.8400002, z: 1.6000043}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 830432256}
+  - {fileID: 1308515527}
+  - {fileID: 2120006290}
+  m_Father: {fileID: 817087371}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &599417721
 GameObject:
   m_ObjectHideFlags: 0
@@ -78041,6 +78201,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -79054,6 +79218,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -84066,6 +84234,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -84894,6 +85066,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -84967,6 +85143,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: SilverPowder
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -85886,6 +86066,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -87858,6 +88042,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -89263,6 +89451,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -95063,6 +95255,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LeatherScrap
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -96383,6 +96579,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -97577,6 +97777,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -100618,6 +100822,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -105692,10 +105900,8 @@ Transform:
   - {fileID: 1525694814}
   - {fileID: 1898408492}
   - {fileID: 1097065427}
-  - {fileID: 1701363052}
-  - {fileID: 1308515527}
-  - {fileID: 2120006290}
   - {fileID: 451696096}
+  - {fileID: 598787812}
   m_Father: {fileID: 1978559634}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &817213256
@@ -112364,6 +112570,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1496204287021368918, guid: 38eaf732a6ac6a44d9e2fd4ae832597f, type: 3}
   m_PrefabInstance: {fileID: 830432067}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &830432255
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 598787812}
+    m_Modifications:
+    - target: {fileID: 3142264890571302144, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_Name
+      value: TreasureChest
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.000002518296
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+--- !u!4 &830432256 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+  m_PrefabInstance: {fileID: 830432255}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &830730941
 GameObject:
   m_ObjectHideFlags: 0
@@ -113011,6 +113279,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: SilverPowder
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -113951,68 +114223,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
   m_PrefabInstance: {fileID: 844060366}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &844145647
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 396023050}
-    m_Modifications:
-    - target: {fileID: 1030985243, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_Name
-      value: SM_chestA_a1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: abc00000000004713819011993004334, type: 3}
---- !u!4 &844145648 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-  m_PrefabInstance: {fileID: 844145647}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &844417793
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -114898,6 +115108,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LeatherScrap
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -114947,6 +115161,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
   m_PrefabInstance: {fileID: 854500810}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &854659470
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1771715058}
+    m_Modifications:
+    - target: {fileID: 3142264890571302144, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_Name
+      value: TreasureChest
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.10750044
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.99420506
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+--- !u!4 &854659471 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+  m_PrefabInstance: {fileID: 854659470}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &854926991
 PrefabInstance:
@@ -120326,6 +120602,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -126396,11 +126676,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4393184373895363590, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
       propertyPath: field of view
-      value: 60.000004
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 4393184373895363590, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
       propertyPath: near clip plane
-      value: 0.3
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 4574583174519780118, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
       propertyPath: m_Name
@@ -127056,6 +127336,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -127657,6 +127941,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -129044,6 +129332,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: SilverPowder
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -131472,6 +131764,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -133590,6 +133886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ClearCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -133810,6 +134110,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -135674,6 +135978,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -261123,7 +261431,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 81471733}
+    m_TransformParent: {fileID: 1403860585}
     m_Modifications:
     - target: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: item
@@ -261141,17 +261449,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.4
+      value: 0.8000488
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.08
+      value: 0.020000458
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 13.9
+      value: -1.6999512
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.w
@@ -261159,15 +261471,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -262402,6 +262714,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -264911,6 +265227,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GlassShard
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -265074,6 +265394,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -268121,6 +268445,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -268877,6 +269205,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -270400,6 +270732,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GoldBuckle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -280125,6 +280461,68 @@ Transform:
   - {fileID: 1756252925}
   m_Father: {fileID: 1163503220}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1184292713
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1403860585}
+    m_Modifications:
+    - target: {fileID: 3142264890571302144, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_Name
+      value: TreasureChest
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.05383917
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.99854964
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+--- !u!4 &1184292714 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3596233005684589006, guid: f3d1125001851da4d806387bc7cf14f8, type: 3}
+  m_PrefabInstance: {fileID: 1184292713}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1184693697
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -281583,6 +281981,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -282530,7 +282932,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 81471733}
+    m_TransformParent: {fileID: 1403860585}
     m_Modifications:
     - target: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: item
@@ -282548,17 +282950,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.2
+      value: -0.4000244
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.08
+      value: 0.020000458
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 13.6
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.w
@@ -282566,15 +282972,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -283225,6 +283631,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -283487,6 +283897,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.9
@@ -283556,6 +283970,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GlassShard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -290049,6 +290467,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -290830,6 +291252,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: LeatherScrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -291948,7 +292374,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 817087371}
+    m_TransformParent: {fileID: 598787812}
     m_Modifications:
     - target: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: item
@@ -291966,17 +292392,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: ClearCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.8
+      value: -0.79996705
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.86
+      value: 0.019999504
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1.5999848
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.w
@@ -291984,15 +292414,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -292956,6 +293386,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -293310,6 +293744,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GlassShard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -309041,6 +309479,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LeatherScrap
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -309470,6 +309912,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1031466768, guid: abc00000000012409974318942294950, type: 3}
   m_PrefabInstance: {fileID: 1403823774}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1403860584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1403860585}
+  m_Layer: 0
+  m_Name: Treasure
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1403860585
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403860584}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.5999756, y: 4.0599995, z: 15.599976}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1184292714}
+  - {fileID: 1071319847}
+  - {fileID: 1210249818}
+  m_Father: {fileID: 81471733}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1405285385
 GameObject:
   m_ObjectHideFlags: 0
@@ -310981,6 +311457,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -314982,6 +315462,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GlassShard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -319563,6 +320047,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.9
@@ -319674,68 +320162,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1031246002, guid: abc00000000012586875573582815591, type: 3}
   m_PrefabInstance: {fileID: 1484930365}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1485688775
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 81471733}
-    m_Modifications:
-    - target: {fileID: 1030985243, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_Name
-      value: SM_chestA_a1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.06
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 15.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.17364824
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.9848078
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: abc00000000004713819011993004334, type: 3}
---- !u!4 &1485688776 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-  m_PrefabInstance: {fileID: 1485688775}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1485756775
 PrefabInstance:
@@ -319896,6 +320322,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GlassShard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -322130,6 +322560,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -324846,6 +325280,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GlassShard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -332876,6 +333314,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -343388,6 +343830,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -346924,68 +347370,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
   m_PrefabInstance: {fileID: 1700953646}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1701363051
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 817087371}
-    m_Modifications:
-    - target: {fileID: 1030985243, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_Name
-      value: SM_chestA_a1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.84
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: abc00000000004713819011993004334, type: 3}
---- !u!4 &1701363052 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1030985244, guid: abc00000000004713819011993004334, type: 3}
-  m_PrefabInstance: {fileID: 1701363051}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1701744684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -348870,6 +349254,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -349387,6 +349775,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -354663,6 +355055,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -356066,6 +356462,40 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!1 &1771715057
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1771715058}
+  m_Layer: 0
+  m_Name: Treasure
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1771715058
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771715057}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.3878288, z: 1.199997}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 854659471}
+  - {fileID: 2017243502}
+  - {fileID: 529260222}
+  m_Father: {fileID: 83870755}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1771811169
 GameObject:
   m_ObjectHideFlags: 0
@@ -356560,6 +356990,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GoldBuckle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -357146,6 +357580,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GlassShard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -363413,6 +363851,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GlassShard
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -364155,6 +364597,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: SilverPowder
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -372914,6 +373360,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GlassShard
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -378561,6 +379011,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -380859,6 +381313,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -382165,6 +382623,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ClearCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -382979,6 +383441,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: SilverPowder
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -387057,7 +387523,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 83870755}
+    m_TransformParent: {fileID: 1771715058}
     m_Modifications:
     - target: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: item
@@ -387075,17 +387541,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.9
+      value: -0.9000244
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.4078283
+      value: 0.019999504
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.4
+      value: -1.5999908
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.w
@@ -387093,15 +387563,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -389233,6 +389703,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: PhotoCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -391587,6 +392061,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SilverPowder
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.45
@@ -391758,6 +392236,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: LeatherScrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -392620,6 +393102,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: GoldBuckle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
@@ -399237,6 +399723,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GoldBuckle
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.45
@@ -399463,7 +399953,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 817087371}
+    m_TransformParent: {fileID: 598787812}
     m_Modifications:
     - target: {fileID: 407092464256098489, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: item
@@ -399481,17 +399971,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhotoCrystal
       objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.8
+      value: 0.7999512
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.86
+      value: 0.019999504
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1.6000239
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.w
@@ -399499,15 +399993,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -400966,6 +401460,10 @@ PrefabInstance:
     - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_Name
       value: ClearCrystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071018428846022773, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9137466207378955742, guid: 398e713c9bf0a6145bb30b001eb2b1de, type: 3}
       propertyPath: m_LocalPosition.x

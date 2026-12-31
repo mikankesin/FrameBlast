@@ -11208,10 +11208,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MovieScreen
       objectReference: {fileID: 0}
-    - target: {fileID: 5826373184028087964, guid: bf305f004273e2a448522cfea069cdde, type: 3}
-      propertyPath: m_TextStyleHashCode
-      value: -1183493901
-      objectReference: {fileID: 0}
     - target: {fileID: 6069460114093613096, guid: bf305f004273e2a448522cfea069cdde, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -23596,7 +23592,6 @@ Transform:
   - {fileID: 1330213849}
   - {fileID: 1256682090}
   - {fileID: 379841425}
-  - {fileID: 851443386}
   - {fileID: 150706083}
   - {fileID: 19956597}
   - {fileID: 198105258}
@@ -27963,72 +27958,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3758047598676833542, guid: 7525ebd3f6de93c43ba106b2df6d560d, type: 3}
   m_PrefabInstance: {fileID: 846525169}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &851443385
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 598728109}
-    m_Modifications:
-    - target: {fileID: 2550782762523883052, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_Name
-      value: Chest_Potion
-      objectReference: {fileID: 0}
-    - target: {fileID: 4346692332756445680, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: item
-      value: 
-      objectReference: {fileID: 11400000, guid: 68c4994197c3d6e41a8203300cfd3a7a, type: 2}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 18.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 120.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.57357645
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.819152
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8511133cf89f31541814669ee3a23317, type: 3}
---- !u!4 &851443386 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8977595073422794823, guid: 8511133cf89f31541814669ee3a23317, type: 3}
-  m_PrefabInstance: {fileID: 851443385}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &859954935
 PrefabInstance:
@@ -35107,8 +35036,6 @@ MonoBehaviour:
   streamTime: 2.6
   glow: {fileID: 2122480079}
   glowIntensity: 20
-  colorLine: "\u7D75\u306B\u3001\u8272\u304C\u623B\u3063\u3066\u3044\u304F"
-  cameraLine: "\u30AB\u30E1\u30E9\u306B\u3001\u5149\u304C\u5165\u3063\u3066\u304D\u305F"
   raiseSound: {fileID: 11400000, guid: feece85dba7007b4fb1b235701274690, type: 2}
   streamSound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
   endSound: {fileID: 11400000, guid: 377910eeaf2a754469964fa146c006c3, type: 2}

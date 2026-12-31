@@ -9,6 +9,7 @@ namespace FrameBlast.Items
     /// <summary>
     /// 地面に落ちているアイテム。近づいて拾うか、写真に収めると手に入る（ItemCollector・ItemLockOn）。
     /// 拾うと、光がプレイヤーに吸い込まれて消える。respawnDelay が 0 でなければ、しばらくするとまた落ちている。
+    /// 宝箱の中身は、消しておいて、開いたときに PopOut で出す（TreasureChest）。
     /// 敵の落とし物は Drop で出す。飛び出して地面に落ちたら拾えるようになり、長く拾わないと消える。
     /// </summary>
     public class ItemPickup : MonoBehaviour
@@ -28,12 +29,12 @@ namespace FrameBlast.Items
         [Tooltip("拾ったとき、光がプレイヤーに届くまでの時間（秒）")]
         [SerializeField, Min(0.01f)] float flyTime = 0.35f;
 
-        [Header("敵の落とし物のとき")]
+        [Header("飛び出すとき（敵の落とし物・宝箱の中身）")]
         [Tooltip("飛び出してから地面に落ちるまでの時間（秒）")]
         [SerializeField, Min(0.01f)] float tossTime = 0.5f;
         [Tooltip("飛び上がる高さ（m）")]
         [SerializeField, Min(0f)] float tossHeight = 1.2f;
-        [Tooltip("拾わないと消えるまでの時間（秒）")]
+        [Tooltip("敵の落とし物が、拾わないと消えるまでの時間（秒）")]
         [SerializeField, Min(1f)] float dropLifetime = 180f;
 
         [Tooltip("地面に落ちた音")]
@@ -89,7 +90,23 @@ namespace FrameBlast.Items
             StartCoroutine(TossAndExpire(from));
         }
 
+        /// <summary>宝箱の中身を出す。from から飛び出して、置いてある場所に落ちたら拾えるようになる</summary>
+        public void PopOut(Vector3 from)
+        {
+            gameObject.SetActive(true);
+            active.Remove(this);
+            StartCoroutine(Toss(from));
+        }
+
         IEnumerator TossAndExpire(Vector3 from)
+        {
+            yield return Toss(from);
+            yield return new WaitForSeconds(dropLifetime);
+            // もう拾われていたら、吸い込まれたあとに自分で消える
+            if (active.Remove(this)) Destroy(gameObject);
+        }
+
+        IEnumerator Toss(Vector3 from)
         {
             for (float t = 0f; t < 1f; t += Time.deltaTime / tossTime)
             {
@@ -99,10 +116,6 @@ namespace FrameBlast.Items
             }
             Appear();
             SoundPlayer.PlayAt(dropSound, transform.position);
-
-            yield return new WaitForSeconds(dropLifetime);
-            // もう拾われていたら、吸い込まれたあとに自分で消える
-            if (active.Remove(this)) Destroy(gameObject);
         }
 
         /// <summary>拾われる。すぐに一覧から外れ、光が collector の胸のあたりへ飛んでいく</summary>
