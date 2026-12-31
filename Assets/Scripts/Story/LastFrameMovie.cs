@@ -3,15 +3,17 @@ using FrameBlast.Audio;
 using FrameBlast.Bosses;
 using FrameBlast.Effects;
 using FrameBlast.Saving;
+using FrameBlast.UI;
 using UnityEngine;
 
 namespace FrameBlast.Story
 {
     /// <summary>
-    /// 大遺跡の額縁の中に、初めて入ったときの場面。
+    /// 大遺跡の額縁の中で、ヌシの舞台の手前（このオブジェクトの範囲）に、初めて着いたときの場面。
     /// 時計や額縁が浮かぶ舞台を見渡す → 床から大きな額縁がせり上がる → 思い出の光が集まって、最後の敵が目を開ける。
     /// 1 度見たら、もう出さない。
     /// </summary>
+    [RequireComponent(typeof(BoxCollider))]
     public class LastFrameMovie : Movie
     {
         const string Id = "lastFrame";
@@ -36,27 +38,47 @@ namespace FrameBlast.Story
         [SerializeField] SoundData streamSound;
 
         FrameEntrance entrance;
+        float viewField;
 
-        void Start()
+        static bool IsUnseen => GameSaver.Current != null && !GameSaver.Current.HasSeen(Id);
+
+        protected override void Awake()
         {
-            if (GameSaver.Current == null || GameSaver.Current.HasSeen(Id)) return;
+            base.Awake();
+            viewField = view.Lens.FieldOfView;
+        }
+
+        // 手前の足場からも舞台が見えるので、現れるまでは額縁を隠しておく
+        IEnumerator Start()
+        {
+            if (!IsUnseen) yield break;
+            while (encounter.Boss == null) yield return null;
+            entrance = encounter.Boss.GetComponent<FrameEntrance>();
+            entrance.Hide();
+        }
+
+        // 続きから始めると、始めからこの範囲の中に立っていることがあるので、入った瞬間だけでなく、いる間ずっと見る
+        void OnTriggerStay(Collider other)
+        {
+            if (IsPlaying || entrance == null || !IsUnseen || other.gameObject != player.gameObject) return;
+            if (FindFirstObjectByType<LoadingScreen>() != null) return;
             Begin();
         }
 
+        /// <summary>今の見え方のまま始めて、暗くしてから舞台へ移る</summary>
         protected override void OnBegin()
         {
-            Place(around.Point);
-            Screen.SetDark();
+            Transform eye = Camera.main.transform;
+            Place(eye);
+            view.Lens.FieldOfView = Camera.main.fieldOfView;
         }
 
         protected override IEnumerator Run()
         {
-            while (encounter.Boss == null) yield return null;
-            entrance = encounter.Boss.GetComponent<FrameEntrance>();
-            entrance.Hide();
-
-            yield return WaitForLoading();
-            yield return new WaitForSeconds(0.5f);
+            yield return Screen.Darken(0.4f);
+            view.Lens.FieldOfView = viewField;
+            Place(around.Point);
+            yield return new WaitForSeconds(0.4f);
             Screen.ShowBars();
             AllowSkip();
             StartCoroutine(Screen.Lighten(1.2f));

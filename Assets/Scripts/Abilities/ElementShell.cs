@@ -39,15 +39,15 @@ namespace FrameBlast.Abilities
 
         void Start()
         {
-            status.InnateElement = element;
-            aura.Show(element);
+            status.InnateElement = MonsterElementField.For(element);
+            aura.Show(status.InnateElement);
         }
 
         void OnReacted(ElementReaction reaction)
         {
             if (IsBroken) return;
             IsBroken = true;
-            status.InnateElement = Element.None;
+            status.InnateElement = MonsterElementField.For(Element.None);
             aura.Shatter();
             SoundPlayer.PlayAt(breakSound, transform.position);
         }

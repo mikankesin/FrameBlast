@@ -47,6 +47,8 @@ namespace FrameBlast.Saving
         HashSet<string> lastImages = new HashSet<string>();
         /// <summary>クリアしたダンジョンの、シーンの名前</summary>
         readonly List<string> clearedDungeons = new List<string>();
+        /// <summary>途中でやめたダンジョンの、続きの場所</summary>
+        readonly List<DungeonPlaceSave> dungeonPlaces = new List<DungeonPlaceSave>();
         /// <summary>見終わった物語の場面</summary>
         readonly List<string> seenMovies = new List<string>();
         Vector3 savedPosition;
@@ -129,6 +131,7 @@ namespace FrameBlast.Saving
             IsHinting = IsNewGame || (data != null && !inDungeon && data.hinting);
             if (data == null) return;
             clearedDungeons.AddRange(data.clearedDungeons);
+            dungeonPlaces.AddRange(data.dungeonPlaces);
             seenMovies.AddRange(data.seenMovies);
             bool samePlace = !inDungeon && data.scene == SceneManager.GetActiveScene().name;
             player.Restore(data, catalog, images, samePlace);
@@ -141,10 +144,24 @@ namespace FrameBlast.Saving
             Continued = !inDungeon && !continuesQuietly;
         }
 
-        /// <summary>今いるダンジョンを、クリアしたことにする</summary>
+        /// <summary>scene のダンジョンの、続きの場所（区切りの番号）。始めからなら 0</summary>
+        public int DungeonSectionOf(string scene) => dungeonPlaces.Find(p => p.scene == scene)?.section ?? 0;
+
+        /// <summary>今いるダンジョンの、続きの場所を覚える。0 なら、次は始めから</summary>
+        public void SetDungeonSection(int section)
+        {
+            string scene = gameObject.scene.name;
+            if (!inDungeon || DungeonSectionOf(scene) == section) return;
+            dungeonPlaces.RemoveAll(p => p.scene == scene);
+            if (section > 0) dungeonPlaces.Add(new DungeonPlaceSave { scene = scene, section = section });
+            OnPlayerChanged();
+        }
+
+        /// <summary>今いるダンジョンを、クリアしたことにする。次に入ったときは、始めからになる</summary>
         public void MarkCleared()
         {
             string scene = gameObject.scene.name;
+            SetDungeonSection(0);
             if (!inDungeon || clearedDungeons.Contains(scene)) return;
             clearedDungeons.Add(scene);
             OnPlayerChanged();
@@ -279,6 +296,7 @@ namespace FrameBlast.Saving
             SaveData data = new SaveData { savedAt = DateTime.Now.ToString("s"), scene = SceneManager.GetActiveScene().name };
             player.Capture(data);
             data.clearedDungeons.AddRange(clearedDungeons);
+            data.dungeonPlaces.AddRange(dungeonPlaces);
             data.seenMovies.AddRange(seenMovies);
             data.hinting = IsHinting;
             if (inDungeon) data.CopyPlaceFrom(worldPlace);

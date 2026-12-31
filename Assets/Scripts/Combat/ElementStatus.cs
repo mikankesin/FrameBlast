@@ -88,6 +88,7 @@ namespace FrameBlast.Combat
         void Awake()
         {
             health = GetComponent<Health>();
+            InnateElement = MonsterElementField.For(Element.None);
         }
 
         void Update()

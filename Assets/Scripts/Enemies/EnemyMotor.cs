@@ -22,6 +22,8 @@ namespace FrameBlast.Enemies
         [SerializeField, Min(0f)] float avoidDistance = 1.5f;
         [Tooltip("じゃまな物として扱うレイヤー")]
         [SerializeField] LayerMask obstacleMask = ~0;
+        [Tooltip("床のない所へは出ない。まわりに落ちる所がある足場の敵に使う")]
+        [SerializeField] bool staysOnFloor;
 
         /// <summary>まっすぐ進めないときに、順番に試す向き（度）</summary>
         static readonly float[] avoidAngles = { 0f, 35f, -35f, 70f, -70f, 105f, -105f };
@@ -30,6 +32,8 @@ namespace FrameBlast.Enemies
         const float PlayerRadius = 0.3f;
         const float PlayerHeight = 1.6f;
         const float SeparateSpeed = 4f;
+        /// <summary>これより下に床がなければ、落ちる所とみなす（m）</summary>
+        const float FloorDepth = 2f;
 
         CharacterController controller;
         Vector3 velocity;
@@ -113,6 +117,7 @@ namespace FrameBlast.Enemies
             push = Vector3.MoveTowards(push, Vector3.zero, knockbackDamping * dt);
             verticalVelocity = controller.isGrounded && verticalVelocity <= 0f ? -2f : verticalVelocity - gravity * dt;
             Vector3 step = KeepOffPlayer((velocity * SpeedScale + push) * dt, dt);
+            if (staysOnFloor) step = KeepOnFloor(step);
             controller.Move(step + Vector3.up * (verticalVelocity * dt));
         }
 
@@ -132,6 +137,25 @@ namespace FrameBlast.Enemies
             float allowed = Mathf.Max(room, -SeparateSpeed * dt);
             float inward = Vector3.Dot(step, direction);
             return inward > allowed ? step - direction * (inward - allowed) : step;
+        }
+
+        /// <summary>床のない所へ出る動きを取りのぞく。ふちに沿っては動ける</summary>
+        Vector3 KeepOnFloor(Vector3 step)
+        {
+            if (HasFloor(step)) return step;
+            Vector3 alongX = new Vector3(step.x, 0f, 0f);
+            if (HasFloor(alongX)) return alongX;
+            Vector3 alongZ = new Vector3(0f, 0f, step.z);
+            return HasFloor(alongZ) ? alongZ : Vector3.zero;
+        }
+
+        /// <summary>step だけ進んだ先の、体の前の端に床があるか</summary>
+        bool HasFloor(Vector3 step)
+        {
+            if (step.sqrMagnitude < 1e-8f) return true;
+            float reach = controller.radius * transform.lossyScale.x + 0.1f;
+            Vector3 origin = transform.position + step + step.normalized * reach + Vector3.up;
+            return Physics.Raycast(origin, Vector3.down, 1f + FloorDepth, obstacleMask, QueryTriggerInteraction.Ignore);
         }
 
         void Turn(Vector3 direction, float turnSpeed)

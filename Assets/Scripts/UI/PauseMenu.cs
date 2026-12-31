@@ -17,6 +17,7 @@ namespace FrameBlast.UI
     {
         const string SavedNote = "タイトルに戻るとき、ゲームを終わるときは、ここまでをセーブします";
         const string DungeonNote = "持っているものはセーブされます。\nダンジョンの続きは残らず、次は始めからになります";
+        const string ProgressNote = "持っているものはセーブされます。\n次に入ると、最後に通った区切りから続けられます";
         const string BorrowedNote = "ダンジョンの続きは残らず、次は始めからになります。\nここで手に入れた能力も、ヌシを倒すまでは残りません";
         const string NoSaverNote = "ここではセーブされません";
         const string BlockedNote = "前のセーブを開けなかったので、今回の分は残りません";
@@ -65,9 +66,11 @@ namespace FrameBlast.UI
         Action waiting;
         bool leaving;
         bool inDungeon;
+        /// <summary>途中でやめても、続きから始められるダンジョンか</summary>
+        bool keepsProgress;
 
         /// <summary>まだ自分のものになっていない能力があれば、なくなることを知らせる</summary>
-        string InDungeonNote => PlayerAbilities.Current != null && PlayerAbilities.Current.HasBorrowed ? BorrowedNote : DungeonNote;
+        string InDungeonNote => keepsProgress ? ProgressNote : PlayerAbilities.Current != null && PlayerAbilities.Current.HasBorrowed ? BorrowedNote : DungeonNote;
 
         protected override void Awake()
         {
@@ -79,6 +82,7 @@ namespace FrameBlast.UI
             settingsButton.Clicked += settings.Open;
             settings.Closed += settingsButton.Select;
             inDungeon = dungeons.Find(gameObject.scene.name) != null;
+            keepsProgress = FindFirstObjectByType<DungeonProgress>() != null;
             exitDungeonButton.gameObject.SetActive(inDungeon);
             exitDungeonButton.Clicked += () => Leave(GoToWorld);
             titleButton.Clicked += () => Leave(GoToTitle);

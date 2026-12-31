@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using FrameBlast.Player;
 
@@ -7,9 +8,14 @@ namespace FrameBlast.Dungeons
     [RequireComponent(typeof(BoxCollider))]
     public class Checkpoint : MonoBehaviour
     {
+        /// <summary>プレイヤーが通ったとき</summary>
+        public event Action<Checkpoint> Passed;
+
         void OnTriggerEnter(Collider other)
         {
-            if (other.TryGetComponent(out PlayerDefeat defeat)) defeat.SetRespawn(transform.position, transform.eulerAngles.y);
+            if (!other.TryGetComponent(out PlayerDefeat defeat)) return;
+            defeat.SetRespawn(transform.position, transform.eulerAngles.y);
+            Passed?.Invoke(this);
         }
 
         void OnDrawGizmos()

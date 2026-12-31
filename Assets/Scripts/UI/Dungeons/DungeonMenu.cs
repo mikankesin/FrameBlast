@@ -15,6 +15,7 @@ namespace FrameBlast.UI
     {
         const string ManyTitle = "ダンジョンを選ぶ";
         const string SingleTitle = "ダンジョンに入る";
+        const string ProgressNote = "　続きから";
         const string FailedNote = "セーブできませんでした。もう一度選ぶと、セーブしないで入ります";
 
         /// <summary>最後に入ったダンジョン。戻ってきて開いたとき、そこから選べるようにする</summary>
@@ -106,8 +107,9 @@ namespace FrameBlast.UI
             DungeonStage stage = row.Stage;
             picture.sprite = stage.Picture;
             picture.enabled = stage.Picture != null;
-            headingLabel.text = stage.Heading;
             titleLabel.text = stage.Title;
+            bool hasProgress = GameSaver.Current != null && GameSaver.Current.DungeonSectionOf(stage.Scene) > 0;
+            headingLabel.text = hasProgress ? stage.Heading + ProgressNote : stage.Heading;
             summaryLabel.text = stage.Summary;
         }
 

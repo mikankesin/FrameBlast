@@ -190,6 +190,71 @@ def last_arena():
     A.add(q,'Stone',.03,1); w=bmesh.new()
     for sx in(-1,1): box(w,(sx*2.0,R+6.6,-.8),(.7,14.5,.8)); 
     A.add(w,'StoneDark',.05,1); return A.done()
+# ---------- 最後のヌシの手前の浮島 ----------
+def float_sector(bm,r0,r1,a0,a1,z0,z1,seg,g=.03):
+    """輪の 1 切れの敷石"""
+    ga0=g/max(r0,.5); ga1=g/r1; t=[]; b=[]
+    for i in range(seg+1):
+        f=i/seg; row=[]
+        for r,ga in((r0,ga0),(r1,ga1)): a=(a0+ga)+(a1-a0-2*ga)*f; row.append((r*math.sin(a),r*math.cos(a)))
+        t.append([bm.verts.new((x,y,z1)) for x,y in row]); b.append([bm.verts.new((x,y,z0)) for x,y in row])
+    for i in range(seg):
+        bm.faces.new((t[i][0],t[i][1],t[i+1][1],t[i+1][0])); bm.faces.new((b[i][0],b[i+1][0],b[i+1][1],b[i][1])); bm.faces.new((t[i][0],t[i+1][0],b[i+1][0],b[i][0])); bm.faces.new((t[i][1],b[i][1],b[i+1][1],t[i+1][1]))
+    bm.faces.new((t[0][0],b[0][0],b[0][1],t[0][1])); bm.faces.new((t[-1][0],t[-1][1],b[-1][1],b[-1][0]))
+def float_rock(k,r,h):
+    """足場の下の岩"""
+    N=36; prev=None
+    for f,t in((1.0,0),(1.02,.05),(.88,.24),(.64,.48),(.36,.75),(.1,1)):
+        row=[]
+        for i in range(N):
+            a=2*math.pi*i/N; q=r*f*(1 if t<.04 else 1+.13*math.sin(i*2.3+t*9)+J(.07)); row.append(k.verts.new((q*math.sin(a),q*math.cos(a),-.45-h*t*(1+(0 if t==0 else J(.12))))))
+        if prev:
+            for i in range(N): k.faces.new((prev[i],prev[(i+1)%N],row[(i+1)%N],row[i]))
+        else: k.faces.new(row)
+        prev=row
+    k.faces.new(prev[::-1])
+def memory_island():
+    """丸い浮島。半径 11 m。となり合う 2 方向（+Y と +X）のふちが、幅 5.4 m あいている。Unity では -Z と -X"""
+    A=Asset('MemoryIsland'); R=11; flat=Matrix.Rotation(math.radians(90),4,'X'); s=bmesh.new(); c=bmesh.new(); g=bmesh.new(); e=bmesh.new(); k=bmesh.new()
+    for r0,r1,n in((2.3,4.4,10),(4.4,6.6,16),(7.1,9.1,22),(9.1,R,26)):
+        off=random.random()
+        for i in range(n):
+            if random.random()<.03: continue
+            float_sector(s,r0+.02,r1-.02,2*math.pi*(i+off)/n,2*math.pi*(i+1+off)/n,-.5,min(0,J(.018)),3)
+    A.add(s,'Stone',.03,1)
+    lathe(c,[(.001,-.5),(2.25,-.5),(2.25,-.01),(.001,-.01)],40,flat)
+    lathe(c,[(2.2,-.5),(R-.1,-.5),(R-.1,-.16),(2.2,-.16)],56,flat)
+    for i in range(36): float_sector(c,6.6,7.1,2*math.pi*i/36,2*math.pi*(i+1)/36,-.5,-.012,2,.012)
+    A.add(c,'StoneDark',.02,1)
+    for r in(2.32,6.62,7.08): lathe(g,[(r-.05,-.1),(r+.05,-.1),(r+.05,.006),(r-.05,.006)],72,flat)
+    for i in range(12): box_m(g,Matrix.Rotation(2*math.pi*i/12,4,'Z')@T(0,8.1,-.05),(.3 if i%3==0 else .14,1.5,.115))
+    a=math.radians(38); box_m(g,Matrix.Rotation(a,4,'Z')@T(0,2.6,0),(.26,5.2,.05)); box_m(g,Matrix.Rotation(a,4,'Z')@T(0,5.2,0)@Matrix.Rotation(math.radians(45),4,'Z'),(.58,.58,.05))
+    A.add(g,'Brass',.006,1)
+    n=30; gap=2.7/R
+    for i in range(n):
+        a=2*math.pi*(i+.5)/n; near=min(abs((a+math.pi)%(2*math.pi)-math.pi),abs(a-math.pi/2))
+        if near<gap: continue
+        post=i%5==2 or near<gap+.2; broken=not post and random.random()<.22; h=(.3 if broken else .85)+J(.05); M=Matrix.Rotation(-a,4,'Z')@T(0,R-.4,0)@Matrix.Rotation(math.radians(J(1.6)),4,'Z')
+        box_m(e,M@T(0,0,h/2-.05),(2*math.pi*R/n-.06,.7,h))
+        if post: box_m(e,M@T(0,0,.95),(.95,.95,2.0)); box_m(e,M@T(0,0,2.05),(1.2,1.2,.26))
+    A.add(e,'Stone',.05,1); float_rock(k,R+.1,10); A.add(k,'StoneDark'); return A.done()
+def memory_landing():
+    """始まりの、小さな丸い足場。半径 6.5 m"""
+    A=Asset('MemoryLanding'); R=6.5; flat=Matrix.Rotation(math.radians(90),4,'X'); s=bmesh.new(); c=bmesh.new(); g=bmesh.new(); k=bmesh.new()
+    for r0,r1,n in((1.6,3.0,8),(3.0,4.8,12),(4.8,R,18)):
+        for i in range(n): float_sector(s,r0+.02,r1-.02,2*math.pi*i/n,2*math.pi*(i+1)/n,-.5,min(0,J(.014)),3)
+    A.add(s,'Stone',.03,1); lathe(c,[(.001,-.5),(1.55,-.5),(1.55,-.01),(.001,-.01)],32,flat); lathe(c,[(1.5,-.5),(R-.1,-.5),(R-.1,-.16),(1.5,-.16)],40,flat); A.add(c,'StoneDark',.02,1)
+    lathe(g,[(1.55,-.1),(1.65,-.1),(1.65,.006),(1.55,.006)],56,flat); A.add(g,'Brass',.006,1); float_rock(k,R+.1,6.5); A.add(k,'StoneDark'); return A.done()
+def memory_bridge(name,L):
+    """石の橋。真ん中が原点で、上の面が高さ 0。長さは Y"""
+    A=Asset(name); q=bmesh.new(); w=bmesh.new(); n=round(L/1.75)
+    for i in range(3):
+        for j in range(n): box(q,((i-1)*1.6,-L/2+L*(j+.5)/n,-.25+min(0,J(.012))),(1.56,L/n-.04,.5),(J(.25),J(.25),0))
+    m=max(2,round(L/4))
+    for sx in(-1,1):
+        for j in range(m): box(q,(sx*2.25,-L/2+.6+(L-1.2)*j/(m-1),.5),(.46,.46,1.1),(0,0,J(3)),.85)
+        box(w,(sx*1.8,0,-.8),(.6,L-.4,.7))
+    A.add(q,'Stone',.03,1); A.add(w,'StoneDark',.05,1); return A.done()
 # ---------- 住人 ----------
 class Person:
     """体・頭・左右の腕を、付け根を原点にした別々の部品として 1 つの FBX に出す"""
@@ -228,7 +293,8 @@ def villager(name='Villager'):
     bpy.ops.export_scene.fbx(filepath=f'{OUT}/{name}.fbx',use_selection=True,object_types={'MESH'},bake_anim=False,axis_forward='-Z',axis_up='Y',apply_scale_options='FBX_SCALE_ALL',mesh_smooth_type='FACE',use_tspace=False,bake_space_transform=True)
     print('PERSON',name,sum(len(p.vertices)-2 for o in objs for p in o.data.polygons)); return objs
 PEOPLE={'Villager':{}}
-ALL={'DrawbridgeLeaf':bridge_leaf,'DrawbridgeGate':bridge_gate,'DrawbridgeLanding':bridge_landing,'ChainLink':chain_link,'PhotoMark':photo_mark,'EternalFrame':boss_frame,'EternalFrameGem':boss_gem,'LastArena':last_arena}
+ALL={'DrawbridgeLeaf':bridge_leaf,'DrawbridgeGate':bridge_gate,'DrawbridgeLanding':bridge_landing,'ChainLink':chain_link,'PhotoMark':photo_mark,'EternalFrame':boss_frame,'EternalFrameGem':boss_gem,'LastArena':last_arena,
+     'MemoryIsland':memory_island,'MemoryLanding':memory_landing,'MemoryBridge':lambda:memory_bridge('MemoryBridge',12.4),'MemoryBridgeShort':lambda:memory_bridge('MemoryBridgeShort',4.8)}
 for n,k in PEOPLE.items(): ALL[n]=(lambda n=n:villager(n))
 objs={}
 for n,f in ALL.items():
@@ -257,4 +323,4 @@ if pp:
         h=next(o for o in objs[n] if o.name.startswith('Head')); c=h.location+Vector((0,0,.12)); d=Vector((-.45,-1,.1)).normalized(); sc.render.resolution_x=sc.render.resolution_y=420; cam.location=c+d*1.9; cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler(); sc.render.filepath=f'{OUT}/f_{n}.png'; bpy.ops.render.render(write_still=True)
 for n,l in objs.items():
     if n in PEOPLE: continue
-    shot(l,n,(.5,.75,.6) if n=='LastArena' else (-.45,-1,.42),(560,430))
+    shot(l,n,(.5,.75,.6) if n in('LastArena','MemoryIsland','MemoryLanding') else (-.45,-1,.42),(560,430))

@@ -38,6 +38,7 @@ namespace FrameBlast.Bosses
         [SerializeField] SoundData wearSound;
 
         [Header("色")]
+        [Tooltip("まとう属性。敵の属性が決まっている場所（MonsterElementField）では、その属性になる")]
         [SerializeField] Element[] elements = { Element.Fire, Element.Water, Element.Ice, Element.Thunder };
 
         [Header("姿を消す")]
@@ -143,7 +144,7 @@ namespace FrameBlast.Bosses
             wearTime = float.PositiveInfinity;
 
             bool hasColor = seal == FrameSeal.Color;
-            status.InnateElement = hasColor ? elements[Random.Range(0, elements.Length)] : Element.None;
+            status.InnateElement = MonsterElementField.For(hasColor ? elements[Random.Range(0, elements.Length)] : Element.None);
             if (hasColor) aura.Show(status.InnateElement);
             else aura.Shatter();
             if (seal == FrameSeal.Veil) SetHidden(true);

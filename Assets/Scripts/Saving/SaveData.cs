@@ -73,6 +73,8 @@ namespace FrameBlast.Saving
         public List<string> solvedGimmicks = new List<string>();
         /// <summary>クリアしたダンジョンの、シーンの名前</summary>
         public List<string> clearedDungeons = new List<string>();
+        /// <summary>途中でやめたダンジョンの、続きの場所。続きを残すダンジョン（DungeonProgress があるシーン）の分だけ</summary>
+        public List<DungeonPlaceSave> dungeonPlaces = new List<DungeonPlaceSave>();
         /// <summary>見終わった物語の場面（GameSaver.MarkSeen）</summary>
         public List<string> seenMovies = new List<string>();
         /// <summary>写真に収めた目印（地図から移動できる）</summary>

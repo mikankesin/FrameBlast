@@ -27,6 +27,15 @@ namespace FrameBlast.Dungeons
                 foreach (EnemyBrain enemy in waves[i].Enemies) enemy.gameObject.SetActive(false);
         }
 
+        /// <summary>全部倒したあとの状態にする（続きから始めるとき）</summary>
+        public void Clear()
+        {
+            enabled = false;
+            foreach (EnemyWave wave in waves)
+                foreach (EnemyBrain enemy in wave.Enemies)
+                    if (enemy != null) Destroy(enemy.gameObject);
+        }
+
         void Update()
         {
             if (current >= waves.Length - 1 || !waves[current].IsGone) return;

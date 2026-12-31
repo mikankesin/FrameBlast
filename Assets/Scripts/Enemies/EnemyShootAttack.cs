@@ -69,7 +69,7 @@ namespace FrameBlast.Enemies
         void Fire(Vector3 direction)
         {
             Projectile shot = Instantiate(projectile, muzzle.position, Quaternion.LookRotation(direction));
-            shot.Launch(new Hit(damage, element, 1f, direction.normalized, gameObject), direction, null, transform);
+            shot.Launch(new Hit(damage, MonsterElementField.For(element), 1f, direction.normalized, gameObject), direction, null, transform);
         }
     }
 }

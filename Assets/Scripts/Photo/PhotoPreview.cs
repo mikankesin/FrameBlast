@@ -1,4 +1,5 @@
 using FrameBlast.Abilities;
+using FrameBlast.Combat;
 
 namespace FrameBlast.Photography
 {
@@ -36,10 +37,16 @@ namespace FrameBlast.Photography
         }
 
         /// <summary>この内容の写真を作る。絵は付いていない。mode は撮ったときのモード（「ふつう」なら null）</summary>
-        public Photo ToPhoto(float takenAt, CameraAbilityData mode = null) => new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt, Subject.Motion, mode)
+        public Photo ToPhoto(float takenAt, CameraAbilityData mode = null)
         {
-            Distance = Distance,
-            IsTechnique = IsTechnique,
-        };
+            Photo photo = new Photo(Subject.Data, Quality, Part, Direction, Elevation, takenAt, Subject.Motion, mode)
+            {
+                Distance = Distance,
+                IsTechnique = IsTechnique,
+            };
+            // 敵の属性が変わる場所では、写真の属性も変わる
+            if (MonsterElementField.IsActive && photo.Kind != SubjectKind.Environment) photo.Fuse(MonsterElementField.For(Subject.Data.Element), Quality);
+            return photo;
+        }
     }
 }
