@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mushroom
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: mushroom
-  displayName: "\u30AD\u30CE\u30B3"
+  displayName: "\u30DE\u30C3\u30B7\u30E5\u30EB\u30FC\u30E0"
   kind: 0
   element: 5
   power: 11

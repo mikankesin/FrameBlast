@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mimic
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: mimic
-  displayName: "\u30DF\u30DF\u30C3\u30AF"
+  displayName: "\u30C1\u30A7\u30B9\u30C8\u30E2\u30F3\u30B9\u30BF\u30FC"
   kind: 0
   element: 0
   power: 18

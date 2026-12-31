@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BeholderThunderShot
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: beholder_thunder_shot
-  displayName: "\u30E1\u30C0\u30DE\u306E\u96F7\u306E\u77E2"
+  displayName: "\u30D3\u30DB\u30EB\u30C0\u30FC\u306E\u96F7\u306E\u77E2"
   kind: 1
   element: 3
   power: 15

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BlueSlime
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: blue_slime
-  displayName: "\u9752\u30B9\u30E9\u30A4\u30E0"
+  displayName: "\u30D6\u30EB\u30FC\u30B9\u30E9\u30A4\u30E0"
   kind: 0
   element: 1
   power: 10

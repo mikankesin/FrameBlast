@@ -3060,7 +3060,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406266b2e766d9041b1a5250cb26e8b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.BossEncounter
-  bossName: "\u77F3\u306E\u756A\u4EBA"
+  bossName: "\u30ED\u30C3\u30AF\u30B4\u30FC\u30EC\u30E0"
   bossPrefab: {fileID: 8138302156490047963, guid: 1f590b92221821542864c6df2544c10f, type: 3}
   spawnPoint: {fileID: 1587722086}
   entrance: {fileID: 1708149466}
@@ -12512,7 +12512,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Guides.GuideZone
   size: {x: 24, y: 6, z: 15}
   lines:
-  - text: "{Heal} \u306E\u56DE\u5FA9\u85AC\u3092\u88DC\u5145\u3057\u3066\u3001\u5965\u306E\u300C\u77F3\u306E\u756A\u4EBA\u300D\u306B\u5099\u3048\u3088\u3046"
+  - text: "{Heal} \u306E\u56DE\u5FA9\u85AC\u3092\u88DC\u5145\u3057\u3066\u3001\u5965\u306E\u300C\u30ED\u30C3\u30AF\u30B4\u30FC\u30EC\u30E0\u300D\u306B\u5099\u3048\u3088\u3046"
     goal: 18
     target: {fileID: 0}
     time: 6

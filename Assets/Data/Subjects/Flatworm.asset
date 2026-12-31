@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Flatworm
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: flatworm
-  displayName: "\u30D2\u30E9\u30E0\u30B7"
+  displayName: "\u30A8\u30A4\u30E0\u30B7"
   kind: 0
   element: 1
   power: 9

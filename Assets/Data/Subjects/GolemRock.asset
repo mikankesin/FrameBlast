@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GolemRock
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: golem_rock
-  displayName: "\u77F3\u306E\u756A\u4EBA\u306E\u5CA9"
+  displayName: "\u30ED\u30C3\u30AF\u30B4\u30FC\u30EC\u30E0\u306E\u5CA9"
   kind: 1
   element: 0
   power: 26

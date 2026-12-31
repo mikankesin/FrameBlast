@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MimicTrap
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillData
   id: mimic_trap
-  displayName: "\u30DF\u30DF\u30C3\u30AF\u306E\u308F\u306A"
+  displayName: "\u30C1\u30A7\u30B9\u30C8\u30E2\u30F3\u30B9\u30BF\u30FC\u306E\u308F\u306A"
   description: "\u5B9D\u7BB1\u3092\u7F6E\u304F\u3002\u6575\u304C\u8FD1\u3065\u304F\u3068\u3001\u307E\u308F\u308A\u306E\u6575\u3054\u3068\u304B\u307F\u3064\u304F"
   sources: []
   powerScale: 3.2

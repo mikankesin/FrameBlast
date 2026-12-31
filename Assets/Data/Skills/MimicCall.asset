@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: MimicCall
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Skills.SkillData
   id: mimic_call
-  displayName: "\u76F8\u68D2\u30DF\u30DF\u30C3\u30AF"
-  description: "\u30DF\u30DF\u30C3\u30AF\u3092\u547C\u3076\u300215 \u79D2\u3064\u3044\u3066\u304D\u3066\u3001\u6575\u3092\u8FFD\u3044\u304B\u3051\u3066\u304B\u307F\u3064\u304F"
+  displayName: "\u76F8\u68D2\u30C1\u30A7\u30B9\u30C8\u30E2\u30F3\u30B9\u30BF\u30FC"
+  description: "\u30C1\u30A7\u30B9\u30C8\u30E2\u30F3\u30B9\u30BF\u30FC\u3092\u547C\u3076\u300215 \u79D2\u3064\u3044\u3066\u304D\u3066\u3001\u6575\u3092\u8FFD\u3044\u304B\u3051\u3066\u304B\u307F\u3064\u304F"
   sources:
   - {fileID: 11400000, guid: 9fe321e560fee76408fa4ca47539c039, type: 2}
   powerScale: 3.2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StarFishIceShot
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: starfish_ice_shot
-  displayName: "\u30D2\u30C8\u30C7\u306E\u6C37\u306E\u3064\u3076\u3066"
+  displayName: "\u30B9\u30BF\u30FC\u30D5\u30A3\u30C3\u30B7\u30E5\u306E\u6C37\u306E\u3064\u3076\u3066"
   kind: 1
   element: 4
   power: 14

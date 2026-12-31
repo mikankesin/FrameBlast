@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StarFish
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: starfish
-  displayName: "\u30D2\u30C8\u30C7"
+  displayName: "\u30B9\u30BF\u30FC\u30D5\u30A3\u30C3\u30B7\u30E5"
   kind: 0
   element: 4
   power: 13

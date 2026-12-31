@@ -110,7 +110,7 @@ MonoBehaviour:
       minQuality: 0.7
       attack: {fileID: 0}
   - monster: {fileID: 11400000, guid: 48dee084feed2c44496140a5317404aa, type: 2}
-    description: "\u5927\u304D\u306A\u76EE\u7389\u306E\u30E2\u30F3\u30B9\u30BF\u30FC\u3002\u96F7\u306E\u77E2\u3092\u6483\u3063\u3066\u304F\u308B\u3002"
+    description: "\u5927\u304D\u306A\u76EE\u7389\u3002\u96F7\u306E\u77E2\u3092\u6483\u3063\u3066\u304F\u308B\u3002"
     goals:
     - kind: 0
       minQuality: 0.3

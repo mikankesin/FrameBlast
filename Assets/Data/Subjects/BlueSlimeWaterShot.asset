@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BlueSlimeWaterShot
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: blue_slime_water_shot
-  displayName: "\u9752\u30B9\u30E9\u30A4\u30E0\u306E\u6C34\u306E\u7389"
+  displayName: "\u30D6\u30EB\u30FC\u30B9\u30E9\u30A4\u30E0\u306E\u6C34\u306E\u7389"
   kind: 1
   element: 1
   power: 12

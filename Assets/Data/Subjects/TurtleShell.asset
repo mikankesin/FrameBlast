@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurtleShell
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: turtle_shell
-  displayName: "\u30C8\u30B2\u30AC\u30E1"
+  displayName: "\u30BF\u30FC\u30C8\u30EB\u30B7\u30A7\u30EB"
   kind: 0
   element: 0
   power: 15

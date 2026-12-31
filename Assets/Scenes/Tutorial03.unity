@@ -15898,7 +15898,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Guides.GuideZone
   size: {x: 24, y: 6, z: 24}
   lines:
-  - text: "\u9752\u3044\u30B9\u30E9\u30A4\u30E0\u306F\u6C34\u3001\u76EE\u7389\u306E\u30E2\u30F3\u30B9\u30BF\u30FC\u306F\u96F7\u306E\u5199\u771F\u306B\u306A\u308B"
+  - text: "\u30D6\u30EB\u30FC\u30B9\u30E9\u30A4\u30E0\u306F\u6C34\u3001\u30D3\u30DB\u30EB\u30C0\u30FC\u306F\u96F7\u306E\u5199\u771F\u306B\u306A\u308B"
     goal: 7
     target: {fileID: 0}
     time: 6

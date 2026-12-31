@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Beholder
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: beholder
-  displayName: "\u30E1\u30C0\u30DE"
+  displayName: "\u30D3\u30DB\u30EB\u30C0\u30FC"
   kind: 0
   element: 3
   power: 12

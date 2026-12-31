@@ -37479,7 +37479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Travel.TravelPoint
   id: CactusGate
-  displayName: "\u30B5\u30DC\u30C6\u30F3\u306E\u9580\u756A"
+  displayName: "\u30AB\u30AF\u30BF\u30B9\u306E\u9580\u756A"
   region: "\u9727\u306E\u6E13\u8C37"
   summary: "\u30C8\u30B2\u3092\u5199\u3057\u305F\u5199\u771F\u304C\u9375\u306B\u306A\u308B\u77F3\u7891\u3002"
   isDungeon: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CactusNeedle
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
   id: cactus_needle
-  displayName: "\u30B5\u30DC\u30C6\u30F3\u306E\u91DD"
+  displayName: "\u30AB\u30AF\u30BF\u30B9\u306E\u91DD"
   kind: 1
   element: 5
   power: 11
