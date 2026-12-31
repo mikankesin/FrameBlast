@@ -46,9 +46,7 @@ namespace FrameBlast.Story
         [SerializeField] Transform gate;
         [SerializeField, Min(0.1f)] float gateTime = 2.2f;
 
-        [Header("言葉と音")]
-        [SerializeField] string stoneLine = "遠くの遺跡で、何かが光っている";
-        [SerializeField] string frameLine = "この額縁は、自分が作ったものだ";
+        [Header("音")]
         [SerializeField] SoundData stoneSound;
         [SerializeField] SoundData streamSound;
         [SerializeField] SoundData gateSound;
@@ -101,10 +99,7 @@ namespace FrameBlast.Story
             Screen.ShowBars();
             AllowSkip();
             StartCoroutine(Screen.Lighten(1.2f));
-            yield return new WaitForSeconds(far.HoldTime * 0.4f);
-            Screen.ShowLine(stoneLine);
-            yield return new WaitForSeconds(far.HoldTime * 0.6f);
-            Screen.HideLine();
+            yield return new WaitForSeconds(far.HoldTime);
 
             // 遠くから一気に近づくと酔うので、暗転でつなぐ
             yield return CutTo(stonesStart);
@@ -128,11 +123,7 @@ namespace FrameBlast.Story
             gate.localScale = Vector3.zero;
             gate.DOScale(gateScale, gateTime).SetEase(Ease.OutCubic).SetId(this).SetLink(gameObject);
             SoundPlayer.Play(gateSound);
-            yield return new WaitForSeconds(gateTime * 0.6f);
-            Screen.ShowLine(frameLine);
-            yield return new WaitForSeconds(frameView.HoldTime);
-            Screen.HideLine();
-            yield return new WaitForSeconds(0.4f);
+            yield return new WaitForSeconds(gateTime + frameView.HoldTime);
             yield return Finish();
         }
 

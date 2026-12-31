@@ -12,7 +12,7 @@ namespace FrameBlast.Story
     /// <summary>
     /// 「はじめから」の始まりの場面。
     /// 野原で目を覚ます → 起き上がると村が見える → 落ちているカメラを拾う → 村を撮る → その写真が小さくなって、動けるようになる。
-    /// ずっと主人公の目線で見せる。
+    /// ずっと主人公の目線で見せる。言葉は出さない（何も覚えていないことは、村人の会話で気づく）。
     /// 見終わるまではセーブしないので、途中でゲームを終えたら、次も始めから見られる。
     /// </summary>
     public class OpeningMovie : Movie
@@ -40,12 +40,6 @@ namespace FrameBlast.Story
         [Tooltip("拾ったカメラを、目の前まで持ち上げる場所と向き（view の子）")]
         [SerializeField] Transform raisedPoint;
         [SerializeField, Min(0.1f)] float raiseTime = 1.1f;
-
-        [Header("言葉")]
-        [SerializeField] string wakeLine = "ここはどこだろう。何も思い出せない";
-        [SerializeField] string villageLine = "向こうに村がある";
-        [SerializeField] string cameraLine = "カメラが落ちている";
-        [SerializeField] string framingLine = "使い方は、なぜか分かる";
 
         [Header("写真と音")]
         [SerializeField] PhotoImageRecorder recorder;
@@ -96,29 +90,18 @@ namespace FrameBlast.Story
 
             yield return new WaitForSeconds(0.8f);
             yield return Opening.WakeUp();
-            Screen.ShowLine(wakeLine);
             yield return new WaitForSeconds(lying.HoldTime);
-
-            Screen.HideLine();
             yield return MoveTo(sitting);
-            Screen.ShowLine(villageLine);
             yield return new WaitForSeconds(sitting.HoldTime);
-
-            Screen.HideLine();
             yield return MoveTo(looking);
-            Screen.ShowLine(cameraLine);
             yield return new WaitForSeconds(looking.HoldTime);
 
             Opening.ShowPrompt(InputLabels.Of(pickUpAction.action));
             while (!pickUpAction.action.WasPressedThisFrame()) yield return null;
             Opening.HidePrompt();
-            Screen.HideLine();
             yield return RaiseCamera();
 
-            yield return new WaitForSeconds(0.5f);
-            Screen.ShowLine(framingLine);
             yield return new WaitForSeconds(framing.HoldTime);
-            Screen.HideLine();
             yield return TakePhoto();
         }
 

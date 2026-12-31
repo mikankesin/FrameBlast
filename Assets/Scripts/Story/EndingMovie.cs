@@ -40,11 +40,6 @@ namespace FrameBlast.Story
         [SerializeField] Transform benchStart;
         [SerializeField] CutsceneView bench;
 
-        [Header("言葉")]
-        [SerializeField] string releaseLine = "切り取った時間が、帰っていく";
-        [SerializeField] string dialLine = "止まっていた時計が、動き出した";
-        [SerializeField] string plazaLine = "町の人も、忘れていたことを思い出した";
-
         protected override void Awake()
         {
             base.Awake();
@@ -70,11 +65,8 @@ namespace FrameBlast.Story
             release.Play();
             SoundPlayer.Play(releaseSound);
             foreach (GimmickMotion motion in floatingClocks) motion.IsPowered = true;
-            StartMove(sky);
-            yield return new WaitForSeconds(sky.MoveTime * 0.4f);
-            Screen.ShowLine(releaseLine);
-            yield return new WaitForSeconds(sky.MoveTime * 0.6f + sky.HoldTime);
-            Screen.HideLine();
+            yield return MoveTo(sky);
+            yield return new WaitForSeconds(sky.HoldTime);
             release.Stop();
 
             yield return Screen.Darken(1f);
@@ -86,18 +78,12 @@ namespace FrameBlast.Story
             yield return Screen.Lighten(1.2f);
             StartMove(dial);
             clock.Begin();
-            yield return new WaitForSeconds(dial.MoveTime * 0.45f);
-            Screen.ShowLine(dialLine);
-            yield return new WaitForSeconds(dial.MoveTime * 0.55f + dial.HoldTime);
-            Screen.HideLine();
+            yield return new WaitForSeconds(dial.MoveTime + dial.HoldTime);
 
             yield return CutTo(plazaStart);
             crowd.Begin();
-            StartMove(plaza);
-            yield return new WaitForSeconds(plaza.MoveTime * 0.3f);
-            Screen.ShowLine(plazaLine);
-            yield return new WaitForSeconds(plaza.MoveTime * 0.7f + plaza.HoldTime);
-            Screen.HideLine();
+            yield return MoveTo(plaza);
+            yield return new WaitForSeconds(plaza.HoldTime);
 
             yield return CutTo(benchStart);
             yield return MoveTo(bench);

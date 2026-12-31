@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 始まりの場面（OpeningMovie）の画面。言葉などに加えて、まぶた・拾うボタンの案内・のぞいた枠・撮った写真を出す。
+    /// 始まりの場面（OpeningMovie）の画面。とばす案内などに加えて、まぶた・拾うボタンの案内・のぞいた枠・撮った写真を出す。
     /// </summary>
     public class OpeningScreen : MovieScreen
     {

@@ -37,9 +37,7 @@ namespace FrameBlast.Story
         [SerializeField] Light glow;
         [SerializeField, Min(0f)] float glowIntensity = 60f;
 
-        [Header("言葉と音")]
-        [SerializeField] string colorLine = "絵に、色が戻っていく";
-        [SerializeField] string cameraLine = "カメラに、光が入ってきた";
+        [Header("音")]
         [SerializeField] SoundData raiseSound;
         [SerializeField] SoundData streamSound;
         [SerializeField] SoundData endSound;
@@ -82,10 +80,7 @@ namespace FrameBlast.Story
             Screen.ShowBars();
             AllowSkip();
             StartMove(near);
-            yield return new WaitForSeconds(near.MoveTime * 0.4f);
-            Screen.ShowLine(colorLine);
-            yield return new WaitForSeconds(near.MoveTime * 0.6f + near.HoldTime);
-            Screen.HideLine();
+            yield return new WaitForSeconds(near.MoveTime + near.HoldTime);
 
             StartMove(holding);
             heldCamera.gameObject.SetActive(true);
@@ -98,7 +93,6 @@ namespace FrameBlast.Story
             glow.enabled = true;
             glow.intensity = 0f;
             glow.DOIntensity(glowIntensity, streamTime * 0.7f).SetId(this).SetLink(gameObject);
-            Screen.ShowLine(cameraLine);
             yield return new WaitForSeconds(streamTime);
             stream.Stop();
             yield return new WaitForSeconds(stream.Lifetime);
@@ -106,7 +100,6 @@ namespace FrameBlast.Story
             glow.DOIntensity(0f, 0.9f).SetId(this).SetLink(gameObject);
             yield return new WaitForSeconds(holding.HoldTime);
 
-            Screen.HideLine();
             MoveCamera(loweredPosition, loweredRotation);
             yield return new WaitForSeconds(raiseTime * 0.6f);
             yield return Finish();

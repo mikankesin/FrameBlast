@@ -1,20 +1,14 @@
 using System.Collections;
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
 
 namespace FrameBlast.UI
 {
-    /// <summary>物語の場面（Movie）の画面。言葉・とばす案内・上下の黒い帯・画面全体の暗転を出す</summary>
+    /// <summary>物語の場面（Movie）の画面。とばす案内・上下の黒い帯・画面全体の暗転を出す</summary>
     public class MovieScreen : MonoBehaviour
     {
         [Tooltip("画面全体を暗くする、黒い画像")]
         [SerializeField] CanvasGroup dark;
-
-        [Header("言葉")]
-        [SerializeField] TMP_Text lineLabel;
-        [SerializeField] CanvasGroup line;
-        [SerializeField, Min(0.05f)] float lineFadeTime = 0.5f;
 
         [Header("案内")]
         [SerializeField] CanvasGroup skip;
@@ -35,9 +29,8 @@ namespace FrameBlast.UI
         public virtual void Clear()
         {
             DOTween.Kill(this);
-            line.DOKill();
             skip.DOKill();
-            line.alpha = skip.alpha = 0f;
+            skip.alpha = 0f;
             SetBars(0f);
         }
 
@@ -57,14 +50,6 @@ namespace FrameBlast.UI
         {
             yield return Fade(dark, 0f, time).WaitForCompletion();
         }
-
-        public void ShowLine(string text)
-        {
-            lineLabel.text = text;
-            Fade(line, 1f, lineFadeTime);
-        }
-
-        public void HideLine() => Fade(line, 0f, lineFadeTime);
 
         public void ShowSkip() => Fade(skip, 1f, 0.8f);
 

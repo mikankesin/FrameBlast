@@ -32,10 +32,7 @@ namespace FrameBlast.Story
         [Tooltip("目が開くところ")]
         [SerializeField] CutsceneView eye;
 
-        [Header("言葉と音")]
-        [SerializeField] string aroundLine = "切り取られた時間が、ここに集まっている";
-        [SerializeField] string bossLine = "頼まれたことを、まだ続けている";
-        [SerializeField] string eyeLine = "自分の手で、止めないと";
+        [Header("音")]
         [SerializeField] SoundData streamSound;
 
         FrameEntrance entrance;
@@ -64,10 +61,8 @@ namespace FrameBlast.Story
             AllowSkip();
             StartCoroutine(Screen.Lighten(1.2f));
             yield return new WaitForSeconds(around.HoldTime);
-            Screen.ShowLine(aroundLine);
             yield return MoveTo(stage);
             yield return new WaitForSeconds(stage.HoldTime);
-            Screen.HideLine();
 
             entrance.Rise();
             StartMove(front);
@@ -75,7 +70,6 @@ namespace FrameBlast.Story
 
             stream.Play();
             SoundPlayer.Play(streamSound);
-            Screen.ShowLine(bossLine);
             for (int i = 0; i < entrance.GemCount; i++)
             {
                 yield return new WaitForSeconds(gemInterval);
@@ -83,16 +77,12 @@ namespace FrameBlast.Story
             }
             stream.Stop();
             yield return new WaitForSeconds(front.HoldTime);
-            Screen.HideLine();
 
             StartMove(eye);
             yield return new WaitForSeconds(eye.MoveTime * 0.4f);
             entrance.OpenEye();
             yield return new WaitForSeconds(Mathf.Max(entrance.OpenTime, eye.MoveTime * 0.6f));
-            Screen.ShowLine(eyeLine);
             yield return new WaitForSeconds(eye.HoldTime);
-            Screen.HideLine();
-            yield return new WaitForSeconds(0.4f);
             yield return Finish();
         }
 

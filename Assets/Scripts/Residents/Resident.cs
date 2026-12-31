@@ -47,6 +47,13 @@ namespace FrameBlast.Residents
 
         public override void Use() => Talked?.Invoke(this);
 
+        /// <summary>もう会ったことがあるか（GameSaver に残す名前）</summary>
+        string MeetingId => "met_" + data.name;
+
+        /// <summary>初めて会ったときの話をするか</summary>
+        bool HasMeeting => !string.IsNullOrEmpty(data.Meeting) && !IsDone && !IsAfterEnding
+            && GameSaver.Current != null && !GameSaver.Current.HasSeen(MeetingId);
+
         /// <summary>初めて話すときに、うわさ話を足すか</summary>
         bool HasRumor => !string.IsNullOrEmpty(data.Rumor) && !IsDone && !IsAfterEnding
             && GameSaver.Current != null && !GameSaver.Current.HasSeen(data.RumorUntil);
@@ -63,10 +70,23 @@ namespace FrameBlast.Residents
         {
             bool isFirst = !hasTalked;
             hasTalked = true;
-            if (isFirst && HasRumor) return new List<string>(data.Greeting) { data.Rumor };
+            if (isFirst && (HasMeeting || HasRumor)) return FirstTalk();
             if (IsWaiting) return isFirst || data.Waiting.Count == 0 ? data.Greeting : data.Waiting;
             if (IsAfterEnding && data.Ending.Count > 0) return data.Ending;
             return (isFirst && !IsDone) || data.After.Count == 0 ? data.Greeting : data.After;
+        }
+
+        /// <summary>初めて会ったときの話・頼みごと・うわさ話を、この順にまとめる</summary>
+        List<string> FirstTalk()
+        {
+            List<string> lines = new List<string>(data.Greeting);
+            if (HasMeeting)
+            {
+                lines.Insert(0, data.Meeting);
+                GameSaver.Current.MarkSeen(MeetingId);
+            }
+            if (HasRumor) lines.Add(data.Rumor);
+            return lines;
         }
 
         /// <summary>写真を渡す。受け取ったら、写真は手札からなくなり、お礼を items に入れる</summary>
