@@ -137,6 +137,15 @@ namespace FrameBlast.Story
         /// <summary>もうとばせないようにする</summary>
         protected void ForbidSkip() => canSkip = false;
 
+        /// <summary>隠していた主人公のモデルを出す。場面の中で主人公を映すときは、終わる前に呼ぶ</summary>
+        protected void ShowPlayer() => SetModelVisible(true);
+
+        /// <summary>止めていた曲を流す。場面の中で流し始めるときは、終わる前に呼ぶ</summary>
+        protected void StartMusic()
+        {
+            if (music != null) music.enabled = true;
+        }
+
         protected void Place(Transform point) => view.transform.SetPositionAndRotation(point.position, point.rotation);
 
         /// <summary>今の見え方から next まで、ゆっくり動かす。着くまで待つ</summary>
@@ -185,10 +194,10 @@ namespace FrameBlast.Story
         /// <summary>ふだんのカメラと曲に戻し、場面で変えたものを、見終わったあとの状態にする。画面をおおっている間に呼ぶ</summary>
         protected virtual void ReturnView()
         {
-            SetModelVisible(true);
+            ShowPlayer();
             aim.SnapThirdPerson(ReturnYaw);
             view.gameObject.SetActive(false);
-            if (music != null) music.enabled = true;
+            StartMusic();
         }
 
         /// <summary>動けるようにする</summary>

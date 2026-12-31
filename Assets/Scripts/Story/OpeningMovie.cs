@@ -11,8 +11,9 @@ namespace FrameBlast.Story
 {
     /// <summary>
     /// 「はじめから」の始まりの場面。
-    /// 野原で目を覚ます → 起き上がると村が見える → 落ちているカメラを拾う → 村を撮る → その写真が小さくなって、動けるようになる。
-    /// ずっと主人公の目線で見せる。言葉は出さない（何も覚えていないことは、村人の会話で気づく）。
+    /// 丘の上で目を覚ます → 起き上がる → 落ちているカメラを拾う → 下に見える村を撮る →
+    /// その写真が小さくなると、主人公の後ろから世界を見渡す。タイトルが出て、そのまま動けるようになる。
+    /// 写真を撮るまでは、ずっと主人公の目線で見せる。言葉は出さない（何も覚えていないことは、村人の会話で気づく）。
     /// 見終わるまではセーブしないので、途中でゲームを終えたら、次も始めから見られる。
     /// </summary>
     public class OpeningMovie : Movie
@@ -34,6 +35,18 @@ namespace FrameBlast.Story
         [SerializeField] CutsceneView framing;
         [Tooltip("カメラをのぞいているときの視野（度）")]
         [SerializeField, Range(10f, 90f)] float framingFieldOfView = 42f;
+
+        [Header("世界を見渡す")]
+        [Tooltip("主人公の後ろ。ここから overlook へ、ゆっくり見渡す")]
+        [SerializeField] Transform overlookStart;
+        [SerializeField] CutsceneView overlook;
+        [Tooltip("ふだんのカメラと同じ見え方。ここまで寄ってから、動けるようにする")]
+        [SerializeField] CutsceneView handOver;
+        [SerializeField, Range(10f, 90f)] float overlookFieldOfView = 55f;
+        [Tooltip("ふだんのカメラの視野（度）")]
+        [SerializeField, Range(10f, 90f)] float handOverFieldOfView = 60f;
+        [Tooltip("見渡し始めてから、タイトルを出すまでの時間（秒）")]
+        [SerializeField, Min(0f)] float titleDelay = 4.5f;
 
         [Header("拾うカメラ")]
         [SerializeField] Transform foundCamera;
@@ -124,7 +137,7 @@ namespace FrameBlast.Story
             yield return Screen.Lighten(0.4f);
         }
 
-        /// <summary>撮った写真で画面をおおい、その裏で、ふだんのカメラに戻す</summary>
+        /// <summary>撮った写真で画面をおおい、その裏で、主人公の後ろからの見え方に替える</summary>
         IEnumerator TakePhoto()
         {
             ForbidSkip();
@@ -135,13 +148,37 @@ namespace FrameBlast.Story
             SoundPlayer.Play(photoSound);
             Opening.ShowFinder(false);
             Opening.ShowPhoto(picture);
-            ReturnView();
+            foundCamera.gameObject.SetActive(false);
+            ShowPlayer();
+            Place(overlookStart);
+            view.Lens.FieldOfView = overlookFieldOfView;
+            StartMusic();
             yield return new WaitForSeconds(0.45f);
             yield return Opening.ShrinkPhoto();
+            AllowSkip();
+            StartCoroutine(Opening.PutAwayPhoto());
+            yield return Overlook();
+        }
+
+        /// <summary>世界をゆっくり見渡して、タイトルを出す。最後はふだんのカメラの場所まで寄って、そのまま動けるようにする</summary>
+        IEnumerator Overlook()
+        {
+            StartMove(overlook);
+            yield return new WaitForSeconds(titleDelay);
+            Opening.ShowTitle();
+            yield return new WaitForSeconds(Mathf.Max(0f, overlook.MoveTime - titleDelay) + overlook.HoldTime);
+
+            ForbidSkip();
+            Opening.HideSkip();
+            Opening.HideTitle();
+            DOVirtual.Float(overlookFieldOfView, handOverFieldOfView, handOver.MoveTime, SetFieldOfView).SetEase(Ease.InOutSine).SetId(this).SetLink(gameObject);
+            yield return MoveTo(handOver);
+            ReturnView();
             End();
-            yield return Opening.PutAwayPhoto();
             Close();
         }
+
+        void SetFieldOfView(float value) => view.Lens.FieldOfView = value;
 
         protected override void ReturnView()
         {

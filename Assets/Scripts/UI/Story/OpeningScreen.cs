@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 始まりの場面（OpeningMovie）の画面。とばす案内などに加えて、まぶた・拾うボタンの案内・のぞいた枠・撮った写真を出す。
+    /// 始まりの場面（OpeningMovie）の画面。とばす案内などに加えて、まぶた・拾うボタンの案内・のぞいた枠・撮った写真・タイトルを出す。
     /// </summary>
     public class OpeningScreen : MovieScreen
     {
@@ -42,6 +42,11 @@ namespace FrameBlast.UI
         [SerializeField, Min(0f)] float photoHoldTime = 0.9f;
         [SerializeField, Min(0.05f)] float putAwayTime = 0.6f;
 
+        [Header("タイトル")]
+        [SerializeField] CanvasGroup title;
+        [SerializeField, Min(0.05f)] float titleShowTime = 1.8f;
+        [SerializeField, Min(0.05f)] float titleHideTime = 1f;
+
         Material lids;
 
         protected override void Awake()
@@ -63,6 +68,8 @@ namespace FrameBlast.UI
             prompt.alpha = 0f;
             finder.SetActive(false);
             photo.gameObject.SetActive(false);
+            title.DOKill();
+            title.alpha = 0f;
         }
 
         /// <summary>目を閉じておく（真っ暗）</summary>
@@ -127,6 +134,10 @@ namespace FrameBlast.UI
                 .Join(photoGroup.DOFade(0f, putAwayTime).SetEase(Ease.InCubic))
                 .WaitForCompletion();
         }
+
+        public void ShowTitle() => Fade(title, 1f, titleShowTime);
+
+        public void HideTitle() => Fade(title, 0f, titleHideTime);
 
         Tween Lids(float open, float time, Ease ease) => DOTween.To(() => lids.GetFloat(openId), SetOpen, open, time).SetEase(ease);
 
