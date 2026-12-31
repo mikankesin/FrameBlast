@@ -50,6 +50,9 @@ namespace FrameBlast.Player
         /// <summary>構えているか</summary>
         public bool IsAiming => isAiming;
 
+        /// <summary>プレイヤーの見た目のモデル。ムービーが隠すときにも使う</summary>
+        public Transform ModelRoot => modelRoot;
+
         /// <summary>構えたときの視野に足す角度（度）。シャッターの演出で使う</summary>
         public float FieldOfViewOffset
         {

@@ -27,8 +27,6 @@ namespace FrameBlast.Story
         [SerializeField] protected PlayerAim aim;
         [Tooltip("場面の間は、敵の攻撃を受けないようにする")]
         [SerializeField] PlayerHitReceiver hits;
-        [Tooltip("場面の間は隠すモデル")]
-        [SerializeField] Transform playerModel;
         [Tooltip("ふだんの画面表示。場面の間は隠す")]
         [SerializeField] Canvas hud;
         [Tooltip("Player の操作のどれか 1 つ。場面の間、この操作が入っている Player マップを止める")]
@@ -82,7 +80,7 @@ namespace FrameBlast.Story
                 music.enabled = false;
                 MusicPlayer.Stop(2.5f);
             }
-            modelRenderers = playerModel.GetComponentsInChildren<Renderer>(true);
+            modelRenderers = aim.ModelRoot.GetComponentsInChildren<Renderer>(true);
             SetModelVisible(false);
 
             view.Lens.FieldOfView = baseFieldOfView;
