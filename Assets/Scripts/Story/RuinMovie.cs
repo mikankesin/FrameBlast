@@ -24,6 +24,8 @@ namespace FrameBlast.Story
         [SerializeField] CameraAbilityData[] abilities = new CameraAbilityData[0];
         [Tooltip("このダンジョンをクリアしていたら、もう見せない（額縁がなくなっているため）")]
         [SerializeField] string lastScene = "LastFrame";
+        [Tooltip("先に見せる紙芝居。見ていない話があれば、そのあとに、紙芝居のほうから始めてもらう")]
+        [SerializeField] PictureStoryMovie pictures;
 
         [Header("見え方")]
         [Tooltip("大遺跡の全体が見えるところ")]
@@ -59,11 +61,24 @@ namespace FrameBlast.Story
             gateScale = gate.localScale;
         }
 
+        /// <summary>まだ見ていなくて、見せる用意ができているか</summary>
+        public bool CanPlay
+        {
+            get
+            {
+                GameSaver saver = GameSaver.Current;
+                return saver != null && !saver.HasSeen(Id) && !saver.HasCleared(lastScene) && HasAll();
+            }
+        }
+
         void Start()
         {
-            GameSaver saver = GameSaver.Current;
-            if (saver == null || saver.HasSeen(Id) || saver.HasCleared(lastScene) || !HasAll()) return;
-            Begin();
+            if (!pictures.HasNew) TryPlay();
+        }
+
+        public void TryPlay()
+        {
+            if (!IsPlaying && CanPlay) Begin();
         }
 
         bool HasAll()
