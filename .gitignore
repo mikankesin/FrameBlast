@@ -152,3 +152,8 @@ desktop.ini
 # ---- 公開しないもの ----
 # 設計メモ。手元にだけ置く（Git には入らないので、バックアップは別に取る）
 /[Dd]ocs/
+
+# ダウンロードした無料素材の置き場。使う物だけ Assets に入れる
+/FreeModels/
+/FreeAudio/
+/Microsoft/
