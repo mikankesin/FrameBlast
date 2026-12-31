@@ -43,7 +43,7 @@ MonoBehaviour:
     ability: {fileID: 0}
     key: keeper_road
   - text: "\u5357\u306E\u9580\u3092\u958B\u3051\u3066\u3001\u8352\u91CE\u3078\u51FA\u308B"
-    hint: "\u9580\u306E\u6A2A\u306B\u3001\u7D75\u304C\u3042\u308B\u3002"
+    hint: "\u8B0E\u3092\u89E3\u304F\u3068\u958B\u304F\u3089\u3057\u3044\u3002\u624B\u304C\u304B\u308A\u306F\u3001\u9580\u306E\u6A2A\u306E\u7D75\u3002"
     goal: 0
     place: south_gate
     ability: {fileID: 0}

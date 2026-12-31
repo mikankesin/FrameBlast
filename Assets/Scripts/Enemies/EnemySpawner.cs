@@ -68,6 +68,15 @@ namespace FrameBlast.Enemies
             enemies.Clear();
         }
 
+        /// <summary>もう出さないようにする。戦っている間と、プレイヤーが distance より近い間は、目の前で消えないように何もしない。片づけたら true</summary>
+        public bool TryRetire(float distance)
+        {
+            if (enemies.Exists(e => e.IsFighting) || IsPlayerWithin(distance, true)) return false;
+            PutAway();
+            gameObject.SetActive(false);
+            return true;
+        }
+
         void Spawn(float angle)
         {
             float distance = count > 1 ? radius * Random.Range(0.4f, 1f) : 0f;
