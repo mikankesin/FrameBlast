@@ -624,7 +624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1590,7 +1590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -3368,7 +3368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -5328,7 +5328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -6026,6 +6026,7 @@ GameObject:
   - component: {fileID: 8217716173332142474}
   - component: {fileID: 2539650928843876276}
   - component: {fileID: 847149145846885028}
+  - component: {fileID: 6304744403726812119}
   m_Layer: 5
   m_Name: TitleScreen
   m_TagString: Untagged
@@ -6141,6 +6142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.TitleMenu
   gameScene: World
   loadingScreen: {fileID: 0}
+  photos: {fileID: 6304744403726812119}
   cancelAction: {fileID: 7727032971491509709, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   menu: {fileID: 3407991246258359749}
   continueButton: {fileID: 1437253458432410064}
@@ -6166,6 +6168,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad449e4d4ff62e74592a525c31430d42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectionKeeper
+--- !u!114 &6304744403726812119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914846039798265829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2b34a3ed9355a44995e9ab11a4605d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.MonochromePhotos
+  monochrome: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  photos:
+  - {fileID: 3859514133247356364}
+  - {fileID: 6846312421723573516}
+  - {fileID: 4519522466017231277}
+  - {fileID: 1179296291795809476}
 --- !u!1001 &557782356585543050
 PrefabInstance:
   m_ObjectHideFlags: 0

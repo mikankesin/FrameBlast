@@ -75,10 +75,15 @@ namespace FrameBlast.Saving
         public List<string> clearedDungeons = new List<string>();
         /// <summary>途中でやめたダンジョンの、続きの場所。続きを残すダンジョン（DungeonProgress があるシーン）の分だけ</summary>
         public List<DungeonPlaceSave> dungeonPlaces = new List<DungeonPlaceSave>();
+        /// <summary>入って、世界の色がなくなったダンジョンの、シーンの名前。まだなら空</summary>
+        public string colorlessDungeon = "";
         /// <summary>見終わった物語の場面（GameSaver.MarkSeen）</summary>
         public List<string> seenMovies = new List<string>();
         /// <summary>写真に収めた目印（地図から移動できる）</summary>
         public List<TravelSave> travelPoints = new List<TravelSave>();
+
+        /// <summary>世界の色がなくなっているか。なくなったダンジョンをクリアすると、戻る</summary>
+        public bool IsColorless => !string.IsNullOrEmpty(colorlessDungeon) && !clearedDungeons.Contains(colorlessDungeon);
 
         /// <summary>場所とマップの様子を other と同じにする。ダンジョンの中で、ワールドの分を変えずに残すときに使う</summary>
         public void CopyPlaceFrom(SaveData other)

@@ -17,6 +17,7 @@ namespace FrameBlast.UI
         [Tooltip("ゲームのシーンの名前")]
         [SerializeField] string gameScene = "World";
         [SerializeField] LoadingScreen loadingScreen;
+        [SerializeField] MonochromePhotos photos;
         [Tooltip("InputSystem_Actions の UI/Cancel（確認をやめる）")]
         [SerializeField] InputActionReference cancelAction;
 
@@ -42,6 +43,8 @@ namespace FrameBlast.UI
         [SerializeField] MenuButtonView confirmStartButton;
 
         bool hasSave;
+        /// <summary>これから始めるゲームで、世界の色がなくなっているか</summary>
+        bool isColorless;
 
         void Start()
         {
@@ -80,6 +83,8 @@ namespace FrameBlast.UI
                 Debug.LogWarning($"[Title] {exception}", this);
             }
 
+            isColorless = data != null && data.IsColorless;
+            photos.Show(isColorless);
             problemLabel.text = problem;
             continueButton.gameObject.SetActive(data != null);
             if (data != null) saveLabel.text = Describe(data);
@@ -136,6 +141,7 @@ namespace FrameBlast.UI
             try
             {
                 SaveFolder.Delete();
+                isColorless = false;
             }
             catch (Exception exception)
             {
@@ -152,7 +158,7 @@ namespace FrameBlast.UI
         {
             sounds.Play(UiSound.Start);
             menu.interactable = false;
-            loadingScreen.Load(gameScene);
+            loadingScreen.Load(gameScene, isColorless);
         }
     }
 }

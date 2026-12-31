@@ -574,7 +574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0.1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -620,6 +620,7 @@ GameObject:
   - component: {fileID: 1861548696133318158}
   - component: {fileID: 2848823233011894855}
   - component: {fileID: 5370685490654240998}
+  - component: {fileID: 79608372164509673}
   m_Layer: 5
   m_Name: LoadingScreen
   m_TagString: Untagged
@@ -747,6 +748,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.LoadingScreen
   group: {fileID: 2848823233011894855}
   tips: {fileID: 11400000, guid: 838e3489716417e4ea553823215e2d82, type: 2}
+  photos: {fileID: 79608372164509673}
   titleLabel: {fileID: 2375726406823475612}
   textLabel: {fileID: 982591832565100951}
   percentLabel: {fileID: 1101588962249131892}
@@ -759,6 +761,22 @@ MonoBehaviour:
   calmFrameTime: 0.05
   calmFrames: 8
   maxSettleTime: 3
+--- !u!114 &79608372164509673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3648039155657931819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2b34a3ed9355a44995e9ab11a4605d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.MonochromePhotos
+  monochrome: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  photos:
+  - {fileID: 4359160038645949522}
+  - {fileID: 3909660011846125576}
 --- !u!1 &3764817914342571767
 GameObject:
   m_ObjectHideFlags: 0
@@ -1528,7 +1546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 227cae98efc53574fbf42f9f1aefcaee, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}

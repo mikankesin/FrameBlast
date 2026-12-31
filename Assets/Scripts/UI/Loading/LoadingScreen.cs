@@ -1,4 +1,5 @@
 using System.Collections;
+using FrameBlast.Saving;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,6 +21,7 @@ namespace FrameBlast.UI
 
         [SerializeField] CanvasGroup group;
         [SerializeField] LoadingTips tips;
+        [SerializeField] MonochromePhotos photos;
 
         [Header("表示")]
         [SerializeField] TMP_Text titleLabel;
@@ -61,8 +63,11 @@ namespace FrameBlast.UI
             group.blocksRaycasts = false;
         }
 
-        /// <summary>ロード画面を出して、sceneName に切り替える</summary>
-        public void Load(string sceneName)
+        /// <summary>ロード画面を出して、sceneName に切り替える。写真の色は、今の世界に合わせる</summary>
+        public void Load(string sceneName) => Load(sceneName, GameSaver.Current != null && GameSaver.Current.IsColorless);
+
+        /// <summary>ロード画面を出して、sceneName に切り替える。colorless なら、写真を白黒で出す</summary>
+        public void Load(string sceneName, bool colorless)
         {
             if (IsLoading) return;
             if (!Application.CanStreamedLevelBeLoaded(sceneName))
@@ -71,6 +76,7 @@ namespace FrameBlast.UI
                 return;
             }
             IsLoading = true;
+            photos.Show(colorless);
             // シーンが替わっても残るようにする。終わったら自分で消える
             transform.SetParent(null);
             DontDestroyOnLoad(gameObject);

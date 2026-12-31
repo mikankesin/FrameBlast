@@ -51,6 +51,8 @@ namespace FrameBlast.Saving
         readonly List<DungeonPlaceSave> dungeonPlaces = new List<DungeonPlaceSave>();
         /// <summary>見終わった物語の場面</summary>
         readonly List<string> seenMovies = new List<string>();
+        /// <summary>入って、世界の色がなくなったダンジョンの、シーンの名前。まだなら空</summary>
+        string colorlessDungeon = "";
         Vector3 savedPosition;
         float nextPositionTime;
         float saveTime = float.PositiveInfinity;
@@ -133,6 +135,7 @@ namespace FrameBlast.Saving
             clearedDungeons.AddRange(data.clearedDungeons);
             dungeonPlaces.AddRange(data.dungeonPlaces);
             seenMovies.AddRange(data.seenMovies);
+            colorlessDungeon = data.colorlessDungeon;
             bool samePlace = !inDungeon && data.scene == SceneManager.GetActiveScene().name;
             player.Restore(data, catalog, images, samePlace);
             if (samePlace)
@@ -172,6 +175,18 @@ namespace FrameBlast.Saving
 
         /// <summary>scene のダンジョンを、クリアしているか</summary>
         public bool HasCleared(string scene) => clearedDungeons.Contains(scene);
+
+        /// <summary>世界の色がなくなっているか。なくなったダンジョンをクリアすると、戻る</summary>
+        public bool IsColorless => !string.IsNullOrEmpty(colorlessDungeon) && !HasCleared(colorlessDungeon);
+
+        /// <summary>今いるダンジョンで、世界の色がなくなったことにする</summary>
+        public void MarkColorless()
+        {
+            string scene = gameObject.scene.name;
+            if (!inDungeon || colorlessDungeon == scene) return;
+            colorlessDungeon = scene;
+            OnPlayerChanged();
+        }
 
         /// <summary>物語の場面 id を、もう見たか</summary>
         public bool HasSeen(string id) => seenMovies.Contains(id);
@@ -298,6 +313,7 @@ namespace FrameBlast.Saving
             data.clearedDungeons.AddRange(clearedDungeons);
             data.dungeonPlaces.AddRange(dungeonPlaces);
             data.seenMovies.AddRange(seenMovies);
+            data.colorlessDungeon = colorlessDungeon;
             data.hinting = IsHinting;
             if (inDungeon) data.CopyPlaceFrom(worldPlace);
             else
