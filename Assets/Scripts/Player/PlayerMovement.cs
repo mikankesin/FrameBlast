@@ -79,6 +79,8 @@ namespace FrameBlast.Player
         bool isDashing;
         bool dashLatched;
         bool isJumping;
+        /// <summary>前のフレームで、下り坂から足が離れないように、強く押し付けていたか</summary>
+        bool isStuckToGround;
         float lastGroundedTime = float.NegativeInfinity;
         float lastJumpPressedTime = float.NegativeInfinity;
         bool isDodging;
@@ -380,15 +382,22 @@ namespace FrameBlast.Player
         }
 
         /// <summary>
-        /// 地面にいる間は軽く押し付け、空中では重力で加速する。
+        /// 地面にいる間は押し付け、空中では重力で加速する。
+        /// 押し付ける速さは、進む速さに合わせる（45 度の下り坂でも、足が離れない）。段から踏み外したら、軽い押し付けに戻してから落とす。
         /// ジャンプの上昇中にボタンを離していたら、重力を強くして早めに落とす。
         /// </summary>
         void UpdateGravity()
         {
             if (controller.isGrounded && verticalVelocity <= 0f)
             {
-                verticalVelocity = -groundStickSpeed;
+                verticalVelocity = -Mathf.Max(groundStickSpeed, horizontalVelocity.magnitude);
+                isStuckToGround = true;
                 return;
+            }
+            if (isStuckToGround)
+            {
+                isStuckToGround = false;
+                verticalVelocity = Mathf.Max(verticalVelocity, -groundStickSpeed);
             }
 
             float currentGravity = gravity;
