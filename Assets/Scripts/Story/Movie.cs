@@ -156,10 +156,15 @@ namespace FrameBlast.Story
         /// <summary>next まで動かし始める。待たない</summary>
         protected void StartMove(CutsceneView next)
         {
+            StartMove(next.Point.position, next.Point.rotation, next.MoveTime);
+        }
+
+        protected void StartMove(Vector3 position, Quaternion rotation, float time)
+        {
             Transform eye = view.transform;
             DOTween.Sequence().SetLink(gameObject).SetId(this)
-                .Join(eye.DOMove(next.Point.position, next.MoveTime).SetEase(Ease.InOutSine))
-                .Join(eye.DORotateQuaternion(next.Point.rotation, next.MoveTime).SetEase(Ease.InOutSine));
+                .Join(eye.DOMove(position, time).SetEase(Ease.InOutSine))
+                .Join(eye.DORotateQuaternion(rotation, time).SetEase(Ease.InOutSine));
         }
 
         /// <summary>一度暗くして、遠くの見え方へ替える</summary>
@@ -189,13 +194,16 @@ namespace FrameBlast.Story
             Close();
         }
 
+        /// <summary>見終わったら曲を流すか。false なら、静かなままにして、次の場面に任せる</summary>
+        protected virtual bool PlaysMusicAfter => true;
+
         /// <summary>ふだんのカメラと曲に戻し、場面で変えたものを、見終わったあとの状態にする。画面をおおっている間に呼ぶ</summary>
         protected virtual void ReturnView()
         {
             ShowPlayer();
             aim.SnapThirdPerson(ReturnYaw);
             view.gameObject.SetActive(false);
-            StartMusic();
+            if (PlaysMusicAfter) StartMusic();
         }
 
         /// <summary>動けるようにする</summary>

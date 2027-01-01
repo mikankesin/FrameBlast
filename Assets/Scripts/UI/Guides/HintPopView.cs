@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using FrameBlast.Guides;
 using FrameBlast.Player;
+using FrameBlast.Story;
 
 namespace FrameBlast.UI
 {
@@ -93,6 +94,12 @@ namespace FrameBlast.UI
 
         void LateUpdate()
         {
+            // 物語の場面の間は、プレイヤーが見つからなくなるので、先に消しておく
+            if (Cutscene.InProgress)
+            {
+                if (isOpen) SetOpen(false);
+                return;
+            }
             PlayerHitReceiver player = PlayerHitReceiver.Current;
             Camera cam = Camera.main;
             if (player == null || cam == null) return;
