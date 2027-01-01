@@ -10,8 +10,9 @@ namespace FrameBlast.Photography
 {
     /// <summary>
     /// シャッター。構えている間に Shutter を押すと、画面に写っている被写体を調べて写真にする。
-    /// ・写っている被写体のうち、いちばん狙えているもの（SubjectFraming.AimOffset）を主役にする
-    /// ・モンスターなら、部位と撮った角度も記録する
+    /// ・写っている被写体のうち、いちばん狙えているもの（SubjectFraming.AimOffset）を主役にする。
+    /// 　技の写真になるモンスターが画面の中央に重なっていれば、手前の弾よりも、そのモンスターを主役にする
+    /// ・モンスターなら、部位と撮った角度も記録する。手札の印の写真とコンボになる角度・部位には、寄せて決める（ComboAim）
     /// ・今のモード（PhotoModes）を写真に記録し、写っていたもの全部に、写ったことを知らせる
     /// ・モンスターが攻撃している瞬間なら、技の写真になる（IPhotoTechnique）
     /// ・写真は PhotoAlbum に入れる。何も写っていなければ写真にならない
@@ -165,7 +166,25 @@ namespace FrameBlast.Photography
             {
                 if (visible[i].AimOffset < main.AimOffset) main = visible[i];
             }
+            if (main.Subject.Data.Kind == SubjectKind.Attack && TryFindAttacker(out SubjectFraming attacker)) main = attacker;
             return true;
+        }
+
+        /// <summary>画面の中央に重なっていて、今撮れば技の写真になるモンスターを探す。撃った瞬間の弾に、主役を取られないようにする</summary>
+        bool TryFindAttacker(out SubjectFraming attacker)
+        {
+            attacker = default;
+            if (technique == null) return false;
+            bool found = false;
+            foreach (SubjectFraming framed in visible)
+            {
+                if (framed.Subject.Data.Kind != SubjectKind.Monster || !framed.ScreenRect.Contains(PhotoAnalyzer.ScreenCenter)) continue;
+                if (found && framed.AimOffset >= attacker.AimOffset) continue;
+                if (!technique.CanCapture(framed.Subject, Mode)) continue;
+                attacker = framed;
+                found = true;
+            }
+            return found;
         }
 
         /// <summary>最後に調べたとき（TryPreview）に、画面に写っていたもの</summary>
@@ -191,8 +210,9 @@ namespace FrameBlast.Photography
 
             if (target.Data.Kind == SubjectKind.Monster)
             {
-                part = PhotoAnalyzer.FindCenteredPart(cam, target);
-                direction = PhotoAnalyzer.GetDirection(target.transform, cameraPosition);
+                ComboAim combo = album != null ? ComboAim.For(album.Marked) : default;
+                part = PhotoAnalyzer.FindCenteredPart(cam, target, main.ScreenRect, combo);
+                direction = PhotoAnalyzer.GetDirection(target.transform, cameraPosition, combo);
                 target.TryGetWorldBounds(out Bounds bounds);
                 elevation = PhotoAnalyzer.GetElevation(bounds.center, cameraPosition, framing);
             }

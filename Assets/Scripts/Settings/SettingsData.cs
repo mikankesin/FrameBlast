@@ -20,6 +20,10 @@ namespace FrameBlast.Settings
         public float aimLookSpeed = 1f;
         /// <summary>上下の見回しを逆にするか</summary>
         public bool invertY;
+        /// <summary>構えるボタンを、押すたびに切り替えるか。false なら、押している間だけ構える</summary>
+        public bool toggleAim;
+        /// <summary>能力のモードで撮ったら、「ふつう」に戻すか</summary>
+        public bool returnsToNormalMode = true;
 
         /// <summary>画質（Quality Settings の番号。0 がいちばんきれい）</summary>
         public int quality;

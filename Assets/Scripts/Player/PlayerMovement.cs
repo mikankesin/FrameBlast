@@ -112,6 +112,9 @@ namespace FrameBlast.Player
         /// <summary>ダッシュ中か</summary>
         public bool IsDashing => isDashing;
 
+        /// <summary>このフレームで、ダッシュのボタンを押したか（構えている間も分かる）</summary>
+        public bool DashPressed => sprintAction != null && sprintAction.action.WasPressedThisFrame();
+
         /// <summary>構え中の動き方になっているか</summary>
         public bool IsAimMode => isAimMode;
 

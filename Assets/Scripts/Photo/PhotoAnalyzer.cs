@@ -13,10 +13,20 @@ namespace FrameBlast.Photography
     /// </summary>
     public static class PhotoAnalyzer
     {
+        /// <summary>コンボになる向きに寄せるときの、向きの真ん中からの幅（度）。ふつうは 45 度</summary>
+        const float ComboHalfAngle = 60f;
+        /// <summary>コンボになる部位を選ばれやすくする、中央からの距離の倍率</summary>
+        const float ComboPartScale = 0.67f;
+        /// <summary>部位の目印がない相手で、枠の上から・下からこの割合までを、頭・脚とみなす</summary>
+        const float EndShare = 0.4f;
+
         static readonly Vector3[] corners = new Vector3[8];
         static readonly Vector3[] outlineDirections = CreateOutlineDirections();
         static readonly Vector3[] outline = new Vector3[outlineDirections.Length];
         static readonly Vector2 screenCenter = new Vector2(0.5f, 0.5f);
+
+        /// <summary>画面の中央（0〜1）</summary>
+        public static Vector2 ScreenCenter => screenCenter;
 
         /// <summary>
         /// 被写体が画面にどう写っているかを測る。
@@ -54,8 +64,11 @@ namespace FrameBlast.Photography
                 toCenter.y / (rect.height * 0.5f + margin)).magnitude;
         }
 
-        /// <summary>写っている部位のうち、画面の中央にいちばん近いもの。部位が写っていなければ None</summary>
-        public static BodyPart FindCenteredPart(Camera camera, PhotoSubject subject)
+        /// <summary>
+        /// 写っている部位のうち、画面の中央にいちばん近いもの。combo とコンボになる部位は、少し離れていても選ぶ。
+        /// 部位の目印がなければ、写っている枠（rect）のどの高さを狙っているかで決める。
+        /// </summary>
+        public static BodyPart FindCenteredPart(Camera camera, PhotoSubject subject, Rect rect, ComboAim combo = default)
         {
             BodyPart best = BodyPart.None;
             float bestDistance = float.MaxValue;
@@ -66,20 +79,30 @@ namespace FrameBlast.Photography
                 if (viewport.z <= 0f || viewport.x < 0f || viewport.x > 1f || viewport.y < 0f || viewport.y > 1f) continue;
 
                 float distance = Vector2.Distance(viewport, screenCenter);
+                if (combo.Wants(part.Part)) distance *= ComboPartScale;
                 if (distance < bestDistance)
                 {
                     bestDistance = distance;
                     best = part.Part;
                 }
             }
-            return best;
+            return subject.Parts.Count > 0 ? best : PartInRect(rect);
         }
 
-        /// <summary>被写体の向きから見て、どちら側から撮ったか</summary>
-        public static ShotDirection GetDirection(Transform subject, Vector3 cameraPosition)
+        static BodyPart PartInRect(Rect rect)
+        {
+            if (!rect.Contains(screenCenter)) return BodyPart.None;
+            float height = Mathf.InverseLerp(rect.yMin, rect.yMax, screenCenter.y);
+            if (height >= 1f - EndShare) return BodyPart.Head;
+            return height <= EndShare ? BodyPart.Legs : BodyPart.Body;
+        }
+
+        /// <summary>被写体の向きから見て、どちら側から撮ったか。combo とコンボになる向きには、少しずれていても寄せる</summary>
+        public static ShotDirection GetDirection(Transform subject, Vector3 cameraPosition, ComboAim combo = default)
         {
             Vector3 local = subject.InverseTransformDirection(cameraPosition - subject.position);
             float angle = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+            if (combo.TryFindDirection(angle, ComboHalfAngle, out ShotDirection wanted)) return wanted;
             if (Mathf.Abs(angle) <= 45f) return ShotDirection.Front;
             if (Mathf.Abs(angle) >= 135f) return ShotDirection.Back;
             return angle > 0f ? ShotDirection.Right : ShotDirection.Left;

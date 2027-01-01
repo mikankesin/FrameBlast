@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FrameBlast.Abilities;
 using FrameBlast.Combat;
 using FrameBlast.Equipment;
 using FrameBlast.Player;
@@ -81,6 +82,7 @@ namespace FrameBlast.Photography
         [SerializeField] bool logShots = true;
 
         PlayerAim aim;
+        PhotoModes modes;
         PlayerStats stats;
         IPhotoTechnique technique;
         IPhotoPassive passive;
@@ -99,6 +101,8 @@ namespace FrameBlast.Photography
         public event Action FireFailed;
 
         /// <summary>photos をまとめて撃ったらできるコンボを result に入れ、ダメージ倍率を返す（UI の予告用）</summary>
+        public PhotoComboRules ComboRules => comboRules;
+
         public float PreviewCombos(IReadOnlyList<Photo> photos, List<ComboKind> result) => comboRules.Evaluate(photos, result);
 
         /// <summary>photos をまとめて撃ったら出る、3 色の技。色がそろっていなければ null</summary>
@@ -137,6 +141,7 @@ namespace FrameBlast.Photography
         void Awake()
         {
             aim = GetComponent<PlayerAim>();
+            modes = GetComponent<PhotoModes>();
             stats = GetComponent<PlayerStats>();
             technique = GetComponent<IPhotoTechnique>();
             passive = GetComponent<IPhotoPassive>();
@@ -155,8 +160,12 @@ namespace FrameBlast.Photography
         {
             if (album == null) return;
 
-            if (previousAction != null && previousAction.action.WasPressedThisFrame()) album.SelectOffset(-1);
-            if (nextAction != null && nextAction.action.WasPressedThisFrame()) album.SelectOffset(1);
+            // 構えている間のホイールは、写真のモードを選ぶのに使う
+            if (modes == null || !modes.IsChoosing)
+            {
+                if (previousAction != null && previousAction.action.WasPressedThisFrame()) album.SelectOffset(-1);
+                if (nextAction != null && nextAction.action.WasPressedThisFrame()) album.SelectOffset(1);
+            }
             if (markAction != null && markAction.action.WasPressedThisFrame()) album.ToggleMarkSelected();
 
             bool fireAll = fireAllAction != null && fireAllAction.action.WasPressedThisFrame();
@@ -359,6 +368,8 @@ namespace FrameBlast.Photography
             foreach (RaycastHit hit in hits)
             {
                 if (hit.transform.IsChildOf(transform) || hit.distance >= nearest || !ShotSurface.Stops(hit.collider)) continue;
+                // 止めた弾の盾は、写真が通り抜けるので、狙いも通り抜ける
+                if (hit.collider.TryGetComponent(out ShotShield _)) continue;
                 nearest = hit.distance;
                 aimPoint = hit.point;
                 target = hit.collider.GetComponentInParent<AimTarget>();

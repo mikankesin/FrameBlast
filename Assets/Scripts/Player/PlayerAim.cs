@@ -1,4 +1,5 @@
 using FrameBlast.Equipment;
+using FrameBlast.Settings;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,7 +9,7 @@ namespace FrameBlast.Player
 {
     /// <summary>
     /// カメラを構える（エイム）。
-    /// ・Aim を押している間、一人称カメラ（ファインダー視点）に切り替える
+    /// ・Aim を押している間、一人称カメラ（ファインダー視点）に切り替える。設定で、押すたびに切り替わるようにもできる
     /// ・構えている間はモデルを隠して、影だけ残す
     /// ・構えをやめたら、三人称カメラを一人称で見ていた向きに合わせてから戻す
     /// カメラの切り替えそのもの（なめらかにつなぐ）は CinemachineBrain に任せる。
@@ -102,10 +103,21 @@ namespace FrameBlast.Player
 
         void Update()
         {
-            bool wantsToAim = aimAction != null && aimAction.action.IsPressed();
+            bool wantsToAim = aimAction != null && WantsToAim(aimAction.action);
             if (wantsToAim != isAiming) SetAiming(wantsToAim);
 
             if (isAiming && !modelHidden && Time.time - aimStartTime >= hideModelDelay) SetModelHidden(true);
+        }
+
+        /// <summary>
+        /// 今構えたいか。押すたびに切り替える設定のときは、回避・ダッシュでやめる。
+        /// 会話・メニュー・倒れたときは、操作そのものが止められるので、それでやめる。
+        /// </summary>
+        bool WantsToAim(InputAction action)
+        {
+            if (!GameSettings.Current.toggleAim) return action.IsPressed();
+            if (!action.enabled || movement.IsDodging || movement.DashPressed) return false;
+            return action.WasPressedThisFrame() ? !isAiming : isAiming;
         }
 
         void SetAiming(bool aiming)

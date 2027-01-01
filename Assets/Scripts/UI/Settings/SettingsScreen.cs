@@ -22,6 +22,7 @@ namespace FrameBlast.UI
         static readonly string[] speedNames = Enumerable.Range(0, LookSpeedCount).Select(i => SpeedAt(i).ToString("0.0")).ToArray();
         static readonly string[] volumeNames = Enumerable.Range(0, SettingsData.MaxVolume + 1).Select(i => i.ToString()).ToArray();
         static readonly string[] onOff = { "オフ", "オン" };
+        static readonly string[] aimNames = { "長押し", "切り替え" };
         static readonly string[] qualityNames = { "高い", "ふつう", "軽い" };
         static readonly string[] windowNames = { "フルスクリーン", "ウィンドウ" };
         static readonly int[] frameRates = { SettingsData.MatchDisplay, 30, 60, 120, SettingsData.Unlimited };
@@ -30,6 +31,10 @@ namespace FrameBlast.UI
         [SerializeField] SettingRowView lookSpeedRow;
         [SerializeField] SettingRowView aimLookSpeedRow;
         [SerializeField] SettingRowView invertRow;
+        [Tooltip("構えるボタンを、押している間だけにするか、押すたびに切り替えるか")]
+        [SerializeField] SettingRowView aimModeRow;
+        [Tooltip("能力のモードで撮ったら「ふつう」に戻すか")]
+        [SerializeField] SettingRowView normalModeRow;
 
         [Header("画面")]
         [SerializeField] SettingRowView qualityRow;
@@ -69,6 +74,8 @@ namespace FrameBlast.UI
             lookSpeedRow.Changed += i => Change(s => s.lookSpeed = SpeedAt(i));
             aimLookSpeedRow.Changed += i => Change(s => s.aimLookSpeed = SpeedAt(i));
             invertRow.Changed += i => Change(s => s.invertY = i == 1);
+            aimModeRow.Changed += i => Change(s => s.toggleAim = i == 1);
+            normalModeRow.Changed += i => Change(s => s.returnsToNormalMode = i == 1);
             qualityRow.Changed += i => ChangeDisplay(s => s.quality = i);
             windowRow.Changed += i => ChangeDisplay(s => s.fullscreen = i == 0);
             resolutionRow.Changed += i => ChangeDisplay(s => { s.width = sizes[i].x; s.height = sizes[i].y; });
@@ -119,6 +126,8 @@ namespace FrameBlast.UI
             lookSpeedRow.Show(speedNames, SpeedIndex(settings.lookSpeed));
             aimLookSpeedRow.Show(speedNames, SpeedIndex(settings.aimLookSpeed));
             invertRow.Show(onOff, settings.invertY ? 1 : 0);
+            aimModeRow.Show(aimNames, settings.toggleAim ? 1 : 0);
+            normalModeRow.Show(onOff, settings.returnsToNormalMode ? 1 : 0);
             qualityRow.Show(qualityNames, settings.quality);
             windowRow.Show(windowNames, settings.fullscreen ? 0 : 1);
             frameRateRow.Show(frameRates.Select(FrameRateName).ToArray(), Array.IndexOf(frameRates, settings.frameRate));
