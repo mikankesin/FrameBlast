@@ -26,5 +26,9 @@ namespace FrameBlast.Guides
         [InspectorName("時間がたつ")] Wait,
         [InspectorName("地図の目印を撮る")] FindPoint,
         [InspectorName("地図を開く")] OpenMap,
+        [InspectorName("モンスターを左から撮る")] TakeLeft,
+        [InspectorName("モンスターを右から撮る")] TakeRight,
+        [InspectorName("2 枚に印を付ける")] MarkTwo,
+        [InspectorName("コンボの「プレス」を決める")] Press,
     }
 }

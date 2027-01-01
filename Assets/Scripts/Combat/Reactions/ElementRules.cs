@@ -98,6 +98,8 @@ namespace FrameBlast.Combat
         public float MaxDamageMultiplier => maxDamageMultiplier;
         public float MixTime => mixTime;
         public OneShotEffect MixEffect => mixEffect;
+        public ElementReaction WhiteBurst => whiteBurst;
+        public ElementReaction Blackout => blackout;
         public OneShotEffect BornEffect => bornEffect;
 
         /// <summary>効き目（0〜1）で、続く時間を何倍にするか</summary>

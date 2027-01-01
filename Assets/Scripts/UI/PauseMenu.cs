@@ -33,6 +33,9 @@ namespace FrameBlast.UI
         [SerializeField] MenuButtonView mapButton;
         [SerializeField] MenuButtonView questButton;
         [SerializeField] MenuButtonView bookButton;
+        [SerializeField] MenuButtonView freePhotoButton;
+        [SerializeField] MenuButtonView memoryButton;
+        [SerializeField] MenuButtonView notesButton;
         [SerializeField] MenuButtonView settingsButton;
         [SerializeField] MenuButtonView titleButton;
         [SerializeField] MenuButtonView quitButton;
@@ -49,6 +52,13 @@ namespace FrameBlast.UI
 
         [Header("図鑑")]
         [SerializeField] MonsterBookMenu bookMenu;
+
+        [Header("フォトモード")]
+        [SerializeField] FreePhotoMenu freePhotoMenu;
+        [SerializeField] MemoryMenu memoryMenu;
+
+        [Header("遊び方メモ")]
+        [SerializeField] NotesMenu notesMenu;
 
         [Header("設定")]
         [SerializeField] SettingsScreen settings;
@@ -79,6 +89,9 @@ namespace FrameBlast.UI
             mapButton.Clicked += OpenMap;
             questButton.Clicked += OpenQuests;
             bookButton.Clicked += OpenBook;
+            freePhotoButton.Clicked += OpenFreePhoto;
+            memoryButton.Clicked += OpenMemories;
+            notesButton.Clicked += OpenNotes;
             settingsButton.Clicked += settings.Open;
             settings.Closed += settingsButton.Select;
             inDungeon = dungeons.Find(gameObject.scene.name) != null;
@@ -143,6 +156,30 @@ namespace FrameBlast.UI
         {
             Close();
             bookMenu.OpenAfterClose();
+        }
+
+        void OpenFreePhoto()
+        {
+            if (freePhotoMenu.BlockedNote != null)
+            {
+                ShowNote(freePhotoMenu.BlockedNote, true);
+                sounds.Play(UiSound.Error);
+                return;
+            }
+            Close();
+            freePhotoMenu.OpenAfterClose();
+        }
+
+        void OpenMemories()
+        {
+            Close();
+            memoryMenu.OpenAfterClose();
+        }
+
+        void OpenNotes()
+        {
+            Close();
+            notesMenu.OpenAfterClose();
         }
 
         /// <summary>セーブしてから go に進む。セーブできなければ知らせて、もう一度選ばれたら進む</summary>

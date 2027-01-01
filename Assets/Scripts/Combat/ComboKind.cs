@@ -7,7 +7,7 @@ namespace FrameBlast.Combat
         Press,
         /// <summary>転倒：脚と頭をねらう</summary>
         Topple,
-        /// <summary>集中砲火：同じ角度から 3 枚以上</summary>
+        /// <summary>集中砲火：同じ向きから 3 枚以上</summary>
         FocusFire,
     }
 }

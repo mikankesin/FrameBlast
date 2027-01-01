@@ -16,6 +16,9 @@ namespace FrameBlast.Guides
         [Tooltip("その行が出る前に、もうやっていたことは言わない")]
         [SerializeField] bool skipsKnown;
 
+        [Tooltip("この下にある GuideZone だけを出す。空なら、シーンの全部。案内がいくつかあるシーンで、混ざらないようにする")]
+        [SerializeField] Transform zoneRoot;
+
         GuideGoalWatcher watcher;
         PlayerHitReceiver player;
         GuideZone zone;
@@ -92,7 +95,7 @@ namespace FrameBlast.Guides
             if (zone != null && zone.Current != null && zone.Contains(point)) return zone;
             foreach (GuideZone candidate in GuideZone.Active)
             {
-                if (candidate.Current != null && candidate.Contains(point)) return candidate;
+                if (candidate.Current != null && (zoneRoot == null || candidate.transform.IsChildOf(zoneRoot)) && candidate.Contains(point)) return candidate;
             }
             return null;
         }

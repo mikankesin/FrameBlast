@@ -20,6 +20,8 @@ namespace FrameBlast.Combat
 
         /// <summary>どれかの相手がダメージを受けたとき（画面に数字を出すのに使う）</summary>
         public static event Action<DamageReport> DamageTaken;
+        /// <summary>どれかの相手に、構図のコンボが決まったとき</summary>
+        public static event Action<IReadOnlyList<ComboKind>> ComboLanded;
 
         [Tooltip("頭の上に体力バーを出さないか（ボスは、画面の上に大きく出す）")]
         [SerializeField] bool hidesHeadBar;
@@ -118,6 +120,7 @@ namespace FrameBlast.Combat
         {
             if (health.IsDead || combos.Count == 0) return;
             ComboReceived?.Invoke(combos);
+            ComboLanded?.Invoke(combos);
             if (logHits) Debug.Log($"[Combo] {name} に {string.Join("・", combos)}");
         }
     }

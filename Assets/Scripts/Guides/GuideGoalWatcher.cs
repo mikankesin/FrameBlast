@@ -68,6 +68,7 @@ namespace FrameBlast.Guides
             abilities.Unlocked += OnUnlocked;
             travel.MapOpened += OnMapOpened;
             CombatTarget.DamageTaken += OnDamageTaken;
+            CombatTarget.ComboLanded += OnComboLanded;
         }
 
         public void StopListening()
@@ -84,6 +85,7 @@ namespace FrameBlast.Guides
             abilities.Unlocked -= OnUnlocked;
             travel.MapOpened -= OnMapOpened;
             CombatTarget.DamageTaken -= OnDamageTaken;
+            CombatTarget.ComboLanded -= OnComboLanded;
         }
 
         /// <summary>next の目標を見張り始める</summary>
@@ -107,6 +109,7 @@ namespace FrameBlast.Guides
                 case GuideGoal.Dash: return Hold(movement.IsDashing, deltaTime) >= HoldTime;
                 case GuideGoal.Aim: return Hold(aim.IsAiming, deltaTime) >= HoldTime;
                 case GuideGoal.Wait: return Hold(true, deltaTime) >= line.Time;
+                case GuideGoal.MarkTwo: return album.Marked.Count >= 2;
                 case GuideGoal.SwitchOn: return line.Target != null && line.Target.IsOn;
                 case GuideGoal.FindPoint: return line.Point != null && travel.CanTravel(line.Point);
             }
@@ -141,7 +144,10 @@ namespace FrameBlast.Guides
         void OnPhotoTaken(Photo photo)
         {
             Reach(GuideGoal.TakePhoto);
-            if (photo.Kind == SubjectKind.Monster) Reach(GuideGoal.TakeMonster);
+            if (photo.Kind != SubjectKind.Monster) return;
+            Reach(GuideGoal.TakeMonster);
+            if (photo.Direction == ShotDirection.Left) Reach(GuideGoal.TakeLeft);
+            if (photo.Direction == ShotDirection.Right) Reach(GuideGoal.TakeRight);
         }
 
         void OnSelectionChanged(Photo photo)
@@ -168,6 +174,11 @@ namespace FrameBlast.Guides
         void OnUnlocked(CameraAbilityData ability) => Reach(GuideGoal.UnlockAbility);
 
         void OnMapOpened() => Reach(GuideGoal.OpenMap);
+
+        void OnComboLanded(IReadOnlyList<ComboKind> combos)
+        {
+            foreach (ComboKind combo in combos) if (combo == ComboKind.Press) Reach(GuideGoal.Press);
+        }
 
         void OnDamageTaken(DamageReport report)
         {

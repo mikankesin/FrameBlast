@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f3671dd3cf8b42ba4d8d58a44b715, type: 3}
+  m_Name: Scarecrow
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.SubjectData
+  id: practice_scarecrow
+  displayName: "\u7DF4\u7FD2\u7528\u306E\u304B\u304B\u3057"
+  kind: 0
+  element: 0
+  power: 10
+  copiedAttack: {fileID: 0}
+  breaksArmor: 0
+  equipAttack: 0
+  equipSpeed: 0
+  sellPrice: 0
