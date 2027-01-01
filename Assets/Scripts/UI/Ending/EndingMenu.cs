@@ -15,7 +15,7 @@ using UnityEngine.UI;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 終わりの画面。最後のヌシを倒すと、旅の途中で撮った写真（手札と、装備している写真）がアルバムのように並び、
+    /// 終わりの画面。最後のヌシを倒すと、旅の途中で撮った写真（思い出と、手札と、装備している写真）がアルバムのように並び、
     /// 言葉が 1 つずつ出る。最後まで見ると、セーブしてワールドに戻る。
     /// </summary>
     public class EndingMenu : GameMenu
@@ -35,6 +35,7 @@ namespace FrameBlast.UI
         [Header("写真")]
         [SerializeField] PhotoAlbum album;
         [SerializeField] PlayerEquipment equipment;
+        [SerializeField] MemoryGallery memories;
         [Tooltip("写真を貼る場所。写真が足りなければ、余った場所は空ける")]
         [SerializeField] RawImage[] pictures = new RawImage[0];
         [Tooltip("写真を 1 枚貼るのにかける時間（秒）")]
@@ -143,6 +144,8 @@ namespace FrameBlast.UI
         List<Texture> CollectImages()
         {
             List<Texture> images = new List<Texture>();
+            // フォトモードで残した写真を先に、新しいものから貼る
+            for (int i = memories.Pictures.Count - 1; i >= 0; i--) if (memories.Pictures[i].Image != null) images.Add(memories.Pictures[i].Image);
             for (int i = 0; i < equipment.PhotoSlotCount; i++)
             {
                 Photo equipped = equipment.PhotoAt(i);

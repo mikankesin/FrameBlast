@@ -13,6 +13,7 @@ namespace FrameBlast.UI
     /// <summary>
     /// 写真をデコする画面の中身。左で写真を選び、右のスタンプ・フレーム・ペンで飾る。
     /// 飾った写真は、手札のカードや装備の枠、飛んでいく写真にもそのまま出る。強さや値段は変わらない。
+    /// 手札・装備の写真のあとに、フォトモードで撮った思い出の写真も並ぶ。
     /// </summary>
     public class DecoPanel : MonoBehaviour
     {
@@ -49,6 +50,7 @@ namespace FrameBlast.UI
         [Header("参照")]
         [SerializeField] PhotoAlbum album;
         [SerializeField] PlayerEquipment equipment;
+        [SerializeField] MemoryGallery memories;
         [SerializeField] DecoSet set;
         [Tooltip("この画面を含むメニューのページ")]
         [SerializeField] MenuPages pages;
@@ -89,6 +91,9 @@ namespace FrameBlast.UI
         [SerializeField] UiSoundSet sounds;
 
         readonly List<DecoCellView> photoCells = new List<DecoCellView>();
+        /// <summary>選べる写真の絵。手札・装備・思い出の順</summary>
+        readonly List<PhotoPicture> pictures = new List<PhotoPicture>();
+        /// <summary>手札と装備の写真。pictures の始めのほうと、同じ順に並ぶ</summary>
         readonly List<Photo> photos = new List<Photo>();
         DecoEditor editor;
         Page page;
@@ -140,10 +145,10 @@ namespace FrameBlast.UI
         void OnEnable()
         {
             CollectPhotos();
-            Photo first = photos.Contains(album.Selected) ? album.Selected : photos.Count > 0 ? photos[0] : null;
+            int first = Mathf.Max(0, photos.IndexOf(album.Selected));
             ShowPage(page);
-            OpenPhoto(first);
-            GameObject focus = first != null ? photoCells[photos.IndexOf(first)].gameObject : null;
+            OpenPhoto(pictures.Count > 0 ? pictures[first] : null);
+            GameObject focus = pictures.Count > 0 ? photoCells[first].gameObject : null;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(focus);
         }
 
@@ -163,35 +168,43 @@ namespace FrameBlast.UI
             photos.AddRange(album.Photos);
             int hand = photos.Count;
             for (int i = 0; i < equipment.PhotoSlotCount; i++) if (equipment.PhotoAt(i) != null) photos.Add(equipment.PhotoAt(i));
+            pictures.Clear();
+            pictures.AddRange(photos.ConvertAll(photo => photo.Picture));
+            pictures.AddRange(memories.Pictures);
 
-            while (photoCells.Count < photos.Count)
+            while (photoCells.Count < pictures.Count)
             {
                 int index = photoCells.Count;
                 DecoCellView cell = Instantiate(photoPrefab, photoContainer);
-                cell.Chosen += _ => OpenPhoto(photos[index]);
+                cell.Chosen += _ => OpenPhoto(pictures[index]);
                 photoCells.Add(cell);
             }
             for (int i = 0; i < photoCells.Count; i++)
             {
-                photoCells[i].gameObject.SetActive(i < photos.Count);
-                photoCells[i].SetBadge(i >= hand);
+                photoCells[i].gameObject.SetActive(i < pictures.Count);
+                photoCells[i].SetBadge(i >= hand && i < photos.Count);
             }
-            emptyNote.SetActive(photos.Count == 0);
-            content.SetActive(photos.Count > 0);
+            emptyNote.SetActive(pictures.Count == 0);
+            content.SetActive(pictures.Count > 0);
         }
 
-        void OpenPhoto(Photo photo)
+        void OpenPhoto(PhotoPicture picture)
         {
             mover.End();
             NotifyChanged();
-            editor.Open(photo);
+            editor.Open(picture);
             isChanged = false;
         }
 
         /// <summary>変えた写真を、手札の表示とセーブに知らせる</summary>
         void NotifyChanged()
         {
-            if (isChanged && editor.Photo != null) album.NotifyEdited(editor.Photo);
+            if (isChanged && editor.Picture != null)
+            {
+                Photo photo = photos.Find(p => p.Picture == editor.Picture);
+                if (photo != null) album.NotifyEdited(photo);
+                else memories.NotifyEdited();
+            }
             isChanged = false;
         }
 
@@ -213,12 +226,12 @@ namespace FrameBlast.UI
 
         void Refresh()
         {
-            for (int i = 0; i < photos.Count; i++)
+            for (int i = 0; i < pictures.Count; i++)
             {
-                PhotoPictureFitter.Show(photoCells[i].Picture, photos[i].Image);
-                photoCells[i].SetSelected(photos[i] == editor.Photo);
+                PhotoPictureFitter.Show(photoCells[i].Picture, pictures[i]?.Image);
+                photoCells[i].SetSelected(pictures[i] != null && pictures[i] == editor.Picture);
             }
-            canvas.Show(editor.Photo?.Image);
+            canvas.Show(editor.Picture?.Image);
             DecoMark selected = page != Page.Pen ? editor.Selected : null;
             selection.Show(selected, selected != null ? set.FindStamp(selected.stamp) : null);
             stampButtons.gameObject.SetActive(page != Page.Pen);
@@ -244,7 +257,7 @@ namespace FrameBlast.UI
 
         void AddStamp(string id, bool bySubmit)
         {
-            if (editor.Photo == null || IsFull()) return;
+            if (editor.Picture == null || IsFull()) return;
             // 続けて押しても重ならないように、少しずつずらす
             int same = editor.Current.marks.Count % 5;
             editor.Add(new DecoMark { stamp = id, position = new Vector2(0.5f + (same - 2) * 0.035f, 0.5f - (same - 2) * 0.05f) });
@@ -359,7 +372,7 @@ namespace FrameBlast.UI
 
         void StartStroke(Vector2 point)
         {
-            if (editor.Photo == null || IsFull()) return;
+            if (editor.Picture == null || IsFull()) return;
             stroke = new DecoMark { color = penPage.Color, width = penPage.Width };
             stroke.points.Add(Clamp(point));
             editor.Add(stroke);
@@ -387,7 +400,7 @@ namespace FrameBlast.UI
 
         void BeginMoving(bool draws)
         {
-            if (editor.Photo == null) return;
+            if (editor.Picture == null) return;
             editor.EndStep();
             mover.Begin(draws);
             Refresh();

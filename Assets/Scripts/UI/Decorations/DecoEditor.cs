@@ -23,18 +23,18 @@ namespace FrameBlast.UI
         public event Action Changed;
 
         /// <summary>デコしている写真。なければ null</summary>
-        public Photo Photo { get; private set; }
+        public PhotoPicture Picture { get; private set; }
         public PhotoDecoration Current { get; private set; } = new PhotoDecoration();
         /// <summary>選んでいるスタンプ。なければ null</summary>
         public DecoMark Selected { get; private set; }
         public bool CanUndo => history.Count > 0;
         public bool IsFull => Current.marks.Count >= MarkLimit;
 
-        /// <summary>photo のデコを始める。絵のない写真なら、始められない（null と同じ）</summary>
-        public void Open(Photo photo)
+        /// <summary>picture のデコを始める。絵がなければ、始められない（null と同じ）</summary>
+        public void Open(PhotoPicture picture)
         {
-            Photo = photo?.Picture?.Original != null ? photo : null;
-            Current = Photo?.Picture.Decoration ?? new PhotoDecoration();
+            Picture = picture?.Original != null ? picture : null;
+            Current = Picture?.Decoration ?? new PhotoDecoration();
             Selected = null;
             history.Clear();
             lastStep = null;
@@ -56,8 +56,8 @@ namespace FrameBlast.UI
         /// <summary>変えたあとに呼び、写真を描き直す</summary>
         public void Apply()
         {
-            if (Photo == null) return;
-            Photo.Picture.Decorate(Current, set);
+            if (Picture == null) return;
+            Picture.Decorate(Current, set);
             Changed?.Invoke();
         }
 

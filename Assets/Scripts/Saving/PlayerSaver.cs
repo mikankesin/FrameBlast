@@ -20,7 +20,7 @@ namespace FrameBlast.Saving
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerAim), typeof(Health))]
     [RequireComponent(typeof(PhotoSeller), typeof(PlayerAbilities), typeof(PhotoModes))]
     [RequireComponent(typeof(TravelLog), typeof(MonsterLog), typeof(QuestLog))]
-    [RequireComponent(typeof(MyFrames))]
+    [RequireComponent(typeof(MyFrames), typeof(MemoryGallery))]
     public class PlayerSaver : MonoBehaviour
     {
         PlayerItems items;
@@ -35,6 +35,7 @@ namespace FrameBlast.Saving
         MonsterLog book;
         QuestLog quests;
         MyFrames frames;
+        MemoryGallery memories;
         bool hasSafePosition;
 
         /// <summary>残したいものが変わったとき</summary>
@@ -57,6 +58,7 @@ namespace FrameBlast.Saving
             book = GetComponent<MonsterLog>();
             quests = GetComponent<QuestLog>();
             frames = GetComponent<MyFrames>();
+            memories = GetComponent<MemoryGallery>();
         }
 
         void Start()
@@ -74,6 +76,7 @@ namespace FrameBlast.Saving
             book.Met += OnMonsterMet;
             quests.Changed += OnChanged;
             frames.Changed += OnChanged;
+            memories.Changed += OnChanged;
         }
 
         void OnDestroy()
@@ -92,6 +95,7 @@ namespace FrameBlast.Saving
             book.Met -= OnMonsterMet;
             quests.Changed -= OnChanged;
             frames.Changed -= OnChanged;
+            memories.Changed -= OnChanged;
         }
 
         void OnChanged() => Changed?.Invoke();
@@ -109,11 +113,12 @@ namespace FrameBlast.Saving
             hasSafePosition = true;
         }
 
-        /// <summary>セーブに残す絵（手札・装備・図鑑の写真と、目印の絵）</summary>
+        /// <summary>セーブに残す絵（手札・装備・図鑑・思い出の写真と、目印の絵）</summary>
         public List<PhotoPicture> CollectPictures()
         {
             List<PhotoPicture> pictures = CollectPhotos().ConvertAll(photo => photo.Picture);
             foreach (TravelRecord record in travel.Records) pictures.Add(record.Picture);
+            pictures.AddRange(memories.Pictures);
             pictures.RemoveAll(picture => picture == null);
             return pictures;
         }
@@ -164,6 +169,7 @@ namespace FrameBlast.Saving
             data.quests.AddRange(quests.Capture());
             data.trackedQuest = quests.ChosenId;
             foreach (DecoFrame frame in frames.All) data.myFrames.Add(frame.Clone());
+            foreach (PhotoPicture picture in memories.Pictures) data.memories.Add(new MemorySave(picture));
 
             // 倒れている間に終えたら、次は村から始める（場所を残さなければ、シーンに置いてある場所になる）
             data.hasPosition = hasSafePosition && !health.IsDead;
@@ -190,6 +196,9 @@ namespace FrameBlast.Saving
             travel.Restore(data.travelPoints.ConvertAll(point => point.ToRecord(images)));
             quests.Restore(data.quests, data.trackedQuest);
             frames.Restore(data.myFrames);
+            List<PhotoPicture> pictures = data.memories.ConvertAll(memory => memory.ToPicture(catalog, images));
+            pictures.RemoveAll(picture => picture == null);
+            memories.Restore(pictures);
             if (samePlace && data.hasPosition) RestorePosition(data);
         }
 

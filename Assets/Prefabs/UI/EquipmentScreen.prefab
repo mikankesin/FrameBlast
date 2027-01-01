@@ -3779,7 +3779,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u624B\u672D\u306B\u5199\u771F\u304C\u3042\u308A\u307E\u305B\u3093\u3002\u64AE\u3063\u305F\u5199\u771F\u3092\u3001\u3053\u3053\u3067\u98FE\u308C\u307E\u3059"
+  m_text: "\u5199\u771F\u304C\u3042\u308A\u307E\u305B\u3093\u3002\u30AB\u30E1\u30E9\u3067\u64AE\u3063\u305F\u5199\u771F\u3068\u3001\u30D5\u30A9\u30C8\u30E2\u30FC\u30C9\u3067\u6B8B\u3057\u305F\u601D\u3044\u51FA\u3092\u3001\u3053\u3053\u3067\u98FE\u308C\u307E\u3059\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d88a8a0b812fe2d4f8aeb3032a19f983, type: 2}
   m_sharedMaterial: {fileID: -7569752264612591571, guid: d88a8a0b812fe2d4f8aeb3032a19f983, type: 2}
@@ -8851,6 +8851,103 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.SelectableSound
   sounds: {fileID: 11400000, guid: 394c79f9796a305458c26005620b04d0, type: 2}
   click: 0
+--- !u!1 &2395727175172124443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4805466969637308416}
+  - component: {fileID: 4816450520881843660}
+  - component: {fileID: 2741845638925350941}
+  - component: {fileID: 1186377084542771779}
+  m_Layer: 5
+  m_Name: PhotosView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4805466969637308416
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2395727175172124443}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3955758511757452769}
+  m_Father: {fileID: 5346848957893444267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 86, y: -188}
+  m_SizeDelta: {x: 152, y: 776}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &4816450520881843660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2395727175172124443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
+--- !u!114 &2741845638925350941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2395727175172124443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
+  m_Content: {fileID: 3955758511757452769}
+  m_Horizontal: 0
+  m_Vertical: 1
+  m_MovementType: 2
+  m_Elasticity: 0.1
+  m_Inertia: 1
+  m_DecelerationRate: 0.135
+  m_ScrollSensitivity: 32
+  m_Viewport: {fileID: 4805466969637308416}
+  m_HorizontalScrollbar: {fileID: 0}
+  m_VerticalScrollbar: {fileID: 0}
+  m_HorizontalScrollbarVisibility: 0
+  m_VerticalScrollbarVisibility: 0
+  m_HorizontalScrollbarSpacing: 0
+  m_VerticalScrollbarSpacing: 0
+  m_OnValueChanged:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1186377084542771779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2395727175172124443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38d1d21e5cc7c6f4c86e9a8b55d23242, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.ScrollToSelection
+  margin: 20
+  speed: 16
 --- !u!1 &2453316443993533813
 GameObject:
   m_ObjectHideFlags: 0
@@ -13170,7 +13267,7 @@ RectTransform:
   m_Children:
   - {fileID: 3136555022767236647}
   - {fileID: 5856813790287362049}
-  - {fileID: 3955758511757452769}
+  - {fileID: 4805466969637308416}
   - {fileID: 7913451246984041167}
   - {fileID: 1377812721784513721}
   m_Father: {fileID: 9080749859323128874}
@@ -13194,6 +13291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.UI.DecoPanel
   album: {fileID: 0}
   equipment: {fileID: 0}
+  memories: {fileID: 0}
   set: {fileID: 11400000, guid: 40e84cf9d411f154ab2de0649a3aa7f6, type: 2}
   pages: {fileID: 5016170229411329960}
   photoPrefab: {fileID: 3077172894510883843, guid: 73363e7152918714e85f39f62972fa26, type: 3}
@@ -20918,6 +21016,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3955758511757452769}
   - component: {fileID: 3107730772412838151}
+  - component: {fileID: 8424060841201176995}
   m_Layer: 5
   m_Name: Photos
   m_TagString: Untagged
@@ -20937,12 +21036,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5346848957893444267}
+  m_Father: {fileID: 4805466969637308416}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 96, y: -196}
-  m_SizeDelta: {x: 132, y: 760}
+  m_AnchoredPosition: {x: 10, y: 0}
+  m_SizeDelta: {x: 132, y: 776}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &3107730772412838151
 MonoBehaviour:
@@ -20959,8 +21058,8 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
+    m_Top: 8
+    m_Bottom: 8
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
@@ -20968,6 +21067,20 @@ MonoBehaviour:
   m_Spacing: {x: 8, y: 8}
   m_Constraint: 1
   m_ConstraintCount: 1
+--- !u!114 &8424060841201176995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5724447274300998572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &5725752647412614131
 GameObject:
   m_ObjectHideFlags: 0

@@ -50,9 +50,9 @@ namespace FrameBlast.UI
 
         void LateUpdate()
         {
-            if (!isDirty || editor.Photo == null) return;
+            if (!isDirty || editor.Picture == null) return;
             isDirty = false;
-            Texture source = editor.Photo.Picture.Original;
+            Texture source = editor.Picture.Original;
             if (source != sampleSource || sampledCount != Count) MakeSamples(source);
             for (int i = 0; i < frames.Count; i++) cells[i].SetSelected(frames[i].Matches(editor.Current.frame));
             maker.Show(editor.Current.frame);

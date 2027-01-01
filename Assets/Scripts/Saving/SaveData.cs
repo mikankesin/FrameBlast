@@ -43,6 +43,9 @@ namespace FrameBlast.Saving
         /// <summary>最近売った写真（続けて売ったときの値下がり）</summary>
         public List<SoldPhotoSave> soldPhotos = new List<SoldPhotoSave>();
 
+        /// <summary>フォトモードで撮った、思い出の写真（撮った順）</summary>
+        public List<MemorySave> memories = new List<MemorySave>();
+
         /// <summary>自分で作って残したフレーム</summary>
         public List<DecoFrame> myFrames = new List<DecoFrame>();
 

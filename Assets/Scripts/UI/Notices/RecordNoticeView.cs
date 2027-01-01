@@ -9,7 +9,7 @@ using UnityEngine;
 namespace FrameBlast.UI
 {
     /// <summary>
-    /// 新しく記録が増えたことを、画面の上のほうに短く知らせる（地図の目印・モンスター図鑑・クエスト）。
+    /// 新しく記録が増えたことを、画面の上のほうに短く知らせる（地図の目印・モンスター図鑑・クエスト・思い出など）。
     /// 続けて増えたときは、順番に 1 つずつ出す。
     /// </summary>
     public class RecordNoticeView : MonoBehaviour
@@ -55,6 +55,9 @@ namespace FrameBlast.UI
             quests.Started -= OnQuestStarted;
             quests.Finished -= OnQuestFinished;
         }
+
+        /// <summary>知らせを 1 つ加える</summary>
+        public void Show(string heading, string title) => waiting.Enqueue((heading, title));
 
         void OnFound(TravelPoint point) => waiting.Enqueue(("地図から移動できるようになった", point.DisplayName));
 

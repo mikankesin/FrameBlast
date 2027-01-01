@@ -332,6 +332,7 @@ namespace FrameBlast.Saving
             foreach (SkillSave skill in data.skills) if (skill.first != null) ids.Add(skill.first.image);
             foreach (MonsterSave monster in data.monsters) foreach (PhotoSave photo in monster.photos) ids.Add(photo.image);
             foreach (TravelSave point in data.travelPoints) ids.Add(point.image);
+            foreach (MemorySave memory in data.memories) ids.Add(memory.image);
             ids.Remove(null);
             return ids;
         }

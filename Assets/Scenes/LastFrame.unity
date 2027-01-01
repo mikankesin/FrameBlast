@@ -9627,6 +9627,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DungeonAudio
       objectReference: {fileID: 0}
+    - target: {fileID: 3208624170925068708, guid: d3adb393c709bff4b9d7b9daaafe1bf4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6189180001910902162, guid: d3adb393c709bff4b9d7b9daaafe1bf4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -17775,11 +17779,17 @@ Canvas:
   m_CorrespondingSourceObject: {fileID: 2692542577375817294, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
   m_PrefabInstance: {fileID: 989326418}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &989326423 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8027194148849089184, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
+--- !u!114 &989326423 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6010597199294795578, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
   m_PrefabInstance: {fileID: 989326418}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d9b42acd76a19843983ca6e296bbca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Photography.MemoryGallery
 --- !u!114 &989326424 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6455744383534218020, guid: 77144cc5fa4ce7b4a89494325f27fc57, type: 3}
@@ -18004,7 +18014,6 @@ MonoBehaviour:
   player: {fileID: 989326426}
   aim: {fileID: 989326425}
   hits: {fileID: 989326424}
-  playerModel: {fileID: 989326423}
   hud: {fileID: 989326422}
   anyPlayerAction: {fileID: -1680190386980627800, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   skipAction: {fileID: 7727032971491509709, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
@@ -25585,7 +25594,6 @@ MonoBehaviour:
   player: {fileID: 989326426}
   aim: {fileID: 989326425}
   hits: {fileID: 989326424}
-  playerModel: {fileID: 989326423}
   hud: {fileID: 989326422}
   anyPlayerAction: {fileID: -1680190386980627800, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   skipAction: {fileID: 7727032971491509709, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
@@ -25768,6 +25776,10 @@ PrefabInstance:
       propertyPath: movie
       value: 
       objectReference: {fileID: 999761883}
+    - target: {fileID: 3347814189455094248, guid: 15cc9ca7746d0d84da6cc4569c469565, type: 3}
+      propertyPath: memories
+      value: 
+      objectReference: {fileID: 989326423}
     - target: {fileID: 3347814189455094248, guid: 15cc9ca7746d0d84da6cc4569c469565, type: 3}
       propertyPath: equipment
       value: 
