@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: HitLight
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: 5a34e3df4dac33e42ad98d036591059e, type: 3}
-  - {fileID: 8300000, guid: 0aa7190d907aaba4592f6e2ed190e995, type: 3}
-  - {fileID: 8300000, guid: 2ef6750734284a94f8883cdcc79b97e3, type: 3}
-  - {fileID: 8300000, guid: c68a2635b61434249a27506b7dd650c9, type: 3}
-  - {fileID: 8300000, guid: d513681253ebe2246b4d86e858f4640d, type: 3}
+  - {fileID: 8300000, guid: 985c1c3f964f8a54d98fb3c4f4fe6bd5, type: 3}
   bus: 0
-  volume: 0.5
-  pitch: {x: 1.35, y: 1.5}
+  volume: 0.40611476
+  pitch: {x: 0.96, y: 1.06}
   minInterval: 0.05
   nearDistance: 4
   farDistance: 35

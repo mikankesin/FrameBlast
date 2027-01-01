@@ -163,4 +163,4 @@ MonoBehaviour:
   openOffset: {x: 0, y: -3.38, z: 0}
   openTime: 1.4
   delay: 0.3
-  moveSound: {fileID: 0}
+  moveSound: {fileID: 11400000, guid: a10a11ce317c5a1498c93ceb97b92b8c, type: 2}

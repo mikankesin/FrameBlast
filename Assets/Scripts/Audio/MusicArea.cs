@@ -17,6 +17,13 @@ namespace FrameBlast.Audio
         [Tooltip("箱の大きさ（m）。真ん中は、このオブジェクトの位置")]
         [SerializeField] Vector3 size = new Vector3(40f, 40f, 40f);
 
+        /// <summary>施設の画面を開いている間の曲。null でなければ、場所の曲よりも先に使う</summary>
+        public static MusicData FacilityMusic { get; set; }
+
+        // エディターで、前に再生したときの状態が残らないようにする
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset() => FacilityMusic = null;
+
         /// <summary>プレイヤーが今いる場所の曲。曲の決まった場所にいなければ null</summary>
         public static MusicData CurrentMusic
         {

@@ -1,3 +1,4 @@
+using FrameBlast.Audio;
 using FrameBlast.Facilities;
 using FrameBlast.Items;
 using FrameBlast.Photography;
@@ -16,6 +17,8 @@ namespace FrameBlast.UI
         [SerializeField] FacilityUser user;
         [SerializeField] PlayerItems items;
         [SerializeField] TradePanel tradePanel;
+        [Tooltip("開いている間に流す曲。空なら、そのままの曲を流し続ける")]
+        [SerializeField] MusicData music;
 
         protected override void OnEnable()
         {
@@ -27,6 +30,7 @@ namespace FrameBlast.UI
         protected override void OnDisable()
         {
             user.Used -= Use;
+            MusicArea.FacilityMusic = null;
             base.OnDisable();
         }
 
@@ -37,6 +41,7 @@ namespace FrameBlast.UI
             if (modes == null) return;
             tradePanel.Setup(facility.DisplayName, modes, items);
             Open();
+            MusicArea.FacilityMusic = music;
         }
 
         TradeMode[] CreateModes(Facility facility)
@@ -68,6 +73,7 @@ namespace FrameBlast.UI
             if (!IsOpen) return;
             if (closeAction.action.WasPressedThisFrame() || CancelPressed) Close();
             else KeepPlayerStopped();
+            if (!IsOpen) MusicArea.FacilityMusic = null;
         }
     }
 }

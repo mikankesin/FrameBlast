@@ -79,7 +79,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Gimmicks.ElementSwitch
   duration: 0
   glow: {fileID: 0}
-  onSound: {fileID: 11400000, guid: d804b6173721a7b42b80f572c7be06c1, type: 2}
+  onSound: {fileID: 11400000, guid: a586e58fbbac8b64d8dda804c0ceeeba, type: 2}
   offSound: {fileID: 11400000, guid: 9a517e0d66eee5241a3fd919ba84b181, type: 2}
   wrongSound: {fileID: 0}
   onElement: 2
@@ -501,7 +501,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2663291755179273623, guid: e479a97e2be6d1b429c1fd3392e1b7ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 390796184985521076}
   m_SourcePrefab: {fileID: 100100000, guid: e479a97e2be6d1b429c1fd3392e1b7ec, type: 3}
 --- !u!4 &4010208488816756167 stripped
 Transform:
@@ -513,9 +516,28 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 989861846789399919, guid: e479a97e2be6d1b429c1fd3392e1b7ec, type: 3}
   m_PrefabInstance: {fileID: 5675990028227104416}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 7651830610789212983}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa990ae841697e04aa3f52eb79b44baa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Effects.LoopEffect
+--- !u!1 &7651830610789212983 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2663291755179273623, guid: e479a97e2be6d1b429c1fd3392e1b7ec, type: 3}
+  m_PrefabInstance: {fileID: 5675990028227104416}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &390796184985521076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7651830610789212983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461c33304a1f77f4e9317590863a5055, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.LoopSound
+  sound: {fileID: 11400000, guid: 93a6a1ecbb56aa34a93e950d7fd4c313, type: 2}
+  hasPosition: 1

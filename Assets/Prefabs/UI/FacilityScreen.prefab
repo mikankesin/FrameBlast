@@ -5592,6 +5592,7 @@ MonoBehaviour:
   user: {fileID: 0}
   items: {fileID: 0}
   tradePanel: {fileID: 2547867997804377360}
+  music: {fileID: 11400000, guid: ec3c6cee30740ba4789cb53418914d8c, type: 2}
 --- !u!1 &4369788213352554145
 GameObject:
   m_ObjectHideFlags: 0

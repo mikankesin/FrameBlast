@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Steam
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: 2c2cea58b6785244482912256d0e0fb6, type: 3}
+  - {fileID: 8300000, guid: 8e852c66984526e49b586d66dab1c3c2, type: 3}
   bus: 0
-  volume: 1
-  pitch: {x: 0.96, y: 1.04}
+  volume: 0.74988264
+  pitch: {x: 0.94, y: 1.06}
   minInterval: 0.05
   nearDistance: 4
   farDistance: 35

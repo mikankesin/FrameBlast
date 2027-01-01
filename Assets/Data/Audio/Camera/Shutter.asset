@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Shutter
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: 5ae470a6357cc9b4791216d515796029, type: 3}
+  - {fileID: 8300000, guid: 9ea4865f435e9a5439eab6a7b47fc220, type: 3}
   bus: 0
-  volume: 0.76
-  pitch: {x: 1, y: 1.03}
+  volume: 1
+  pitch: {x: 0.98, y: 1.03}
   minInterval: 0
   nearDistance: 4
   farDistance: 35

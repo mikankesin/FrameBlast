@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: HitGravity
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: 8b38858904a028f4984cb4d74cdd539d, type: 3}
-  - {fileID: 8300000, guid: c46c72aac7e5eca4b9c7d14f9ff9687d, type: 3}
-  - {fileID: 8300000, guid: ffe913b3d4bd398419f5594aaf955edc, type: 3}
-  - {fileID: 8300000, guid: e0c16a9cb7ad414408be26d679b5f5e1, type: 3}
-  - {fileID: 8300000, guid: 03397a857f226cc408f935cfeca67425, type: 3}
+  - {fileID: 8300000, guid: 395a85916be291b4abac4a4d15c1fc8f, type: 3}
   bus: 0
-  volume: 0.5
-  pitch: {x: 0.42, y: 0.5}
+  volume: 0.3523623
+  pitch: {x: 0.94, y: 1.06}
   minInterval: 0.1
   nearDistance: 4
   farDistance: 50

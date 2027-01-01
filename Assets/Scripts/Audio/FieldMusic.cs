@@ -19,13 +19,20 @@ namespace FrameBlast.Audio
         [Tooltip("ふだんの曲に戻るときと、場所の曲に替わるときの時間（秒）")]
         [SerializeField, Min(0f)] float fieldFadeTime = 3f;
 
+        [Tooltip("お店や作業台を開いたときに、その曲に替わる時間（秒）")]
+        [SerializeField, Min(0f)] float facilityFadeTime = 1.2f;
+
         float lastFightTime = float.NegativeInfinity;
 
         void Start() => MusicPlayer.Play(field);
 
         void Update()
         {
-            if (EnemyBrain.AnyFighting)
+            if (MusicArea.FacilityMusic != null)
+            {
+                MusicPlayer.Play(MusicArea.FacilityMusic, facilityFadeTime);
+            }
+            else if (EnemyBrain.AnyFighting)
             {
                 lastFightTime = Time.time;
                 MusicPlayer.Play(battle, battleFadeTime);

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: HitShadow
   m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Audio.SoundData
   clips:
-  - {fileID: 8300000, guid: c64ca5b939b415843aac1ae890e8118c, type: 3}
+  - {fileID: 8300000, guid: e682d2caf3fb4804796e8ccca18edc0e, type: 3}
   bus: 0
-  volume: 0.62
-  pitch: {x: 0.5, y: 0.58}
+  volume: 0.68368316
+  pitch: {x: 0.92, y: 1.05}
   minInterval: 0.05
   nearDistance: 4
   farDistance: 35
