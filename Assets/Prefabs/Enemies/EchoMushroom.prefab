@@ -164,6 +164,7 @@ GameObject:
   - component: {fileID: 6260179278536321432}
   - component: {fileID: 2259040627012167973}
   - component: {fileID: 5827160036424493972}
+  - component: {fileID: 2966560707048173830}
   m_Layer: 6
   m_Name: EchoMushroom
   m_TagString: Untagged
@@ -276,6 +277,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  staysOnFloor: 0
 --- !u!114 &1923113637783842010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -610,7 +612,7 @@ MonoBehaviour:
   element: 5
   burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
   burstScale: 0.6
-  drop: {fileID: 8398615970051246525, guid: c69ea4862dd934449843dabb89fd5668, type: 3}
+  drop: {fileID: 505185145205611526, guid: 266cee41ba4582f4a9b893481edd29ef, type: 3}
   elementDrops: []
   startTime: 0.8
   count: 3
@@ -620,6 +622,37 @@ MonoBehaviour:
   aimEvery: 3
   height: 7
   hitRadius: 1.1
+--- !u!114 &2966560707048173830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144622043389093720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec2c38278ec4fb6468b8e3da5d48c054, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyShootAttack
+  animationState: Spore_Pulse
+  animationSpeed: 0.8
+  duration: 2
+  trackTime: 1.4
+  cooldown: {x: 5, y: 7}
+  range: {x: 3, y: 14}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 7
+  projectile: {fileID: 510907887582428822, guid: 52692bdc9f1a06e4fa6332fab1bd7c7e, type: 3}
+  muzzle: {fileID: 6592737851413049409}
+  fireTime: 0.6
+  element: 5
+  shotCount: 3
+  shotInterval: 0.45
+  fanCount: 1
+  fanStep: 12
+  chargeEffect: {fileID: 0}
+  muzzleEffect: {fileID: 0}
 --- !u!1 &2375287305096708455
 GameObject:
   m_ObjectHideFlags: 0

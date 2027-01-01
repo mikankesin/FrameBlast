@@ -14779,6 +14779,7 @@ GameObject:
   - component: {fileID: 5166974816531570635}
   - component: {fileID: 2062294688287427208}
   - component: {fileID: 5483381076961673926}
+  - component: {fileID: 6145923906223713208}
   m_Layer: 6
   m_Name: PrismSlime
   m_TagString: Untagged
@@ -14891,6 +14892,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  staysOnFloor: 0
 --- !u!114 &1917973517228716420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15551,16 +15553,16 @@ MonoBehaviour:
   element: 0
   burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
   burstScale: 1
-  drop: {fileID: 4235679097002173546, guid: c071d654515759d45b9ed48572f7da5e, type: 3}
+  drop: {fileID: 7506737164478945765, guid: 6d6a04f23297ae24b8f77fad53bdc5bb, type: 3}
   elementDrops:
   - element: 2
-    shot: {fileID: 8258101303477791575, guid: 5e434eb72465b4d4993ba01a7da346ce, type: 3}
+    shot: {fileID: 2238412859442687966, guid: f2352d92d45719445b66a7bf0c2a78ac, type: 3}
   - element: 4
-    shot: {fileID: 4235679097002173546, guid: c071d654515759d45b9ed48572f7da5e, type: 3}
+    shot: {fileID: 7506737164478945765, guid: 6d6a04f23297ae24b8f77fad53bdc5bb, type: 3}
   - element: 3
-    shot: {fileID: 284814850479095000, guid: 9f73f06bc71274e47923bda55cae5e62, type: 3}
+    shot: {fileID: 2238412859442687966, guid: bc153e13e86fab046a7e354f250f050d, type: 3}
   - element: 1
-    shot: {fileID: 284814850479095000, guid: 6f760eeb33e88a444b3727f0dc340f7e, type: 3}
+    shot: {fileID: 2238412859442687966, guid: 7dbeba513d0113544aa38a0dc8dc400a, type: 3}
   startTime: 0.5
   count: 7
   interval: 0.28
@@ -15594,16 +15596,16 @@ MonoBehaviour:
   element: 0
   burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
   burstScale: 1
-  drop: {fileID: 4235679097002173546, guid: c071d654515759d45b9ed48572f7da5e, type: 3}
+  drop: {fileID: 7506737164478945765, guid: 6d6a04f23297ae24b8f77fad53bdc5bb, type: 3}
   elementDrops:
   - element: 2
-    shot: {fileID: 8258101303477791575, guid: 5e434eb72465b4d4993ba01a7da346ce, type: 3}
+    shot: {fileID: 2238412859442687966, guid: f2352d92d45719445b66a7bf0c2a78ac, type: 3}
   - element: 4
-    shot: {fileID: 4235679097002173546, guid: c071d654515759d45b9ed48572f7da5e, type: 3}
+    shot: {fileID: 7506737164478945765, guid: 6d6a04f23297ae24b8f77fad53bdc5bb, type: 3}
   - element: 3
-    shot: {fileID: 284814850479095000, guid: 9f73f06bc71274e47923bda55cae5e62, type: 3}
+    shot: {fileID: 2238412859442687966, guid: bc153e13e86fab046a7e354f250f050d, type: 3}
   - element: 1
-    shot: {fileID: 284814850479095000, guid: 6f760eeb33e88a444b3727f0dc340f7e, type: 3}
+    shot: {fileID: 2238412859442687966, guid: 7dbeba513d0113544aa38a0dc8dc400a, type: 3}
   startTime: 0.5
   count: 12
   interval: 0.2
@@ -15612,6 +15614,46 @@ MonoBehaviour:
   aimEvery: 3
   height: 12
   hitRadius: 1.6
+--- !u!114 &6145923906223713208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326323776521385489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f535e1d60adade245b10fd2801517b31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemyCloudFieldAttack
+  animationState: Element_Shift
+  animationSpeed: 0.75
+  duration: 2.6
+  trackTime: 0.5
+  cooldown: {x: 11, y: 15}
+  range: {x: 0, y: 40}
+  sound: {fileID: 0}
+  soundTime: 0.3
+  damage: 18
+  marker: {fileID: 6030753977588693932, guid: 03b4f46ac9179e9469a094836b648e65, type: 3}
+  element: 0
+  burstEffects: {fileID: 11400000, guid: 963f0bd16a02afe4ab69d8ddf256c37c, type: 2}
+  burstScale: 0.8
+  clouds:
+  - element: 1
+    cloud: {fileID: 4868817056033859375, guid: 04dd2e0988cc56748bed3c4e9dd7a2df, type: 3}
+  - element: 2
+    cloud: {fileID: 2197605847120304969, guid: 8ceec2b02fce20749bac40bf790238d0, type: 3}
+  - element: 3
+    cloud: {fileID: 8925828281785952597, guid: 5353b747b353a354093488b2f4f67aee, type: 3}
+  - element: 4
+    cloud: {fileID: 2332371719550139582, guid: fed3cd3eea2731d45a1159588b26a518, type: 3}
+  startTime: 0.5
+  count: 3
+  interval: 0.25
+  warnTime: 1.1
+  spread: {x: 4, y: 7}
+  height: 0.7
 --- !u!1 &1330178770070759706
 GameObject:
   m_ObjectHideFlags: 0

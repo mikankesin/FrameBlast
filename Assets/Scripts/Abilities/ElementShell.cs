@@ -1,3 +1,4 @@
+using System;
 using FrameBlast.Audio;
 using FrameBlast.Combat;
 using FrameBlast.Effects;
@@ -26,6 +27,12 @@ namespace FrameBlast.Abilities
         /// <summary>殻が割れたか</summary>
         public bool IsBroken { get; private set; }
 
+        /// <summary>まとっている（割れる前にまとっていた）属性</summary>
+        public Element Element => MonsterElementField.For(element);
+
+        /// <summary>殻が割れたとき</summary>
+        public event Action Broken;
+
         void Awake()
         {
             target = GetComponent<CombatTarget>();
@@ -37,10 +44,15 @@ namespace FrameBlast.Abilities
 
         void OnDisable() => target.Reacted -= OnReacted;
 
-        void Start()
+        void Start() => Wear(element);
+
+        /// <summary>まとう属性を変える。割れたあとは変わらない</summary>
+        public void Wear(Element next)
         {
-            status.InnateElement = MonsterElementField.For(element);
-            aura.Show(status.InnateElement);
+            element = next;
+            if (IsBroken) return;
+            status.InnateElement = Element;
+            aura.Show(Element);
         }
 
         void OnReacted(ElementReaction reaction)
@@ -50,6 +62,7 @@ namespace FrameBlast.Abilities
             status.InnateElement = MonsterElementField.For(Element.None);
             aura.Shatter();
             SoundPlayer.PlayAt(breakSound, transform.position);
+            Broken?.Invoke();
         }
 
         public Hit Filter(Hit hit)

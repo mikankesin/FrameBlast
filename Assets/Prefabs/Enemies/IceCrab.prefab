@@ -621,6 +621,7 @@ GameObject:
   - component: {fileID: 3598112749141098626}
   - component: {fileID: 7113686314530472743}
   - component: {fileID: 7744907050789107942}
+  - component: {fileID: 3592575902349261896}
   m_Layer: 6
   m_Name: IceCrab
   m_TagString: Untagged
@@ -733,6 +734,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  staysOnFloor: 0
 --- !u!114 &331267467788111696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1084,6 +1086,30 @@ MonoBehaviour:
   startTime: 0.85
   stepTime: 0.09
   scales: {x: 0.65, y: 1}
+--- !u!114 &3592575902349261896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746982796825078632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2decddf0d7def46ae997e01fb13964, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Abilities.ShellShatter
+  pieces:
+  - {fileID: 5066571501750580657}
+  - {fileID: 8143166350105719486}
+  - {fileID: 2279591248255779553}
+  - {fileID: 5086592073895790446}
+  downTime: 3
+  burstSpeed: {x: 3.2, y: 4.6}
+  gravity: 14
+  spin: 420
+  fadeTime: 0.9
+  shatterEffect: {fileID: 8875513301718763359, guid: 3ae6dee7b0c61774d96440ca3aff304c, type: 3}
+  effectScale: 0.55
 --- !u!1 &5787331651291588162
 GameObject:
   m_ObjectHideFlags: 0
@@ -1683,6 +1709,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
   m_PrefabInstance: {fileID: 1168539782525317468}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2279591248255779553 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1123015424694645693, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
+  m_PrefabInstance: {fileID: 1168539782525317468}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2855944663245854083 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4005149463925777631, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
@@ -1693,9 +1724,24 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
   m_PrefabInstance: {fileID: 1168539782525317468}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &5066571501750580657 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2997304627174538003, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
+  m_PrefabInstance: {fileID: 1168539782525317468}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5086592073895790446 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6242068485178209842, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
+  m_PrefabInstance: {fileID: 1168539782525317468}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7240042586465525525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -842541592078242231, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
+  m_PrefabInstance: {fileID: 1168539782525317468}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8143166350105719486 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2218820945426889758, guid: fabc378ce8d283e49b59ad20535d6c61, type: 3}
   m_PrefabInstance: {fileID: 1168539782525317468}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6729343967120905855

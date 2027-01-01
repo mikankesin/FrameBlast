@@ -1,11 +1,10 @@
 using System;
 using FrameBlast.Combat;
-using FrameBlast.Enemies;
 using UnityEngine;
 
-namespace FrameBlast.Bosses
+namespace FrameBlast.Enemies
 {
-    /// <summary>属性を変えるヌシの、属性 1 つ分の姿</summary>
+    /// <summary>属性を変える敵の、属性 1 つ分の姿</summary>
     [Serializable]
     public class ElementForm
     {

@@ -461,6 +461,7 @@ GameObject:
   - component: {fileID: 3124671063997035214}
   - component: {fileID: 5605327503171465574}
   - component: {fileID: 3973066707863438710}
+  - component: {fileID: 6183091837300800803}
   m_Layer: 0
   m_Name: TimeKeeper
   m_TagString: Untagged
@@ -572,6 +573,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  staysOnFloor: 0
 --- !u!114 &1670624789043291107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -776,6 +778,7 @@ MonoBehaviour:
     - {fileID: 7757107386535209668}
     - {fileID: 3124671063997035214}
     - {fileID: 3973066707863438710}
+    - {fileID: 6183091837300800803}
     disables:
     - {fileID: 364457062700130784}
     - {fileID: 8594687322372409314}
@@ -1036,6 +1039,23 @@ MonoBehaviour:
   aimEvery: 3
   height: 12
   hitRadius: 1.6
+--- !u!114 &6183091837300800803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4082976992848624605}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6e2378b6c763e24f9e291679381c5ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Bosses.SlabRing
+  ringPrefab: {fileID: 797916375127773109, guid: e4872fba25653624ca9a5cbbbe3cded5, type: 3}
+  spinSpeed: 55
+  slabAngle: 42
+  openDrop: 2.6
+  moveTime: 0.45
 --- !u!1 &7160140015947179700
 GameObject:
   m_ObjectHideFlags: 0

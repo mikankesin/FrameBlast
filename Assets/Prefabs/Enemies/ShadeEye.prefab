@@ -348,6 +348,7 @@ GameObject:
   - component: {fileID: 2677665000457472265}
   - component: {fileID: 1015590110014910403}
   - component: {fileID: 2180649169040873528}
+  - component: {fileID: 8720155340655425812}
   m_Layer: 6
   m_Name: ShadeEye
   m_TagString: Untagged
@@ -459,6 +460,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  staysOnFloor: 0
 --- !u!114 &5146341195466951816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -856,6 +858,31 @@ MonoBehaviour:
   safeInside: 0
   dangerRadius: 16
   safeDistance: {x: 4, y: 6.5}
+--- !u!114 &8720155340655425812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5736869864353843997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 254ca8a2ac5c4d244b762d0497bde724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameBlast.Enemies.EnemySplitAttack
+  animationState: Split_Pose
+  animationSpeed: 1
+  duration: 1.3
+  trackTime: 1
+  cooldown: {x: 9, y: 13}
+  range: {x: 0, y: 15}
+  sound: {fileID: 11400000, guid: 2b5bade0e82ac694999948e01c135314, type: 2}
+  soundTime: 0.45
+  damage: 0
+  clone: {fileID: 1270800891982744356, guid: 61caab55e716ebe4da487089f0d7ed30, type: 3}
+  count: 2
+  splitTime: 0.5
+  lifetime: 14
 --- !u!1 &6385546888655007793
 GameObject:
   m_ObjectHideFlags: 0

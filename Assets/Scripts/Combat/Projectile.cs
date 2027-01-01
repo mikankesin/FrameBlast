@@ -151,6 +151,10 @@ namespace FrameBlast.Combat
             {
                 if (owner != null && hits[i].transform.IsChildOf(owner)) continue;
                 if (!ShotSurface.Stops(hits[i].collider)) continue;
+                // 止まっていた弾が動き出すとき、自分の盾には当たらない
+                if (hits[i].collider.transform.IsChildOf(transform)) continue;
+                // 止めた弾は、敵の弾だけを受け止める
+                if (!firedByTarget && hits[i].collider.TryGetComponent(out ShotShield _)) continue;
                 // 回り込んでいる写真は、敵と仕掛けにだけ当たる（途中の水面には落ちない）
                 if (!hitsScenery && (hits[i].collider.isTrigger || hits[i].collider.GetComponentInParent<IHittable>() == null)) continue;
                 if (hits[i].distance < best)

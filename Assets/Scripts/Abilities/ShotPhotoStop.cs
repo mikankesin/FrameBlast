@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace FrameBlast.Abilities
 {
-    /// <summary>【止めるシャッター】飛んでいる弾が「止める」モードの写真に写ると、空中でしばらく止まる。止まっている間は当たらず、過ぎると続きから飛ぶ。弾（Projectile）か、その子の PhotoSubject と同じところに付ける</summary>
+    /// <summary>【止めるシャッター】飛んでいる弾が「止める」モードの写真に写ると、空中でしばらく止まる。止まっている間は当たらず、ほかの敵の弾を受け止める盾になる。過ぎると続きから飛ぶ。弾（Projectile）か、その子の PhotoSubject と同じところに付ける</summary>
     [RequireComponent(typeof(PhotoSubject))]
     public class ShotPhotoStop : MonoBehaviour
     {
@@ -21,6 +21,7 @@ namespace FrameBlast.Abilities
         ParticleSystem[] particles;
         Tumble[] tumbles;
         StopFrameEffect shownFrame;
+        ShotShield shield;
         bool isStopped;
 
         void Awake()
@@ -49,6 +50,7 @@ namespace FrameBlast.Abilities
             {
                 shownFrame = Instantiate(frame);
                 shownFrame.Show(bounds, time);
+                shield = ShotShield.Create(shot.transform, bounds);
             }
             SoundPlayer.PlayAt(stopSound, transform.position);
         }
@@ -61,6 +63,7 @@ namespace FrameBlast.Abilities
         void SetStopped(bool stopped)
         {
             isStopped = stopped;
+            if (!stopped && shield != null) shield.Remove();
             foreach (Tumble tumble in tumbles) tumble.enabled = !stopped;
             foreach (ParticleSystem particle in particles)
             {
